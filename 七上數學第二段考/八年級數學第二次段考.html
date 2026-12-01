@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新北市立新泰國民中學 115 學年度第一學期 八年級第二次段考 數學科試題與詳解</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #dde3ee;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --sol-bg: #f8fafc;
+      --sol-border: #99f6e4;
+      --ans-bg: #dcfce7;
+      --ans-ink: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Header */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-title {
+      text-align: center;
+      font-size: 1.42rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .student-info {
+      text-align: center;
+      font-size: 0.98rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .score-table-wrap {
+      margin-top: 10px;
+      text-align: center;
+    }
+    .score-table-wrap img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 250, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-pills, .tool-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      text-decoration: none;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    /* Sections */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 12px;
+      padding: 8px 14px;
+      background: #e6f4f1;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .subsection-heading {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin: 18px 0 10px;
+      padding-left: 4px;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-content-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .q-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-side-fig {
+      flex-shrink: 0;
+    }
+
+    .q-side-fig img, .q-below-fig img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      display: block;
+      background: #fff;
+    }
+
+    .q-below-fig {
+      margin: 12px 0 6px 1.8em;
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-paren {
+      display: inline-block;
+      min-width: 2.2em;
+      text-align: center;
+      margin-right: 6px;
+      color: #475569;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      padding-left: 2.6em;
+      margin-top: 6px;
+    }
+
+    .options.two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 8px 20px;
+    }
+
+    .opt { white-space: nowrap; }
+    .options.two-col .opt { white-space: normal; }
+
+    .q-action { flex-shrink: 0; }
+
+    .toggle-sol {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .toggle-sol:hover,
+    .toggle-sol[aria-expanded="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Solution Box */
+    .sol-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--sol-bg);
+      border: 1px solid var(--sol-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .sol-box.open { display: block; }
+
+    .ans-badge {
+      display: inline-block;
+      background: var(--ans-bg);
+      color: var(--ans-ink);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .sol-steps {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+    .sol-steps li { margin-bottom: 6px; }
+    .sol-steps li:last-child { margin-bottom: 0; }
+
+    /* Math Typography */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Noto Serif TC", Georgia, serif;
+      font-size: 1.05em;
+    }
+    .math i, var {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.15;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 3px 2px;
+    }
+    .frac .den {
+      padding: 2px 3px 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      margin: 0 1px;
+    }
+    .sqrt .rad {
+      display: inline-flex;
+      align-items: flex-end;
+      font-size: 1.12em;
+      line-height: 1;
+      margin-right: -1px;
+      transform: translateY(-1px);
+    }
+    .sqrt .radicand {
+      border-top: 1.3px solid currentColor;
+      padding: 1px 3px 0 2px;
+      line-height: 1.15;
+    }
+    /* Tall square root for fractions inside radical */
+    .sqrt-tall {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+    }
+    .sqrt-tall .rad-svg {
+      width: 14px;
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+    .sqrt-tall .radicand {
+      border-top: 1.4px solid currentColor;
+      padding: 2px 4px 1px 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .seg {
+      display: inline-block;
+      border-top: 1.3px solid currentColor;
+      line-height: 1.08;
+      padding-top: 1px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+      margin: 0 1px;
+    }
+    .blank {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 1.4px solid #1e293b;
+      margin: 0 4px;
+      vertical-align: baseline;
+    }
+    .ul-word {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+
+    /* Official Answer Summary */
+    .answer-summary {
+      display: none;
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .answer-summary.open { display: block; }
+    .answer-summary h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+    }
+    .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.94rem;
+    }
+    .ans-table th, .ans-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 6px;
+    }
+    .ans-table th {
+      background: #115e59;
+      color: #fff;
+      font-weight: 700;
+    }
+    .ans-table td {
+      background: #fff;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 720px) {
+      .q-top { flex-direction: column; }
+      .q-content-wrap { flex-direction: column; width: 100%; }
+      .q-action { align-self: flex-end; }
+      .options { padding-left: 1em; }
+      .options.two-col { grid-template-columns: 1fr; }
+      .q-below-fig { margin-left: 0; }
+    }
+
+    @media print {
+      .toolbar, .toggle-sol { display: none !important; }
+      body { background: #fff; }
+      .q-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="exam-header">
+      <h1 class="exam-title">新北市立新泰國民中學 115 學年度第一學期第二次段考八年級數學科試題</h1>
+      <div class="student-info">班級：__________　座號：__________　姓名：______________</div>
+      <div style="font-weight:700; text-align:center; margin-bottom:6px;">一、選擇題和填充題（合計 22 題，共 90 分，依答對題數計分）</div>
+      <div class="score-table-wrap">
+        <img src="images/g8_score_table.png" alt="八年級選擇題和填充題配分表" />
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="nav-pills">
+        <a class="pill" href="#sec-mc">選擇題部分 (1–10)</a>
+        <a class="pill" href="#sec-fill">填充題部分 (11–22)</a>
+        <a class="pill" href="#sec-calc">二、計算題 (1–2)</a>
+      </div>
+      <div class="tool-btns">
+        <button class="btn btn-primary" id="btnExpandAll" type="button">展開全部解析</button>
+        <button class="btn" id="btnCollapseAll" type="button">收合全部解析</button>
+        <button class="btn" id="btnToggleSummary" type="button">顯示解答總表</button>
+        <button class="btn" onclick="window.print()" type="button">列印</button>
+      </div>
+    </div>
+
+    <!-- ==================== 一、選擇題部分 ==================== -->
+    <h2 class="section-heading" id="sec-mc">一、選擇題和填充題（合計 22 題，共 90 分，依答對題數計分）</h2>
+    <div class="subsection-heading">選擇題部分：</div>
+
+    <!-- Q1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">1.</span>下列何者正確？</div>
+            <div class="options two-col">
+              <span class="opt">(A) <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></span>
+              <span class="opt">(B) <span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">7</span></span> <span class="math">− 5 =</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">7</span></span></span>
+              <span class="opt">(C) <span class="sqrt"><span class="rad">√</span><span class="radicand">18</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">= 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span>
+              <span class="opt">(D) <span class="sqrt"><span class="rad">√</span><span class="radicand">8</span></span> <span class="math">−</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>根式加減運算必須先化為最簡根式，且只有「同類方根」才能合併加減。</li>
+          <li><strong>(A) 錯誤</strong>：<span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> 與 <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> 不是同類方根，不可直接把根號內的數相加。</li>
+          <li><strong>(B) 錯誤</strong>：<span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">7</span></span> 與常數 <span class="math">5</span> 不是同類項，不可直接相減。</li>
+          <li><strong>(C) 正確</strong>：<span class="sqrt"><span class="rad">√</span><span class="radicand">18</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 × 2</span></span> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>，所以 <span class="math">3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">= 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>。</li>
+          <li><strong>(D) 錯誤</strong>：<span class="sqrt"><span class="rad">√</span><span class="radicand">8</span></span> <span class="math">= 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>，與 <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> 非同類方根，不可將根號內直接相減。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">2.</span>下列何者為 <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> 的同類方根？</div>
+            <div class="options">
+              <span class="opt">(A) <span class="sqrt"><span class="rad">√</span><span class="radicand">75</span></span></span>
+              <span class="opt">(B) <span class="sqrt"><span class="rad">√</span><span class="radicand">20</span></span></span>
+              <span class="opt">(C) <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span></span></span>
+              <span class="opt">(D) <span class="sqrt"><span class="rad">√</span><span class="radicand">50</span></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>將各選項化為<strong>最簡根式</strong>，觀察根號內的數是否為 3：</li>
+          <li>(A) <span class="sqrt"><span class="rad">√</span><span class="radicand">75</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">25 × 3</span></span> <span class="math">= 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>（與 <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> 為同類方根！）</li>
+          <li>(B) <span class="sqrt"><span class="rad">√</span><span class="radicand">20</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">4 × 5</span></span> <span class="math">= 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span>（為 <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> 的同類方根）</li>
+          <li>(C) <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 34" preserveAspectRatio="none"><polyline points="1,19 4,19 7,31 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="radicand"><span class="frac"><span class="num">2</span><span class="den">3</span></span></span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> × <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> × <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span></span><span class="den">3</span></span>（為 <span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span> 的同類方根）</li>
+          <li>(D) <span class="sqrt"><span class="rad">√</span><span class="radicand">50</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">25 × 2</span></span> <span class="math">= 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>（為 <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> 的同類方根）</li>
+          <li>故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">3.</span>計算 <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">9</span></span></span><span class="den"><span class="sqrt"><span class="rad">√</span><span class="radicand">12</span></span></span></span> <span class="math">÷</span> <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">54</span><span class="den">12</span></span></span></span> <span class="math">×</span> <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">3</span><span class="den">6</span></span></span></span> 之值為何？</div>
+            <div class="options">
+              <span class="opt">(A) <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">12</span></span></span>
+              <span class="opt">(B) <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">6</span></span></span>
+              <span class="opt">(C) <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">3</span></span></span>
+              <span class="opt">(D) <span class="frac"><span class="num">3<span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">4</span></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>因為全是正數的根式乘除，可先合併到同一個根號內，並將「除以分數」改為「乘以倒數」：
+            <br><span class="math">原式 =</span> <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">9</span><span class="den">12</span></span> <span class="math">×</span> <span class="frac"><span class="num">12</span><span class="den">54</span></span> <span class="math">×</span> <span class="frac"><span class="num">3</span><span class="den">6</span></span></span></span></li>
+          <li>在根號內約分（12 與 12 消去，9 與 54 約得 <span class="frac"><span class="num">1</span><span class="den">6</span></span>，3 與 6 約得 <span class="frac"><span class="num">1</span><span class="den">2</span></span>）：
+            <br><span class="math">=</span> <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">1</span><span class="den">6</span></span> <span class="math">×</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span></span></span> <span class="math">=</span> <span class="sqrt-tall"><svg class="rad-svg" viewBox="0 0 14 36" preserveAspectRatio="none"><polyline points="1,20 4,20 7,33 13,1 14,1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="radicand"><span class="frac"><span class="num">1</span><span class="den">12</span></span></span></span></li>
+          <li>化簡並將分母有理化：
+            <br><span class="math">=</span> <span class="frac"><span class="num">1</span><span class="den">2<span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">2 × 3</span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">6</span></span>。</li>
+          <li>故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">4.</span>試問下列多項式中，哪一個是 <span class="math">3<i>x</i>(2<i>x</i> − 1)</span> 與 <span class="math">4(2<i>x</i> − 1)<sup>2</sup></span> 的公因式？</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math">2<i>x</i> − 1</span></span>
+              <span class="opt">(B) <span class="math">2<i>x</i></span></span>
+              <span class="opt">(C) <span class="math">(2<i>x</i> − 1)<sup>2</sup></span></span>
+              <span class="opt">(D) <span class="math">2<i>x</i>(2<i>x</i> − 1)</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>分析第一個多項式 <span class="math">3<i>x</i>(2<i>x</i> − 1)</span> 的一次以上因式：含有 <var>x</var> 與 <span class="math">(2<i>x</i> − 1)</span>（僅一次方）。</li>
+          <li>分析第二個多項式 <span class="math">4(2<i>x</i> − 1)<sup>2</sup> = 4(2<i>x</i> − 1)(2<i>x</i> − 1)</span> 的一次以上因式：不含 <var>x</var>，僅含有 <span class="math">(2<i>x</i> − 1)</span> 與 <span class="math">(2<i>x</i> − 1)<sup>2</sup></span>。</li>
+          <li>找出兩者「共同擁有」的因式（取較低次方）：為 <span class="math">2<i>x</i> − 1</span>。故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">5.</span>已知一個直角三角形的兩股長分別為 <span class="math">3、5</span>，則斜邊長為多少？</div>
+            <div class="options">
+              <span class="opt">(A) 4</span>
+              <span class="opt">(B) <span class="sqrt"><span class="rad">√</span><span class="radicand">34</span></span></span>
+              <span class="opt">(C) <span class="sqrt"><span class="rad">√</span><span class="radicand">39</span></span></span>
+              <span class="opt">(D) <span class="math">2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">17</span></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>根據<strong>畢氏定理</strong>（勾股定理）：斜邊<sup>2</sup> = 股<sub>1</sub><sup>2</sup> + 股<sub>2</sub><sup>2</sup>。</li>
+          <li>代入兩股長 3 與 5：
+            <br><span class="math">斜邊長 =</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3<sup>2</sup> + 5<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 + 25</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">34</span></span>。</li>
+          <li>注意陷阱：若 5 是斜邊才是 3-4-5；本題明確給定「兩股長」為 3、5，故斜邊為 <span class="sqrt"><span class="rad">√</span><span class="radicand">34</span></span>，選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">6.</span>在坐標平面上有 <span class="math"><i>A</i>(2, 3)、<i>B</i>(−1, 4)、<i>C</i>(2, 4)</span> 三點，則 <span class="seg">AB</span>、<span class="seg">BC</span>、<span class="seg">AC</span> 的大小關係為何？</div>
+            <div class="options two-col">
+              <span class="opt">(A) <span class="seg">BC</span> &gt; <span class="seg">AC</span> &gt; <span class="seg">AB</span></span>
+              <span class="opt">(B) <span class="seg">BC</span> &gt; <span class="seg">AB</span> &gt; <span class="seg">AC</span></span>
+              <span class="opt">(C) <span class="seg">AB</span> &gt; <span class="seg">AC</span> &gt; <span class="seg">BC</span></span>
+              <span class="opt">(D) <span class="seg">AB</span> &gt; <span class="seg">BC</span> &gt; <span class="seg">AC</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>利用<strong>兩點距離公式</strong> <span class="math"><i>d</i> =</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub>)<sup>2</sup> + (<i>y</i><sub>1</sub> − <i>y</i><sub>2</sub>)<sup>2</sup></span></span> 分別算出三邊長：
+            <br><span class="seg">AB</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(2 − (−1))<sup>2</sup> + (3 − 4)<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3<sup>2</sup> + (−1)<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">10</span></span>
+            <br><span class="seg">BC</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(−1 − 2)<sup>2</sup> + (4 − 4)<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9</span></span> <span class="math">= 3</span>
+            <br><span class="seg">AC</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(2 − 2)<sup>2</sup> + (3 − 4)<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">1</span></span> <span class="math">= 1</span></li>
+          <li>比較大小：<span class="sqrt"><span class="rad">√</span><span class="radicand">10</span></span> <span class="math">&gt;</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9</span></span> <span class="math">&gt;</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">1</span></span>，即 <span class="seg">AB</span> &gt; <span class="seg">BC</span> &gt; <span class="seg">AC</span>。</li>
+          <li>故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">7.</span>下列因式分解何者<span class="ul-word">不正確</span>？</div>
+            <div class="options two-col">
+              <span class="opt">(A) <span class="math"><i>x</i><sup>2</sup> − 9<i>x</i> + 20 = (<i>x</i> − 4)(<i>x</i> − 5)</span></span>
+              <span class="opt">(B) <span class="math"><i>x</i><sup>2</sup> − 2<i>x</i> − 15 = (<i>x</i> + 3)(<i>x</i> − 5)</span></span>
+              <span class="opt">(C) <span class="math"><i>x</i><sup>2</sup> + <i>x</i> − 90 = (<i>x</i> − 9)(<i>x</i> + 10)</span></span>
+              <span class="opt">(D) <span class="math">−<i>x</i><sup>2</sup> + 10<i>x</i> − 16 = −(<i>x</i> + 2)(<i>x</i> − 8)</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>逐一展開右側驗算：
+            <br>(A) <span class="math">(<i>x</i> − 4)(<i>x</i> − 5) = <i>x</i><sup>2</sup> − 9<i>x</i> + 20</span>（正確）
+            <br>(B) <span class="math">(<i>x</i> + 3)(<i>x</i> − 5) = <i>x</i><sup>2</sup> − 2<i>x</i> − 15</span>（正確）
+            <br>(C) <span class="math">(<i>x</i> − 9)(<i>x</i> + 10) = <i>x</i><sup>2</sup> + <i>x</i> − 90</span>（正確）</li>
+          <li>檢驗 <strong>(D)</strong>：先提出負號：
+            <br><span class="math">−<i>x</i><sup>2</sup> + 10<i>x</i> − 16 = −(<i>x</i><sup>2</sup> − 10<i>x</i> + 16) = −(<i>x</i> − 2)(<i>x</i> − 8)</span>。
+            <br>而選項寫成 <span class="math">−(<i>x</i> + 2)(<i>x</i> − 8) = −(<i>x</i><sup>2</sup> − 6<i>x</i> − 16) = −<i>x</i><sup>2</sup> + 6<i>x</i> + 16</span>，明顯不正確！</li>
+          <li>故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">8.</span>右圖中，一直角三角形 <var>ABC</var>，兩股長 <span class="seg">AB</span>、<span class="seg">BC</span> 分別為 8 與 6，那麼斜邊上的高 <span class="seg">BD</span> <span class="math">=</span></div>
+            <div class="options">
+              <span class="opt">(A) 2.4</span>
+              <span class="opt">(B) 4.8</span>
+              <span class="opt">(C) 9.6</span>
+              <span class="opt">(D) <span class="math">6</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g8_q8.png" alt="第8題直角三角形ABC附圖" style="width:125px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>由畢氏定理求斜邊 <span class="seg">AC</span>：
+            <br><span class="seg">AC</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">8<sup>2</sup> + 6<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">64 + 36</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">100</span></span> <span class="math">= 10</span>。</li>
+          <li>利用<strong>同一三角形面積相等</strong>（兩股乘積 = 斜邊 × 斜邊上的高）：
+            <br><span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">×</span> <span class="seg">AB</span> <span class="math">×</span> <span class="seg">BC</span> <span class="math">=</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">×</span> <span class="seg">AC</span> <span class="math">×</span> <span class="seg">BD</span>
+            <br><span class="math">8 × 6 = 10 ×</span> <span class="seg">BD</span></li>
+          <li>解得 <span class="seg">BD</span> <span class="math">=</span> <span class="frac"><span class="num">48</span><span class="den">10</span></span> <span class="math">= 4.8</span>，故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">9.</span>有一長方形花園的長是 12 公尺，其對角線長為 15 公尺，求此花園的面積為多少平方公尺？</div>
+            <div class="options">
+              <span class="opt">(A) 54 平方公尺</span>
+              <span class="opt">(B) 70 平方公尺</span>
+              <span class="opt">(C) 108 平方公尺</span>
+              <span class="opt">(D) 180 平方公尺</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>長方形的長、寬與對角線形成一個直角三角形（對角線為斜邊）。</li>
+          <li>由畢氏定理求長方形的寬：
+            <br><span class="math">寬 =</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">15<sup>2</sup> − 12<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">225 − 144</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">81</span></span> <span class="math">= 9</span>（公尺）。</li>
+          <li>計算花園面積：<span class="math">長 × 寬 = 12 × 9 = 108</span>（平方公尺）。故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-paren">(　)</span><span class="q-num">10.</span>若 <span class="math">221<i>x</i><sup>2</sup> + 5<i>x</i> − 6</span> 可因式分解成 <span class="math">(13<i>x</i> − <i>a</i>)(<i>bx</i> + <i>c</i>)</span>，其中 <var>a</var>、<var>b</var>、<var>c</var> 均為整數，則下列敘述何者正確？</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math"><i>a</i> = 1</span></span>
+              <span class="opt">(B) <span class="math"><i>b</i> = 17</span></span>
+              <span class="opt">(C) <span class="math"><i>c</i> = −3</span></span>
+              <span class="opt">(D) <span class="math"><i>a</i> + <i>b</i> + <i>c</i> = 18</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>比較 <span class="math"><i>x</i><sup>2</sup></span> 項係數：<span class="math">13<i>b</i> = 221</span>，解得 <strong><span class="math"><i>b</i> = 221 ÷ 13 = 17</span></strong>。</li>
+          <li>對 <span class="math">221<i>x</i><sup>2</sup> + 5<i>x</i> − 6</span> 做十字交乘法：
+            <br>將 <span class="math">221 = 13 × 17</span>，常數項 <span class="math">−6 = (−2) × 3</span>：
+            <br>交叉相乘檢驗：<span class="math">13 × 3 + 17 × (−2) = 39 − 34 = +5</span>（完全符合一次項係數！）。</li>
+          <li>故 <span class="math">221<i>x</i><sup>2</sup> + 5<i>x</i> − 6 = (13<i>x</i> − 2)(17<i>x</i> + 3)</span>，對應可得 <span class="math"><i>a</i> = 2</span>、<span class="math"><i>b</i> = 17</span>、<span class="math"><i>c</i> = 3</span>。</li>
+          <li>核對選項：(A) <span class="math"><i>a</i>=2</span> 錯；<strong>(B) <span class="math"><i>b</i>=17</span> 正確</strong>；(C) <span class="math"><i>c</i>=3</span> 錯；(D) <span class="math"><i>a</i>+<i>b</i>+<i>c</i>=22</span> 錯。選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== 填充題部分 ==================== -->
+    <div class="subsection-heading" id="sec-fill">填充題部分：</div>
+
+    <!-- Q11 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">11.</span>計算並化為最簡根式 <span class="math">(</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">15</span></span><span class="math">) ×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">=</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+ 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></div>
+        <ol class="sol-steps">
+          <li>利用乘法分配律展開：
+            <br><span class="math">原式 =</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">15</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">18</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">45</span></span></li>
+          <li>分別化為最簡根式：
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">18</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 × 2</span></span> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>；<span class="sqrt"><span class="rad">√</span><span class="radicand">45</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 × 5</span></span> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></li>
+          <li>因不同類方根無法再合併，故答案為 <span class="math">3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+ 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">12.</span>計算並化為最簡根式 <span class="sqrt"><span class="rad">√</span><span class="radicand">54</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">27</span></span> <span class="math">−</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">96</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">12</span></span> <span class="math">=</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">−</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span></div>
+        <ol class="sol-steps">
+          <li>先將四個根式分別化為最簡根式：
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">54</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 × 6</span></span> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span>
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">27</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">9 × 3</span></span> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">96</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">16 × 6</span></span> <span class="math">= 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span>
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">12</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">4 × 3</span></span> <span class="math">= 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></li>
+          <li>合併同類方根：
+            <br><span class="math">原式 = (3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span><span class="math">) + (3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span> <span class="math">− 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span><span class="math">) = 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">−</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">13.</span>計算並化為最簡根式 <span class="math">(</span><span class="sqrt"><span class="rad">√</span><span class="radicand">7</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">14</span></span> <span class="math">−</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">15</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span><span class="math">) + 2(4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">) =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">11</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+ 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></div>
+        <ol class="sol-steps">
+          <li>先化簡第一個括號內的乘積：
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">7</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">14</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">7 × 7 × 2</span></span> <span class="math">= 7</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>
+            <br><span class="sqrt"><span class="rad">√</span><span class="radicand">15</span></span> <span class="math">×</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3 × 5 × 5</span></span> <span class="math">= 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></li>
+          <li>展開第二個括號：
+            <br><span class="math">2(4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">) = 8</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></li>
+          <li>合併同類方根：
+            <br><span class="math">(7</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+ 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">) + (−5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 8</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span><span class="math">) = 11</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">+ 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">14.</span>將一塊邊長為 3 的正方形，與四塊邊長為 8 的正方形，拼成如右圖，其中 <var>ABCD</var> 為正方形，則此正方形 <var>ABCD</var> 的面積為 <span class="blank"></span>。</div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g8_q14.png" alt="第14題正方形ABCD拼圖附圖" style="width:170px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：89</div>
+        <ol class="sol-steps">
+          <li>觀察圖中正方形 <var>ABCD</var> 的一邊 <span class="seg">AD</span>，它是一個直角三角形的斜邊（該直角三角形位於上方邊長為 8 的正方形內部）。</li>
+          <li>找出這個直角三角形的兩股長：
+            <br>• 水平邊（上方大正方形的一邊）：長為 <strong>8</strong>。
+            <br>• 鉛直邊（大正方形邊長減去中間小正方形邊長）：長為 <span class="math">8 − 3 = 5</span>。</li>
+          <li>根據畢氏定理，正方形 <var>ABCD</var> 的面積即為邊長 <span class="seg">AD</span> 的平方：
+            <br><span class="math">面積 =</span> <span class="seg">AD</span><sup>2</sup> <span class="math">= 8<sup>2</sup> + 5<sup>2</sup> = 64 + 25 = 89</span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">15.</span>如右圖，四邊形 <var>ABCD</var> 中，<span class="math">∠<i>B</i></span> 和 <span class="math">∠<i>ACD</i></span> 都是直角。若 <span class="seg">AB</span> <span class="math">= 5</span>，<span class="seg">BC</span> <span class="math">= 3</span>，<span class="seg">CD</span> <span class="math">= 4</span>，則 <span class="seg">AD</span> <span class="math">=</span> <span class="blank"></span>。</div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g8_q15.png" alt="第15題四邊形ABCD附圖" style="width:150px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></div>
+        <ol class="sol-steps">
+          <li>在直角 <span class="math">△<i>ABC</i></span> 中（<span class="math">∠<i>B</i> = 90°</span>），由畢氏定理求對角線 <span class="seg">AC</span> 的平方：
+            <br><span class="seg">AC</span><sup>2</sup> <span class="math">=</span> <span class="seg">AB</span><sup>2</sup> <span class="math">+</span> <span class="seg">BC</span><sup>2</sup> <span class="math">= 5<sup>2</sup> + 3<sup>2</sup> = 25 + 9 = 34</span>。</li>
+          <li>在直角 <span class="math">△<i>ACD</i></span> 中（<span class="math">∠<i>ACD</i> = 90°</span>），再一次使用畢氏定理求 <span class="seg">AD</span>：
+            <br><span class="seg">AD</span><sup>2</sup> <span class="math">=</span> <span class="seg">AC</span><sup>2</sup> <span class="math">+</span> <span class="seg">CD</span><sup>2</sup> <span class="math">= 34 + 4<sup>2</sup> = 34 + 16 = 50</span>。</li>
+          <li>開根號並化為最簡根式：
+            <br><span class="seg">AD</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">50</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">25 × 2</span></span> <span class="math">= 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">16.</span><var>A</var> 點的坐標為 <span class="math">(−1, 5)</span>，<var>B</var> 點的坐標為 <span class="math">(4, −2)</span>，則 <span class="seg">AB</span> <span class="math">=</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="sqrt"><span class="rad">√</span><span class="radicand">74</span></span></div>
+        <ol class="sol-steps">
+          <li>套用坐標平面上兩點距離公式 <span class="seg">AB</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub>)<sup>2</sup> + (<i>y</i><sub>1</sub> − <i>y</i><sub>2</sub>)<sup>2</sup></span></span>：</li>
+          <li>代入 <span class="math"><i>A</i>(−1, 5)</span> 與 <span class="math"><i>B</i>(4, −2)</span>：
+            <br><span class="seg">AB</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(−1 − 4)<sup>2</sup> + (5 − (−2))<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(−5)<sup>2</sup> + 7<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">25 + 49</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">74</span></span>。</li>
+          <li>因為 <span class="math">74 = 2 × 37</span> 無完全平方因數，故最簡根式即為 <span class="sqrt"><span class="rad">√</span><span class="radicand">74</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q17 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">17.</span>如右圖，正三角形 <var>ABC</var> 的邊長為 10 公分，若將 <span class="seg">AB</span> 與 <span class="seg">AC</span> 重疊對摺，得到的摺痕為 <span class="seg">AD</span>，則 <span class="seg">AD</span> 為 <var>a</var> 公分，正三角形 <var>ABC</var> 面積為 <var>b</var> 平方公分，請問 <span class="math"><i>a</i> + <i>b</i> =</span> <span class="blank"></span>。</div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g8_q17.png" alt="第17題正三角形ABC對摺附圖" style="width:165px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">30</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></div>
+        <ol class="sol-steps">
+          <li>將 <span class="seg">AB</span> 與 <span class="seg">AC</span> 重疊對摺，摺痕 <span class="seg">AD</span> 即為正三角形 <var>ABC</var> 的高，且垂直平分底邊 <span class="seg">BC</span>，因此 <span class="seg">CD</span> <span class="math">= 10 ÷ 2 = 5</span>（公分）。</li>
+          <li>在直角 <span class="math">△<i>ACD</i></span> 中，由畢氏定理求高 <var>a</var>（也可直接用正三角形高公式 <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></span><span class="den">2</span></span> <span class="math">× 邊長</span>）：
+            <br><span class="math"><i>a</i> =</span> <span class="seg">AD</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">10<sup>2</sup> − 5<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">75</span></span> <span class="math">= 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>。</li>
+          <li>求正三角形面積 <var>b</var>：
+            <br><span class="math"><i>b</i> =</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">× 底 × 高 =</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">× 10 × 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">= 25</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>。</li>
+          <li>計算總和：<span class="math"><i>a</i> + <i>b</i> = 5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">+ 25</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">= 30</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q18 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">18.</span>因式分解 <span class="math">6<i>x</i><sup>2</sup> + <i>x</i> − 15 =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">(3<i>x</i> + 5)(2<i>x</i> − 3)</span></div>
+        <ol class="sol-steps">
+          <li>使用<strong>十字交乘法</strong>：將二次項係數拆成 <span class="math">6 = 3 × 2</span>，常數項拆成 <span class="math">−15 = 5 × (−3)</span>。</li>
+          <li>檢驗交叉乘積和：<span class="math">3 × (−3) + 2 × 5 = −9 + 10 = +1</span>（正好等於一次項係數）。</li>
+          <li>橫向寫出結果：<span class="math">(3<i>x</i> + 5)(2<i>x</i> − 3)</span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q19 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">19.</span>因式分解 <span class="math">(2<i>x</i><sup>2</sup> + 4<i>x</i>) − (7<i>x</i> + 14) =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">(<i>x</i> + 2)(2<i>x</i> − 7)</span></div>
+        <ol class="sol-steps">
+          <li>各自提出括號內的公因式：
+            <br><span class="math">2<i>x</i><sup>2</sup> + 4<i>x</i> = 2<i>x</i>(<i>x</i> + 2)</span>
+            <br><span class="math">7<i>x</i> + 14 = 7(<i>x</i> + 2)</span></li>
+          <li>原式改寫並提出共同公因式 <span class="math">(<i>x</i> + 2)</span>：
+            <br><span class="math">2<i>x</i>(<i>x</i> + 2) − 7(<i>x</i> + 2) = (<i>x</i> + 2)(2<i>x</i> − 7)</span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q20 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">20.</span>因式分解 <span class="math">36 − (2<i>x</i> − 3)<sup>2</sup> =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">(2<i>x</i> + 3)(9 − 2<i>x</i>)</span></div>
+        <ol class="sol-steps">
+          <li>觀察為兩數的平方差：<span class="math">36 − (2<i>x</i> − 3)<sup>2</sup> = 6<sup>2</sup> − (2<i>x</i> − 3)<sup>2</sup></span>。</li>
+          <li>套用<strong>平方差公式</strong> <span class="math"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>)</span>，其中 <span class="math"><i>a</i> = 6</span>、<span class="math"><i>b</i> = 2<i>x</i> − 3</span>：
+            <br><span class="math">= [6 + (2<i>x</i> − 3)][6 − (2<i>x</i> − 3)]</span></li>
+          <li>化簡中括號內部（注意第二個括號去括號要變號）：
+            <br><span class="math">= (6 + 2<i>x</i> − 3)(6 − 2<i>x</i> + 3) = (2<i>x</i> + 3)(9 − 2<i>x</i>)</span>（也可寫成 <span class="math">−(2<i>x</i> + 3)(2<i>x</i> − 9)</span>）。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q21 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">21.</span>因式分解 <span class="math">2(<i>x</i> − 2)<sup>2</sup> + 3(<i>x</i> − 2) − 5 =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">(2<i>x</i> + 1)(<i>x</i> − 3)</span></div>
+        <ol class="sol-steps">
+          <li>使用<strong>代換法</strong>：令 <span class="math"><i>A</i> = <i>x</i> − 2</span>，原式變為 <span class="math">2<i>A</i><sup>2</sup> + 3<i>A</i> − 5</span>。</li>
+          <li>對 <span class="math">2<i>A</i><sup>2</sup> + 3<i>A</i> − 5</span> 做十字交乘（<span class="math">2×(−1) + 1×5 = +3</span>）：
+            <br><span class="math">2<i>A</i><sup>2</sup> + 3<i>A</i> − 5 = (2<i>A</i> + 5)(<i>A</i> − 1)</span>。</li>
+          <li>將 <span class="math"><i>A</i> = <i>x</i> − 2</span> 代回並化簡：
+            <br><span class="math">= [2(<i>x</i> − 2) + 5][(<i>x</i> − 2) − 1] = (2<i>x</i> − 4 + 5)(<i>x</i> − 3) = (2<i>x</i> + 1)(<i>x</i> − 3)</span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q22 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">22.</span>因式分解 <span class="math">(9<i>x</i><sup>2</sup> − 6<i>x</i> + 1) − 5(3<i>x</i> − 1) =</span> <span class="blank"></span>。</div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">3(3<i>x</i> − 1)(<i>x</i> − 2)</span>　或　<span class="math">(3<i>x</i> − 1)(3<i>x</i> − 6)</span></div>
+        <ol class="sol-steps">
+          <li>先辨識第一個括號為<strong>完全平方式</strong>：
+            <br><span class="math">9<i>x</i><sup>2</sup> − 6<i>x</i> + 1 = (3<i>x</i>)<sup>2</sup> − 2(3<i>x</i>)(1) + 1<sup>2</sup> = (3<i>x</i> − 1)<sup>2</sup></span>。</li>
+          <li>代回原式並提出公因式 <span class="math">(3<i>x</i> − 1)</span>：
+            <br><span class="math">(3<i>x</i> − 1)<sup>2</sup> − 5(3<i>x</i> − 1) = (3<i>x</i> − 1)[(3<i>x</i> − 1) − 5] = (3<i>x</i> − 1)(3<i>x</i> − 6)</span>。</li>
+          <li>可進一步將 <span class="math">(3<i>x</i> − 6)</span> 提出常數公因數 3，得 <span class="math">3(3<i>x</i> − 1)(<i>x</i> − 2)</span>（依解答卷，兩種寫法皆給分）。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== 二、計算題 ==================== -->
+    <h2 class="section-heading" id="sec-calc">二、計算題（每題 5 分，共 10 分）</h2>
+
+    <!-- Calc 1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">1、</span>計算並化為最簡根式 <span class="frac"><span class="num">13</span><span class="den">4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> − <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span></span></div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="frac"><span class="num">4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span><span class="den">6</span></span></div>
+        <ol class="sol-steps">
+          <li><strong>分母有理化</strong>：分子與分母同乘以 <span class="math">(4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">)</span>，利用平方差公式消去分母的根號：
+            <br><span class="frac"><span class="num">13 × (4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>)</span><span class="den">(4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> − <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>)(4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>)</span></span></li>
+          <li>計算分母：<span class="math">(4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span><span class="math">)<sup>2</sup> − (</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">)<sup>2</sup> = 16 × 5 − 2 = 80 − 2 = 78</span>。</li>
+          <li>分子與分母同除以 13 約分（<span class="math">78 ÷ 13 = 6</span>）：
+            <br><span class="math">=</span> <span class="frac"><span class="num">13(4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>)</span><span class="den">78</span></span> <span class="math">=</span> <span class="frac"><span class="num">4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span><span class="den">6</span></span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Calc 2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">2、</span>如下圖，將四個大小不一的等腰直角三角形和一個小正方形拼成一個長方形。已知這個長方形的面積為 48 平方公分，求小正方形之面積為多少平方公分？</div>
+            <div class="q-below-fig">
+              <img src="images/g8_calc2.png" alt="計算題第2題長方形拼圖附圖" style="width:210px;" />
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：4 平方公分</div>
+        <ol class="sol-steps">
+          <li>設<strong>小正方形的邊長為 <var>x</var> 公分</strong>（因此所求的小正方形面積即為 <span class="math"><i>x</i><sup>2</sup></span> 平方公分）。</li>
+          <li>依序利用「等腰直角三角形的邊長比為 <span class="math">1 : 1 :</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>」推算每塊圖形的邊長：
+            <br>• <strong>右上角最小的三角形</strong>：一條股緊貼小正方形的邊，故兩股皆為 <var>x</var>，斜邊（位於長方形上邊右側）為 <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var>。
+            <br>• <strong>右側的三角形</strong>：其上方的一條股正好由「最小三角形的股 (<var>x</var>)」＋「小正方形的一邊 (<var>x</var>)」接成，故兩股皆為 <span class="math">2<i>x</i></span>；它的斜邊就是長方形的<strong>寬</strong>，因此長方形的寬 <span class="math">= 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var>。
+            <br>• <strong>左上角的三角形</strong>：直角在長方形左上角，左邊的一股即為長方形的寬 <span class="math">2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var>，故上邊的一股也是 <span class="math">2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var>。</li>
+          <li>計算長方形的<strong>長</strong>（上邊全長）：
+            <br><span class="math">長 = (左上三角形的股) + (最小三角形的斜邊) = 2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var> <span class="math">+</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var> <span class="math">= 3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var>。</li>
+          <li>由長方形面積列式求解：
+            <br><span class="math">長方形面積 = 長 × 寬 = (3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var><span class="math">) × (2</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><var>x</var><span class="math">) = 12<i>x</i><sup>2</sup></span>
+            <br>因為面積為 48 平方公分：<span class="math">12<i>x</i><sup>2</sup> = 48 ⇒ <i>x</i><sup>2</sup> = 4</span>。</li>
+          <li>（另解驗證：五塊面積分別為 <span class="math"><i>x</i><sup>2</sup></span>、<span class="math">0.5<i>x</i><sup>2</sup></span>、<span class="math">2<i>x</i><sup>2</sup></span>、<span class="math">4.5<i>x</i><sup>2</sup></span>、<span class="math">4<i>x</i><sup>2</sup></span>，總和為 <span class="math">12<i>x</i><sup>2</sup> = 48</span>，同樣得 <span class="math"><i>x</i><sup>2</sup> = 4</span>。）</li>
+          <li>故小正方形面積為 <strong>4 平方公分</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Official Answer Summary -->
+    <section class="answer-summary" id="answerSummary">
+      <h2>新北市立新泰國民中學 115 學年度第一學期第二次段考八年級數學科答案卷</h2>
+      <p><strong>一、選擇題（1–10 題）</strong></p>
+      <table class="ans-table">
+        <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+        <tr><td>C</td><td>A</td><td>B</td><td>A</td><td>B</td><td>D</td><td>D</td><td>B</td><td>C</td><td>B</td></tr>
+      </table>
+      <p><strong>一、填充題（11–22 題）</strong></p>
+      <table class="ans-table">
+        <tr><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+        <tr>
+          <td><span class="math">3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">+3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></td>
+          <td><span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span><span class="math">−</span><span class="sqrt"><span class="rad">√</span><span class="radicand">6</span></span></td>
+          <td><span class="math">11</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math">+3</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></td>
+          <td>89</td>
+          <td><span class="math">5</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></td>
+        </tr>
+        <tr><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr>
+        <tr>
+          <td><span class="sqrt"><span class="rad">√</span><span class="radicand">74</span></span></td>
+          <td><span class="math">30</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span></td>
+          <td><span class="math">(3<i>x</i>+5)(2<i>x</i>−3)</span></td>
+          <td><span class="math">(<i>x</i>+2)(2<i>x</i>−7)</span></td>
+          <td><span class="math">(2<i>x</i>+3)(9−2<i>x</i>)</span></td>
+        </tr>
+        <tr><th>21</th><th colspan="4">22</th></tr>
+        <tr>
+          <td><span class="math">(2<i>x</i>+1)(<i>x</i>−3)</span></td>
+          <td colspan="4"><span class="math">(3<i>x</i>−1)(3<i>x</i>−6)</span> or <span class="math">3(3<i>x</i>−1)(<i>x</i>−2)</span></td>
+        </tr>
+      </table>
+      <p><strong>二、計算題（每題 5 分，共 10 分）</strong></p>
+      <ol>
+        <li><span class="frac"><span class="num">4<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span> + <span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span></span><span class="den">6</span></span></li>
+        <li>4（平方公分）</li>
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.toggle-sol').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.q-card');
+        const box = card.querySelector('.sol-box');
+        const isOpen = box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+        btn.textContent = isOpen ? '隱藏解析' : '顯示解析';
+      });
+    });
+
+    document.getElementById('btnExpandAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.add('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '隱藏解析';
+      });
+    });
+
+    document.getElementById('btnCollapseAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.remove('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '顯示解析';
+      });
+    });
+
+    const summary = document.getElementById('answerSummary');
+    const summaryBtn = document.getElementById('btnToggleSummary');
+    summaryBtn.addEventListener('click', () => {
+      const open = summary.classList.toggle('open');
+      summaryBtn.textContent = open ? '隱藏解答總表' : '顯示解答總表';
+      if (open) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>

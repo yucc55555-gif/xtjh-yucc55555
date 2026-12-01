@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新北市立新泰國民中學 115 學年度第一學期 九年級第二次段考 數學科試題與詳解</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #dde3ee;
+      --accent: #7c3aed;
+      --accent-dark: #6d28d9;
+      --accent-soft: #f5f3ff;
+      --sol-bg: #f8fafc;
+      --sol-border: #ddd6fe;
+      --ans-bg: #dcfce7;
+      --ans-ink: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Header */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-title {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .student-info {
+      text-align: center;
+      font-size: 0.98rem;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .score-table-wrap {
+      text-align: center;
+    }
+    .score-table-wrap img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 250, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-pills, .tool-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      text-decoration: none;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    /* Sections */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 12px;
+      padding: 8px 14px;
+      background: #ede9fe;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-content-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .q-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-side-fig {
+      flex-shrink: 0;
+    }
+
+    .q-side-fig img, .q-below-fig img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      display: block;
+      background: #fff;
+    }
+
+    .q-below-fig {
+      margin: 12px 0 6px 2.2em;
+    }
+
+    .q5-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 10px 0 4px 2.2em;
+    }
+    .q5-grid img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      display: block;
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-paren {
+      display: inline-block;
+      min-width: 2.2em;
+      text-align: center;
+      margin-right: 6px;
+      color: #475569;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      padding-left: 2.6em;
+      margin-top: 6px;
+    }
+
+    .options.col-1 {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .options.two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 6px 18px;
+    }
+
+    .opt { white-space: nowrap; }
+    .options.col-1 .opt, .options.two-col .opt { white-space: normal; }
+
+    .sub-q {
+      margin: 6px 0 4px 1.6em;
+    }
+
+    .q-action { flex-shrink: 0; }
+
+    .toggle-sol {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .toggle-sol:hover,
+    .toggle-sol[aria-expanded="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Solution Box */
+    .sol-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--sol-bg);
+      border: 1px solid var(--sol-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .sol-box.open { display: block; }
+
+    .ans-badge {
+      display: inline-block;
+      background: var(--ans-bg);
+      color: var(--ans-ink);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .sol-steps {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+    .sol-steps li { margin-bottom: 6px; }
+    .sol-steps li:last-child { margin-bottom: 0; }
+
+    .rubric-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #854d0e;
+    }
+
+    /* Math Typography */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Noto Serif TC", Georgia, serif;
+      font-size: 1.05em;
+    }
+    .math i, var {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.15;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 3px 2px;
+    }
+    .frac .den {
+      padding: 2px 3px 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      margin: 0 1px;
+    }
+    .sqrt .rad {
+      display: inline-flex;
+      align-items: flex-end;
+      font-size: 1.12em;
+      line-height: 1;
+      margin-right: -1px;
+      transform: translateY(-1px);
+    }
+    .sqrt .radicand {
+      border-top: 1.3px solid currentColor;
+      padding: 1px 3px 0 2px;
+      line-height: 1.15;
+    }
+    .seg {
+      display: inline-block;
+      border-top: 1.3px solid currentColor;
+      line-height: 1.08;
+      padding-top: 1px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+      margin: 0 1px;
+    }
+    .arc {
+      position: relative;
+      display: inline-block;
+      padding-top: 6px;
+      line-height: 1.05;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+      margin: 0 2px;
+    }
+    .arc::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 6px;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M1 9 Q20 -2 39 9' fill='none' stroke='%231e293b' stroke-width='2.1'/%3E%3C/svg%3E");
+    }
+    .line-arrow {
+      position: relative;
+      display: inline-block;
+      padding-top: 6px;
+      line-height: 1.05;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-style: italic;
+      margin: 0 2px;
+    }
+    .line-arrow::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 0;
+      height: 6px;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 10' preserveAspectRatio='none'%3E%3Cpath d='M5 5 L39 5 M7 2 L2 5 L7 8 M37 2 L42 5 L37 8' fill='none' stroke='%231e293b' stroke-width='1.8'/%3E%3C/svg%3E");
+    }
+
+    /* Official Answer Summary */
+    .answer-summary {
+      display: none;
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .answer-summary.open { display: block; }
+    .answer-summary h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+    }
+    .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.94rem;
+    }
+    .ans-table th, .ans-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 6px;
+    }
+    .ans-table th {
+      background: #5b21b6;
+      color: #fff;
+      font-weight: 700;
+    }
+    .ans-table td {
+      background: #fff;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 740px) {
+      .q-top { flex-direction: column; }
+      .q-content-wrap { flex-direction: column; width: 100%; }
+      .q-action { align-self: flex-end; }
+      .options { padding-left: 1em; }
+      .options.two-col { grid-template-columns: 1fr; }
+      .q5-grid { grid-template-columns: repeat(2, 1fr); margin-left: 0; }
+      .q-below-fig { margin-left: 0; }
+    }
+
+    @media print {
+      .toolbar, .toggle-sol { display: none !important; }
+      body { background: #fff; }
+      .q-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="exam-header">
+      <h1 class="exam-title">新北市立新泰國民中學 115 學年度第一學期第二次段考九年級數學科題目卷</h1>
+      <div class="student-info">班級：__________　座號：__________　姓名：______________</div>
+      <div class="score-table-wrap">
+        <img src="images/g9_score_table.png" alt="九年級選擇題答對題數配分表" />
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="nav-pills">
+        <a class="pill" href="#sec1">一、選擇題 (1–21)</a>
+        <a class="pill" href="#sec2">二、非選擇題 (1–2)</a>
+      </div>
+      <div class="tool-btns">
+        <button class="btn btn-primary" id="btnExpandAll" type="button">展開全部解析</button>
+        <button class="btn" id="btnCollapseAll" type="button">收合全部解析</button>
+        <button class="btn" id="btnToggleSummary" type="button">顯示解答總表</button>
+        <button class="btn" onclick="window.print()" type="button">列印</button>
+      </div>
+    </div>
+
+    <!-- ==================== 一、選擇題 ==================== -->
+    <h2 class="section-heading" id="sec1">一、選擇題：（共 88 分）</h2>
+
+    <!-- Q1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">1.</span><span class="q-paren">(　)</span>已知 <span class="math">△<i>ABC</i> ~ △<i>DEF</i></span>，且 <span class="seg">AB</span> : <span class="seg">DE</span> <span class="math">= 4 : 5</span>，下列何者正確？(1-4)</div>
+            <div class="options two-col">
+              <span class="opt">(A) <span class="math">△<i>ABC</i></span> 的面積：<span class="math">△<i>DEF</i></span> 的面積 <span class="math">= 4 : 5</span></span>
+              <span class="opt">(B) <span class="math">△<i>ABC</i></span> 的外角和：<span class="math">△<i>DEF</i></span> 的外角和 <span class="math">= 4 : 5</span></span>
+              <span class="opt">(C) <span class="math">∠<i>B</i> : ∠<i>E</i> = 4 : 5</span></span>
+              <span class="opt">(D) <span class="math">△<i>ABC</i></span> 的周長：<span class="math">△<i>DEF</i></span> 的周長 <span class="math">= 4 : 5</span>。(1-4)</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li><strong>相似三角形性質</strong>：若對應邊長比為 <span class="math">4 : 5</span>，則：
+            <br>• 對應角相等（<span class="math">∠<i>B</i> : ∠<i>E</i> = 1 : 1</span>），故 (C) 錯誤。
+            <br>• 周長比 = 對應邊長比 = <span class="math">4 : 5</span>，故 <strong>(D) 正確</strong>。
+            <br>• 面積比 = 對應邊長的平方比 = <span class="math">4<sup>2</sup> : 5<sup>2</sup> = 16 : 25</span>，故 (A) 錯誤。</li>
+          <li>任何三角形的外角和都是 <span class="math">360°</span>，故外角和比為 <span class="math">1 : 1</span>，(B) 錯誤。</li>
+          <li>綜合上述，選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">2.</span><span class="q-paren">(　)</span>圓 <var>O</var> 的直徑為 8，若圓心到三條直線 <span class="math"><i>L</i><sub>1</sub>、<i>L</i><sub>2</sub>、<i>L</i><sub>3</sub></span> 的距離分別為 <span class="math">3、4、5</span>，<span class="math"><i>L</i><sub>1</sub>、<i>L</i><sub>2</sub>、<i>L</i><sub>3</sub></span> 與圓 <var>O</var> 分別有 <span class="math"><i>a</i>、<i>b</i>、<i>c</i></span> 個交點，<span class="math"><i>a</i> + <i>b</i> + <i>c</i> =</span>？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) 3</span>
+              <span class="opt">(B) 4</span>
+              <span class="opt">(C) 5</span>
+              <span class="opt">(D) 6</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>圓 <var>O</var> 的直徑為 8，所以<strong>半徑 <span class="math"><i>r</i> = 8 ÷ 2 = 4</span></strong>。</li>
+          <li>比較圓心到直線的距離 <var>d</var> 與半徑 <var>r</var>：
+            <br>• <span class="math"><i>L</i><sub>1</sub></span>：<span class="math"><i>d</i> = 3 &lt; 4</span>（割線，與圓有 2 個交點）<span class="math">⇒ <i>a</i> = 2</span>。
+            <br>• <span class="math"><i>L</i><sub>2</sub></span>：<span class="math"><i>d</i> = 4 = 4</span>（切線，與圓有 1 個交點）<span class="math">⇒ <i>b</i> = 1</span>。
+            <br>• <span class="math"><i>L</i><sub>3</sub></span>：<span class="math"><i>d</i> = 5 &gt; 4</span>（不相交，與圓有 0 個交點）<span class="math">⇒ <i>c</i> = 0</span>。</li>
+          <li>計算總和：<span class="math"><i>a</i> + <i>b</i> + <i>c</i> = 2 + 1 + 0 = 3</span>，故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">3.</span><span class="q-paren">(　)</span>如右圖，<span class="seg">AB</span> 為圓 <var>O</var> 的一弦。若圓 <var>O</var> 半徑為 15，<span class="seg">AB</span> <span class="math">= 18</span>，則弦心距 <span class="seg">OM</span> <span class="math">=</span>？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) 10</span>
+              <span class="opt">(B) 11</span>
+              <span class="opt">(C) 12</span>
+              <span class="opt">(D) 13</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q3.png" alt="第3題圓O與弦心距附圖" style="width:125px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li><strong>弦心距性質</strong>：弦心距 <span class="seg">OM</span> 垂直且平分弦 <span class="seg">AB</span>，因此 <span class="seg">AM</span> <span class="math">= 18 ÷ 2 = 9</span>。</li>
+          <li>連接半徑 <span class="seg">OA</span> <span class="math">= 15</span>，在直角 <span class="math">△<i>OAM</i></span> 中利用畢氏定理：
+            <br><span class="seg">OM</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">15<sup>2</sup> − 9<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">225 − 81</span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">144</span></span> <span class="math">= 12</span>。</li>
+          <li>（也可用 3-4-5 比例：<span class="math">9 : 12 : 15</span>。）故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">4.</span><span class="q-paren">(　)</span>右圖為一扇形，<span class="seg">OA</span> <span class="math">= 8</span> 公分，<span class="math">∠<i>AOB</i> = 135°</span>，下列何者正確？(2-1)</div>
+            <div class="options col-1">
+              <span class="opt">(A) 扇形 <var>AOB</var> 的面積為 <span class="math">16<i>π</i></span> 平方公分</span>
+              <span class="opt">(B) <span class="arc">AB</span> 的弧長為 <span class="math">6<i>π</i></span> 公分</span>
+              <span class="opt">(C) <span class="arc">AB</span> 的弧度數為 <span class="math">270°</span></span>
+              <span class="opt">(D) 扇形 <var>AOB</var> 的周長為 <span class="math">8<i>π</i> + 16</span>（公分）</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q4.png" alt="第4題扇形AOB附圖" style="width:155px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>扇形占整個圓的比例為 <span class="frac"><span class="num">135°</span><span class="den">360°</span></span> <span class="math">=</span> <span class="frac"><span class="num">3</span><span class="den">8</span></span>。</li>
+          <li>檢驗 <strong>(A)</strong>：扇形面積 <span class="math">= <i>π</i> × 8<sup>2</sup> ×</span> <span class="frac"><span class="num">3</span><span class="den">8</span></span> <span class="math">= 24<i>π</i></span>（平方公分），故 (A) 錯誤。</li>
+          <li>檢驗 <strong>(B)</strong>：<span class="arc">AB</span> 弧長 <span class="math">= 2 × <i>π</i> × 8 ×</span> <span class="frac"><span class="num">3</span><span class="den">8</span></span> <span class="math">= 6<i>π</i></span>（公分），故 <strong>(B) 正確</strong>。</li>
+          <li>檢驗 <strong>(C)</strong>：弧的度數等於所對的圓心角，故 <span class="arc">AB</span> 度數為 <span class="math">135°</span>，(C) 錯誤。</li>
+          <li>檢驗 <strong>(D)</strong>：扇形周長 = 弧長 + 兩條半徑 = <span class="math">6<i>π</i> + 8 + 8 = 6<i>π</i> + 16</span>（公分），(D) 錯誤。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">5.</span><span class="q-paren">(　)</span>判斷下列四邊形給定的條件中，哪個選項四個頂點會在同一個圓上？(2-2)</div>
+            <div class="q5-grid">
+              <img src="images/g9_q5_a.png" alt="第5題選項(A)四邊形" />
+              <img src="images/g9_q5_b.png" alt="第5題選項(B)四邊形" />
+              <img src="images/g9_q5_c.png" alt="第5題選項(C)四邊形" />
+              <img src="images/g9_q5_d.png" alt="第5題選項(D)四邊形" />
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li><strong>四點共圓判別條件</strong>：四邊形的<strong>一組對角互補（相加等於 <span class="math">180°</span>）</strong>時，四個頂點必在同一個圓上。</li>
+          <li>逐一檢查四個圖形：
+            <br>• <strong>(A)</strong>：<span class="math">∠<i>A</i> = 95°</span> 與 <span class="math">∠<i>C</i> = 85°</span> 為對角，且 <span class="math">95° + 85° = 180°</span>（對角互補，必共圓！）。
+            <br>• <strong>(B)</strong>：<span class="math">∠<i>B</i> = 100°</span> 與 <span class="math">∠<i>D</i> = 85°</span> 為對角，但 <span class="math">100° + 85° = 185° ≠ 180°</span>（不共圓）。
+            <br>• <strong>(C)</strong>：<span class="math">∠<i>B</i> = 110°</span> 與 <span class="math">∠<i>C</i> = 70°</span> 是相鄰的同側內角而非對角，僅知上下兩邊平行，無法保證對角互補。
+            <br>• <strong>(D)</strong>：<span class="math">∠<i>B</i> = 105°</span> 與 <span class="math">∠<i>A</i> = 60°</span> 為鄰角，無法判定對角是否互補。</li>
+          <li>故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">6.</span><span class="q-paren">(　)</span>如右圖，<var>OBC</var> 為扇形，<var>D</var> 為 <span class="arc">BC</span> 上任一點，若 <span class="math">∠<i>BOC</i> = 74°</span>，則 <span class="math">∠<i>BDC</i> =</span>？(2-2)</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math">166°</span></span>
+              <span class="opt">(B) <span class="math">156°</span></span>
+              <span class="opt">(C) <span class="math">152°</span></span>
+              <span class="opt">(D) <span class="math">143°</span>。</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q6.png" alt="第6題扇形OBC附圖" style="width:135px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>由圓心角 <span class="math">∠<i>BOC</i> = 74°</span>，可知劣弧 <span class="arc">BDC</span> 的度數為 <span class="math">74°</span>。</li>
+          <li>因此整個圓的其餘部分（優弧 <span class="arc">BC</span>）度數為 <span class="math">360° − 74° = 286°</span>。</li>
+          <li>圓周角 <span class="math">∠<i>BDC</i></span> 所對的弧正是這個優弧 <span class="arc">BC</span>，故：
+            <br><span class="math">∠<i>BDC</i> =</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">× 286° = 143°</span>。</li>
+          <li>故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">7.</span><span class="q-paren">(　)</span>下列敘述何者錯誤？(2-1)</div>
+            <div class="options col-1">
+              <span class="opt">(A) 圓內接平行四邊形必為矩形</span>
+              <span class="opt">(B) 圓內接梯形必為等腰梯型</span>
+              <span class="opt">(C) 在同一圓上，相等的兩弦所對的弧長必相等</span>
+              <span class="opt">(D) 同一圓中的弦愈長，其所對應的弦心距愈長</span>
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li><strong>(A) 正確</strong>：平行四邊形對角相等，圓內接四邊形對角互補，故每個內角皆為 <span class="math">90°</span>，必為矩形。</li>
+          <li><strong>(B) 正確</strong>：梯形兩底平行（同側內角互補），圓內接對角也互補，故兩底角相等，必為等腰梯形。</li>
+          <li><strong>(C) 正確</strong>：同圓或等圓中，等弦所對的劣弧長相等（優弧長也相等）。</li>
+          <li><strong>(D) 錯誤</strong>：由畢氏定理 <span class="math">弦心距<sup>2</sup> + (半弦長)<sup>2</sup> = 半徑<sup>2</sup></span>，半徑固定時，<strong>弦愈長，離圓心愈近，弦心距反而愈「短」</strong>（最長的弦是直徑，其弦心距為 0）。</li>
+          <li>故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem">
+              <span class="q-num">8.</span><span class="q-paren">(　)</span>如右圖，<span class="math">△<i>ABC</i></span> 中，<span class="seg">AH</span> <span class="math">⊥</span> <span class="seg">BC</span> 於 <var>H</var> 點，已知 <span class="seg">BC</span> <span class="math">= <i>a</i></span>，<span class="seg">AC</span> <span class="math">= <i>b</i></span>，<span class="seg">AB</span> <span class="math">= <i>c</i></span>，則下列哪些可以表示 <span class="seg">AH</span> 的長度？(1-4)
+            </div>
+            <div style="padding-left:2.6em; margin:6px 0;">
+              甲、<span class="math">sin<i>B</i> × <i>b</i></span>　　乙、<span class="math">sin<i>C</i> × <i>c</i></span>　　丙、<span class="math">sin<i>C</i> × <i>b</i></span>　　丁、<span class="math">sin<i>B</i> × <i>c</i></span>
+            </div>
+            <div class="options">
+              <span class="opt">(A) 甲、丙</span>
+              <span class="opt">(B) 乙、丁</span>
+              <span class="opt">(C) 丙、丁</span>
+              <span class="opt">(D) 甲、丁。</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q8.png" alt="第8題三角形ABC與高AH附圖" style="width:185px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>回憶正弦函數定義：<span class="math">sin<i>θ</i> =</span> <span class="frac"><span class="num">對邊</span><span class="den">斜邊</span></span>。</li>
+          <li>在左側直角 <span class="math">△<i>ABH</i></span> 中（斜邊為 <span class="seg">AB</span> <span class="math">= <i>c</i></span>，<span class="math">∠<i>B</i></span> 的對邊為 <span class="seg">AH</span>）：
+            <br><span class="math">sin<i>B</i> =</span> <span class="frac"><span class="num"><span class="seg">AH</span></span><span class="den"><i>c</i></span></span> <span class="math">⇒</span> <span class="seg">AH</span> <span class="math">= sin<i>B</i> × <i>c</i></span>（<strong>丁正確</strong>）。</li>
+          <li>在右側直角 <span class="math">△<i>ACH</i></span> 中（斜邊為 <span class="seg">AC</span> <span class="math">= <i>b</i></span>，<span class="math">∠<i>C</i></span> 的對邊為 <span class="seg">AH</span>）：
+            <br><span class="math">sin<i>C</i> =</span> <span class="frac"><span class="num"><span class="seg">AH</span></span><span class="den"><i>b</i></span></span> <span class="math">⇒</span> <span class="seg">AH</span> <span class="math">= sin<i>C</i> × <i>b</i></span>（<strong>丙正確</strong>）。</li>
+          <li>因此丙、丁皆可表示 <span class="seg">AH</span>，故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">9.</span><span class="q-paren">(　)</span>如右圖，圓弧上有五個點 <span class="math"><i>A</i>、<i>B</i>、<i>C</i>、<i>M</i>、<i>N</i></span>。比較 <span class="math">∠<i>MAB</i>、∠<i>MAC</i>、∠<i>MAN</i></span> 的大小關係，下列敘述何者正確？(2-2)</div>
+            <div class="options col-1">
+              <span class="opt">(A) <span class="math">∠<i>MAB</i> = ∠<i>MAC</i> = ∠<i>MAN</i></span></span>
+              <span class="opt">(B) <span class="math">∠<i>MAB</i> &gt; ∠<i>MAC</i> &gt; ∠<i>MAN</i></span></span>
+              <span class="opt">(C) <span class="math">∠<i>MAC</i> &gt; ∠<i>MAB</i> &gt; ∠<i>MAN</i></span></span>
+              <span class="opt">(D) <span class="math">∠<i>MAN</i> &gt; ∠<i>MAB</i> &gt; ∠<i>MAC</i></span></span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q9.png" alt="第9題圓弧五點附圖" style="width:145px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>三個角 <span class="math">∠<i>MAB</i>、∠<i>MAC</i>、∠<i>MAN</i></span> 都是以 <var>A</var> 為頂點的圓周角，且共用同一條邊 <span class="seg">AM</span>。</li>
+          <li>將圓弧補成完整的圓，觀察各圓周角所對的弧（不含頂點 <var>A</var> 的那一側）：
+            <br>• <span class="math">∠<i>MAB</i></span> 所對的弧由 <var>M</var> 經圓弧下方與 <var>N、C</var> 到 <var>B</var>（最大）。
+            <br>• <span class="math">∠<i>MAC</i></span> 所對的弧由 <var>M</var> 經圓弧下方與 <var>N</var> 到 <var>C</var>（次大）。
+            <br>• <span class="math">∠<i>MAN</i></span> 所對的弧僅由 <var>M</var> 經圓弧下方到 <var>N</var>（最小）。</li>
+          <li>因為同圓中「所對弧度愈大，圓周角愈大」，所以 <span class="math">∠<i>MAB</i> &gt; ∠<i>MAC</i> &gt; ∠<i>MAN</i></span>。故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">10.</span><span class="q-paren">(　)</span>如右圖，<span class="seg">AB</span>、<span class="seg">CD</span> 為圓的兩弦，且 <span class="seg">AB</span> <span class="math">//</span> <span class="seg">CD</span>，若 <span class="arc">BCE</span> <span class="math">= 110°</span>，<span class="math">∠<i>CDE</i> = 32°</span>，則 <span class="math">∠<i>AED</i></span> 多少度？(2-2)</div>
+            <div class="options">
+              <span class="opt">(A) 23</span>
+              <span class="opt">(B) 25</span>
+              <span class="opt">(C) 27</span>
+              <span class="opt">(D) 29 度</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q10.png" alt="第10題平行兩弦附圖" style="width:138px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>圓周角 <span class="math">∠<i>CDE</i> = 32°</span> 所對的弧為 <span class="arc">CE</span>，因此：
+            <br><span class="arc">CE</span> <span class="math">= 2 × ∠<i>CDE</i> = 2 × 32° = 64°</span>。</li>
+          <li>已知 <span class="arc">BCE</span> <span class="math">= 110°</span>，故：
+            <br><span class="arc">BC</span> <span class="math">=</span> <span class="arc">BCE</span> <span class="math">−</span> <span class="arc">CE</span> <span class="math">= 110° − 64° = 46°</span>。</li>
+          <li>因為 <span class="seg">AB</span> <span class="math">//</span> <span class="seg">CD</span>，根據<strong>「平行弦所夾的兩弧相等」</strong>：
+            <br><span class="arc">AD</span> <span class="math">=</span> <span class="arc">BC</span> <span class="math">= 46°</span>。</li>
+          <li>所求的 <span class="math">∠<i>AED</i></span> 是對著 <span class="arc">AD</span> 的圓周角：
+            <br><span class="math">∠<i>AED</i> =</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="arc">AD</span> <span class="math">=</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="math">× 46° = 23°</span>。故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">11.</span><span class="q-paren">(　)</span>如右圖，<span class="seg">PA</span> 切圓 <var>O</var> 於 <var>A</var> 點，<span class="line-arrow">OP</span> 交圓 <var>O</var> 於 <span class="math"><i>B</i>、<i>C</i></span> 兩點，且 <span class="seg">AD</span> <span class="math">//</span> <span class="seg">BP</span>。若，則 <span class="math">∠<i>D</i></span> 為 <span class="math">113°</span>，則 <span class="math">∠<i>P</i></span> 為多少度？(2-2)</div>
+            <div class="options">
+              <span class="opt">(A) 44</span>
+              <span class="opt">(B) 46</span>
+              <span class="opt">(C) 48</span>
+              <span class="opt">(D) 50 度</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q11.png" alt="第11題切線PA與平行弦AD附圖" style="width:160px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>因為 <span class="seg">AD</span> <span class="math">//</span> <span class="seg">BC</span>，由平行線同側內角互補可得：
+            <br><span class="math">∠<i>DBC</i> = 180° − ∠<i>D</i> = 180° − 113° = 67°</span>。</li>
+          <li>圓周角 <span class="math">∠<i>DBC</i> = 67°</span> 所對的弧為 <span class="arc">DAC</span>，因此 <span class="arc">DAC</span> <span class="math">= 2 × 67° = 134°</span>。</li>
+          <li>由於 <span class="seg">BC</span> 通過圓心 <var>O</var>，是圓的直徑（上半圓 <span class="arc">BDAC</span> <span class="math">= 180°</span>），因此：
+            <br><span class="arc">BD</span> <span class="math">= 180° −</span> <span class="arc">DAC</span> <span class="math">= 180° − 134° = 46°</span>。</li>
+          <li>再由平行弦 <span class="seg">AD</span> <span class="math">//</span> <span class="seg">BC</span> 所夾兩弧相等，得 <span class="arc">AC</span> <span class="math">=</span> <span class="arc">BD</span> <span class="math">= 46°</span>，故圓心角 <span class="math">∠<i>AOC</i> = 46°</span>。</li>
+          <li>連接半徑 <span class="seg">OA</span>，因 <span class="seg">PA</span> 切圓 <var>O</var> 於 <var>A</var>，故 <span class="math">∠<i>OAP</i> = 90°</span>。在直角 <span class="math">△<i>OAP</i></span> 中：
+            <br><span class="math">∠<i>P</i> = 90° − ∠<i>AOC</i> = 90° − 46° = 44°</span>。故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">12.</span><span class="q-paren">(　)</span>如右圖，<span class="seg">PA</span>、<span class="seg">PB</span> 切圓 <var>O</var> 於 <span class="math"><i>A</i>、<i>B</i></span> 兩點，<span class="seg">OP</span> 與 <span class="seg">AB</span> 交於 <var>M</var> 點，若圓 <var>O</var> 半徑為 5，<span class="seg">OP</span> <span class="math">= 13</span>，下列敘述何者正確。(2-1)</div>
+            <div class="options two-col">
+              <span class="opt">(A) <span class="seg">AM</span> <span class="math">=</span> <span class="frac"><span class="num">65</span><span class="den">12</span></span></span>
+              <span class="opt">(B) <span class="seg">AB</span>、<span class="seg">OP</span> 互相垂直平分</span>
+              <span class="opt">(C) <span class="seg">AP</span> <span class="math">= 10</span></span>
+              <span class="opt">(D) <var>AOBP</var> 為箏形</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q12.png" alt="第12題圓外切線PA與PB附圖" style="width:195px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>因 <span class="seg">PA</span> 切圓於 <var>A</var>，故 <span class="math">∠<i>OAP</i> = 90°</span>。在直角 <span class="math">△<i>OAP</i></span> 中，由畢氏定理：
+            <br><span class="seg">AP</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">13<sup>2</sup> − 5<sup>2</sup></span></span> <span class="math">= 12</span>（故 (C) 錯誤）。</li>
+          <li>檢驗 <strong>(A)</strong>：<span class="seg">AM</span> 是直角 <span class="math">△<i>OAP</i></span> 斜邊上的高，故 <span class="seg">AM</span> <span class="math">=</span> <span class="frac"><span class="num">5 × 12</span><span class="den">13</span></span> <span class="math">=</span> <span class="frac"><span class="num">60</span><span class="den">13</span></span>（非 <span class="frac"><span class="num">65</span><span class="den">12</span></span>），錯誤。</li>
+          <li>檢驗 <strong>(B)</strong>：<span class="seg">OP</span> 垂直平分 <span class="seg">AB</span>，但 <span class="seg">AB</span> 並沒有平分 <span class="seg">OP</span>（<span class="seg">OM</span> <span class="math">=</span> <span class="frac"><span class="num">25</span><span class="den">13</span></span> <span class="math">≠</span> <span class="seg">PM</span>），錯誤。</li>
+          <li>檢驗 <strong>(D)</strong>：半徑 <span class="seg">OA</span> <span class="math">=</span> <span class="seg">OB</span> <span class="math">= 5</span>，切線段 <span class="seg">PA</span> <span class="math">=</span> <span class="seg">PB</span> <span class="math">= 12</span>，兩組鄰邊分別相等，因此四邊形 <var>AOBP</var> 必為<strong>箏形</strong>，正確！故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">13.</span><span class="q-paren">(　)</span>如右圖，圓 <var>P</var> 與 <var>x</var> 軸相交於 <span class="math"><i>A</i>(9, 0)</span>，與 <var>y</var> 軸相交於 <span class="math"><i>B</i>(0, 3)</span>，則圓心 <var>P</var> 點的坐標為？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math">(3, 0)</span></span>
+              <span class="opt">(B) <span class="math">(4, 0)</span></span>
+              <span class="opt">(C) <span class="math">(5, 0)</span></span>
+              <span class="opt">(D) <span class="math">(6, 0)</span></span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q13.png" alt="第13題坐標平面圓P附圖" style="width:140px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>由圖知圓心 <var>P</var> 位於正向 <var>x</var> 軸上，設 <span class="math"><i>P</i>(<i>t</i>, 0)</span>（其中 <span class="math">0 &lt; <i>t</i> &lt; 9</span>）。</li>
+          <li>因為 <span class="math"><i>A</i>(9, 0)</span> 與 <span class="math"><i>B</i>(0, 3)</span> 都在圓 <var>P</var> 上，所以兩者到圓心的距離都等於半徑：<span class="seg">PA</span> <span class="math">=</span> <span class="seg">PB</span>。</li>
+          <li>列出方程式並兩邊平方：
+            <br><span class="seg">PA</span> <span class="math">= 9 − <i>t</i></span>，<span class="seg">PB</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">(<i>t</i> − 0)<sup>2</sup> + (0 − 3)<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand"><i>t</i><sup>2</sup> + 9</span></span>
+            <br><span class="math">(9 − <i>t</i>)<sup>2</sup> = <i>t</i><sup>2</sup> + 9</span>
+            <br><span class="math">81 − 18<i>t</i> + <i>t</i><sup>2</sup> = <i>t</i><sup>2</sup> + 9</span></li>
+          <li>消去 <span class="math"><i>t</i><sup>2</sup></span> 並解出 <var>t</var>：<span class="math">18<i>t</i> = 72 ⇒ <i>t</i> = 4</span>。</li>
+          <li>因此圓心坐標為 <strong><span class="math">(4, 0)</span></strong>（半徑為 5），選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">14.</span><span class="q-paren">(　)</span>右圖為兩同心圓（兩圓的圓心在同一點，稱為同心圓），其中 <span class="seg">AB</span> 為大圓的一弦，且切小圓於 <var>C</var> 點。若 <span class="seg">AB</span> <span class="math">= 12</span>，則：大圓與小圓之間的環形區域（鋪色區域）面積為多少？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math">18<i>π</i></span></span>
+              <span class="opt">(B) <span class="math">24<i>π</i></span></span>
+              <span class="opt">(C) <span class="math">36<i>π</i></span></span>
+              <span class="opt">(D) <span class="math">48<i>π</i></span></span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q14.png" alt="第14題同心圓附圖" style="width:142px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>設大圓半徑為 <span class="math"><i>R</i> =</span> <span class="seg">OA</span>，小圓半徑為 <span class="math"><i>r</i> =</span> <span class="seg">OC</span>。</li>
+          <li>因 <span class="seg">AB</span> 切小圓於 <var>C</var>，所以 <span class="seg">OC</span> <span class="math">⊥</span> <span class="seg">AB</span>；而 <span class="seg">OC</span> 也是大圓的弦心距，必平分弦 <span class="seg">AB</span>，故 <span class="seg">AC</span> <span class="math">= 12 ÷ 2 = 6</span>。</li>
+          <li>在直角 <span class="math">△<i>OAC</i></span> 中，由畢氏定理得：
+            <br><span class="math"><i>R</i><sup>2</sup> − <i>r</i><sup>2</sup> =</span> <span class="seg">OA</span><sup>2</sup> <span class="math">−</span> <span class="seg">OC</span><sup>2</sup> <span class="math">=</span> <span class="seg">AC</span><sup>2</sup> <span class="math">= 6<sup>2</sup> = 36</span>。</li>
+          <li>計算環形區域面積：
+            <br><span class="math">大圓面積 − 小圓面積 = <i>πR</i><sup>2</sup> − <i>πr</i><sup>2</sup> = <i>π</i>(<i>R</i><sup>2</sup> − <i>r</i><sup>2</sup>) = 36<i>π</i></span>。故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">15.</span><span class="q-paren">(　)</span>如右圖，<span class="seg">AB</span>、<span class="seg">AC</span>、<span class="seg">DE</span> 分別切圓 <var>O</var> 於 <span class="math"><i>B</i>、<i>C</i>、<i>F</i></span> 三點，若三角形 <var>ADE</var> 周長為 18，則 <span class="seg">AB</span> 長為？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) 9</span>
+              <span class="opt">(B) 10</span>
+              <span class="opt">(C) 11</span>
+              <span class="opt">(D) 12</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q15.png" alt="第15題圓外切線段與三角形ADE附圖" style="width:195px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>由<strong>「圓外一點到圓的兩切線段等長」</strong>可得：
+            <br><span class="seg">DB</span> <span class="math">=</span> <span class="seg">DF</span>，<span class="seg">EC</span> <span class="math">=</span> <span class="seg">EF</span>，且 <span class="seg">AB</span> <span class="math">=</span> <span class="seg">AC</span>。</li>
+          <li>將 <span class="math">△<i>ADE</i></span> 的周長改寫（把 <span class="seg">DE</span> 拆成 <span class="seg">DF</span> <span class="math">+</span> <span class="seg">EF</span>）：
+            <br><span class="math">△<i>ADE</i> 周長 =</span> <span class="seg">AD</span> <span class="math">+</span> <span class="seg">DF</span> <span class="math">+</span> <span class="seg">EF</span> <span class="math">+</span> <span class="seg">AE</span>
+            <br><span class="math">= (</span><span class="seg">AD</span> <span class="math">+</span> <span class="seg">DB</span><span class="math">) + (</span><span class="seg">AE</span> <span class="math">+</span> <span class="seg">EC</span><span class="math">)</span>
+            <br><span class="math">=</span> <span class="seg">AB</span> <span class="math">+</span> <span class="seg">AC</span> <span class="math">= 2</span><span class="seg">AB</span></li>
+          <li>已知周長為 18，故 <span class="math">2</span><span class="seg">AB</span> <span class="math">= 18 ⇒</span> <span class="seg">AB</span> <span class="math">= 9</span>。選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">16.</span><span class="q-paren">(　)</span>如右圖，一根直立在地面上的路標，距離 3 公尺牆壁上的影長是 2 公尺，同時在地面上直立 1 公尺長的竹竿，其影長為 1.2 公尺時，則此路標的高度為多少公尺？(1-4)</div>
+            <div class="options">
+              <span class="opt">(A) 3</span>
+              <span class="opt">(B) 3.5</span>
+              <span class="opt">(C) 4</span>
+              <span class="opt">(D) 4.5</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q16.png" alt="第16題路標牆壁影子與竹竿附圖" style="width:155px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>從牆上影子頂點 <var>C</var> 往路標作一條水平線，交路標 <span class="seg">AB</span> 於 <var>H</var> 點，將路標分成上下兩段：
+            <br>• 下段 <span class="seg">BH</span> 等於牆上影長 <span class="seg">CD</span> <span class="math">= 2</span> 公尺。
+            <br>• 水平距離 <span class="seg">CH</span> 等於路標到牆的距離 <span class="seg">BD</span> <span class="math">= 3</span> 公尺。</li>
+          <li>同一時刻太陽光線平行，故直角 <span class="math">△<i>AHC</i> ~ △<i>EFG</i></span>（AA 相似）：
+            <br><span class="seg">AH</span> : <span class="seg">CH</span> <span class="math">=</span> <span class="seg">EF</span> : <span class="seg">FG</span>
+            <br><span class="seg">AH</span> <span class="math">: 3 = 1 : 1.2</span></li>
+          <li>解得上段高度：<span class="seg">AH</span> <span class="math">=</span> <span class="frac"><span class="num">3 × 1</span><span class="den">1.2</span></span> <span class="math">= 2.5</span>（公尺）。</li>
+          <li>路標總高度 <span class="seg">AB</span> <span class="math">=</span> <span class="seg">AH</span> <span class="math">+</span> <span class="seg">BH</span> <span class="math">= 2.5 + 2 = 4.5</span>（公尺）。故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q17 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">17.</span><span class="q-paren">(　)</span>如右圖，<span class="math">△<i>ABC</i>、△<i>ACD</i>、△<i>ADE</i></span> 的頂點都在同一圓上，其中各點位置如圖所示。若 <span class="seg">AC</span> <span class="math">=</span> <span class="seg">AE</span>，且 <span class="math">∠<i>CAD</i> = ∠<i>DAE</i> = 30°</span>，<span class="math">∠<i>BAC</i> = 31°</span>，則 <span class="arc">AB</span> 的度數為何？(2-2)</div>
+            <div class="options">
+              <span class="opt">(A) 56</span>
+              <span class="opt">(B) 58</span>
+              <span class="opt">(C) 60</span>
+              <span class="opt">(D) 62</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q17.png" alt="第17題圓內接三角形附圖" style="width:165px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>由圓周角公式求弧度：
+            <br><span class="math">∠<i>CAD</i> = 30° ⇒</span> <span class="arc">CD</span> <span class="math">= 60°</span>；
+            <br><span class="math">∠<i>DAE</i> = 30° ⇒</span> <span class="arc">DE</span> <span class="math">= 60°</span>；
+            <br>因此 <span class="arc">CDE</span> <span class="math">= 60° + 60° = 120°</span>。</li>
+          <li>因為 <span class="seg">AC</span> <span class="math">=</span> <span class="seg">AE</span>，由「同圓中等弦對等弧」可知 <span class="arc">ABC</span> <span class="math">=</span> <span class="arc">AE</span>。
+            <br>整個圓為 <span class="math">360°</span>，故 <span class="arc">ABC</span> <span class="math">= (360° − 120°) ÷ 2 = 120°</span>。</li>
+          <li>又由圓周角 <span class="math">∠<i>BAC</i> = 31°</span>，可得所對的弧 <span class="arc">BC</span> <span class="math">= 2 × 31° = 62°</span>。</li>
+          <li>相減即得 <span class="arc">AB</span> <span class="math">=</span> <span class="arc">ABC</span> <span class="math">−</span> <span class="arc">BC</span> <span class="math">= 120° − 62° = 58°</span>。故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q18 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">18.</span><span class="q-paren">(　)</span>如右圖，有一個邊長為 6 公分的正 <span class="math">△<i>ABC</i></span>，在 <span class="math">△<i>ABC</i></span> 的兩邊上放置兩個邊長為 6 公分的正方形（<var>ABDE</var> 與 <var>AFGC</var>）。請問當正方形 <var>ABDE</var> 以 <var>A</var> 為圓心順時針轉至與 <var>AFGC</var> 完全重合時，<var>D</var> 點所經過的路線長為多少公分？(1-4)</div>
+            <div class="options">
+              <span class="opt">(A) <span class="math">7<i>π</i></span></span>
+              <span class="opt">(B) <span class="math">7</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math"><i>π</i></span></span>
+              <span class="opt">(C) <span class="math">8<i>π</i></span></span>
+              <span class="opt">(D) <span class="math">8</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math"><i>π</i></span>。</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q18.png" alt="第18題正三角形與兩正方形旋轉附圖" style="width:175px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li><strong>求旋轉半徑 <span class="seg">AD</span></strong>：以 <var>A</var> 為圓心旋轉，<var>D</var> 點走出的是一段圓弧，半徑為正方形 <var>ABDE</var> 的對角線長：
+            <br><span class="seg">AD</span> <span class="math">= 6</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span>（公分）。</li>
+          <li><strong>求順時針旋轉的角度</strong>：
+            <br>先算 <var>A</var> 點上方兩正方形之間的夾角 <span class="math">∠<i>EAF</i></span>：
+            <br><span class="math">∠<i>EAF</i> = 360° − ∠<i>BAE</i>(90°) − ∠<i>BAC</i>(60°) − ∠<i>FAC</i>(90°) = 120°</span>。
+            <br>當正方形 <var>ABDE</var> 順時針轉至與 <var>AFGC</var> 完全重合時，邊 <span class="seg">AE</span> 必須轉到邊 <span class="seg">AC</span> 的位置（同時邊 <span class="seg">AB</span> 轉到 <span class="seg">AF</span>、點 <var>D</var> 轉到 <var>G</var>），所轉過的順時針角度為：
+            <br><span class="math">∠<i>EAF</i> + ∠<i>FAC</i> = 120° + 90° = 210°</span>。</li>
+          <li><strong>計算 <var>D</var> 點經過的弧長</strong>：
+            <br><span class="math">弧長 = 2 × <i>π</i> × 6</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span> <span class="math">×</span> <span class="frac"><span class="num">210°</span><span class="den">360°</span></span> <span class="math">= 12</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math"><i>π</i> ×</span> <span class="frac"><span class="num">7</span><span class="den">12</span></span> <span class="math">= 7</span><span class="sqrt"><span class="rad">√</span><span class="radicand">2</span></span><span class="math"><i>π</i></span>（公分）。</li>
+          <li>故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q19 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">19.</span><span class="q-paren">(　)</span>如右圖，達叔測量城門的高度 <span class="seg">AB</span>，他將兩根 1.5 公尺長的標竿，分別直立於 <span class="math"><i>D</i>、<i>G</i></span> 兩處後，從 <var>D</var> 點後退 4 公尺到 <var>E</var> 點時，發現 <span class="math"><i>A</i>、<i>C</i>、<i>E</i></span> 三點共線；<span class="seg">EG</span> <span class="math">= 18</span> 公尺，再從 <var>G</var> 點後退 6 公尺到 <var>H</var> 點時，發現 <span class="math"><i>A</i>、<i>F</i>、<i>H</i></span> 三點也共線，則城門的高度 <span class="seg">AB</span> 為多少公尺？(1-4)</div>
+            <div class="options">
+              <span class="opt">(A) 18</span>
+              <span class="opt">(B) 20</span>
+              <span class="opt">(C) 21</span>
+              <span class="opt">(D) 22</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q19.png" alt="第19題測量城門高度附圖" style="width:240px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>設城門高度 <span class="seg">AB</span> <span class="math">= <i>h</i></span> 公尺，<span class="seg">BD</span> <span class="math">= <i>x</i></span> 公尺；已知標竿長 <span class="seg">CD</span> <span class="math">=</span> <span class="seg">FG</span> <span class="math">= 1.5</span>，<span class="seg">DE</span> <span class="math">= 4</span>，<span class="seg">EG</span> <span class="math">= 18</span>，<span class="seg">GH</span> <span class="math">= 6</span>。</li>
+          <li>由第一組相似三角形 <span class="math">△<i>CDE</i> ~ △<i>ABE</i></span>（AA 相似）：
+            <br><span class="frac"><span class="num"><i>h</i></span><span class="den">1.5</span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="seg">BE</span></span><span class="den"><span class="seg">DE</span></span></span> <span class="math">=</span> <span class="frac"><span class="num"><i>x</i> + 4</span><span class="den">4</span></span></li>
+          <li>由第二組相似三角形 <span class="math">△<i>FGH</i> ~ △<i>ABH</i></span>（其中 <span class="seg">BH</span> <span class="math">= <i>x</i> + 4 + 18 + 6 = <i>x</i> + 28</span>）：
+            <br><span class="frac"><span class="num"><i>h</i></span><span class="den">1.5</span></span> <span class="math">=</span> <span class="frac"><span class="num"><span class="seg">BH</span></span><span class="den"><span class="seg">GH</span></span></span> <span class="math">=</span> <span class="frac"><span class="num"><i>x</i> + 28</span><span class="den">6</span></span></li>
+          <li>令兩式相等解 <var>x</var>：
+            <br><span class="frac"><span class="num"><i>x</i> + 4</span><span class="den">4</span></span> <span class="math">=</span> <span class="frac"><span class="num"><i>x</i> + 28</span><span class="den">6</span></span> <span class="math">⇒ 6(<i>x</i> + 4) = 4(<i>x</i> + 28) ⇒ 6<i>x</i> + 24 = 4<i>x</i> + 112 ⇒ 2<i>x</i> = 88 ⇒ <i>x</i> = 44</span>。</li>
+          <li>將 <span class="math"><i>x</i> = 44</span> 代回求城門高度 <var>h</var>：
+            <br><span class="frac"><span class="num"><i>h</i></span><span class="den">1.5</span></span> <span class="math">=</span> <span class="frac"><span class="num">44 + 4</span><span class="den">4</span></span> <span class="math">= 12 ⇒ <i>h</i> = 12 × 1.5 = 18</span>（公尺）。故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q20 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">20.</span><span class="q-paren">(　)</span>圖(一)的矩形 <var>ABCD</var> 中，有一點 <var>E</var> 在 <span class="seg">AD</span> 上，今以 <span class="seg">BE</span> 為摺線將 <var>A</var> 點往右摺，如圖(二)所示。再作過 <var>A</var> 點且與 <span class="seg">CD</span> 垂直的直線，交 <span class="seg">CD</span> 於 <var>F</var> 點，如圖(三)所示。若 <span class="seg">AB</span> <span class="math">= 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>，<span class="seg">AF</span> <span class="math">= 2</span>，<span class="math">∠<i>BEA</i> = 60°</span>，則圖(三)中的 <span class="seg">BC</span> 長度為何？(1-4)</div>
+            <div class="options">
+              <span class="opt">(A) 6</span>
+              <span class="opt">(B) 8</span>
+              <span class="opt">(C) 10</span>
+              <span class="opt">(D) 12 (1-4)</span>
+            </div>
+            <div class="q-below-fig">
+              <img src="images/g9_q20.png" alt="第20題矩形對摺圖(一)至圖(三)" style="width:450px;" />
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li><strong>先看圖(一)的直角 <span class="math">△<i>ABE</i></span></strong>：<span class="math">∠<i>A</i> = 90°</span>、<span class="math">∠<i>BEA</i> = 60°</span>、<span class="math">∠<i>ABE</i> = 30°</span>，為 <span class="math">30°−60°−90°</span> 特殊直角三角形（三邊比 <span class="math">1 :</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span> <span class="math">: 2</span>）。
+            <br>因 <span class="seg">AB</span> <span class="math">= 4</span><span class="sqrt"><span class="rad">√</span><span class="radicand">3</span></span>（對 <span class="math">60°</span>），所以 <span class="seg">AE</span> <span class="math">= 4</span>（對 <span class="math">30°</span>）。</li>
+          <li><strong>看圖(二)、圖(三)摺疊後的角度與長度</strong>：
+            <br>摺疊後新位置的 <span class="seg">EA</span> 仍等於 4，且摺疊對稱角 <span class="math">∠<i>BEA</i> = 60°</span>。
+            <br>因此上邊 <span class="seg">ED</span> 與 <span class="seg">EA</span> 的夾角為：<span class="math">∠<i>DEA</i> = 180° − 60° − 60° = 60°</span>。</li>
+          <li><strong>過圖(三)的 <var>A</var> 點作 <span class="seg">AG</span> <span class="math">⊥</span> <span class="seg">ED</span> 於 <var>G</var> 點</strong>：
+            <br>• 四邊形 <var>AGDF</var> 為矩形，因此 <span class="seg">GD</span> <span class="math">=</span> <span class="seg">AF</span> <span class="math">= 2</span>。
+            <br>• 在 <span class="math">30°−60°−90°</span> 直角 <span class="math">△<i>EAG</i></span> 中，斜邊 <span class="seg">EA</span> <span class="math">= 4</span>，<span class="math">∠<i>EAG</i> = 30°</span>，故 <span class="seg">EG</span> <span class="math">= 4 ÷ 2 = 2</span>。</li>
+          <li>因此 <span class="seg">ED</span> <span class="math">=</span> <span class="seg">EG</span> <span class="math">+</span> <span class="seg">GD</span> <span class="math">= 2 + 2 = 4</span>。</li>
+          <li>最後由矩形對邊相等：<span class="seg">BC</span> <span class="math">= 原圖(一)的</span> <span class="seg">AD</span> <span class="math">=</span> <span class="seg">AE</span> <span class="math">+</span> <span class="seg">ED</span> <span class="math">= 4 + 4 = 8</span>。故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q21 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">21.</span><span class="q-paren">(　)</span>如圖，<span class="math">△<i>ABC</i></span> 中，<span class="math">∠<i>C</i> = 90°</span>，今以 <var>C</var> 點為圓心，<span class="seg">BC</span> 的長為半徑畫弧，此弧交 <span class="seg">AB</span> 於 <var>D</var> 點，若 <span class="seg">AC</span> <span class="math">= 16</span>，<span class="seg">BC</span> <span class="math">= 12</span>，則 <span class="seg">AD</span> <span class="math">=</span>？(2-1)</div>
+            <div class="options">
+              <span class="opt">(A) 8.4</span>
+              <span class="opt">(B) 7.2</span>
+              <span class="opt">(C) 5.6</span>
+              <span class="opt">(D) 4.8</span>
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_q21.png" alt="第21題直角三角形畫弧附圖" style="width:150px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>在直角 <span class="math">△<i>ABC</i></span> 中，由畢氏定理求斜邊 <span class="seg">AB</span>：
+            <br><span class="seg">AB</span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">16<sup>2</sup> + 12<sup>2</sup></span></span> <span class="math">=</span> <span class="sqrt"><span class="rad">√</span><span class="radicand">256 + 144</span></span> <span class="math">= 20</span>。</li>
+          <li>過圓心 <var>C</var> 作弦 <span class="seg">BD</span> 的弦心距 <span class="seg">CH</span> <span class="math">⊥</span> <span class="seg">AB</span> 於 <var>H</var> 點（即直角三角形斜邊上的高）：
+            <br>由母子相似性質 <span class="math">△<i>BCH</i> ~ △<i>BAC</i></span>，得 <span class="seg">BC</span><sup>2</sup> <span class="math">=</span> <span class="seg">BH</span> <span class="math">×</span> <span class="seg">AB</span>：
+            <br><span class="seg">BH</span> <span class="math">=</span> <span class="frac"><span class="num">12<sup>2</sup></span><span class="den">20</span></span> <span class="math">=</span> <span class="frac"><span class="num">144</span><span class="den">20</span></span> <span class="math">= 7.2</span>。</li>
+          <li>因為弦心距 <span class="seg">CH</span> 垂直平分弦 <span class="seg">BD</span>，所以：
+            <br><span class="seg">BD</span> <span class="math">= 2 ×</span> <span class="seg">BH</span> <span class="math">= 2 × 7.2 = 14.4</span>。</li>
+          <li>因此 <span class="seg">AD</span> <span class="math">=</span> <span class="seg">AB</span> <span class="math">−</span> <span class="seg">BD</span> <span class="math">= 20 − 14.4 = 5.6</span>。故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== 二、非選擇題 ==================== -->
+    <h2 class="section-heading" id="sec2">二、非選擇題（12 分每題 6 分，請詳細作答並寫出算式，每題均按照列出的算式部份給分）</h2>
+
+    <!-- Non-MC 1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem"><span class="q-num">1.</span>如下圖，垂直地面且高均為 5 公尺的兩盞路燈 <span class="seg">AB</span>、<span class="seg">CD</span> 相距 25 公尺，<span class="seg">CE</span> <span class="math">= 8</span> 公尺：(1-4)</div>
+            <div class="sub-q">(1) 路燈 <span class="seg">AB</span> 的光線照射至小莉，所產生的影子恰為 <span class="seg">CE</span>，小莉身高為多少公尺？（3 分）</div>
+            <div class="sub-q">(2) 路燈 <span class="seg">CD</span> 的光線照射至小莉，所產生的影子恰為 <span class="seg">GE</span>，則 <span class="seg">GE</span> 為多少公尺？（3 分）</div>
+            <div class="q-below-fig">
+              <img src="images/g9_nonmc1.png" alt="非選擇題第1題兩盞路燈與小莉附圖" style="width:320px;" />
+            </div>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(1) 1.6 公尺　(2) <span class="frac"><span class="num">64</span><span class="den">17</span></span> 公尺</div>
+        <ol class="sol-steps">
+          <li><strong>第 (1) 題解析</strong>：
+            <br>因為小莉 <span class="seg">EF</span> 與路燈 <span class="seg">AB</span> 均垂直於地面，故 <span class="seg">EF</span> <span class="math">//</span> <span class="seg">AB</span>，由 AA 相似可知 <span class="math">△<i>CEF</i> ~ △<i>CAB</i></span>。
+            <br>對應邊成比例：<span class="seg">EF</span> : <span class="seg">AB</span> <span class="math">=</span> <span class="seg">CE</span> : <span class="seg">CA</span>（1 分）
+            <br>代入數值：<span class="seg">EF</span> <span class="math">: 5 = 8 : 25</span>（1 分）
+            <br>交叉相乘解得：<span class="seg">EF</span> <span class="math">=</span> <span class="frac"><span class="num">40</span><span class="den">25</span></span> <span class="math">= 1.6</span>（公尺）（1 分）。</li>
+          <li><strong>第 (2) 題解析</strong>：
+            <br>同理，小莉 <span class="seg">EF</span> <span class="math">//</span> 路燈 <span class="seg">CD</span>，由 AA 相似可知 <span class="math">△<i>GEF</i> ~ △<i>GCD</i></span>。
+            <br>對應邊成比例：<span class="seg">EF</span> : <span class="seg">CD</span> <span class="math">=</span> <span class="seg">GE</span> : <span class="seg">GC</span>（1 分）
+            <br>其中 <span class="seg">GC</span> <span class="math">=</span> <span class="seg">GE</span> <span class="math">+</span> <span class="seg">CE</span> <span class="math">=</span> <span class="seg">GE</span> <span class="math">+ 8</span>，代入數值：
+            <br><span class="math">1.6 : 5 =</span> <span class="seg">GE</span> <span class="math">: (</span><span class="seg">GE</span> <span class="math">+ 8)</span>（1 分）
+            <br>內項乘積 = 外項乘積：<span class="math">5</span><span class="seg">GE</span> <span class="math">= 1.6(</span><span class="seg">GE</span> <span class="math">+ 8) = 1.6</span><span class="seg">GE</span> <span class="math">+ 12.8</span>
+            <br><span class="math">3.4</span><span class="seg">GE</span> <span class="math">= 12.8 ⇒</span> <span class="seg">GE</span> <span class="math">=</span> <span class="frac"><span class="num">128</span><span class="den">34</span></span> <span class="math">=</span> <span class="frac"><span class="num">64</span><span class="den">17</span></span>（公尺）（1 分）。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Non-MC 2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-content-wrap">
+          <div class="q-body">
+            <div class="q-stem">
+              <span class="q-num">2.</span>如圖，<span class="seg">EA</span>、<span class="seg">EC</span> 切圓 <var>O</var> 於 <span class="math"><i>A</i>、<i>C</i></span> 兩點，若 <span class="math"><i>A</i>、<i>B</i>、<i>C</i>、<i>D</i></span> 四點皆在圓 <var>O</var> 上，且 <span class="math">∠<i>ABC</i> = 125°</span>，則 <span class="math">∠<i>AOC</i> − ∠<i>E</i> + ∠<i>D</i> =</span>？(2-2)
+            </div>
+            <div class="sub-q">
+              <span class="math">∠<i>AOC</i> =</span>（2 分）　　<span class="math">∠<i>E</i> =</span>（2 分）　　<span class="math">∠<i>D</i> =</span>（1 分）　　<span class="math">∠<i>AOC</i> − ∠<i>E</i> + ∠<i>D</i> =</span>（1 分）
+            </div>
+          </div>
+          <div class="q-side-fig">
+            <img src="images/g9_nonmc2.png" alt="非選擇題第2題圓O與切線EA、EC附圖" style="width:195px;" />
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">∠<i>AOC</i> = 110°</span>、<span class="math">∠<i>E</i> = 70°</span>、<span class="math">∠<i>D</i> = 55°</span>、<span class="math">∠<i>AOC</i> − ∠<i>E</i> + ∠<i>D</i> = 95°</span></div>
+        <ol class="sol-steps">
+          <li><strong>求 <span class="math">∠<i>D</i></span>（1 分）</strong>：因為 <span class="math"><i>A</i>、<i>B</i>、<i>C</i>、<i>D</i></span> 四點共圓，四邊形 <var>ABCD</var> 為圓內接四邊形，對角互補：
+            <br><span class="math">∠<i>D</i> = 180° − ∠<i>ABC</i> = 180° − 125° = 55°</span>。</li>
+          <li><strong>求 <span class="math">∠<i>AOC</i></span>（2 分）</strong>：圓心角 <span class="math">∠<i>AOC</i></span> 與圓周角 <span class="math">∠<i>D</i></span> 對著同一個劣弧 <span class="arc">ABC</span>，故圓心角為圓周角的 2 倍：
+            <br><span class="math">∠<i>AOC</i> = 2 × ∠<i>D</i> = 2 × 55° = 110°</span>。
+            <br>（另解：<span class="math">∠<i>ABC</i> = 125° ⇒</span> 優弧 <span class="arc">ADC</span> <span class="math">= 250° ⇒</span> 劣弧 <span class="arc">ABC</span> <span class="math">= 360° − 250° = 110° ⇒ ∠<i>AOC</i> = 110°</span>。）</li>
+          <li><strong>求 <span class="math">∠<i>E</i></span>（2 分）</strong>：因為 <span class="seg">EA</span>、<span class="seg">EC</span> 切圓 <var>O</var> 於 <var>A</var>、<var>C</var>，故 <span class="math">∠<i>OAE</i> = ∠<i>OCE</i> = 90°</span>。在四邊形 <var>OAEC</var> 中，內角和為 <span class="math">360°</span>：
+            <br><span class="math">∠<i>E</i> = 360° − 90° − 90° − ∠<i>AOC</i> = 180° − 110° = 70°</span>。</li>
+          <li><strong>求最終結果（1 分）</strong>：
+            <br><span class="math">∠<i>AOC</i> − ∠<i>E</i> + ∠<i>D</i> = 110° − 70° + 55° = 95°</span>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Official Answer Summary -->
+    <section class="answer-summary" id="answerSummary">
+      <h2>新北市立新泰國民中學 115 學年度第一學期第二次月考九年級數學科答案卷</h2>
+      <p><strong>一、選擇題：（共 88 分）</strong></p>
+      <table class="ans-table">
+        <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+        <tr><td>D</td><td>A</td><td>C</td><td>B</td><td>A</td><td>D</td><td>D</td></tr>
+        <tr><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr>
+        <tr><td>C</td><td>B</td><td>A</td><td>A</td><td>D</td><td>B</td><td>C</td></tr>
+        <tr><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th></tr>
+        <tr><td>A</td><td>D</td><td>B</td><td>B</td><td>A</td><td>B</td><td>C</td></tr>
+      </table>
+      <p><strong>二、非選擇題：（12 分，每題 6 分）</strong></p>
+      <ol>
+        <li>(1) <span class="seg">EF</span> <span class="math">= 1.6</span>（公尺）　(2) <span class="seg">GE</span> <span class="math">=</span> <span class="frac"><span class="num">64</span><span class="den">17</span></span>（公尺）</li>
+        <li><span class="math">∠<i>AOC</i> = 110°</span>（2 分）、<span class="math">∠<i>E</i> = 70°</span>（2 分）、<span class="math">∠<i>D</i> = 55°</span>（1 分）、<span class="math">∠<i>AOC</i> − ∠<i>E</i> + ∠<i>D</i> = 95°</span>（1 分）</li>
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.toggle-sol').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.q-card');
+        const box = card.querySelector('.sol-box');
+        const isOpen = box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+        btn.textContent = isOpen ? '隱藏解析' : '顯示解析';
+      });
+    });
+
+    document.getElementById('btnExpandAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.add('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '隱藏解析';
+      });
+    });
+
+    document.getElementById('btnCollapseAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.remove('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '顯示解析';
+      });
+    });
+
+    const summary = document.getElementById('answerSummary');
+    const summaryBtn = document.getElementById('btnToggleSummary');
+    summaryBtn.addEventListener('click', () => {
+      const open = summary.classList.toggle('open');
+      summaryBtn.textContent = open ? '隱藏解答總表' : '顯示解答總表';
+      if (open) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>

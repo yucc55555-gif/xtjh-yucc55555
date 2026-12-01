@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新北市立新泰國民中學 115 學年度第一學期 七年級第二次段考 數學科試題與詳解</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #dde3ee;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --sol-bg: #f8fafc;
+      --sol-border: #bfdbfe;
+      --ans-bg: #dcfce7;
+      --ans-ink: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Header */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-title {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0 0 16px;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    .notice-box {
+      border: 1.5px solid #334155;
+      border-radius: 6px;
+      padding: 12px 16px;
+      background: #fbfdff;
+      font-size: 0.95rem;
+    }
+
+    .notice-box .notice-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .notice-box ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 246, 250, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-pills, .tool-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      text-decoration: none;
+      color: #334155;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    /* Sections */
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 28px 0 12px;
+      padding: 8px 14px;
+      background: #e8eefb;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .q-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .q-paren {
+      display: inline-block;
+      min-width: 2.2em;
+      text-align: center;
+      margin-right: 6px;
+      color: #475569;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      padding-left: 2.8em;
+      margin-top: 6px;
+    }
+
+    .options.two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 8px 20px;
+    }
+
+    .opt {
+      white-space: nowrap;
+    }
+    .options.two-col .opt {
+      white-space: normal;
+    }
+
+    .q-fig {
+      margin: 12px 0 10px 2.8em;
+    }
+
+    .q-fig img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      display: block;
+      background: #fff;
+    }
+
+    .sub-q {
+      margin: 8px 0 6px 1.6em;
+    }
+
+    .q-action {
+      flex-shrink: 0;
+    }
+
+    .toggle-sol {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .toggle-sol:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .toggle-sol[aria-expanded="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Solution Box */
+    .sol-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--sol-bg);
+      border: 1px solid var(--sol-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .sol-box.open { display: block; }
+
+    .ans-badge {
+      display: inline-block;
+      background: var(--ans-bg);
+      color: var(--ans-ink);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .sol-steps {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+    .sol-steps li {
+      margin-bottom: 6px;
+    }
+    .sol-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .rubric-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #854d0e;
+    }
+
+    /* Math Typography */
+    .math {
+      font-family: "Cambria Math", "Times New Roman", "Noto Serif TC", Georgia, serif;
+      font-size: 1.04em;
+    }
+    .math i, var {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-style: italic;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.1;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+    .box {
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      border: 1.4px solid currentColor;
+      vertical-align: -0.1em;
+      margin: 0 2px;
+    }
+    .box-sup {
+      display: inline-block;
+      width: 0.65em;
+      height: 0.65em;
+      border: 1.2px solid currentColor;
+      vertical-align: 0.35em;
+      margin-left: 1px;
+    }
+    .framed {
+      display: inline-block;
+      border: 1.4px solid #1e293b;
+      padding: 0 3px;
+      line-height: 1.3;
+      margin: 0 2px;
+      font-weight: 700;
+    }
+    .paren-tall {
+      font-size: 1.45em;
+      vertical-align: middle;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    /* Official Answer Summary */
+    .answer-summary {
+      display: none;
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .answer-summary.open { display: block; }
+    .answer-summary h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+    }
+    .ans-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .ans-table th, .ans-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 4px;
+    }
+    .ans-table th {
+      background: #334155;
+      color: #fff;
+      font-weight: 700;
+    }
+    .ans-table td {
+      background: #fff;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 680px) {
+      .q-top { flex-direction: column; }
+      .q-action { align-self: flex-end; }
+      .options { padding-left: 1em; }
+      .options.two-col { grid-template-columns: 1fr; }
+      .q-fig { margin-left: 0; }
+    }
+
+    @media print {
+      .toolbar, .toggle-sol { display: none !important; }
+      body { background: #fff; }
+      .q-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="exam-header">
+      <h1 class="exam-title">新北市立新泰國民中學 115 學年度 第一學期 七年級第二次段考 數學科試題</h1>
+      <div class="notice-box">
+        <div class="notice-title">※作答注意事項：</div>
+        <ol>
+          <li>選擇題請依照題意從四個選項中選出一個正確或最佳的答案，並在答案卡上畫卡。</li>
+          <li>請利用試卷中空白部分計算；試題中參考的附圖，不一定代表實際大小。</li>
+          <li>試題一共有 26 題：選擇題 22 題、計算題 4 題，分成三個部分，每一部份配分不同。計算題請寫在答案卷上。</li>
+        </ol>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="nav-pills">
+        <a class="pill" href="#sec1">一、基礎選擇題</a>
+        <a class="pill" href="#sec2">二、思考選擇題</a>
+        <a class="pill" href="#sec3">三、計算題</a>
+      </div>
+      <div class="tool-btns">
+        <button class="btn btn-primary" id="btnExpandAll" type="button">展開全部解析</button>
+        <button class="btn" id="btnCollapseAll" type="button">收合全部解析</button>
+        <button class="btn" id="btnToggleSummary" type="button">顯示解答總表</button>
+        <button class="btn" onclick="window.print()" type="button">列印</button>
+      </div>
+    </div>
+
+    <!-- ==================== 第一部分 ==================== -->
+    <h2 class="section-heading" id="sec1">一、基礎選擇題（每題 5 分，共 50 分）</h2>
+
+    <!-- Q1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">1.</span><span class="q-paren">(　)</span>下列敘述何者正確？</div>
+          <div class="options">
+            <span class="opt">(A) 1 是最小的質數</span>
+            <span class="opt">(B) 0 是 5 的倍數</span>
+            <span class="opt">(C) 所有的質數都是奇數</span>
+            <span class="opt">(D) 0 是 5 的因數</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>檢驗 <strong>(A)</strong>：質數是指大於 1 且只有 1 和自己兩個正因數的整數。1 既不是質數也不是合數，最小的質數是 <strong>2</strong>，故 (A) 錯誤。</li>
+          <li>檢驗 <strong>(B)</strong>：因為 <span class="math">0 = 5 × 0</span>（0 可以被 5 整除），所以 0 是任何非零整數的倍數，故 <strong>(B) 正確</strong>。</li>
+          <li>檢驗 <strong>(C)</strong>：2 是質數，但 2 是偶數（唯一為偶數的質數），故 (C) 錯誤。</li>
+          <li>檢驗 <strong>(D)</strong>：因數必須能作為除數去整除該數，但 0 不能當除數，所以 0 不是 5 的因數，故 (D) 錯誤。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">2.</span><span class="q-paren">(　)</span>下列哪一個數<span class="framed">不是</span> 20 的因數？</div>
+          <div class="options">
+            <span class="opt">(A) 2</span>
+            <span class="opt">(B) 4</span>
+            <span class="opt">(C) 8</span>
+            <span class="opt">(D) 20</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>找出 20 的所有正因數：<span class="math">20 = 1 × 20 = 2 × 10 = 4 × 5</span>，所以正因數有 <span class="math">1、2、4、5、10、20</span>。</li>
+          <li>對照選項：2、4、20 都是 20 的因數；而 <span class="math">20 ÷ 8 = 2 … 4</span> 無法整除，因此 <strong>8 不是 20 的因數</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">3.</span><span class="q-paren">(　)</span>已知一個三位數 <span class="math">52<span class="box"></span></span> 是 3 的倍數，則 <span class="box"></span> 中可以填入哪一個數字？</div>
+          <div class="options">
+            <span class="opt">(A) 0</span>
+            <span class="opt">(B) 6</span>
+            <span class="opt">(C) 7</span>
+            <span class="opt">(D) 8</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li><strong>3 的倍數判別法</strong>：一個整數的各位數字和如果是 3 的倍數，此數就是 3 的倍數。</li>
+          <li>計算各位數字和：<span class="math">5 + 2 + <span class="box"></span> = 7 + <span class="box"></span></span>。</li>
+          <li>逐一代入選項檢驗：
+            <br>(A) <span class="math">7 + 0 = 7</span>（不是 3 的倍數）
+            <br>(B) <span class="math">7 + 6 = 13</span>（不是 3 的倍數）
+            <br>(C) <span class="math">7 + 7 = 14</span>（不是 3 的倍數）
+            <br>(D) <span class="math">7 + 8 = 15</span>（是 3 的倍數，且 <span class="math">528 ÷ 3 = 176</span>）</li>
+          <li>因此 <span class="box"></span> 中可填入 <strong>8</strong>，選 (D)。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">4.</span><span class="q-paren">(　)</span>請問：36 和 60 的最大公因數是多少？</div>
+          <div class="options">
+            <span class="opt">(A) 6</span>
+            <span class="opt">(B) 12</span>
+            <span class="opt">(C) 18</span>
+            <span class="opt">(D) 180</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>將兩數分別做質因數分解（標準分解式）：
+            <br><span class="math">36 = 2<sup>2</sup> × 3<sup>2</sup></span>
+            <br><span class="math">60 = 2<sup>2</sup> × 3 × 5</span></li>
+          <li>求最大公因數時，取「共同質因數」的「較小次方」相乘：
+            <br><span class="math">(36, 60) = 2<sup>2</sup> × 3 = 4 × 3 = 12</span>。</li>
+          <li>故答案為 <strong>12</strong>，選 (B)。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">5.</span><span class="q-paren">(　)</span>下列哪一組的兩數互質？</div>
+          <div class="options">
+            <span class="opt">(A) 12、40</span>
+            <span class="opt">(B) 9、21</span>
+            <span class="opt">(C) 25、16</span>
+            <span class="opt">(D) 36、81</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li><strong>互質的定義</strong>：兩正整數的最大公因數為 1（即除了 1 以外沒有其他正公因數）。</li>
+          <li>檢驗各組最大公因數：
+            <br>(A) 12 和 40 都是偶數，至少有公因數 2（最大公因數為 4），不互質。
+            <br>(B) 9 和 21 都是 3 的倍數（最大公因數為 3），不互質。
+            <br>(C) <span class="math">25 = 5<sup>2</sup></span>，<span class="math">16 = 2<sup>4</sup></span>，沒有共同質因數，<span class="math">(25, 16) = 1</span>，<strong>互質</strong>。
+            <br>(D) 36 和 81 都是 9 的倍數（最大公因數為 9），不互質。</li>
+          <li>故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">6.</span><span class="q-paren">(　)</span><span class="math">(2<sup>3</sup> × 3<sup>2</sup> × 5 , 2<sup>2</sup> × 3<sup>3</sup> × 7)</span> 為下列何者？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="math">2<sup>2</sup> × 3<sup>2</sup></span></span>
+            <span class="opt">(B) <span class="math">2<sup>3</sup> × 3<sup>3</sup></span></span>
+            <span class="opt">(C) <span class="math">2<sup>2</sup> × 3<sup>2</sup> × 5 × 7</span></span>
+            <span class="opt">(D) <span class="math">2<sup>3</sup> × 3<sup>3</sup> × 5 × 7</span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>小括號 <span class="math">(甲, 乙)</span> 表示求兩數的<strong>最大公因數</strong>。</li>
+          <li>兩數的標準分解式分別為 <span class="math">2<sup>3</sup> × 3<sup>2</sup> × 5</span> 與 <span class="math">2<sup>2</sup> × 3<sup>3</sup> × 7</span>。</li>
+          <li>找出「共同的質因數」：只有 2 與 3（5 與 7 並非共同質因數）。</li>
+          <li>共同質因數各自取「較小次方」：
+            <br>質因數 2 取 <span class="math">2<sup>2</sup></span>；質因數 3 取 <span class="math">3<sup>2</sup></span>。</li>
+          <li>相乘得最大公因數為 <span class="math">2<sup>2</sup> × 3<sup>2</sup></span>，故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">7.</span><span class="q-paren">(　)</span>下列哪一個分數是最簡分數？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="frac"><span class="num">14</span><span class="den">21</span></span></span>
+            <span class="opt">(B) <span class="frac"><span class="num">15</span><span class="den">28</span></span></span>
+            <span class="opt">(C) <span class="frac"><span class="num">22</span><span class="den">33</span></span></span>
+            <span class="opt">(D) <span class="frac"><span class="num">27</span><span class="den">51</span></span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li><strong>最簡分數</strong>：分子與分母互質（最大公因數為 1，無法再約分）。</li>
+          <li>逐一檢查各選項：
+            <br>(A) <span class="frac"><span class="num">14</span><span class="den">21</span></span>：分子、分母皆為 7 的倍數，可約分成 <span class="frac"><span class="num">2</span><span class="den">3</span></span>。
+            <br>(B) <span class="frac"><span class="num">15</span><span class="den">28</span></span>：<span class="math">15 = 3 × 5</span>，<span class="math">28 = 2<sup>2</sup> × 7</span>，無共同質因數，<span class="math">(15, 28) = 1</span>，<strong>是最簡分數</strong>。
+            <br>(C) <span class="frac"><span class="num">22</span><span class="den">33</span></span>：分子、分母皆為 11 的倍數，可約分成 <span class="frac"><span class="num">2</span><span class="den">3</span></span>。
+            <br>(D) <span class="frac"><span class="num">27</span><span class="den">51</span></span>：分子、分母皆為 3 的倍數（<span class="math">2+7=9, 5+1=6</span>），可約分成 <span class="frac"><span class="num">9</span><span class="den">17</span></span>。</li>
+          <li>故選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">8.</span><span class="q-paren">(　)</span>下列四個數中，哪一個最小？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="math">−</span><span class="frac"><span class="num">2</span><span class="den">3</span></span></span>
+            <span class="opt">(B) <span class="math">−</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
+            <span class="opt">(C) <span class="math">−</span><span class="frac"><span class="num">5</span><span class="den">6</span></span></span>
+            <span class="opt">(D) <span class="math">−</span><span class="frac"><span class="num">7</span><span class="den">12</span></span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>找出分母 3、4、6、12 的最小公倍數為 <strong>12</strong>，將四個分數通分：
+            <br>(A) <span class="math">−</span><span class="frac"><span class="num">2</span><span class="den">3</span></span> <span class="math">= −</span><span class="frac"><span class="num">8</span><span class="den">12</span></span>
+            <br>(B) <span class="math">−</span><span class="frac"><span class="num">3</span><span class="den">4</span></span> <span class="math">= −</span><span class="frac"><span class="num">9</span><span class="den">12</span></span>
+            <br>(C) <span class="math">−</span><span class="frac"><span class="num">5</span><span class="den">6</span></span> <span class="math">= −</span><span class="frac"><span class="num">10</span><span class="den">12</span></span>
+            <br>(D) <span class="math">−</span><span class="frac"><span class="num">7</span><span class="den">12</span></span></li>
+          <li>負數比較大小時，<strong>絕對值越大，其值越小</strong>。</li>
+          <li>比較分子大小：<span class="math">10 &gt; 9 &gt; 8 &gt; 7</span>，因此 <span class="math">−</span><span class="frac"><span class="num">10</span><span class="den">12</span></span> <span class="math">&lt; −</span><span class="frac"><span class="num">9</span><span class="den">12</span></span> <span class="math">&lt; −</span><span class="frac"><span class="num">8</span><span class="den">12</span></span> <span class="math">&lt; −</span><span class="frac"><span class="num">7</span><span class="den">12</span></span>。</li>
+          <li>故最小的數是 <span class="math">−</span><span class="frac"><span class="num">5</span><span class="den">6</span></span>，選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">9.</span><span class="q-paren">(　)</span>若 <span class="math">2<sup>5</sup> × 2<sup>3</sup> = 2<span class="box-sup"></span></span>，則 <span class="box"></span> 是多少？</div>
+          <div class="options">
+            <span class="opt">(A) 8</span>
+            <span class="opt">(B) 15</span>
+            <span class="opt">(C) 16</span>
+            <span class="opt">(D) 60</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>根據<strong>指數律（同底數相乘，指數相加）</strong>：<span class="math">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></span>。</li>
+          <li>套用公式：<span class="math">2<sup>5</sup> × 2<sup>3</sup> = 2<sup>5+3</sup> = 2<sup>8</sup></span>。</li>
+          <li>因此 <span class="math"><span class="box"></span> = 8</span>，故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">10.</span><span class="q-paren">(　)</span>若 <span class="math">(3<sup>2</sup>)<sup>5</sup> = 3<span class="box-sup"></span></span>，則 <span class="box"></span> 是多少？</div>
+          <div class="options">
+            <span class="opt">(A) 10</span>
+            <span class="opt">(B) 7</span>
+            <span class="opt">(C) 5</span>
+            <span class="opt">(D) 30</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>根據<strong>指數律（乘方的乘方，指數相乘）</strong>：<span class="math">(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup></span>。</li>
+          <li>套用公式：<span class="math">(3<sup>2</sup>)<sup>5</sup> = 3<sup>2×5</sup> = 3<sup>10</sup></span>。</li>
+          <li>因此 <span class="math"><span class="box"></span> = 10</span>，故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== 第二部分 ==================== -->
+    <h2 class="section-heading" id="sec2">二、思考選擇題（每題 3 分，共 36 分）</h2>
+
+    <!-- Q11 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">11.</span><span class="q-paren">(　)</span>算式 <span class="math">2<sup>5</sup> × 5<sup>5</sup></span> 之值為何？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="math">10<sup>10</sup></span></span>
+            <span class="opt">(B) <span class="math">7<sup>5</sup></span></span>
+            <span class="opt">(C) <span class="math">10<sup>25</sup></span></span>
+            <span class="opt">(D) <span class="math">10<sup>5</sup></span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>根據<strong>指數律（同指數相乘，底數先相乘）</strong>：<span class="math">a<sup>n</sup> × b<sup>n</sup> = (a × b)<sup>n</sup></span>。</li>
+          <li>將算式合併：<span class="math">2<sup>5</sup> × 5<sup>5</sup> = (2 × 5)<sup>5</sup> = 10<sup>5</sup></span>。</li>
+          <li>故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">12.</span><span class="q-paren">(　)</span><span class="math"><span class="paren-tall">(</span>−<span class="frac"><span class="num">2</span><span class="den">3</span></span><span class="paren-tall">)</span><sup>3</sup></span> 之值為何？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="math">−</span><span class="frac"><span class="num">8</span><span class="den">27</span></span></span>
+            <span class="opt">(B) <span class="frac"><span class="num">8</span><span class="den">27</span></span></span>
+            <span class="opt">(C) <span class="math">−</span><span class="frac"><span class="num">6</span><span class="den">9</span></span></span>
+            <span class="opt">(D) <span class="math">−</span><span class="frac"><span class="num">8</span><span class="den">3</span></span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>判斷正負號：負數的「奇數次方」結果仍為<strong>負數</strong>。</li>
+          <li>分子與分母分別做 3 次方：
+            <br><span class="math"><span class="paren-tall">(</span>−<span class="frac"><span class="num">2</span><span class="den">3</span></span><span class="paren-tall">)</span><sup>3</sup> = −<span class="frac"><span class="num">2<sup>3</sup></span><span class="den">3<sup>3</sup></span></span> = −<span class="frac"><span class="num">2 × 2 × 2</span><span class="den">3 × 3 × 3</span></span> = −<span class="frac"><span class="num">8</span><span class="den">27</span></span></span>。</li>
+          <li>故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">13.</span><span class="q-paren">(　)</span>從 1 到 200 的整數中，能同時被 6 和 15 整除的數共有幾個？</div>
+          <div class="options">
+            <span class="opt">(A) 5 個</span>
+            <span class="opt">(B) 7 個</span>
+            <span class="opt">(C) 6 個</span>
+            <span class="opt">(D) 13 個</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>「能同時被 6 和 15 整除的數」就是 6 和 15 的<strong>公倍數</strong>，也就是最小公倍數 <span class="math">[6, 15]</span> 的倍數。</li>
+          <li>求最小公倍數：<span class="math">6 = 2 × 3</span>，<span class="math">15 = 3 × 5</span>，故 <span class="math">[6, 15] = 2 × 3 × 5 = 30</span>。</li>
+          <li>計算 1 到 200 中有幾個 30 的倍數：<span class="math">200 ÷ 30 = 6 … 20</span>（分別為 30、60、90、120、150、180）。</li>
+          <li>共有 <strong>6 個</strong>，故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">14.</span><span class="q-paren">(　)</span>正整數 <var>N</var> 的所有因數由小到大排列為：<span class="math">1、2、<i>a</i>、5、<i>b</i>、<i>c</i>、20、<i>N</i></span>，則 <span class="math"><i>a</i> + <i>b</i> + <i>c</i></span> 之值為何？</div>
+          <div class="options">
+            <span class="opt">(A) 20</span>
+            <span class="opt">(B) 24</span>
+            <span class="opt">(C) 26</span>
+            <span class="opt">(D) 22</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li>當正整數 <var>N</var> 的所有正因數由小到大排列時，<strong>頭尾兩兩對稱相乘的積都等於 <var>N</var></strong>。</li>
+          <li>由第 2 個因數「2」與倒數第 2 個因數「20」配對：<span class="math"><i>N</i> = 2 × 20 = 40</span>。</li>
+          <li>列出 40 的所有正因數（由小到大）：<span class="math">1、2、4、5、8、10、20、40</span>。</li>
+          <li>對照位置可得：<span class="math"><i>a</i> = 4</span>、<span class="math"><i>b</i> = 8</span>、<span class="math"><i>c</i> = 10</span>。</li>
+          <li>計算總和：<span class="math"><i>a</i> + <i>b</i> + <i>c</i> = 4 + 8 + 10 = 22</span>，故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">15.</span><span class="q-paren">(　)</span>有多少個正整數是 12 的倍數，同時也是 180 的因數？</div>
+          <div class="options">
+            <span class="opt">(A) 3 個</span>
+            <span class="opt">(B) 4 個</span>
+            <span class="opt">(C) 5 個</span>
+            <span class="opt">(D) 6 個</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>設這個正整數為 <span class="math">12<i>k</i></span>（其中 <var>k</var> 為正整數，保證是 12 的倍數）。</li>
+          <li>因為 <span class="math">12<i>k</i></span> 也是 180 的因數，所以 <span class="frac"><span class="num">180</span><span class="den">12<i>k</i></span></span> <span class="math">=</span> <span class="frac"><span class="num">15</span><span class="den"><i>k</i></span></span> 必須是正整數，代表 <var>k</var> 必須是 <strong>15 的正因數</strong>。</li>
+          <li>找出 15 的所有正因數：<span class="math">1、3、5、15</span>，共有 4 個。</li>
+          <li>對應的數分別為 <span class="math">12×1=12</span>、<span class="math">12×3=36</span>、<span class="math">12×5=60</span>、<span class="math">12×15=180</span>，共 <strong>4 個</strong>，選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q16 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">16.</span><span class="q-paren">(　)</span>算式 <span class="frac"><span class="num">5</span><span class="den">13</span></span> <span class="math">+</span> <span class="frac"><span class="num">7</span><span class="den">15</span></span> <span class="math">− <span class="paren-tall">(</span></span><span class="frac"><span class="num">18</span><span class="den">13</span></span> <span class="math">−</span> <span class="frac"><span class="num">11</span><span class="den">15</span></span><span class="math"><span class="paren-tall">)</span></span> 之值為何？</div>
+          <div class="options">
+            <span class="opt">(A) <span class="frac"><span class="num">1</span><span class="den">5</span></span></span>
+            <span class="opt">(B) <span class="math">−</span><span class="frac"><span class="num">1</span><span class="den">5</span></span></span>
+            <span class="opt">(C) <span class="frac"><span class="num">11</span><span class="den">5</span></span></span>
+            <span class="opt">(D) <span class="math">−</span><span class="frac"><span class="num">11</span><span class="den">5</span></span></span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li><strong>去括號</strong>（括號前是負號，括號內各項要變號）：
+            <br><span class="frac"><span class="num">5</span><span class="den">13</span></span> <span class="math">+</span> <span class="frac"><span class="num">7</span><span class="den">15</span></span> <span class="math">−</span> <span class="frac"><span class="num">18</span><span class="den">13</span></span> <span class="math">+</span> <span class="frac"><span class="num">11</span><span class="den">15</span></span></li>
+          <li><strong>同分母分組計算</strong>：
+            <br><span class="math">= <span class="paren-tall">(</span></span><span class="frac"><span class="num">5</span><span class="den">13</span></span> <span class="math">−</span> <span class="frac"><span class="num">18</span><span class="den">13</span></span><span class="math"><span class="paren-tall">)</span> + <span class="paren-tall">(</span></span><span class="frac"><span class="num">7</span><span class="den">15</span></span> <span class="math">+</span> <span class="frac"><span class="num">11</span><span class="den">15</span></span><span class="math"><span class="paren-tall">)</span></span>
+            <br><span class="math">= −</span><span class="frac"><span class="num">13</span><span class="den">13</span></span> <span class="math">+</span> <span class="frac"><span class="num">18</span><span class="den">15</span></span></li>
+          <li>約分並化簡：
+            <br><span class="math">= −1 +</span> <span class="frac"><span class="num">6</span><span class="den">5</span></span> <span class="math">= −</span><span class="frac"><span class="num">5</span><span class="den">5</span></span> <span class="math">+</span> <span class="frac"><span class="num">6</span><span class="den">5</span></span> <span class="math">=</span> <span class="frac"><span class="num">1</span><span class="den">5</span></span>。</li>
+          <li>故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q17 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">17.</span><span class="q-paren">(　)</span>算式 <span class="math">3</span><span class="frac"><span class="num">2</span><span class="den">7</span></span> <span class="math">× (−13) − 1</span><span class="frac"><span class="num">2</span><span class="den">7</span></span> <span class="math">× (−13)</span> 之值為何？</div>
+          <div class="options">
+            <span class="opt">(A) 26</span>
+            <span class="opt">(B) −52</span>
+            <span class="opt">(C) −26</span>
+            <span class="opt">(D) −13</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>觀察兩項都有共同乘數 <span class="math">(−13)</span>，利用<strong>乘法分配律</strong>提出公因數 <span class="math">(−13)</span>：
+            <br><span class="math">原式 = <span class="paren-tall">(</span>3</span><span class="frac"><span class="num">2</span><span class="den">7</span></span> <span class="math">− 1</span><span class="frac"><span class="num">2</span><span class="den">7</span></span><span class="math"><span class="paren-tall">)</span> × (−13)</span></li>
+          <li>先算括號內的分數減法（分數部分恰好相消）：
+            <br><span class="math">3</span><span class="frac"><span class="num">2</span><span class="den">7</span></span> <span class="math">− 1</span><span class="frac"><span class="num">2</span><span class="den">7</span></span> <span class="math">= 2</span></li>
+          <li>再相乘：<span class="math">2 × (−13) = −26</span>，故選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q18 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">18.</span><span class="q-paren">(　)</span>正整數 <var>M</var> 的因數中，除了 <var>M</var> 本身以外，最大的因數是 12。則 <var>M</var> 可能是多少？</div>
+          <div class="options">
+            <span class="opt">(A) 24</span>
+            <span class="opt">(B) 36</span>
+            <span class="opt">(C) 48</span>
+            <span class="opt">(D) 以上皆有可能</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>一個合數 <var>M</var> 除了自己以外的「最大正因數」，等於 <span class="math"><i>M</i> ÷ (<i>M</i> 的最小質因數)</span>。</li>
+          <li>逐一檢驗各選項：
+            <br>(A) 若 <span class="math"><i>M</i> = 24</span>，24 的正因數有 <span class="math">1, 2, 3, 4, 6, 8, 12, 24</span>，除了 24 以外最大的因數確實是 <strong>12</strong>（符合）。
+            <br>(B) 若 <span class="math"><i>M</i> = 36</span>，最小質因數是 2，次大因數為 <span class="math">36 ÷ 2 = 18 ≠ 12</span>（不符）。
+            <br>(C) 若 <span class="math"><i>M</i> = 48</span>，最小質因數是 2，次大因數為 <span class="math">48 ÷ 2 = 24 ≠ 12</span>（不符）。</li>
+          <li>故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q19 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">19.</span><span class="q-paren">(　)</span>已知 <var>a</var>、<var>b</var> 為正整數，且 <span class="math"><i>a</i> × <i>b</i> = 2<sup>3</sup> × 3<sup>4</sup> × 7</span>，則 <span class="math">(<i>a</i>, <i>b</i>)</span> <span class="framed">不可能</span>是下列何者？</div>
+          <div class="options">
+            <span class="opt">(A) 3</span>
+            <span class="opt">(B) 12</span>
+            <span class="opt">(C) 6</span>
+            <span class="opt">(D) 9</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(B)</div>
+        <ol class="sol-steps">
+          <li>設 <span class="math"><i>d</i> = (<i>a</i>, <i>b</i>)</span>，則 <var>d</var> 同時是 <var>a</var> 和 <var>b</var> 的因數，可令 <span class="math"><i>a</i> = <i>dh</i></span>、<span class="math"><i>b</i> = <i>dk</i></span>。</li>
+          <li>因此 <span class="math"><i>a</i> × <i>b</i> = <i>d</i><sup>2</sup> × <i>h</i> × <i>k</i></span>，這表示 <strong><span class="math"><i>d</i><sup>2</sup></span> 必須能整除 <span class="math"><i>a</i> × <i>b</i> = 2<sup>3</sup> × 3<sup>4</sup> × 7</span></strong>。</li>
+          <li>將各選項平方並寫成質因數分解，檢查是否為 <span class="math">2<sup>3</sup> × 3<sup>4</sup> × 7</span> 的因數：
+            <br>(A) <span class="math">3<sup>2</sup> = 3<sup>2</sup></span>（次方 ≤ 4，可能）
+            <br>(B) <span class="math">12<sup>2</sup> = (2<sup>2</sup> × 3)<sup>2</sup> = 2<sup>4</sup> × 3<sup>2</sup></span>，其中質因數 2 的次方為 4，<strong>超過 <span class="math">2<sup>3</sup></span></strong>，無法整除！
+            <br>(C) <span class="math">6<sup>2</sup> = 2<sup>2</sup> × 3<sup>2</sup></span>（2 與 3 的次方皆未超過，可能）
+            <br>(D) <span class="math">9<sup>2</sup> = 3<sup>4</sup></span>（次方未超過，可能）</li>
+          <li>因此 <span class="math">(<i>a</i>, <i>b</i>)</span> 不可能是 <strong>12</strong>，選 <strong>(B)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q20 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">20.</span><span class="q-paren">(　)</span>若正整數 <var>a</var> 與 420 的最大公因數為 21，則下列敘述何者正確？</div>
+          <div class="options two-col">
+            <span class="opt">(A) 12 可能是 <var>a</var> 的因數，9 可能是 <var>a</var> 的因數</span>
+            <span class="opt">(B) 12 可能是 <var>a</var> 的因數，9 不可能是 <var>a</var> 的因數</span>
+            <span class="opt">(C) 12 不可能是 <var>a</var> 的因數，9 可能是 <var>a</var> 的因數</span>
+            <span class="opt">(D) 12 不可能是 <var>a</var> 的因數，9 不可能是 <var>a</var> 的因數</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(C)</div>
+        <ol class="sol-steps">
+          <li>先做質因數分解：<span class="math">420 = 2<sup>2</sup> × 3 × 5 × 7</span>，<span class="math">21 = 3 × 7</span>。</li>
+          <li>因為 <span class="math">(<i>a</i>, 420) = 21</span>，所以設 <span class="math"><i>a</i> = 21<i>k</i></span>，且 <span class="math">(<i>k</i>, 420 ÷ 21) = (<i>k</i>, 20) = 1</span>。</li>
+          <li>由於 <span class="math">20 = 2<sup>2</sup> × 5</span>，所以 <var>k</var> 與 20 互質代表 <strong><var>k</var> 不含質因數 2 和 5</strong>，因此 <span class="math"><i>a</i> = 3 × 7 × <i>k</i></span> 絕對不含質因數 2。</li>
+          <li>檢驗 12：<span class="math">12 = 2<sup>2</sup> × 3</span> 含有質因數 2，故 <strong>12 不可能是 <var>a</var> 的因數</strong>（否則最大公因數至少會多出因數 2）。</li>
+          <li>檢驗 9：<var>k</var> 可以含質因數 3（例如取 <span class="math"><i>k</i> = 3</span>，則 <span class="math"><i>a</i> = 63 = 3<sup>2</sup> × 7</span>，檢驗 <span class="math">(63, 420) = 21</span> 符合題意！），此時 9 是 <var>a</var> 的因數，故 <strong>9 可能是 <var>a</var> 的因數</strong>。</li>
+          <li>綜合上述，選 <strong>(C)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q21 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem">
+            <span class="q-num">21.</span><span class="q-paren">(　)</span>已知 <var>a</var>、<var>b</var>、<var>c</var> 皆為正整數，且 <span class="math">(<i>a</i>, <i>b</i>) = 6</span>、<span class="math">[<i>a</i>, <i>b</i>] = 72</span>。甲、乙兩人說法如下：<br>
+            <div style="margin-left:2.8em; margin-top:4px;">
+              甲：<var>a</var>、<var>b</var>、<var>c</var> 三數的最大公因數可能是 12。<br>
+              乙：<var>a</var>、<var>b</var>、<var>c</var> 三數的最小公倍數可能是 36。<br>
+              下列判斷何者正確？
+            </div>
+          </div>
+          <div class="options">
+            <span class="opt">(A) 甲、乙皆正確</span>
+            <span class="opt">(B) 甲正確，乙錯誤</span>
+            <span class="opt">(C) 甲錯誤，乙正確</span>
+            <span class="opt">(D) 甲、乙皆錯誤</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(D)</div>
+        <ol class="sol-steps">
+          <li><strong>判斷甲的說法</strong>：三數的最大公因數滿足 <span class="math">(<i>a</i>, <i>b</i>, <i>c</i>) = ((<i>a</i>, <i>b</i>), <i>c</i>) = (6, <i>c</i>)</span>。因為結果必為 6 的因數（最大不超過 6），不可能等於 12，所以<strong>甲錯誤</strong>。</li>
+          <li><strong>判斷乙的說法</strong>：三數的最小公倍數滿足 <span class="math">[<i>a</i>, <i>b</i>, <i>c</i>] = [[<i>a</i>, <i>b</i>], <i>c</i>] = [72, <i>c</i>]</span>。因為結果必為 72 的倍數（最小不小於 72），不可能等於 36，所以<strong>乙錯誤</strong>。</li>
+          <li>因此甲、乙皆錯誤，故選 <strong>(D)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q22 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">22.</span><span class="q-paren">(　)</span>利用短除法求 <var>A</var>、<var>B</var> 兩數的最大公因數，計算過程如下：</div>
+          <div class="q-fig">
+            <img src="images/g7_q22.png" alt="第22題短除法圖示" style="width:170px;" />
+          </div>
+          <div class="q-stem" style="padding-left:2.8em;">已知 44 是 <var>A</var> 的因數，26 是 <var>B</var> 的因數，則 <span class="math"><i>m</i> + <i>n</i></span> 的最小值為何？</div>
+          <div class="options">
+            <span class="opt">(A) 35</span>
+            <span class="opt">(B) 24</span>
+            <span class="opt">(C) 57</span>
+            <span class="opt">(D) 70</span>
+          </div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(A)</div>
+        <ol class="sol-steps">
+          <li>由短除法計算過程可知：<span class="math"><i>A</i> = 2 × 3 × 7 × <i>m</i></span>，<span class="math"><i>B</i> = 2 × 3 × 7 × <i>n</i></span>，且因為是求最大公因數，最後的商 <var>m</var>、<var>n</var> 必須<strong>互質</strong>，即 <span class="math">(<i>m</i>, <i>n</i>) = 1</span>。</li>
+          <li>分析 <var>A</var> 的條件：44 是 <var>A</var> 的因數，將 44 做質因數分解得 <span class="math">44 = 2<sup>2</sup> × 11</span>。
+            <br>比較 <span class="math"><i>A</i> = 2 × 3 × 7 × <i>m</i></span> 與 <span class="math">2<sup>2</sup> × 11</span>，前面已有一個 2，還缺一個 2 與一個 11，所以 <var>m</var> 必須是 <span class="math">2 × 11 = 22</span> 的倍數，故 <var>m</var> 最小為 <strong>22</strong>。</li>
+          <li>分析 <var>B</var> 的條件：26 是 <var>B</var> 的因數，將 26 做質因數分解得 <span class="math">26 = 2 × 13</span>。
+            <br>比較 <span class="math"><i>B</i> = 2 × 3 × 7 × <i>n</i></span> 與 <span class="math">2 × 13</span>，前面已有一個 2，還缺一個 13，所以 <var>n</var> 必須是 <strong>13</strong> 的倍數，故 <var>n</var> 最小為 <strong>13</strong>。</li>
+          <li>檢驗互質條件：<span class="math">(22, 13) = 1</span>，確實互質！</li>
+          <li>因此 <span class="math"><i>m</i> + <i>n</i></span> 的最小值為 <span class="math">22 + 13 = 35</span>，故選 <strong>(A)</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== 第三部分 ==================== -->
+    <h2 class="section-heading" id="sec3">三、計算題（共 14 分）※請將計算過程與答案寫在答案卷上</h2>
+
+    <!-- Calc 1 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">1.</span>計算 <span class="math">−</span><span class="frac"><span class="num">6</span><span class="den">13</span></span> <span class="math">− <span class="paren-tall">(</span>−</span><span class="frac"><span class="num">7</span><span class="den">13</span></span><span class="math"><span class="paren-tall">)</span></span>。（3 分）</div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="frac"><span class="num">1</span><span class="den">13</span></span></div>
+        <ol class="sol-steps">
+          <li>減去一個負數等於加上它的相反數（負負得正）：
+            <br><span class="math">−</span><span class="frac"><span class="num">6</span><span class="den">13</span></span> <span class="math">− <span class="paren-tall">(</span>−</span><span class="frac"><span class="num">7</span><span class="den">13</span></span><span class="math"><span class="paren-tall">)</span> = −</span><span class="frac"><span class="num">6</span><span class="den">13</span></span> <span class="math">+</span> <span class="frac"><span class="num">7</span><span class="den">13</span></span></li>
+          <li>同分母分數相加，分母不變、分子相加：
+            <br><span class="math">=</span> <span class="frac"><span class="num">−6 + 7</span><span class="den">13</span></span> <span class="math">=</span> <span class="frac"><span class="num">1</span><span class="den">13</span></span>（已是最簡分數）。</li>
+        </ol>
+        <div class="rubric-note">評分建議：答案沒有約到最簡扣 1 分，按照學生所寫的過程，分段給分。</div>
+      </div>
+    </article>
+
+    <!-- Calc 2 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">2.</span>將 120 寫成標準分解式。（3 分）</div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="math">120 = 2<sup>3</sup> × 3 × 5</span></div>
+        <ol class="sol-steps">
+          <li>使用短除法將 120 逐步除以質數：
+            <br><span class="math">120 ÷ 2 = 60</span>
+            <br><span class="math">60 ÷ 2 = 30</span>
+            <br><span class="math">30 ÷ 2 = 15</span>
+            <br><span class="math">15 ÷ 3 = 5</span>（5 為質數，停止）</li>
+          <li>將所有質因數由小到大排列並以指數形式寫出標準分解式：
+            <br><span class="math">120 = 2 × 2 × 2 × 3 × 5 = 2<sup>3</sup> × 3 × 5</span>。</li>
+        </ol>
+        <div class="rubric-note">評分建議：短除法或樹狀圖過程 2 分、標準分解式 1 分。</div>
+      </div>
+    </article>
+
+    <!-- Calc 3 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">3.</span>新泰國中舉辦三天兩夜的校外教學活動，預計前往義大遊樂世界、溪頭、鹿港……。已知 913 班有男生 12 人和女生 16 人，一共 28 人參加。</div>
+          <div class="sub-q">(1) 活動進行時需要分小組，男女必須混合分組，也就是每個小組中必須有男生也有女生。每個小組的總人數相同，而且每一個小組的男生人數相同，女生人數也相同。請問：每一個小組最少幾人？（2 分）</div>
+          <div class="sub-q">(2) 晚上住宿時男女分開，男生女生不能分在同一間房間，而且每間房間人數相同。請問：每間房間最多幾人？（2 分）</div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：(1) 7 人　(2) 4 人</div>
+        <ol class="sol-steps">
+          <li><strong>第 (1) 題解析</strong>：
+            <br>每組的男生人數相同、女生人數也相同，代表「組數」必須同時整除 12 與 16（即組數為 12 與 16 的公因數）。
+            <br>要讓「每組人數最少」，組數就要「最多」，即取最大公因數：<span class="math">(12, 16) = 4</span> 組。
+            <br>此時每組男生 <span class="math">12 ÷ 4 = 3</span> 人、每組女生 <span class="math">16 ÷ 4 = 4</span> 人。
+            <br>因此每組最少有 <span class="math">3 + 4 = 7</span> 人（或直接 <span class="math">28 ÷ 4 = 7</span> 人）。答：<strong>7 人</strong>。</li>
+          <li><strong>第 (2) 題解析</strong>：
+            <br>男女分開住且每間房間人數相同，代表「每間房間人數」必須同時整除男生 12 人與女生 16 人（即為 12 與 16 的公因數）。
+            <br>要讓每間房間人數最多，取最大公因數：<span class="math">(12, 16) = 4</span> 人。答：<strong>4 人</strong>。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Calc 4 -->
+    <article class="q-card">
+      <div class="q-top">
+        <div class="q-body">
+          <div class="q-stem"><span class="q-num">4.</span>計算 <span class="frac"><span class="num">5</span><span class="den">12</span></span> <span class="math">−</span> <span class="frac"><span class="num">1</span><span class="den">3</span></span> <span class="math">× <span class="paren-tall">(</span>−</span><span class="frac"><span class="num">3</span><span class="den">4</span></span><span class="math"><span class="paren-tall">)</span> ÷ 0.5</span>。（4 分）</div>
+        </div>
+        <div class="q-action"><button class="toggle-sol" type="button" aria-expanded="false">顯示解析</button></div>
+      </div>
+      <div class="sol-box">
+        <div class="ans-badge">標準答案：<span class="frac"><span class="num">11</span><span class="den">12</span></span></div>
+        <ol class="sol-steps">
+          <li>依「先乘除後加減」順序，先算乘法部分：
+            <br><span class="frac"><span class="num">1</span><span class="den">3</span></span> <span class="math">× <span class="paren-tall">(</span>−</span><span class="frac"><span class="num">3</span><span class="den">4</span></span><span class="math"><span class="paren-tall">)</span> = −</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></li>
+          <li>接著做除法，將 <span class="math">0.5 =</span> <span class="frac"><span class="num">1</span><span class="den">2</span></span> 改為乘以其倒數 2：
+            <br><span class="math">−</span><span class="frac"><span class="num">1</span><span class="den">4</span></span> <span class="math">÷ 0.5 = −</span><span class="frac"><span class="num">1</span><span class="den">4</span></span> <span class="math">× 2 = −</span><span class="frac"><span class="num">1</span><span class="den">2</span></span></li>
+          <li>最後代回原式做減法並通分（負負得正）：
+            <br><span class="frac"><span class="num">5</span><span class="den">12</span></span> <span class="math">− <span class="paren-tall">(</span>−</span><span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="math"><span class="paren-tall">)</span> =</span> <span class="frac"><span class="num">5</span><span class="den">12</span></span> <span class="math">+</span> <span class="frac"><span class="num">6</span><span class="den">12</span></span> <span class="math">=</span> <span class="frac"><span class="num">11</span><span class="den">12</span></span>。</li>
+        </ol>
+        <div class="rubric-note">評分建議：答案沒有約到最簡扣 1 分，按照學生所寫的過程，分段給分。</div>
+      </div>
+    </article>
+
+    <!-- Official Answer Summary -->
+    <section class="answer-summary" id="answerSummary">
+      <h2>新北市立新泰國民中學 115 學年度 第一學期 第二次段考七年級數學科解答</h2>
+      <p><strong>一、基礎選擇題（每題 5 分，共 50 分）</strong></p>
+      <table class="ans-table">
+        <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+        <tr><td>B</td><td>C</td><td>D</td><td>B</td><td>C</td><td>A</td><td>B</td><td>C</td><td>A</td><td>A</td></tr>
+      </table>
+      <p><strong>二、思考選擇題（每題 3 分，共 36 分）</strong></p>
+      <table class="ans-table">
+        <tr><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th></tr>
+        <tr><td>D</td><td>A</td><td>C</td><td>D</td><td>B</td><td>A</td><td>C</td><td>A</td><td>B</td><td>C</td><td>D</td><td>A</td></tr>
+      </table>
+      <p><strong>三、計算題（共 14 分）</strong></p>
+      <ol>
+        <li><span class="frac"><span class="num">1</span><span class="den">13</span></span>（3 分）</li>
+        <li><span class="math">120 = 2<sup>3</sup> × 3 × 5</span>（3 分）</li>
+        <li>(1) 7 人（2 分）　(2) 4 人（2 分）</li>
+        <li><span class="frac"><span class="num">11</span><span class="den">12</span></span>（4 分）</li>
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.toggle-sol').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.q-card');
+        const box = card.querySelector('.sol-box');
+        const isOpen = box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+        btn.textContent = isOpen ? '隱藏解析' : '顯示解析';
+      });
+    });
+
+    document.getElementById('btnExpandAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.add('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '隱藏解析';
+      });
+    });
+
+    document.getElementById('btnCollapseAll').addEventListener('click', () => {
+      document.querySelectorAll('.q-card').forEach(card => {
+        card.querySelector('.sol-box').classList.remove('open');
+        const btn = card.querySelector('.toggle-sol');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '顯示解析';
+      });
+    });
+
+    const summary = document.getElementById('answerSummary');
+    const summaryBtn = document.getElementById('btnToggleSummary');
+    summaryBtn.addEventListener('click', () => {
+      const open = summary.classList.toggle('open');
+      summaryBtn.textContent = open ? '隱藏解答總表' : '顯示解答總表';
+      if (open) summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
