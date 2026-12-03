@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>偉大航道：七上數學 CH3 一元一次方程式（3-1・3-2・3-3・習作）RPG 互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Animated Ocean Backdrop -->
+  <div class="ocean-backdrop" aria-hidden="true">
+    <div class="bg-wave bg-wave-1"></div>
+    <div class="bg-wave bg-wave-2"></div>
+  </div>
+
+  <!-- Top RPG HUD -->
+  <header class="rpg-hud">
+    <div class="hud-inner">
+      <div class="brand-box">
+        <div class="brand-emblem" id="brandEmblem"></div>
+        <div>
+          <div class="brand-title">偉大航道・CH3 一元一次方程式 RPG 大冒險</div>
+          <div class="brand-sub">完整涵蓋 115 課本 3-1 代數式化簡・3-2 一元一次方程式・3-3 應用問題・全章習作</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="透過實驗、破案、擊敗 Boss 與評量累積懸賞金">
+          <span>💰 懸賞金</span>
+          <span class="bounty-val" id="hudBounty">฿ 30,000,000</span>
+        </div>
+        <div class="rank-badge" id="hudRank">⚓ 東海見習海賊</div>
+        <div class="stat-pill">
+          <span>🗺️</span>
+          <span id="hudClears">0 / 5 島制霸</span>
+        </div>
+        <button class="hud-btn" id="sfxToggleBtn" type="button">🔊 音效：開</button>
+        <button class="hud-btn" id="resetProgressBtn" type="button" title="重置航海進度">↺ 重置</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Grand Line Log Pose Navigation -->
+  <nav class="main-nav" aria-label="主導覽選單">
+    <div class="nav-rail">
+      <button class="nav-tab active" data-view="map" type="button">
+        <span class="tab-icon">🗺️</span>
+        <span class="tab-name">偉大航道海圖</span>
+        <span class="tab-tag">3-1・3-2・3-3・習作</span>
+      </button>
+      <button class="nav-tab" data-view="labs" type="button">
+        <span class="tab-icon">🧪</span>
+        <span class="tab-name">6 大互動實驗室</span>
+        <span class="tab-tag">化簡・天平移項・應用題</span>
+      </button>
+      <button class="nav-tab" data-view="thinking" type="button">
+        <span class="tab-icon">🧠</span>
+        <span class="tab-name">新世界思考挑戰</span>
+        <span class="tab-tag">挑錯・合理性・一題多解</span>
+      </button>
+      <button class="nav-tab" data-view="battle" type="button">
+        <span class="tab-icon">⚔️</span>
+        <span class="tab-name">RPG Boss 討伐戰</span>
+        <span class="tab-tag">全章 5 大首領對決</span>
+      </button>
+      <button class="nav-tab" data-view="quiz" type="button">
+        <span class="tab-icon">📜</span>
+        <span class="tab-name">全章懸賞評量</span>
+        <span class="tab-tag">15 題診斷・會考解析</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="app-container">
+    <!-- ==================================================================
+         VIEW 1: GRAND LINE MAP & WANTED POSTER
+         ================================================================== -->
+    <section class="view-panel active" id="view-map">
+      <div class="parchment-card">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">⛵ 偉大航道 CH3 全章海圖（點擊島嶼駕駛千陽號啟航！）</h1>
+            <p class="section-subtitle">
+              完整整合四份教材附件：<strong>3-1 代數式的化簡</strong>、<strong>3-2 一元一次方程式</strong>、<strong>3-3 應用問題</strong> 與 <strong>第 3 章習作（含會考模擬＆素養實踐）</strong>！
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="OPApp.switchView('battle')" type="button">🔥 立即進入 Boss 戰鬥！</button>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Interactive SVG Map -->
+          <div class="grand-line-map-box">
+            <svg id="grandLineSvg" class="map-svg-layer" viewBox="0 0 920 410" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <!-- Dynamic Pirate Wanted Poster -->
+          <aside class="wanted-poster">
+            <div>
+              <div class="wanted-header">WANTED</div>
+              <div class="wanted-sub">DEAD OR ALIVE — CH3 EQUATION MASTER</div>
+              <div class="wanted-portrait" id="posterPortrait"></div>
+              <input
+                id="pirateNameInput"
+                class="wanted-name-input"
+                type="text"
+                maxlength="14"
+                value="草帽數學家"
+                aria-label="輸入你的海賊稱號"
+                title="點擊可自訂你的海賊名稱！"
+              />
+            </div>
+            <div>
+              <div class="wanted-bounty-line" id="posterBounty">฿ 30,000,000</div>
+              <div class="wanted-stamp" id="posterRank">⚓ 東海見習海賊</div>
+              <div style="font-size:0.75rem;color:#63401e;margin-top:6px;font-weight:700;">
+                ↑ 點擊上方名字框可自訂專屬海賊船長名稱！
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Selected Island Detail Strip -->
+        <div class="island-detail-strip" id="islandDetailStrip"></div>
+
+        <!-- Straw Hat Crew Mentors -->
+        <div class="crew-cards-grid">
+          <div class="crew-card">
+            <div class="crew-avatar-sm" id="crewLuffy"></div>
+            <strong style="color:#b51717;font-size:1.02rem;">魯夫・3-1 簡記＆會考決戰</strong>
+            <p style="font-size:0.84rem;color:#574b3d;margin-top:4px;">掌握文字符號簡記與列式，一路領軍迎戰新世界會考素養題！</p>
+          </div>
+          <div class="crew-card">
+            <div class="crew-avatar-sm" id="crewZoro"></div>
+            <strong style="color:#1e7e46;font-size:1.02rem;">索隆・3-1 去括號與同類項</strong>
+            <p style="font-size:0.84rem;color:#574b3d;margin-top:4px;">由內而外斬開小括號與中括號，負號變號與同類項歸位！</p>
+          </div>
+          <div class="crew-card">
+            <div class="crew-avatar-sm" id="crewNami"></div>
+            <strong style="color:#d96b12;font-size:1.02rem;">娜美・3-2 天平與移項法則</strong>
+            <p style="font-size:0.84rem;color:#574b3d;margin-top:4px;">操控等臂天平理解等量公理、移項法則與分數去分母解方程式！</p>
+          </div>
+          <div class="crew-card">
+            <div class="crew-avatar-sm" id="crewChopper"></div>
+            <strong style="color:#c2255c;font-size:1.02rem;">喬巴・3-3 應用四步驟＆診斷</strong>
+            <p style="font-size:0.84rem;color:#574b3d;margin-top:4px;">設・列・解・檢四步驟攻克生活應用題，附合理性與錯題診斷！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: INTERACTIVE CONCEPT LABS (6 LABS COVERING 3-1, 3-2, 3-3)
+         ================================================================== -->
+    <section class="view-panel" id="view-labs">
+      <div class="parchment-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🧪 草帽海賊團・CH3 六大互動觀念實驗室</h2>
+            <p class="section-subtitle">涵蓋 <strong>3-1 化簡</strong>、<strong>3-2 等量天平與移項求解</strong>、<strong>3-3 應用問題四步驟</strong>，親手操作把數學觀念看透！</p>
+          </div>
+        </div>
+
+        <div class="lab-selector">
+          <button class="lab-pill active" data-lab="0" type="button">
+            <span class="lab-badge">3-1 實驗 01 ・ 魯夫</span>
+            <span class="lab-title">🔥 惡魔果實簡記鍛造爐</span>
+          </button>
+          <button class="lab-pill" data-lab="1" type="button">
+            <span class="lab-badge">3-1 實驗 02 ・ 喬巴</span>
+            <span class="lab-title">💊 藍波球代入求值機</span>
+          </button>
+          <button class="lab-pill" data-lab="2" type="button">
+            <span class="lab-badge">3-1 實驗 03 ・ 索隆</span>
+            <span class="lab-title">⚔️ 去括號與同類項道場</span>
+          </button>
+          <button class="lab-pill" data-lab="3" type="button">
+            <span class="lab-badge">3-1 實驗 04 ・ 娜美</span>
+            <span class="lab-title">🌩️ 分數通分航海儀</span>
+          </button>
+          <button class="lab-pill" data-lab="4" type="button">
+            <span class="lab-badge">3-2 實驗 05 ・ 娜美＆索隆</span>
+            <span class="lab-title">⚖️ 等量天平與移項解方程式</span>
+          </button>
+          <button class="lab-pill" data-lab="5" type="button">
+            <span class="lab-badge">3-3 實驗 06 ・ 喬巴＆香吉士</span>
+            <span class="lab-title">🧭 應用問題四步驟工作坊</span>
+          </button>
+        </div>
+
+        <div class="lab-workspace" id="labWorkspace"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: CRITICAL THINKING & DETECTIVE CASES (6 CASES ACROSS 3-1~3-3)
+         ================================================================== -->
+    <section class="view-panel" id="view-thinking">
+      <div class="parchment-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🧠 新世界軍事會議・全章思考探究與挑錯偵探</h2>
+            <p class="section-subtitle">集結 3-1、3-2、3-3 與習作最具思考價值的必考挑錯、情境合理性偵探、商業促銷與海賊法庭總審判！</p>
+          </div>
+        </div>
+
+        <div class="case-tabs">
+          <button class="case-tab-btn active" data-case="0" type="button">🕵️ [3-1] 巴其去分母騙局</button>
+          <button class="case-tab-btn" data-case="1" type="button">🔍 [3-1] 分數化簡雙挑錯</button>
+          <button class="case-tab-btn" data-case="2" type="button">⚖️ [3-2] 方程式漏乘挑錯</button>
+          <button class="case-tab-btn" data-case="3" type="button">🩺 [3-3] 解的合理性偵探</button>
+          <button class="case-tab-btn" data-case="4" type="button">🍽️ [探究] 促銷折扣大對決</button>
+          <button class="case-tab-btn" data-case="5" type="button">🏛️ [全章] 海賊法庭 8 大是非</button>
+        </div>
+
+        <div class="lab-workspace" id="thinkingCaseBody"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: RPG ANIMATED BATTLE ARENA
+         ================================================================== -->
+    <section class="view-panel" id="view-battle">
+      <div class="parchment-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⚔️ 偉大航道 RPG Boss 討伐戰場（3-1 → 3-2 → 3-3 → 會考素養）</h2>
+            <p class="section-subtitle">五位強敵鎮守全章五大階段！答對發動草帽一夥必殺技粒子動畫；答錯由喬巴立刻進行傷口診斷！</p>
+          </div>
+        </div>
+
+        <!-- 5 Boss Selector -->
+        <div class="boss-selector-bar" id="bossSelectorBar"></div>
+
+        <!-- Animated Battle Stage -->
+        <div class="battle-stage" id="battleStage">
+          <canvas class="battle-fx-canvas" id="battleFxCanvas"></canvas>
+
+          <!-- Battle Top HP HUD -->
+          <div class="battle-hud-overlay">
+            <div class="hp-block">
+              <div class="hp-label-row">
+                <span id="heroNameLabel">草帽 魯夫</span>
+                <span id="heroHpText">100 / 100</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-fill hero" id="heroHpFill" style="width:100%;"></div>
+              </div>
+            </div>
+
+            <div class="combo-badge" id="comboBadge">⚔️ 回合 1 / 3</div>
+
+            <div class="hp-block">
+              <div class="hp-label-row">
+                <span id="bossNameLabel">小丑巴其</span>
+                <span id="bossHpText">300 / 300</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-fill boss" id="bossHpFill" style="width:100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero & Boss Actors -->
+          <div class="battle-actors">
+            <div class="actor-slot hero-idle" id="heroSlot"></div>
+            <div class="actor-slot boss-idle" id="bossSlot"></div>
+          </div>
+
+          <!-- Anime Skill Callout Banner -->
+          <div class="skill-banner" id="skillBanner">⚡ 橡膠橡膠・簡記火箭砲！</div>
+        </div>
+
+        <!-- Question Panel -->
+        <div class="battle-question-box" id="battleQuestionBox"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 5: FORMAL ASSESSMENT & DIAGNOSTIC REPORT (15 QUESTIONS)
+         ================================================================== -->
+    <section class="view-panel" id="view-quiz">
+      <div class="parchment-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📜 CH3 全章懸賞評量測驗與完整診斷解析（15 題）</h2>
+            <p class="section-subtitle">涵蓋 <strong>3-1 簡記求值、3-1 去括號通分、3-2 解方程式、3-3 應用問題、全章精熟與會考素養</strong> 五大能力診斷！</p>
+          </div>
+        </div>
+
+        <div class="quiz-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-weight:800;">測驗模式：</span>
+            <button class="btn btn-gold btn-sm" id="modeExamBtn" type="button">🏆 實戰測驗（交卷看總報告）</button>
+            <button class="btn btn-outline btn-sm" id="modePracticeBtn" type="button">🩺 即時練習（每題立即解析）</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="quizProgressText" style="font-weight:800;color:#ffd13b;">已完成 0 / 15 題</span>
+            <button class="btn btn-primary btn-sm" id="submitQuizBtn" type="button">🏁 交卷評分</button>
+            <button class="btn btn-outline btn-sm" id="restartQuizBtn" type="button">↺ 重作</button>
+          </div>
+        </div>
+
+        <div id="quizWorkHost">
+          <div class="q-nav-dots" id="quizNavDots"></div>
+          <div class="lab-workspace" id="quizQuestionStage"></div>
+        </div>
+
+        <div id="quizReportHost" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bounty Up Toast -->
+  <div class="bounty-toast" id="bountyToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/svg-art.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
