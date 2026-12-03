@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小叮噹的方程式大冒險｜國中七上 CH3 一元一次方程式 RPG 互動教學</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 全螢幕絢麗煙花 Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- 頂部小叮噹 RPG 狀態列 HUD -->
+  <header class="rpg-hud">
+    <div class="hud-brand">
+      <div class="hud-emblem">🔔</div>
+      <div class="hud-title">
+        <h1>小叮噹的方程式大冒險：22世紀秘密道具特訓</h1>
+        <p>國中七上數學 CH3 一元一次方程式（115 康軒版課本・習作・段考完整對應）</p>
+      </div>
+    </div>
+
+    <div class="hud-hero-stats">
+      <div class="hero-chip" id="btnOpenHeroModal" title="點擊切換角色與名稱">
+        <span class="hero-lv-badge" id="hudLevel">Lv.1</span>
+        <div>
+          <div style="font-weight:900;font-size:0.88rem;" id="hudHeroName">小叮噹</div>
+          <div style="font-size:0.72rem;color:#475569;font-weight:700;" id="hudHeroTitle">竹蜻蜓見習生</div>
+        </div>
+      </div>
+
+      <div class="bar-group">
+        <div class="stat-bar">
+          <div class="stat-bar-label"><span>🥞 體力</span><span id="hudHpText">120/120</span></div>
+          <div class="stat-track"><div class="stat-fill hp" id="hudHpBar" style="width:100%"></div></div>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-bar-label"><span>🎒 口袋</span><span id="hudMpText">70/70</span></div>
+          <div class="stat-track"><div class="stat-fill mp" id="hudMpBar" style="width:100%"></div></div>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-bar-label"><span>⭐ 經驗</span><span id="hudExpText">0/90</span></div>
+          <div class="stat-track"><div class="stat-fill exp" id="hudExpBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="btn btn-hud btn-sm" id="btnMuteToggle" title="音效開關">🔊 音效開</button>
+        <button class="btn btn-hud btn-sm" id="btnResetProgress" title="重置冒險紀錄">↺ 重置</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主導覽分頁 -->
+  <nav class="nav-tabs" id="mainNavTabs">
+    <button class="nav-tab active" data-view="world">🗺️ 任意門地圖＆卷軸</button>
+    <button class="nav-tab" data-view="labs">🎒 秘密道具實驗室</button>
+    <button class="nav-tab" data-view="battle">💥 空氣砲 RPG 戰鬥</button>
+    <button class="nav-tab" data-view="thinking">🕵️ 記憶吐司偵探社</button>
+    <button class="nav-tab" data-view="exam">📝 滿分考場＆診斷單</button>
+  </nav>
+
+  <main class="main-wrap">
+
+    <!-- ==================== 1. 冒險地圖與知識卷軸 ==================== -->
+    <section class="view-section active" id="view-world">
+      <div class="map-grid">
+        <div class="rpg-card gold-border">
+          <div class="section-header" style="margin-bottom:10px;">
+            <h2>🗺️ 小叮噹 CH3 四境冒險地圖</h2>
+            <span class="badge badge-gold">🎆 每完成 1 個單項即放煙花祝賀！</span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="worldMapCanvas" width="720" height="390"></canvas>
+          </div>
+          <p style="font-size:0.86rem;color:#475569;margin-top:10px;font-weight:600;">
+            💡 攻略順序：點選地圖關卡 → 逐項讀懂下方「秘密道具筆記」點選過關領煙花 → 體驗「秘密道具實驗室」→ 用空氣砲挑戰對手 → 衝刺「記憶吐司滿分考場」！
+          </p>
+        </div>
+
+        <div class="rpg-card realm-detail-card" id="realmDetailPanel"></div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div class="section-header">
+          <h2 id="scrollsSectionTitle">📘 3-1 空地水管樂園・秘密道具筆記</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" data-quick-realm="3-1">3-1 化簡</button>
+            <button class="btn btn-ghost btn-sm" data-quick-realm="3-2">3-2 方程式</button>
+            <button class="btn btn-ghost btn-sm" data-quick-realm="3-3">3-3 應用</button>
+            <button class="btn btn-ghost btn-sm" data-quick-realm="exam">段考攻略</button>
+          </div>
+        </div>
+        <div class="scrolls-grid" id="scrollsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 秘密道具互動實驗室 ==================== -->
+    <section class="view-section" id="view-labs">
+      <div class="rpg-card gold-border">
+        <div class="section-header">
+          <h2>🎒 四次元口袋・秘密道具互動實驗室</h2>
+          <div class="lab-switcher">
+            <button class="btn btn-primary btn-sm lab-tab-btn" data-lab="lab-3-1">🔎 3-1 縮小燈化簡實驗</button>
+            <button class="btn btn-ghost btn-sm lab-tab-btn" data-lab="lab-3-2">⚖️ 3-2 等量平衡天平機</button>
+            <button class="btn btn-ghost btn-sm lab-tab-btn" data-lab="lab-3-3">🕰️ 3-3 時光機應用模擬</button>
+          </div>
+        </div>
+
+        <!-- Lab 3-1: 縮小燈化簡顯微鏡 -->
+        <div class="lab-panel active" id="lab-3-1">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="simPresetBtns"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <span class="badge badge-cyan" id="simTitleBadge">實驗 1｜雙括號負號顯微鏡</span>
+              <div style="font-size:1.15rem;font-weight:900;margin-top:6px;color:#0f172a;" id="simMainExpr"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" id="btnSimNextStep">✨ 照射縮小燈：展開下一步</button>
+              <button class="btn btn-primary btn-sm" id="btnSimShowAll">🎆 全部展開並完成本項</button>
+              <button class="btn btn-ghost btn-sm" id="btnSimReset">↺ 重頭演練</button>
+            </div>
+          </div>
+
+          <div class="step-card-list" id="simStepList"></div>
+
+          <div class="probe-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <strong>🔬 代入數值即時探測器（拉動滑桿，親眼驗證化簡前後是否恆相等！）</strong>
+              <span class="badge badge-gold">目前 x = <span id="simProbeXVal">2</span></span>
+            </div>
+            <input type="range" id="simProbeSlider" min="-10" max="30" step="1" value="2" style="width:100%;margin-top:10px;accent-color:#0096e0;" />
+            <div class="probe-grid" id="simProbeMetrics"></div>
+          </div>
+        </div>
+
+        <!-- Lab 3-2: 秘密道具等量平衡天平 -->
+        <div class="lab-panel" id="lab-3-2">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="balPresetBtns"></div>
+          <div class="balance-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="balanceScaleCanvas" width="560" height="330"></canvas>
+              </div>
+              <div style="margin-top:10px;padding:12px 14px;background:#fef9c3;border:2px solid #facc15;border-radius:12px;font-size:0.9rem;font-weight:600;" id="balGuideText"></div>
+            </div>
+
+            <div class="balance-controls">
+              <div style="background:#e0f2fe;padding:12px 14px;border-radius:12px;border:2.5px solid #0096e0;">
+                <div style="font-size:0.8rem;color:#0369a1;font-weight:800;">目前天平方程式</div>
+                <div style="font-size:1.38rem;font-weight:900;font-family:var(--font-mono);color:#0f172a;" id="balCurrentEq">2x + 3 = 11</div>
+              </div>
+
+              <div>
+                <div style="font-size:0.86rem;color:#0f172a;font-weight:800;margin-bottom:6px;">⚡ 步驟一：設定要對左右兩盤同時做的數值</div>
+                <div class="op-input-bar">
+                  <input type="number" id="balOpValue" value="3" step="1" style="width:86px;" />
+                  <select id="balOpTerm">
+                    <option value="c">純數字（鈴鐺常數）</option>
+                    <option value="x">未知數（藍銅鑼燒 x）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="op-row">
+                <button class="btn btn-emerald btn-sm" id="btnBalAdd">➕ 兩邊同加</button>
+                <button class="btn btn-primary btn-sm" id="btnBalSub">➖ 兩邊同減</button>
+                <button class="btn btn-gold btn-sm" id="btnBalMul">✖️ 放大燈同乘</button>
+                <button class="btn btn-gold btn-sm" id="btnBalDiv">➗ 縮小燈同除</button>
+              </div>
+
+              <div style="border-top:2px dashed #fda4af;padding-top:10px;">
+                <div style="font-size:0.83rem;color:#be123c;font-weight:800;margin-bottom:6px;">🚨 禁忌測試區（看看違反等量公理會怎樣！）</div>
+                <div class="op-row">
+                  <button class="btn btn-rose btn-sm" id="btnBalUnfair">⚠️ 只加左盤 (+2)</button>
+                  <button class="btn btn-rose btn-sm" id="btnBalDivZero">🚫 兩邊同除以 0</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.84rem;color:#475569;font-weight:800;">解題步驟紀錄：</span>
+                <button class="btn btn-ghost btn-sm" id="btnBalReset">↺ 重置本關</button>
+              </div>
+              <div class="log-box" id="balLogBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 3-3: 時光機應用模擬台 -->
+        <div class="lab-panel" id="lab-3-3">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="modPresetBtns"></div>
+          <div class="rpg-card" style="background:#f0f9ff;">
+            <span class="badge badge-gold" id="modSourceBadge"></span>
+            <h3 style="margin:8px 0;color:#0369a1;font-weight:900;" id="modTitle"></h3>
+            <p style="font-size:0.96rem;color:#1e293b;font-weight:600;" id="modProblem"></p>
+
+            <div style="margin-top:16px;padding:16px;background:#ffffff;border:2px solid #7dd3fc;border-radius:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong id="modVarLabel">帳篷數 x</strong>
+                <span class="badge badge-cyan" style="font-size:1rem;">x = <span id="modSliderVal">8</span></span>
+              </div>
+              <input type="range" id="modSlider" min="4" max="16" value="8" style="width:100%;accent-color:#ec4899;" />
+
+              <div class="compare-bars" id="modCompareBars"></div>
+
+              <div id="modStatusBox" style="padding:12px 14px;border-radius:12px;font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 空氣砲 RPG 戰鬥競技場 ==================== -->
+    <section class="view-section" id="view-battle">
+      <div class="rpg-card gold-border">
+        <div class="section-header">
+          <h2>💥 小叮噹空氣砲 RPG 戰鬥舞台</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="battleRealmSelect" style="background:#ffffff;color:#0f172a;border:2px solid #0096e0;border-radius:10px;padding:7px 10px;font-weight:700;">
+              <option value="3-1">3-1 空地水管：胖虎走音括號怪</option>
+              <option value="3-2">3-2 任意門館：小夫失衡機器人</option>
+              <option value="3-3">3-3 時光小鎮：時光悖論亂碼怪</option>
+              <option value="exam">22世紀考場：0 分考卷大魔王</option>
+            </select>
+            <select id="battleDiffSelect" style="background:#ffffff;color:#0f172a;border:2px solid #94a3b8;border-radius:10px;padding:7px 10px;font-weight:700;">
+              <option value="all">綜合難度（推薦）</option>
+              <option value="basic">基礎特訓</option>
+              <option value="advanced">進階挑戰</option>
+            </select>
+            <button class="btn btn-gold btn-sm" id="btnStartBattle">🚀 開始／重啟對戰</button>
+          </div>
+        </div>
+
+        <div class="battle-hud-strip">
+          <div class="combatant-box">
+            <div class="combatant-name">🔔 <span id="battleHeroName">小叮噹</span> <span class="badge badge-gold" id="battleComboBadge" style="display:none;">COMBO ×2</span></div>
+            <div class="stat-bar" style="width:100%;">
+              <div class="stat-bar-label"><span>🥞 銅鑼燒體力</span><span id="battleHeroHpText">120/120</span></div>
+              <div class="stat-track" style="height:12px;"><div class="stat-fill hp" id="battleHeroHpBar" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <div class="vs-badge">VS</div>
+
+          <div class="combatant-box boss">
+            <div class="combatant-name"><span id="battleBossName">胖虎的走音括號怪</span> 😈</div>
+            <div class="stat-bar" style="width:100%;">
+              <div class="stat-bar-label"><span id="battleBossHpText">150/150</span><span>對手體力</span></div>
+              <div class="stat-track" style="height:12px;"><div class="stat-fill hp" id="battleBossHpBar" style="width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="battleArenaCanvas" width="900" height="295"></canvas>
+        </div>
+
+        <div style="margin-top:10px;padding:11px 15px;background:#fef9c3;border:2px solid #facc15;border-radius:12px;font-size:0.94rem;font-weight:700;color:#0f172a;" id="battleDialogue">
+          💬 準備迎戰！答對題目即可發射「空氣砲」攻擊對手！
+        </div>
+
+        <div class="question-stage" id="battleQuestionStage"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 記憶吐司偵探社（思考性關卡） ==================== -->
+    <section class="view-section" id="view-thinking">
+      <div class="rpg-card gold-border">
+        <div class="section-header">
+          <h2>🕵️ 小叮噹記憶吐司偵探社：五大思辨破案</h2>
+          <span class="badge badge-rose">精選 115 康軒習作・Best 進階・名師偏難真題</span>
+        </div>
+        <p style="color:#334155;margin-bottom:14px;font-size:0.94rem;font-weight:600;">
+          大雄、小夫和胖虎在寫 CH3 考卷時踩進了 5 個段考最容易失分的陷阱！拿出你的偵探放大鏡找出錯誤步驟，每破案 1 件立即施放煙花並獲得 <strong>+50 EXP</strong>！
+        </p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="thinkingCaseTabs"></div>
+        <div id="thinkingCaseBody"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 滿分考場與評量診斷 ==================== -->
+    <section class="view-section" id="view-exam">
+      <div class="rpg-card gold-border" style="margin-bottom:18px;">
+        <div class="section-header">
+          <h2>📝 22世紀記憶吐司滿分考場 & 四層解析</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-primary btn-sm" id="btnStartMockExam">🎯 開始 12 題段考模擬（3-1~3-3 + 會考）</button>
+            <button class="btn btn-rose btn-sm" id="btnPracticeMistakes">🩹 錯題本專攻重練</button>
+            <button class="btn btn-ghost btn-sm" id="btnPrintReport">🖨️ 列印學習診斷單</button>
+          </div>
+        </div>
+
+        <div id="mockExamArea" style="display:none;margin-bottom:18px;"></div>
+
+        <div class="kpi-row" id="reportKpiRow"></div>
+
+        <div class="report-grid">
+          <div class="rpg-card" style="background:#f8fafc;text-align:center;">
+            <h3 style="color:#0369a1;margin-bottom:8px;font-weight:900;">📊 五大核心能力診斷雷達圖</h3>
+            <canvas id="radarChartCanvas" width="380" height="310" style="max-width:100%;"></canvas>
+            <div id="radarAdviceBox" style="text-align:left;margin-top:10px;padding:12px;background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:12px;font-size:0.89rem;font-weight:600;"></div>
+          </div>
+
+          <div class="rpg-card" style="background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="color:#be123c;font-weight:900;">📖 個人錯題診斷本與四層解析</h3>
+              <span class="badge badge-rose" id="mistakeCountBadge">0 題待複習</span>
+            </div>
+            <div id="mistakeBookContainer" style="max-height:420px;overflow-y:auto;padding-right:4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 全題庫 36 題詳解總覽 -->
+      <div class="rpg-card">
+        <div class="section-header">
+          <h2>📚 115 CH3 記憶吐司 36 題全解析寶典</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="bankFilterBtns">
+            <button class="btn btn-primary btn-sm" data-bank-filter="all">全部 (36)</button>
+            <button class="btn btn-ghost btn-sm" data-bank-filter="3-1">3-1 化簡 (10)</button>
+            <button class="btn btn-ghost btn-sm" data-bank-filter="3-2">3-2 方程式 (10)</button>
+            <button class="btn btn-ghost btn-sm" data-bank-filter="3-3">3-3 應用 (10)</button>
+            <button class="btn btn-ghost btn-sm" data-bank-filter="exam">會考與段考 (6)</button>
+          </div>
+        </div>
+        <div id="questionBankList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 夥伴角色設定 Modal -->
+  <div class="modal-backdrop" id="heroModal">
+    <div class="modal-box">
+      <h2 style="color:#0096e0;margin-bottom:6px;font-weight:900;">🔔 選擇你的小叮噹冒險夥伴</h2>
+      <p style="font-size:0.89rem;color:#475569;margin-bottom:14px;">輸入你的冒險暱稱並選擇角色，小叮噹、小叮鈴與大雄都會以專屬造型在戰鬥舞台上發射秘密道具！</p>
+      <label style="font-size:0.88rem;color:#0f172a;font-weight:800;display:block;margin-bottom:6px;">冒險者暱稱：</label>
+      <input type="text" id="heroNameInput" maxlength="14" value="小叮噹" style="width:100%;padding:10px 12px;border-radius:12px;border:2.5px solid #0096e0;background:#f0f9ff;color:#0f172a;font-size:1rem;font-weight:800;" />
+
+      <div class="class-grid" id="heroClassGrid"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+        <button class="btn btn-ghost" id="btnCloseHeroModal">取消</button>
+        <button class="btn btn-gold" id="btnSaveHero">✨ 戴上竹蜻蜓出發！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎆 每完成一個單項：煙花恭喜過關 & 建議下一關攻略 Modal -->
+  <div class="modal-backdrop" id="celebrationModal" style="z-index:200;">
+    <div class="celebration-box">
+      <div class="dora-cheer-avatar">
+        <canvas id="celebAvatarCanvas" width="76" height="76"></canvas>
+      </div>
+      <span class="badge badge-gold" style="font-size:0.86rem;margin-bottom:6px;">🎆 單項學習通過・絢麗煙花祝賀！</span>
+      <h2 id="celebTitle" style="color:#0096e0;font-size:1.45rem;font-weight:900;margin:6px 0;">恭喜通過！</h2>
+      <p id="celebMessage" style="color:#334155;font-size:0.95rem;font-weight:600;margin-bottom:8px;"></p>
+      <div id="celebRewardBadge" style="display:inline-block;background:#fef08a;border:2px solid #f59e0b;color:#b45309;font-weight:900;padding:4px 14px;border-radius:999px;font-size:0.88rem;"></div>
+
+      <div class="next-stage-callout">
+        <div style="font-size:0.82rem;color:#be185d;font-weight:900;margin-bottom:4px;">🚪 小叮噹推薦・下一關攻略路線：</div>
+        <div id="celebNextTitle" style="font-size:1.05rem;font-weight:900;color:#0f172a;"></div>
+        <div id="celebNextDesc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-door" id="btnCelebGoNext">🚪 打開任意門：前往下一關 ➔</button>
+        <button class="btn btn-ghost" id="btnCelebStay">留在本頁繼續看</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮動 Toast 通知 -->
+  <div class="toast" id="rpgToast"></div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="rpg-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
