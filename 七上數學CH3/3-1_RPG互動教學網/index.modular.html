@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代數王國全攻略｜國中七上第 3 章（3-1、3-2、3-3＋習作）一元一次方程式 RPG 互動教學網</title>
+  <link rel="stylesheet" href="styles.css?v=20261204" />
+</head>
+<body>
+  <!-- 頂部 RPG 勇者狀態列 HUD -->
+  <header class="rpg-hud" id="rpgHud">
+    <div class="hud-left">
+      <div class="hero-badge" id="heroBadge" title="勇者狀態與稱號">
+        <div class="hero-avatar">🧙‍♂️</div>
+        <div class="hero-meta">
+          <div class="hero-name-row">
+            <span class="hero-name">方程勇者</span>
+            <span class="hero-lv" id="hudLv">LV.1</span>
+          </div>
+          <div class="hero-title" id="hudTitle">見習旅人</div>
+        </div>
+      </div>
+
+      <div class="hud-bars">
+        <div class="bar-group">
+          <span class="bar-label">❤️ HP</span>
+          <div class="bar-track hp-track">
+            <div class="bar-fill hp-fill" id="hudHpFill" style="width:100%"></div>
+          </div>
+          <span class="bar-val" id="hudHpText">100/100</span>
+        </div>
+        <div class="bar-group">
+          <span class="bar-label">✨ EXP</span>
+          <div class="bar-track exp-track">
+            <div class="bar-fill exp-fill" id="hudExpFill" style="width:0%"></div>
+          </div>
+          <span class="bar-val" id="hudExpText">0/100</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="連擊數">🔥 <span id="hudCombo">0</span> Combo</div>
+        <div class="stat-pill gold-pill" title="代數結晶">💎 <span id="hudGems">0</span></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button class="hud-btn" id="btnHomeMap" title="回到第 3 章世界地圖">🗺️ 世界地圖</button>
+      <button class="hud-btn wb-btn" id="btnWorkbook" title="習作第 3 章試煉塔 (P.54-72)">📓 習作試煉</button>
+      <button class="hud-btn" id="btnThinkHub" title="全章動動腦與一題多解">💡 思考試煉</button>
+      <button class="hud-btn" id="btnHistory" title="數學史卷軸">📜 數學史</button>
+      <button class="hud-btn accent-btn" id="btnExam" title="全章綜合評量與挑錯題">🏆 綜合評量</button>
+      <button class="hud-btn icon-only" id="btnSound" title="開關遊戲音效">🔊</button>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="main-shell">
+    <!-- 全域 RPG 動畫舞台 -->
+    <section class="rpg-stage-panel" id="rpgStagePanel">
+      <div class="stage-top-bar">
+        <div class="stage-location">
+          <span class="loc-tag" id="stageLocTag">第 3 章大廳</span>
+          <h2 class="loc-title" id="stageLocTitle">代數王國全攻略：一元一次方程式（3-1 ～ 3-3）</h2>
+        </div>
+        <div class="boss-status" id="bossStatus" hidden>
+          <span class="boss-name" id="bossName">Boss</span>
+          <div class="bar-track boss-track">
+            <div class="bar-fill boss-fill" id="bossHpFill" style="width:100%"></div>
+          </div>
+          <span class="boss-hp-text" id="bossHpText">100%</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="rpgCanvas" width="960" height="270"></canvas>
+        <div class="rpg-dialogue" id="rpgDialogue">
+          <div class="dlg-speaker" id="dlgSpeaker">✨ x 精靈・卡兒</div>
+          <div class="dlg-text" id="dlgText">歡迎來到第 3 章「一元一次方程式」全攻略冒險！這裡完整整合 3-1 代數式的化簡、3-2 一元一次方程式、3-3 應用問題三大王國，共 12 大關卡與專屬互動實驗室！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 1：世界冒險地圖（三單元整合首頁） -->
+    <section class="view-section active" id="viewMap">
+      <div class="map-header">
+        <div>
+          <span class="unit-pill">115 學年 國中數學 1 上｜第 3 章 一元一次方程式（P.164 – P.217）</span>
+          <h1>第 3 章 RPG 冒險地圖：3-1・3-2・3-3 全整合</h1>
+          <p class="map-subtitle">從<strong>代數式化簡</strong>、<strong>等量公理與移項解方程式</strong>，一路攻略到<strong>生活應用問題與素養挑戰</strong>！每關皆含觀念秘笈、互動教具、Boss 戰鬥與深度思考。</p>
+        </div>
+        <div class="progress-summary-card">
+          <div class="ps-title">第 3 章總冒險進度</div>
+          <div class="ps-big"><span id="mapClearedCount">0</span> / 12 關卡制霸</div>
+          <div class="ps-sub" id="mapUnitStats">3-1：0/5 ｜ 3-2：0/3 ｜ 3-3：0/4</div>
+          <button class="btn-secondary small" id="btnWarmup">⚡ 暖身：Are You Ready? (P.165)</button>
+        </div>
+      </div>
+
+      <!-- 三大單元領域切換器 -->
+      <div class="unit-switcher" id="unitSwitcher">
+        <button class="unit-tab active" data-unit="all">
+          <span class="ut-icon">🌟</span>
+          <span class="ut-body">
+            <strong>全章總覽（12 關）</strong>
+            <small>P.166 – P.217 完整冒險</small>
+          </span>
+        </button>
+        <button class="unit-tab" data-unit="3-1">
+          <span class="ut-icon">📘</span>
+          <span class="ut-body">
+            <strong>3-1 代數式的化簡</strong>
+            <small>5 關｜簡記・代入・同類項・括號</small>
+          </span>
+        </button>
+        <button class="unit-tab" data-unit="3-2">
+          <span class="ut-icon">⚖️</span>
+          <span class="ut-body">
+            <strong>3-2 一元一次方程式</strong>
+            <small>3 關｜天平等量公理・移項・去分母</small>
+          </span>
+        </button>
+        <button class="unit-tab" data-unit="3-3">
+          <span class="ut-icon">🚀</span>
+          <span class="ut-body">
+            <strong>3-3 應用問題</strong>
+            <small>4 關｜分配・折扣幾何・速率年齡・素養</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- 習作第 3 章試煉塔傳送門 -->
+      <div class="workbook-banner" id="workbookBanner">
+        <div class="wb-banner-left">
+          <span class="wb-tag">📓 115 學年習作 第 3 章（P.54 – P.72）</span>
+          <h3>習作試煉塔：基礎練習・精熟挑戰・108 會考模擬・O-der 外送素養</h3>
+          <p>內建「餐廳促銷試算器」、「108 會考纜車文氏圖」、「O-der 里程階梯計算機」與 37 題習作逐題詳解，作答同步計入六維雷達！</p>
+        </div>
+        <div class="wb-banner-actions">
+          <div class="wb-prog-pill">習作進度：<strong id="mapWbProg">0 / 37</strong> 題</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-secondary small" data-open-wb="wb31">📘 3-1 習作</button>
+            <button class="btn-secondary small" data-open-wb="wb32">⚖️ 3-2 習作</button>
+            <button class="btn-secondary small" data-open-wb="wb33">🚀 3-3 習作</button>
+            <button class="btn-primary" style="padding:7px 12px;font-size:0.82rem;" data-open-wb="wbMix">⚔️ 綜合練習</button>
+            <button class="btn-emerald" style="padding:7px 12px;font-size:0.82rem;" data-open-wb="wbExam">🏆 會考＆素養</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 冒險關卡卡片區 -->
+      <div class="world-grid" id="worldGrid"></div>
+
+      <!-- 隨單元切換的重點整理（P.184 / P.200 / P.212） -->
+      <div class="quick-cheatsheet" id="quickCheatsheet"></div>
+    </section>
+
+    <!-- 視圖 2：單一關卡教學與戰鬥區 -->
+    <section class="view-section" id="viewStage">
+      <div class="stage-nav-bar">
+        <button class="btn-ghost" id="btnBackToMap">← 返回世界地圖</button>
+        <div class="stage-tabs" id="stageTabs">
+          <button class="stab active" data-tab="learn">📘 1. 魔法秘笈（觀念）</button>
+          <button class="stab" data-tab="lab">🧪 2. 互動實驗室（操作）</button>
+          <button class="stab" data-tab="battle">⚔️ 3. Boss 實戰演練</button>
+          <button class="stab" data-tab="think">🧠 4. 動動腦思考</button>
+        </div>
+        <div class="stage-clear-badge" id="stageClearBadge">進行中</div>
+      </div>
+
+      <div class="stage-pane active" id="paneLearn"></div>
+      <div class="stage-pane" id="paneLab"></div>
+      <div class="stage-pane" id="paneBattle"></div>
+      <div class="stage-pane" id="paneThink"></div>
+    </section>
+
+    <!-- 視圖 3：思考試煉總覽（3-1 / 3-2 / 3-3 思辨工坊） -->
+    <section class="view-section" id="viewThinkHub">
+      <div class="section-top">
+        <button class="btn-ghost" data-goto="map">← 返回世界地圖</button>
+        <h2>🧠 第 3 章思考試煉工坊：破解迷思、合理性與一題多解</h2>
+      </div>
+      <p class="section-lead">收錄 3-1、3-2、3-3 共 8 道深度思辨試煉，涵蓋「除數為何不能為 0」、「化簡 vs 解方程式去分母差異」、「情境合理性」與「P.217 一題多解策略比較」！</p>
+      <div class="sublab-tabs" id="thinkFilterBar">
+        <button class="sublab-btn active" data-tfilter="all">全部思辨 (8)</button>
+        <button class="sublab-btn" data-tfilter="3-1">📘 3-1 代數式化簡 (4)</button>
+        <button class="sublab-btn" data-tfilter="3-2">⚖️ 3-2 一元一次方程式 (2)</button>
+        <button class="sublab-btn" data-tfilter="3-3">🚀 3-3 應用問題 (2)</button>
+      </div>
+      <div class="think-hub-grid" id="thinkHubContainer"></div>
+    </section>
+
+    <!-- 視圖 4：全章綜合評量 & 挑錯神探 & 診斷解析 -->
+    <section class="view-section" id="viewExam">
+      <div class="section-top">
+        <button class="btn-ghost" data-goto="map">← 返回世界地圖</button>
+        <h2>🏆 魔王殿堂：第 3 章（3-1～3-3）綜合評量與挑錯神探</h2>
+      </div>
+
+      <div class="exam-mode-bar" id="examModeBar">
+        <button class="exam-tab active" data-exam-tab="check">✅ 自我檢核快判 (11 題)</button>
+        <button class="exam-tab" data-exam-tab="quiz">⚔️ 自我評量實戰 (26 題)</button>
+        <button class="exam-tab" data-exam-tab="error">🔍 挑錯神探黑板 (雙案卷)</button>
+        <button class="exam-tab" data-exam-tab="report">📊 六維能力雷達與詳解</button>
+      </div>
+
+      <div class="exam-pane active" id="examPaneCheck"></div>
+      <div class="exam-pane" id="examPaneQuiz"></div>
+      <div class="exam-pane" id="examPaneError"></div>
+      <div class="exam-pane" id="examPaneReport"></div>
+    </section>
+    <!-- 視圖 5：習作第 3 章 RPG 試煉塔 -->
+    <section class="view-section" id="viewWorkbook">
+      <div class="section-top">
+        <button class="btn-ghost" data-goto="map">← 返回世界地圖</button>
+        <h2>📓 習作試煉塔：第 3 章 一元一次方程式（P.54 – P.72）</h2>
+      </div>
+      <div id="workbookMount"></div>
+    </section>
+  </main>
+
+  <!-- 彈窗：暖身 Are You Ready? (P.165) -->
+  <div class="modal-backdrop" id="modalWarmup" hidden>
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3>⚡ 冒險前暖身：Are You Ready?（課本 P.165）</h3>
+        <button class="modal-close" data-close="modalWarmup">✕</button>
+      </div>
+      <div class="modal-body" id="warmupBody"></div>
+    </div>
+  </div>
+
+  <!-- 彈窗：數學史卷軸（P.169, P.176） -->
+  <div class="modal-backdrop" id="modalHistory" hidden>
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3>📜 代數王國・數學史典藏卷軸</h3>
+        <button class="modal-close" data-close="modalHistory">✕</button>
+      </div>
+      <div class="modal-body" id="historyBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- 模組化離線載入 -->
+  <script src="data.js?v=20261204"></script>
+  <script src="data-ch3-ext.js?v=20261204"></script>
+  <script src="workbook-data.js?v=20261204"></script>
+  <script src="rpg-canvas.js?v=20261204"></script>
+  <script src="labs.js?v=20261204"></script>
+  <script src="labs-ext.js?v=20261204"></script>
+  <script src="workbook-ui.js?v=20261204"></script>
+  <script src="app.js?v=20261204"></script>
+</body>
+</html>
