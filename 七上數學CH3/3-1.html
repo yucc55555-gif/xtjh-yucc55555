@@ -597,6 +597,41 @@
     </div>
   </div>
 
+  <!-- Wrong-Question Review Modal -->
+  <div id="wrong-review-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="glass-card bg-white/95 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-pop shadow-2xl">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-rose-50/70">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📕</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800 leading-tight">錯題複習與訂正</h3>
+            <p id="wrong-review-progress" class="text-xs text-slate-500 font-bold">第 1 / 1 題・無計時壓力，試著再算一次！</p>
+          </div>
+        </div>
+        <button onclick="closeWrongReviewModal()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 font-black flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div id="wrong-review-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="px-5 py-3.5 border-t border-slate-200/80 bg-slate-50/80 flex items-center justify-between gap-2">
+        <button id="btn-wr-prev" onclick="navWrongReview(-1)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+          ← 上一題
+        </button>
+        <div id="wrong-review-dots" class="flex items-center gap-1.5"></div>
+        <button id="btn-wr-next" onclick="navWrongReview(1)" class="btn-accent px-4 py-2 rounded-xl font-bold text-sm transition">
+          下一題 →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Game & PeerJS Logic -->
   <script>
     // ==================== 1. MATH RENDERING HELPERS ====================
@@ -1058,13 +1093,13 @@
     let currentQIndex = 0;
     let answeredCurrent = false;
     let myAnswers = [];         // boolean[]
+    let mySelectedOpts = [];    // (string | null)[]，null 代表超時未作答
     let myScore = 0;
     let myTotalTime = 0;        // 累計作答耗時（秒，四捨五入至小數第一位）
     let questionStartTime = 0;
     let questionTimerInterval = null;
     let expandedReviewIdx = null;
-
-    // ==================== 4. UI UTILITIES (THEME, AUDIO, CONFETTI, MODAL) ====================
+    let wrongReviewState = null; // 錯題複習互動狀態
     window.setTheme = (theme) => {
       if (theme === 'lavender') {
         document.documentElement.removeAttribute('data-theme');
@@ -1424,6 +1459,7 @@
       currentQIndex = 0;
       answeredCurrent = false;
       myAnswers = [];
+      mySelectedOpts = [];
       myScore = 0;
       myTotalTime = 0;
       expandedReviewIdx = null;
@@ -1784,11 +1820,13 @@
       if (roomData.status === 'lobby') {
         clearQuestionTimer();
         clearAiTimer();
+        closeWrongReviewModal();
         showView('view-lobby');
         renderLobby();
       } else if (roomData.status === 'playing') {
         if (activeMatchId !== roomData.matchId) {
           activeMatchId = roomData.matchId;
+          closeWrongReviewModal();
           loadMatchQuestions(roomData.selectedLevel, roomData.qIndices, roomData.optOrders);
           showView('view-game');
           document.getElementById('game-scoreboard-multi').classList.remove('hidden');
@@ -2043,6 +2081,7 @@
       const elapsedSec = QUESTION_TIME_LIMIT;
       myTotalTime = Number((myTotalTime + elapsedSec).toFixed(1));
       myAnswers.push(false);
+      mySelectedOpts.push(null);
       playWrongSound();
 
       item.shuffledOpts.forEach((optHtml, idx) => {
@@ -2073,6 +2112,7 @@
       const isCorrect = chosenHtml === item.qObj.ans;
 
       myAnswers.push(isCorrect);
+      mySelectedOpts.push(chosenHtml);
       if (isCorrect) {
         myScore += 20;
         playCorrectSound();
@@ -2128,6 +2168,17 @@
       const actionsEl = document.getElementById('result-actions');
       const lvlId = mode === 'solo' ? selectedLevel : roomData.selectedLevel;
       const lvlInfo = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
+      const wrongCount = myAnswers.filter(ok => !ok).length;
+      const wrongReviewBtnHtml = wrongCount > 0
+        ? `<button onclick="openWrongReview()" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-md transition flex items-center gap-1.5">
+            <span>📕</span><span>錯題複習 (${wrongCount} 題)</span>
+          </button>`
+        : `<span class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-black text-xs sm:text-sm">🎉 本局全對・無錯題</span>`;
+      const nextLevelBtnHtml = lvlId < LEVELS.length
+        ? `<button onclick="challengeNextLevel()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md transition">
+            ➡️ 直接挑戰第 ${lvlId + 1} 關
+          </button>`
+        : '';
 
       if (mode === 'solo') {
         const correctCount = myAnswers.filter(Boolean).length;
@@ -2167,12 +2218,14 @@
         renderLevelButtons('result-level-grid', onSoloResultLevelSelect, false);
 
         actionsEl.innerHTML = `
-          <button onclick="exitSoloPractice()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          <div class="mr-auto">${wrongReviewBtnHtml}</div>
+          <button onclick="exitSoloPractice()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
             返回首頁
           </button>
-          <button onclick="startSoloMatch(selectedLevel)" class="btn-accent px-6 py-3 rounded-2xl font-black text-sm shadow-md">
+          <button onclick="startSoloMatch(selectedLevel)" class="btn-accent px-5 py-3 rounded-2xl font-black text-sm shadow-md">
             🔄 挑戰選定關卡
           </button>
+          ${nextLevelBtnHtml}
         `;
       } else if (roomData) {
         const p1 = roomData.p1;
@@ -2277,19 +2330,24 @@
 
         if (playerRole === 'p1') {
           actionsEl.innerHTML = `
+            <div class="mr-auto">${wrongReviewBtnHtml}</div>
             <button onclick="confirmLeaveRoom()" class="px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">
               離開房間
             </button>
-            <button onclick="backToLobby()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            <button onclick="backToLobby()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
               返回大廳
             </button>
-            <button onclick="startMultiplayerMatch()" class="btn-accent px-6 py-3 rounded-2xl font-black text-sm shadow-md">
-              ⚔️ 再戰一局
+            <button onclick="startMultiplayerMatch()" class="btn-accent px-5 py-3 rounded-2xl font-black text-sm shadow-md">
+              ⚔️ 再戰選定關卡
             </button>
+            ${nextLevelBtnHtml}
           `;
         } else {
           actionsEl.innerHTML = `
-            <span class="text-xs font-bold text-slate-500 mr-auto">等待房主發起下一局或返回大廳...</span>
+            <div class="mr-auto flex flex-wrap items-center gap-2">
+              ${wrongReviewBtnHtml}
+              <span class="text-xs font-bold text-slate-500">等待房主發起下一局...</span>
+            </div>
             <button onclick="confirmLeaveRoom()" class="px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">
               離開房間
             </button>
@@ -2298,6 +2356,191 @@
       }
 
       renderReviewTabs();
+    }
+
+    // 直接挑戰下一關
+    window.challengeNextLevel = () => {
+      const currentLvl = mode === 'solo' ? selectedLevel : (roomData ? roomData.selectedLevel : selectedLevel);
+      if (currentLvl >= LEVELS.length) {
+        showToast('已經是最後一關囉！');
+        return;
+      }
+      const nextLvl = currentLvl + 1;
+      selectedLevel = nextLvl;
+      closeWrongReviewModal();
+
+      if (mode === 'solo') {
+        startSoloMatch(nextLvl);
+      } else if (playerRole === 'p1' && roomData && roomData.p2) {
+        roomData.selectedLevel = nextLvl;
+        startMultiplayerMatch();
+      }
+    };
+
+    // ==================== 11B. WRONG-QUESTION INTERACTIVE REVIEW ====================
+    window.openWrongReview = () => {
+      const wrongItems = [];
+      for (let i = 0; i < currentQuestions.length; i++) {
+        if (!myAnswers[i]) {
+          wrongItems.push({
+            origIndex: i,
+            qObj: currentQuestions[i].qObj,
+            prevChoice: mySelectedOpts[i],
+            retryOpts: shuffleArray(currentQuestions[i].qObj.opts),
+            fixed: false,
+            revealed: false,
+            lastPickedIdx: null
+          });
+        }
+      }
+      if (wrongItems.length === 0) {
+        showToast('太棒了！本局全部答對，沒有錯題喔！');
+        return;
+      }
+      wrongReviewState = {
+        items: wrongItems,
+        idx: 0
+      };
+      document.getElementById('wrong-review-modal').classList.remove('hidden');
+      renderWrongReviewCard();
+    };
+
+    window.closeWrongReviewModal = () => {
+      const modal = document.getElementById('wrong-review-modal');
+      if (modal) modal.classList.add('hidden');
+      wrongReviewState = null;
+    };
+
+    window.navWrongReview = (delta) => {
+      if (!wrongReviewState) return;
+      const nextIdx = wrongReviewState.idx + delta;
+      if (nextIdx >= wrongReviewState.items.length) {
+        closeWrongReviewModal();
+        return;
+      }
+      if (nextIdx < 0) return;
+      wrongReviewState.idx = nextIdx;
+      renderWrongReviewCard();
+    };
+
+    window.selectWrongReviewOption = (optIdx) => {
+      if (!wrongReviewState) return;
+      const item = wrongReviewState.items[wrongReviewState.idx];
+      if (item.fixed || item.revealed) return;
+
+      const chosen = item.retryOpts[optIdx];
+      item.lastPickedIdx = optIdx;
+      if (chosen === item.qObj.ans) {
+        item.fixed = true;
+        playCorrectSound();
+        fireConfetti(22);
+      } else {
+        playWrongSound();
+      }
+      renderWrongReviewCard();
+    };
+
+    window.revealWrongReviewAnswer = () => {
+      if (!wrongReviewState) return;
+      const item = wrongReviewState.items[wrongReviewState.idx];
+      item.revealed = true;
+      renderWrongReviewCard();
+    };
+
+    function renderWrongReviewCard() {
+      if (!wrongReviewState) return;
+      const { items, idx } = wrongReviewState;
+      const item = items[idx];
+      const fixedCount = items.filter(x => x.fixed).length;
+
+      document.getElementById('wrong-review-progress').textContent =
+        `第 ${idx + 1} / ${items.length} 題（已訂正 ${fixedCount} / ${items.length} 題）・無計時壓力，試著再算一次！`;
+
+      const prevChoiceHtml = item.prevChoice === null || item.prevChoice === undefined
+        ? `<span class="text-rose-600 font-black">⏰ 超時未作答</span>`
+        : `<span class="math-expr font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg border border-rose-200">${item.prevChoice}</span>`;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const locked = item.fixed || item.revealed;
+      const optsHtml = item.retryOpts.map((optHtml, i) => {
+        let extraClass = '';
+        if (locked) {
+          if (optHtml === item.qObj.ans) extraClass = 'correct';
+          else if (i === item.lastPickedIdx && !item.fixed) extraClass = 'wrong';
+        } else if (i === item.lastPickedIdx) {
+          extraClass = 'wrong';
+        }
+        return `
+          <button onclick="selectWrongReviewOption(${i})" ${locked ? 'disabled' : ''}
+            class="option-btn ${extraClass} rounded-2xl p-3.5 flex items-center gap-3 text-left">
+            <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 font-black text-xs flex items-center justify-center shrink-0">${labels[i]}</span>
+            <span class="math-expr text-sm sm:text-base font-bold text-slate-800">${optHtml}</span>
+          </button>
+        `;
+      }).join('');
+
+      let statusBanner = '';
+      if (item.fixed) {
+        statusBanner = `
+          <div class="rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-300 text-emerald-900 space-y-2 animate-pop">
+            <div class="font-black text-base">✅ 訂正成功！這題已經搞懂囉！</div>
+            <div class="text-sm"><span class="font-bold">💡 核心觀念：</span>${item.qObj.tip}</div>
+            <div class="text-sm"><span class="font-bold">📝 標準步驟：</span><span class="math-expr">${item.qObj.explain}</span></div>
+            <div class="text-xs bg-white/80 rounded-xl p-2 text-emerald-800 font-medium">⚠️ ${item.qObj.warn}</div>
+          </div>
+        `;
+      } else if (item.revealed) {
+        statusBanner = `
+          <div class="rounded-2xl p-4 bg-amber-50 border-2 border-amber-300 text-amber-950 space-y-2 animate-pop">
+            <div class="font-black text-base">📖 詳解提示</div>
+            <div class="text-sm"><span class="font-bold">✅ 正確答案：</span><span class="math-expr bg-white px-2 py-0.5 rounded-lg border border-amber-200 font-bold text-emerald-700">${item.qObj.ans}</span></div>
+            <div class="text-sm"><span class="font-bold">📝 標準步驟：</span><span class="math-expr">${item.qObj.explain}</span></div>
+            <div class="text-xs bg-white/80 rounded-xl p-2 text-rose-700 font-medium">⚠️ ${item.qObj.warn}</div>
+          </div>
+        `;
+      } else {
+        const retryHint = item.lastPickedIdx !== null
+          ? `<div class="text-xs font-bold text-rose-600">❌ 這個選項不對喔，再檢查一下正負號與計算步驟，或點右側看詳解！</div>`
+          : `<div class="text-xs font-medium text-slate-500">💡 提示：${item.qObj.tip}</div>`;
+        statusBanner = `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 rounded-2xl px-4 py-3 border border-slate-200">
+            ${retryHint}
+            <button onclick="revealWrongReviewAnswer()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-800 text-xs font-black transition whitespace-nowrap">
+              👀 直接看詳解
+            </button>
+          </div>
+        `;
+      }
+
+      document.getElementById('wrong-review-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-black">原第 ${item.origIndex + 1} 題</span>
+          <div class="flex items-center gap-1.5 text-slate-600 font-bold">
+            <span>原本作答：</span>${prevChoiceHtml}
+          </div>
+        </div>
+        <div class="bg-slate-50/90 rounded-2xl p-4 sm:p-5 border border-slate-200/80 text-center">
+          <div class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">
+            <span class="math-expr justify-center">${item.qObj.q}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${optsHtml}
+        </div>
+        ${statusBanner}
+      `;
+
+      // Update footer nav
+      document.getElementById('btn-wr-prev').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-wr-next');
+      nextBtn.textContent = idx === items.length - 1 ? '完成複習 ✓' : '下一題 →';
+
+      document.getElementById('wrong-review-dots').innerHTML = items.map((it, i) => {
+        const cls = it.fixed
+          ? 'q-dot-correct'
+          : (i === idx ? 'q-dot-active' : 'q-dot-wrong');
+        return `<span class="q-dot ${cls}">${it.fixed ? '✓' : (i + 1)}</span>`;
+      }).join('');
     }
 
     function renderReviewTabs() {
@@ -2345,8 +2588,15 @@
       }
       expandedReviewIdx = idx;
       const qObj = currentQuestions[idx].qObj;
+      const myPick = mySelectedOpts[idx];
+      const myPickHtml = myAnswers[idx]
+        ? `<span class="text-emerald-700 font-bold">你的作答：<span class="math-expr">${myPick}</span>（答對）</span>`
+        : (myPick === null || myPick === undefined
+          ? `<span class="text-rose-600 font-bold">你的作答：⏰ 超時未作答</span>`
+          : `<span class="text-rose-600 font-bold">你的作答：<span class="math-expr">${myPick}</span>（答錯）</span>`);
       detailEl.innerHTML = `
         <div class="font-black text-slate-800">第 ${idx + 1} 題：<span class="math-expr font-bold">${qObj.q}</span></div>
+        <div class="text-xs sm:text-sm">${myPickHtml}</div>
         <div class="text-emerald-700 font-bold">✅ 正確答案：<span class="math-expr bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">${qObj.ans}</span></div>
         <div class="text-slate-700"><span class="font-bold">📝 標準步驟：</span><span class="math-expr">${qObj.explain}</span></div>
         <div class="text-xs text-rose-700 bg-rose-50 rounded-xl p-2 font-medium">⚠️ ${qObj.warn}</div>
