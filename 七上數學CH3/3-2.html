@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3-2 一元一次方程式｜國中七上數學多人即時對戰</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-from: #eef6ff;
+      --bg-via: #f5f3ff;
+      --bg-to: #fdf2f8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #e0e7ff;
+      --accent-text: #3730a3;
+      --card-border: rgba(255, 255, 255, 0.85);
+    }
+
+    body[data-theme="mint"] {
+      --bg-from: #ecfdf5;
+      --bg-via: #f0fdfa;
+      --bg-to: #eff6ff;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+    }
+
+    body[data-theme="peach"] {
+      --bg-from: #fff7ed;
+      --bg-via: #fff1f2;
+      --bg-to: #fefce8;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #ffedd5;
+      --accent-text: #9a3412;
+    }
+
+    body[data-theme="lavender"] {
+      --bg-from: #f5f3ff;
+      --bg-via: #fdf4ff;
+      --bg-to: #eff6ff;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: #ede9fe;
+      --accent-text: #5b21b6;
+    }
+
+    body[data-theme="rose"] {
+      --bg-from: #fff1f2;
+      --bg-via: #fdf2f8;
+      --bg-to: #f5f3ff;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: #ffe4e6;
+      --accent-text: #9f1239;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-via) 50%, var(--bg-to) 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+    .btn-accent:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .ring-accent {
+      box-shadow: 0 0 0 2.5px var(--accent);
+    }
+
+    /* 台灣國中數學標準排版 */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+    }
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.12em;
+      padding: 0 0.06em;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      line-height: 1.05;
+      font-size: 0.88em;
+    }
+    .math-frac > .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 0.24em 0.1em;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .math-frac > .den {
+      padding: 0.1em 0.24em 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* 選項卡片 */
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    /* 動畫 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pulseFast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.04); }
+    }
+    .timer-danger {
+      animation: pulseFast 0.65s infinite ease-in-out;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1.1); }
+      50% { opacity: 0.4; transform: scale(0.9); }
+    }
+    .dot-active {
+      animation: dotBlink 1s infinite ease-in-out;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body data-theme="indigo" class="pb-12">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-5xl mx-auto glass-card rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+          3-2
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-black tracking-tight text-slate-800 leading-tight truncate">一元一次方程式</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">國中七上數學・2～5 人即時對戰</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="conn-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span>準備中</span>
+        </span>
+        <!-- 音效開關 -->
+        <button id="btn-sound" onclick="toggleSound()" title="開關音效" class="w-9 h-9 rounded-xl bg-white/80 border border-slate-200 flex items-center justify-center text-base hover:bg-white transition">
+          🔊
+        </button>
+        <!-- 五色粉彩主題切換 -->
+        <div class="flex items-center gap-1 bg-white/80 border border-slate-200 rounded-xl px-2 py-1.5">
+          <button onclick="setTheme('indigo')" title="晴空藍" class="w-4 h-4 rounded-full bg-indigo-500 hover:scale-110 transition"></button>
+          <button onclick="setTheme('mint')" title="薄荷綠" class="w-4 h-4 rounded-full bg-teal-500 hover:scale-110 transition"></button>
+          <button onclick="setTheme('peach')" title="蜜桃橘" class="w-4 h-4 rounded-full bg-orange-500 hover:scale-110 transition"></button>
+          <button onclick="setTheme('lavender')" title="薰衣草" class="w-4 h-4 rounded-full bg-violet-500 hover:scale-110 transition"></button>
+          <button onclick="setTheme('rose')" title="櫻花粉" class="w-4 h-4 rounded-full bg-rose-500 hover:scale-110 transition"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-2xl bg-slate-900/90 text-white text-sm font-bold shadow-xl backdrop-blur-md"></div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-3 space-y-5">
+
+    <!-- ==================== 畫面 1：首頁 ==================== -->
+    <section id="view-home" class="animate-pop space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full badge-accent text-xs font-bold">
+          <span>✨ 支援手機、平板、電腦・最多 5 人跨載具即時連線</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">準備好接受解方程式挑戰了嗎？</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          完全對應七上數學 3-2 課本與習作內容！共 5 大關卡由易到難，每關隨機抽出 5 題相同題目，<b>第 1～3 關每題限時 30 秒、第 4～5 關每題限時 1 分 30 秒</b>，<b>同分由總耗時較少者優勝</b>！
+        </p>
+
+        <!-- 暱稱輸入 -->
+        <div class="max-w-md mx-auto pt-1">
+          <label for="input-name" class="block text-left text-xs font-bold text-slate-500 mb-1.5 ml-1">你的挑戰暱稱</label>
+          <input id="input-name" type="text" maxlength="10" placeholder="例如：小翊、小妍、數學達人" class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-base font-bold text-slate-800 shadow-sm" />
+        </div>
+
+        <!-- 跨載具連線提示條 -->
+        <div id="env-notice" class="hidden max-w-xl mx-auto rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-800 font-medium text-left">
+          ⚠️ 偵測到目前為預覽沙盒環境（限制外部 WebSocket 連線），建立房間後可點選「<b>🤖 加入 AI 對手</b>」體驗完整多人對戰；下載成獨立 HTML 檔或放上 GitHub Pages 後即可與不同載具同學即時連線！
+        </div>
+
+        <!-- 建立房間 / 加入房間 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 max-w-3xl mx-auto text-left">
+          <!-- 建立房間 -->
+          <div class="rounded-2xl bg-white/80 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xl">🏠</span>
+                <h3 class="text-base sm:text-lg font-black text-slate-800">建立對戰房間</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500">產生 4 位數房號與邀請連結，可設定 2～5 人同時對戰，也能加入 AI 補位。</p>
+            </div>
+            <button onclick="createRoom()" class="w-full py-3 rounded-2xl btn-accent font-black text-base">
+              建立新房間
+            </button>
+          </div>
+
+          <!-- 加入房間 -->
+          <div class="rounded-2xl bg-white/80 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xl">🔗</span>
+                <h3 class="text-base sm:text-lg font-black text-slate-800">加入好友房間</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mb-2">輸入房主提供的 4 位數房號，立即跨載具加入對戰。</p>
+              <input id="input-room-code" type="text" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數房號（如 4829）" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-center tracking-[0.25em] font-black text-lg text-slate-800" />
+            </div>
+            <button onclick="joinRoom()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-base transition shadow-md">
+              加入房間
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單人快速練習區 -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-800">🎯 單人快速練習模式</h3>
+            <p class="text-xs text-slate-500">免等人直接開練！涵蓋 3-2 課本與習作 50 題精選題庫</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/90 text-slate-600 border border-slate-200">每關 5 題・答題詳解回饋</span>
+        </div>
+        <div id="home-solo-levels" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 2：對戰大廳 ==================== -->
+    <section id="view-lobby" class="hidden animate-pop space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <!-- 房間標頭與房號 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg badge-accent text-xs font-black">對戰大廳</span>
+              <span id="lobby-role-tag" class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">房主</span>
+            </div>
+            <div class="flex items-baseline gap-2.5 mt-1.5">
+              <span class="text-xs font-bold text-slate-500">房號</span>
+              <span id="lobby-room-code" class="text-3xl sm:text-4xl font-black tracking-[0.2em] text-slate-800">----</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyRoomCode()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition">
+              📋 複製房號
+            </button>
+            <button onclick="copyInviteLink()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition">
+              🔗 複製邀請連結
+            </button>
+            <button onclick="leaveRoom()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs sm:text-sm font-bold text-rose-600 transition">
+              離開房間
+            </button>
+          </div>
+        </div>
+
+        <!-- 參加人數設定（2～5人） -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white/65 rounded-2xl p-3.5 border border-slate-200/70">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">👥</span>
+            <div>
+              <p class="text-sm font-black text-slate-800">參加人數上限</p>
+              <p id="lobby-capacity-hint" class="text-xs text-slate-500">房主可自由選擇 2～5 人，滿 2 人即可開戰</p>
+            </div>
+          </div>
+          <div id="lobby-max-players-group" class="flex items-center gap-1.5">
+            <button data-cap="2" onclick="setMaxPlayers(2)" class="cap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border border-slate-200 bg-white text-slate-700 transition">2 人</button>
+            <button data-cap="3" onclick="setMaxPlayers(3)" class="cap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border border-slate-200 bg-white text-slate-700 transition">3 人</button>
+            <button data-cap="4" onclick="setMaxPlayers(4)" class="cap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border border-slate-200 bg-white text-slate-700 transition">4 人</button>
+            <button data-cap="5" onclick="setMaxPlayers(5)" class="cap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border border-slate-200 bg-white text-slate-700 transition">5 人</button>
+          </div>
+        </div>
+
+        <!-- 玩家席位區 -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-slate-800">
+              參賽選手（<span id="lobby-player-count">1</span> / <span id="lobby-player-max">2</span>）
+            </h3>
+            <button id="btn-add-ai" onclick="addAiPlayer()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-black transition">
+              🤖 加入 AI 對手
+            </button>
+          </div>
+          <div id="lobby-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- 關卡選擇區 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="lobby-level-title" class="text-sm sm:text-base font-black text-slate-800">選擇對戰關卡（由易到難）</h3>
+            <span id="lobby-level-time-info" class="text-xs font-bold text-slate-500">每關 5 題・每題 30 秒</span>
+          </div>
+          <div id="lobby-level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- 開始按鈕 -->
+        <div class="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p id="lobby-status-msg" class="text-xs sm:text-sm font-bold text-slate-600">等待對手加入中⋯⋯</p>
+          <button id="btn-start-match" onclick="hostStartMatch()" disabled class="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-accent font-black text-base">
+            🚀 開始對戰
+          </button>
+        </div>
+      </div>
+
+      <!-- 本房歷史戰績 -->
+      <div id="lobby-history-card" class="hidden glass-card rounded-3xl p-5 space-y-3">
+        <h3 class="text-sm sm:text-base font-black text-slate-800">🏆 本房歷史戰績紀錄</h3>
+        <div id="lobby-history-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：對戰作答 ==================== -->
+    <section id="view-game" class="hidden animate-pop space-y-4">
+      <!-- 多人即時進度計分板 -->
+      <div id="game-scoreboard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+
+      <!-- 題目主卡片 -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <!-- 題號、主題與倒數計時器 -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="q-badge-num" class="px-3 py-1 rounded-xl badge-accent font-black text-xs sm:text-sm">第 1 / 5 題</span>
+              <span id="q-badge-level" class="px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs">第 1 關</span>
+              <span id="q-badge-topic" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">方程式列式</span>
+            </div>
+            <div id="q-timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-black text-sm tabular-nums transition-colors">
+              <span>⏱️</span>
+              <span id="q-timer-text">30.0 秒</span>
+            </div>
+          </div>
+          <!-- 倒數進度條 -->
+          <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+            <div id="q-timer-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-100" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- 題幹 -->
+        <div id="q-prompt" class="text-lg sm:text-2xl font-bold text-slate-800 leading-relaxed py-2"></div>
+
+        <!-- 四個選項 -->
+        <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- 答題回饋面板 -->
+        <div id="q-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-2.5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="fb-title" class="text-base sm:text-lg font-black"></div>
+            <span id="fb-time" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 text-slate-600"></span>
+          </div>
+          <div id="fb-concept" class="text-xs sm:text-sm font-bold text-slate-700"></div>
+          <div id="fb-steps" class="text-sm sm:text-base text-slate-800 bg-white/75 rounded-xl p-3 border border-slate-200/70 leading-relaxed"></div>
+          <div id="fb-trap" class="text-xs sm:text-sm font-medium text-amber-800 bg-amber-50/90 rounded-xl px-3 py-2 border border-amber-200"></div>
+          <div class="pt-1 flex justify-end">
+            <button id="btn-next-q" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl btn-accent font-black text-sm sm:text-base">
+              下一題 ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單人模式中途返回 -->
+      <div id="game-solo-footer" class="hidden flex justify-center">
+        <button onclick="exitToHome()" class="px-4 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-xs font-bold text-slate-600 transition">
+          ← 結束練習並返回首頁
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 4：等待其他玩家完成 ==================== -->
+    <section id="view-waiting" class="hidden animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="text-5xl">🏁</div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-800">你已完成本關所有題目！</h2>
+        <p class="text-sm text-slate-600">正在等待其他參賽同學完成最後幾題，完成後將立即揭曉最終排名與戰績⋯⋯</p>
+        <div id="waiting-scoreboard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-left pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 5：結算與戰績 ==================== -->
+    <section id="view-result" class="hidden animate-pop space-y-5">
+      <!-- 勝負橫幅與排名 -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="text-center space-y-2">
+          <div id="res-trophy" class="text-5xl">🏆</div>
+          <h2 id="res-title" class="text-2xl sm:text-3xl font-black text-slate-800">本局結算</h2>
+          <p id="res-subtitle" class="text-sm sm:text-base font-bold text-slate-600"></p>
+        </div>
+
+        <!-- 排名清單 -->
+        <div id="res-ranking-list" class="space-y-2.5 max-w-2xl mx-auto"></div>
+
+        <!-- 快捷功能列：錯題複習 / 直接挑戰下一關 / 返回 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button id="btn-wrong-review" onclick="openWrongReview()" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base shadow-md transition">
+            📕 錯題複習
+          </button>
+          <button id="btn-next-level" onclick="challengeNextLevel()" class="hidden px-5 py-3 rounded-2xl btn-accent font-black text-sm sm:text-base">
+            ➡️ 直接挑戰下一關
+          </button>
+          <button id="btn-back-lobby-or-home" onclick="returnAfterMatch()" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-black text-sm sm:text-base transition">
+            返回大廳
+          </button>
+        </div>
+      </div>
+
+      <!-- 逐題對照與詳解 -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black text-slate-800">📝 逐題對照與詳解</h3>
+          <span class="text-xs font-bold text-slate-500">點擊下方任一題號展開原題與步驟解析</span>
+        </div>
+        <div id="res-q-tabs" class="grid grid-cols-5 gap-2"></div>
+        <div id="res-q-detail" class="rounded-2xl bg-white/85 border border-slate-200 p-4 sm:p-5 space-y-3"></div>
+      </div>
+
+      <!-- 再戰一局：重新選擇關卡 -->
+      <div id="res-rematch-panel" class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="res-rematch-title" class="text-base sm:text-lg font-black text-slate-800">🔥 再戰一局・選擇關卡</h3>
+          <span id="res-rematch-hint" class="text-xs font-bold text-slate-500">選擇關卡後即可立即開戰</span>
+        </div>
+        <div id="res-level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        <div id="res-host-start-wrap" class="flex justify-end pt-1">
+          <button id="btn-res-rematch" onclick="rematchWithSelectedLevel()" class="px-6 py-3 rounded-2xl btn-accent font-black text-sm sm:text-base">
+            ⚔️ 立即開始新對戰
+          </button>
+        </div>
+      </div>
+
+      <!-- 本房歷史戰績 -->
+      <div id="res-history-card" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <h3 class="text-base sm:text-lg font-black text-slate-800">📊 本房累計戰績紀錄</h3>
+        <div id="res-history-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 6：互動式錯題複習 Modal ==================== -->
+    <div id="modal-wrong-review" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+      <div class="glass-card bg-white/95 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl my-auto animate-pop">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">📕 互動式錯題複習</h3>
+            <p class="text-xs text-slate-500">無計時壓力！重新思考並訂正本局答錯或超時的題目</p>
+          </div>
+          <button onclick="closeWrongReview()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center transition">✕</button>
+        </div>
+
+        <!-- 錯題切換頁籤 -->
+        <div id="wr-tabs" class="flex flex-wrap gap-2"></div>
+
+        <!-- 錯題內容 -->
+        <div id="wr-body" class="space-y-4"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // ==================== 1. 數學排版輔助工具 ====================
+    function v(letter) {
+      return `<span class="math-var">${letter}</span>`;
+    }
+    function f(num, den) {
+      return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+    function expr(html) {
+      return `<span class="math-expr">${html}</span>`;
+    }
+
+    // ==================== 2. 關卡與 50 題課本／習作精選題庫（3-2 一元一次方程式） ====================
+    const LEVELS = [
+      { id: 1, name: '第 1 關', tag: '入門', short: '方程式判別與列式', desc: '一元一次方程式意義與生活情境列式', timeLimit: 30 },
+      { id: 2, name: '第 2 關', tag: '基礎', short: '方程式的解與等量公理', desc: '代入檢驗方程式的解與等量加減乘除', timeLimit: 30 },
+      { id: 3, name: '第 3 關', tag: '進階', short: '移項法則解方程式', desc: '加減乘除移項與兩邊含未知數化簡', timeLimit: 30 },
+      { id: 4, name: '第 4 關', tag: '精熟', short: '去括號與中括號求解', desc: '分配律去括號、中括號與小數型方程式', timeLimit: 90 },
+      { id: 5, name: '第 5 關', tag: '魔王', short: '分數型與精熟挑戰', desc: '去分母通分求解、挑錯題與同解應用', timeLimit: 90 }
+    ];
+
+    function getQuestionTimeLimit(lvl) {
+      const info = LEVELS.find(l => l.id === lvl);
+      return info ? info.timeLimit : 30;
+    }
+
+    function formatTimeLimitLabel(sec) {
+      if (sec >= 60) {
+        const mins = Math.floor(sec / 60);
+        const rem = sec % 60;
+        return rem > 0 ? `${mins} 分 ${rem} 秒` : `${mins} 分鐘`;
+      }
+      return `${sec} 秒`;
+    }
+
+    // 每關 10 題，共 50 題（完全對應七上 3-2 課本例題、隨堂練習、自我評量與習作）
+    const QUESTION_BANK = {
+      1: [
+        {
+          topic: '方程式判別',
+          prompt: `下列哪一個算式「不是」一元一次方程式？`,
+          options: [expr(`4 − ${v('x')}`), expr(`${v('x')} + 5 = −9`), expr(`2${v('x')} = 0`), expr(`${f(v('x'), '3')} = 7${v('x')} + 6`)],
+          answer: expr(`4 − ${v('x')}`),
+          concept: '一元一次方程式必須「有等號」，且只含一種未知數、次數為 1。',
+          steps: `${expr(`4 − ${v('x')}`)} 沒有等號「=」，所以是一元一次式，不是一元一次方程式。`,
+          trap: '沒有等號的代數式只能稱為「一元一次式」，不是「方程式」喔！'
+        },
+        {
+          topic: '方程式判別',
+          prompt: `下列哪一個算式是一元一次方程式？`,
+          options: [expr(`3${v('x')} + 5 = 14`), expr(`3${v('x')} − 2`), expr(`2${v('x')} + 10`), expr(`${v('x')} + ${v('y')} = 5`)],
+          answer: expr(`3${v('x')} + 5 = 14`),
+          concept: '只含一種未知數（一元）、未知數次數是 1（一次）且含有等號的等式。',
+          steps: `${expr(`3${v('x')} + 5 = 14`)} 含有等號且只有一種未知數 ${v('x')}，次數為 1。`,
+          trap: 'x + y = 5 含有兩種未知數（二元），3x − 2 與 2x + 10 皆缺少等號。'
+        },
+        {
+          topic: '文字敘述列式',
+          prompt: `「比 ${v('x')} 的 ${expr(f('2', '3'))} 倍小 4 的數是 −5」，依題意可列出哪一個方程式？`,
+          options: [expr(`${f('2', '3')}${v('x')} − 4 = −5`), expr(`${f('2', '3')}(${v('x')} − 4) = −5`), expr(`${f('2', '3')}${v('x')} + 4 = −5`), expr(`4 − ${f('2', '3')}${v('x')} = −5`)],
+          answer: expr(`${f('2', '3')}${v('x')} − 4 = −5`),
+          concept: '先列出 x 的 2/3 倍，再減 4，最後等於 −5。',
+          steps: `${v('x')} 的 ${expr(f('2', '3'))} 倍是 ${expr(`${f('2', '3')}${v('x')}`)}，小 4 即減 4，得 ${expr(`${f('2', '3')}${v('x')} − 4 = −5`)}。`,
+          trap: '不要誤加括號寫成 2/3(x − 4) = −5，且「比 A 小 4」是 A − 4，不是 4 − A。'
+        },
+        {
+          topic: '生活情境列式',
+          prompt: `媽媽買了 6 盒每盒 ${v('x')} 元的牛奶，又買了 120 元的麵包，結帳共付 300 元，可列出哪個方程式？`,
+          options: [expr(`6${v('x')} + 120 = 300`), expr(`6(${v('x')} + 120) = 300`), expr(`6${v('x')} − 120 = 300`), expr(`120${v('x')} + 6 = 300`)],
+          answer: expr(`6${v('x')} + 120 = 300`),
+          concept: '牛奶總價 6x 元加上麵包 120 元，等於總花費 300 元。',
+          steps: `6 盒牛奶共 ${expr(`6${v('x')}`)} 元，加麵包 120 元共 300 元，得 ${expr(`6${v('x')} + 120 = 300`)}。`,
+          trap: '麵包只買了 120 元，不需要乘以 6。'
+        },
+        {
+          topic: '年齡列式',
+          prompt: `今年爸爸的年齡是書萍的 2 倍多 5 歲。若書萍今年 ${v('y')} 歲，爸爸今年 35 歲，可列出哪個方程式？`,
+          options: [expr(`2${v('y')} + 5 = 35`), expr(`2${v('y')} − 5 = 35`), expr(`2(${v('y')} + 5) = 35`), expr(`${v('y')} + 5 = 35`)],
+          answer: expr(`2${v('y')} + 5 = 35`),
+          concept: '爸爸年齡可用 (2y + 5) 表示，與 35 歲相等。',
+          steps: `依題意列出 ${expr(`2${v('y')} + 5 = 35`)}。`,
+          trap: '「2 倍多 5」是先乘 2 再加 5，不需將 (y + 5) 括號起來。'
+        },
+        {
+          topic: '體重列式',
+          prompt: `兒子的體重是 ${v('x')} 公斤，父親比兒子體重的 2 倍少 3 公斤。已知父親 72 公斤，可列出哪個方程式？`,
+          options: [expr(`2${v('x')} − 3 = 72`), expr(`2(${v('x')} − 3) = 72`), expr(`2${v('x')} + 3 = 72`), expr(`3${v('x')} − 2 = 72`)],
+          answer: expr(`2${v('x')} − 3 = 72`),
+          concept: '兒子體重的 2 倍少 3 公斤為 2x − 3，等於 72 公斤。',
+          steps: `依題意列出 ${expr(`2${v('x')} − 3 = 72`)}。`,
+          trap: '注意「少 3 公斤」是減 3，不是加 3。'
+        },
+        {
+          topic: '摺繩列式',
+          prompt: `明溪身高 ${v('x')} 公分，一條長 880 公分的繩子摺成等長 5 段後，每段比明溪身高多 24 公分，可列出哪個方程式？`,
+          options: [expr(`5(${v('x')} + 24) = 880`), expr(`5${v('x')} + 24 = 880`), expr(`5(${v('x')} − 24) = 880`), expr(`${f(v('x'), '5')} + 24 = 880`)],
+          answer: expr(`5(${v('x')} + 24) = 880`),
+          concept: '每段長為 (x + 24) 公分，共 5 段等於全長 880 公分。',
+          steps: `5 段總長為 ${expr(`5(${v('x')} + 24)`)}，故列式為 ${expr(`5(${v('x')} + 24) = 880`)}。`,
+          trap: '每一段都多 24 公分，所以 5 段都要乘以 (x + 24)，務必加括號！'
+        },
+        {
+          topic: '三年前年齡列式',
+          prompt: `媽媽今年 36 歲，意紋今年 ${v('x')} 歲。若「三年前」媽媽的年齡是意紋的 3 倍，可列出哪個方程式？`,
+          options: [expr(`36 − 3 = 3(${v('x')} − 3)`), expr(`36 − 3 = 3${v('x')} − 3`), expr(`36 = 3${v('x')}`), expr(`36 + 3 = 3(${v('x')} + 3)`)],
+          answer: expr(`36 − 3 = 3(${v('x')} − 3)`),
+          concept: '三年前兩人的年齡都要同時減 3！',
+          steps: `三年前媽媽為 ${expr('36 − 3')} 歲，意紋為 ${expr(`(${v('x')} − 3)`)} 歲，故 ${expr(`36 − 3 = 3(${v('x')} − 3)`)}。`,
+          trap: '課本自我評量經典題：別忘記把 (x − 3) 整個括號起來再乘 3！'
+        },
+        {
+          topic: '周長列式',
+          prompt: `一長方形的長為 ${expr(`(2${v('m')} − 5)`)} 公分、寬為 ${expr(`(${v('m')} + 1)`)} 公分，已知周長是 40 公分，可列出哪個方程式？`,
+          options: [expr(`2[(2${v('m')} − 5) + (${v('m')} + 1)] = 40`), expr(`(2${v('m')} − 5) + (${v('m')} + 1) = 40`), expr(`2(2${v('m')} − 5) + (${v('m')} + 1) = 40`), expr(`(2${v('m')} − 5)(${v('m')} + 1) = 40`)],
+          answer: expr(`2[(2${v('m')} − 5) + (${v('m')} + 1)] = 40`),
+          concept: '長方形周長 = 2 × (長 + 寬)。',
+          steps: `長加寬乘以 2 等於 40，得 ${expr(`2[(2${v('m')} − 5) + (${v('m')} + 1)] = 40`)}。`,
+          trap: '長方形有兩條長、兩條寬，不要只算「長 + 寬 = 40」就忘了乘以 2！'
+        },
+        {
+          topic: '大小兩數列式',
+          prompt: `有大、小兩數的和是 15，且小數比大數的 ${expr(f('1', '4'))} 倍多 5。設小數為 ${v('x')}，可列出哪個方程式？`,
+          options: [expr(`${v('x')} = ${f('1', '4')}(15 − ${v('x')}) + 5`), expr(`15 − ${v('x')} = ${f('1', '4')}${v('x')} + 5`), expr(`${v('x')} + 5 = ${f('1', '4')}(15 − ${v('x')})`), expr(`${v('x')} − ${f('1', '4')}${v('x')} = 5`)],
+          answer: expr(`${v('x')} = ${f('1', '4')}(15 − ${v('x')}) + 5`),
+          concept: '兩數和是 15，小數是 x，則大數為 (15 − x)。',
+          steps: `小數 = 大數的 ${expr(f('1', '4'))} 倍多 5，即 ${expr(`${v('x')} = ${f('1', '4')}(15 − ${v('x')}) + 5`)}。`,
+          trap: '題目是設「小數」為 x，不要把大小數的位置搞反了。'
+        }
+      ],
+      2: [
+        {
+          topic: '檢驗方程式的解',
+          prompt: `下列哪一個數是方程式 ${expr(`−2${v('x')} + 3 = −19`)} 的解？`,
+          options: [expr(`${v('x')} = 11`), expr(`${v('x')} = −2`), expr(`${v('x')} = 8`), expr(`${v('x')} = −11`)],
+          answer: expr(`${v('x')} = 11`),
+          concept: '將數值代入未知數，若等號兩邊相等，此數即為方程式的解。',
+          steps: `將 ${expr(`${v('x')} = 11`)} 代入左邊得 ${expr(`(−2) × 11 + 3 = −22 + 3 = −19`)}，與右邊相等。`,
+          trap: '代入負數或與負係數相乘時，要特別留意正負號！'
+        },
+        {
+          topic: '檢驗方程式的解',
+          prompt: `${expr(`${v('x')} = −2`)} 是下列哪一個方程式的解？`,
+          options: [expr(`4${v('x')} − 3 = 2${v('x')} − 7`), expr(`3${v('x')} + 2 = 1`), expr(`2 − ${v('x')} = ${v('x')}`), expr(`${v('x')} + 3 = 2${v('x')} − 5`)],
+          answer: expr(`4${v('x')} − 3 = 2${v('x')} − 7`),
+          concept: '將 x = −2 分別代入各選項的等號左、右兩邊檢查是否相等。',
+          steps: `代入 ${expr(`4${v('x')} − 3 = 2${v('x')} − 7`)}：左邊 ${expr(`4(−2) − 3 = −11`)}，右邊 ${expr(`2(−2) − 7 = −11`)}，兩邊相等！`,
+          trap: '在 2 − x 中代入 x = −2 會變成 2 − (−2) = 4，不是 0 喔！'
+        },
+        {
+          topic: '檢驗方程式的解',
+          prompt: `${expr(`${v('x')} = 3`)} 是下列哪一個方程式的解？`,
+          options: [expr(`8 − 3${v('x')} = −1`), expr(`4${v('x')} + 7 = 11`), expr(`2${v('x')} − 5 = 3`), expr(`3${v('x')} + 1 = 8`)],
+          answer: expr(`8 − 3${v('x')} = −1`),
+          concept: '把 x = 3 代入算式，檢查左、右兩邊是否相等。',
+          steps: `代入 ${expr(`8 − 3${v('x')}`)} 得 ${expr(`8 − 3 × 3 = 8 − 9 = −1`)}，等式成立。`,
+          trap: '4(3) + 7 = 19 ≠ 11，要記得先乘除後加減。'
+        },
+        {
+          topic: '分數式代入檢驗',
+          prompt: `下列哪一個數是方程式 ${expr(`${f('2', '3')}${v('x')} − 5 = −3`)} 的解？`,
+          options: [expr(`${v('x')} = 3`), expr(`${v('x')} = −3`), expr(`${v('x')} = 6`), expr(`${v('x')} = 12`)],
+          answer: expr(`${v('x')} = 3`),
+          concept: '代入 x = 3 可與分母 3 約分，快速驗算。',
+          steps: `代入 ${expr(`${v('x')} = 3`)} 得 ${expr(`${f('2', '3')} × 3 − 5 = 2 − 5 = −3`)}，等式成立。`,
+          trap: '若代入 x = −3 會得到 −2 − 5 = −7，不是 −3。'
+        },
+        {
+          topic: '等量乘法公理',
+          prompt: `若 ${expr(`6${v('x')} = 15`)}，利用等量公理可知 ${expr(`60${v('x')}`)} 等於多少？`,
+          options: [expr('150'), expr('25'), expr('1.5'), expr('75')],
+          answer: expr('150'),
+          concept: '等號兩邊同乘以 10，等式仍然成立。',
+          steps: `左邊 ${expr(`6${v('x')} × 10 = 60${v('x')}`)}，右邊 ${expr(`15 × 10 = 150`)}。`,
+          trap: '6x 變成 60x 是乘以 10 倍，不是加 10！'
+        },
+        {
+          topic: '等量除法公理',
+          prompt: `若 ${expr(`6${v('x')} = 15`)}，利用等量公理可知 ${expr(`0.6${v('x')}`)} 等於多少？`,
+          options: [expr('1.5'), expr('150'), expr('5'), expr('0.15')],
+          answer: expr('1.5'),
+          concept: '等號兩邊同除以 10，等式仍然成立。',
+          steps: `左邊 ${expr(`6${v('x')} ÷ 10 = 0.6${v('x')}`)}，右邊 ${expr(`15 ÷ 10 = 1.5`)}。`,
+          trap: '15 除以 10 是 1.5，不要多移一位小數點變成 0.15。'
+        },
+        {
+          topic: '等量減法公理',
+          prompt: `若 ${expr(`5${v('x')} + 2 = 48`)}，利用等量公理可知 ${expr(`5${v('x')} − 2`)} 等於多少？`,
+          options: [expr('44'), expr('46'), expr('50'), expr('42')],
+          answer: expr('44'),
+          concept: '從 +2 變成 −2 是減少了 4，因此等號右邊也要同減 4。',
+          steps: `等號兩邊同減 4：${expr(`(5${v('x')} + 2) − 4 = 48 − 4`)}，得 ${expr(`5${v('x')} − 2 = 44`)}。`,
+          trap: '常有人誤以為只減 2 而答 46，其實 +2 到 −2 共相差 4！'
+        },
+        {
+          topic: '等量除法公理',
+          prompt: `若 ${expr(`5${v('x')} + 2 = 48`)}，利用等量公理可知 ${expr(`${f(`5${v('x')}`, '4')} + ${f('1', '2')}`)} 等於多少？`,
+          options: [expr('12'), expr('24'), expr('16'), expr('44')],
+          answer: expr('12'),
+          concept: '觀察左邊每一項都除以 4（2 ÷ 4 = 1/2），故右邊也同除以 4。',
+          steps: `等號兩邊同除以 4：${expr(`${f(`5${v('x')} + 2`, '4')} = ${f('48', '4')}`)}，即 ${expr(`${f(`5${v('x')}`, '4')} + ${f('1', '2')} = 12`)}。`,
+          trap: '兩邊同除以 4 時，5x 與 2 都要除以 4，右邊 48 也要除以 4。'
+        },
+        {
+          topic: '等量公理觀念',
+          prompt: `關於「若 ${expr(`${v('a')} × ${v('c')} = ${v('b')} × ${v('c')}`)}，則 ${expr(`${v('a')} = ${v('b')}`)}」這個說法，下列何者正確？`,
+          options: [
+            `不正確，當 ${expr(`${v('c')} = 0`)} 時不一定成立`,
+            '完全正確，符合等量除法公理',
+            `不正確，當 ${expr(`${v('c')} < 0`)} 時不成立`,
+            `只有當 ${expr(`${v('c')} = 1`)} 時才成立`
+          ],
+          answer: `不正確，當 ${expr(`${v('c')} = 0`)} 時不一定成立`,
+          concept: '等量除法公理規定「除數不可為 0」。',
+          steps: `例如 ${expr('2 × 0 = 5 × 0')}，但 ${expr('2 ≠ 5')}，因此缺少「${expr(`${v('c')} ≠ 0`)}」條件時說法不正確。`,
+          trap: '課本自我檢核必考觀念：使用等量除法公理時，除數絕不能是 0！'
+        },
+        {
+          topic: '等量公理與解',
+          prompt: `已知方程式 ${expr(`2${v('y')} − 3 = ${f('1', '3')}${v('y')} + 5`)}，若將等號兩邊同乘以 3，則 ${v('y')} 的值會如何？`,
+          options: [
+            `${v('y')} 的值不變`,
+            `${v('y')} 的值變大 3 倍`,
+            `${v('y')} 的值縮小為 ${expr(f('1', '3'))} 倍`,
+            `${v('y')} 的值變成 3`
+          ],
+          answer: `${v('y')} 的值不變`,
+          concept: '等號兩邊同乘以不為 0 的數，新方程式與原方程式有相同的解。',
+          steps: `依據等量乘法公理，等式兩邊同乘以 3 後等式依然成立，未知數 ${v('y')} 的解不會改變。`,
+          trap: '同乘 3 是為了去掉分母方便計算，不會改變原本未知數的解喔！'
+        }
+      ],
+      3: [
+        {
+          topic: '移項加法',
+          prompt: `解一元一次方程式 ${expr(`−4 + ${v('x')} = 5`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('9'), expr('1'), expr('−1'), expr('−9')],
+          answer: expr('9'),
+          concept: '將 −4 移到等號右邊變為 +4。',
+          steps: `${expr(`${v('x')} = 5 + 4 = 9`)}。`,
+          trap: '−4 移項到等號另一邊要變號成 +4，別直接算 5 − 4 = 1。'
+        },
+        {
+          topic: '移項減法',
+          prompt: `解一元一次方程式 ${expr(`−18 = ${v('x')} + 2`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−20'), expr('−16'), expr('20'), expr('16')],
+          answer: expr('−20'),
+          concept: '將 +2 移到等號左邊變為 −2。',
+          steps: `${expr(`−18 − 2 = ${v('x')}`)}，故 ${expr(`${v('x')} = −20`)}。`,
+          trap: '−18 − 2 = −20，不是 −16。'
+        },
+        {
+          topic: '移項乘法',
+          prompt: `解一元一次方程式 ${expr(`${f(v('x'), '−8')} = −6`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('48'), expr('−48'), expr(f('3', '4')), expr('2')],
+          answer: expr('48'),
+          concept: '除以 (−8) 移到等號右邊變成乘以 (−8)，負負得正。',
+          steps: `${expr(`${v('x')} = (−6) × (−8) = 48`)}。`,
+          trap: '負數乘負數得正數，且分母 −8 移過去是相乘不是相加。'
+        },
+        {
+          topic: '移項除法',
+          prompt: `解一元一次方程式 ${expr(`−3${v('x')} = 21`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−7'), expr('7'), expr('24'), expr('−63')],
+          answer: expr('−7'),
+          concept: '乘以 (−3) 移到等號右邊變成除以 (−3)。',
+          steps: `${expr(`${v('x')} = ${f('21', '−3')} = −7`)}。`,
+          trap: '不要把 −3x 當成 x − 3 而誤算成 21 + 3 = 24！'
+        },
+        {
+          topic: '移項分數除法',
+          prompt: `解一元一次方程式 ${expr(`−2${v('x')} = −${f('3', '4')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr(f('3', '8')), expr(`−${f('3', '8')}`), expr(f('3', '2')), expr(f('8', '3'))],
+          answer: expr(f('3', '8')),
+          concept: '兩邊同除以 (−2)，等於乘以 (−1/2)，負負得正。',
+          steps: `${expr(`${v('x')} = (−${f('3', '4')}) × (−${f('1', '2')}) = ${f('3', '8')}`)}。`,
+          trap: '除以 −2 是乘在分母（4 × 2 = 8），不是乘在分子！'
+        },
+        {
+          topic: '雙邊含未知數',
+          prompt: `解一元一次方程式 ${expr(`2${v('x')} = 3${v('x')} − 8`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('8'), expr('−8'), expr(`−${f('8', '5')}`), expr(f('8', '5'))],
+          answer: expr('8'),
+          concept: '將 3x 移到左邊變成 −3x，化簡 −x = −8。',
+          steps: `${expr(`2${v('x')} − 3${v('x')} = −8`)} ⇒ ${expr(`−${v('x')} = −8`)} ⇒ ${expr(`${v('x')} = 8`)}。`,
+          trap: '最後一步 −x = −8，兩邊同乘 −1 才會得到 x = 8。'
+        },
+        {
+          topic: '雙邊含未知數',
+          prompt: `解一元一次方程式 ${expr(`−6${v('x')} = 3${v('x')} + 9`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−1'), expr('1'), expr('−3'), expr('3')],
+          answer: expr('−1'),
+          concept: '將 3x 移到左邊變為 −3x，合併同類項。',
+          steps: `${expr(`−6${v('x')} − 3${v('x')} = 9`)} ⇒ ${expr(`−9${v('x')} = 9`)} ⇒ ${expr(`${v('x')} = −1`)}。`,
+          trap: '−6x − 3x = −9x，別誤算成 −3x。'
+        },
+        {
+          topic: '標準移項化簡',
+          prompt: `解一元一次方程式 ${expr(`4${v('x')} + 5 = 7${v('x')} + 17`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−4'), expr('4'), expr('−2'), expr(f('22', '3'))],
+          answer: expr('−4'),
+          concept: '含 x 的項移到左邊，常數項移到右邊，移項必變號。',
+          steps: `${expr(`4${v('x')} − 7${v('x')} = 17 − 5`)} ⇒ ${expr(`−3${v('x')} = 12`)} ⇒ ${expr(`${v('x')} = −4`)}。`,
+          trap: '記得兩邊移項時都要變號（+7x 變 −7x，+5 變 −5）。'
+        },
+        {
+          topic: '標準移項化簡',
+          prompt: `解一元一次方程式 ${expr(`19 − 6${v('x')} = −3${v('x')} + 10`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('3'), expr('−3'), expr(f('29', '3')), expr('1')],
+          answer: expr('3'),
+          concept: '將 −3x 移至左邊變 +3x，19 移至右邊變 −19。',
+          steps: `${expr(`−6${v('x')} + 3${v('x')} = 10 − 19`)} ⇒ ${expr(`−3${v('x')} = −9`)} ⇒ ${expr(`${v('x')} = 3`)}。`,
+          trap: '−6x + 3x = −3x，10 − 19 = −9，負負得正得 x = 3。'
+        },
+        {
+          topic: '分數移項求解',
+          prompt: `解一元一次方程式 ${expr(`${f(v('x'), '3')} + 5 = −1`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−18'), expr('12'), expr('−2'), expr('−16')],
+          answer: expr('−18'),
+          concept: '先移常數項 +5 到右邊，再將分母 3 移項相乘。',
+          steps: `${expr(`${f(v('x'), '3')} = −1 − 5 = −6`)} ⇒ ${expr(`${v('x')} = (−6) × 3 = −18`)}。`,
+          trap: '要先處理 +5 移項，不能先把 −1 乘以 3 卻忘了 5 也要乘以 3！'
+        }
+      ],
+      4: [
+        {
+          topic: '去括號求解',
+          prompt: `解一元一次方程式 ${expr(`5(${v('x')} + 2) = 34 − 3${v('x')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('3'), expr('4'), expr('12'), expr('−3')],
+          answer: expr('3'),
+          concept: '先用分配律展開左邊括號，再移項合併同類項。',
+          steps: `${expr(`5${v('x')} + 10 = 34 − 3${v('x')}`)} ⇒ ${expr(`8${v('x')} = 24`)} ⇒ ${expr(`${v('x')} = 3`)}。`,
+          trap: '展開 5(x + 2) 是 5x + 10，別忘了 5 也要乘以 2。'
+        },
+        {
+          topic: '雙邊去括號',
+          prompt: `解一元一次方程式 ${expr(`4(${v('x')} − 1) = 4 − 3(${v('x')} − 2)`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('2'), expr(f('2', '7')), expr('−2'), expr('14')],
+          answer: expr('2'),
+          concept: '右邊 −3(x − 2) 展開時要注意負負得正變成 −3x + 6。',
+          steps: `${expr(`4${v('x')} − 4 = 4 − 3${v('x')} + 6`)} ⇒ ${expr(`7${v('x')} = 14`)} ⇒ ${expr(`${v('x')} = 2`)}。`,
+          trap: '千萬不能先算右邊的 4 − 3 = 1！必須先乘除（分配律）後加減！'
+        },
+        {
+          topic: '雙邊去括號',
+          prompt: `解一元一次方程式 ${expr(`4(−${v('x')} + 2) = 2(3${v('x')} − 1)`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('1'), expr('−1'), expr(f('3', '5')), expr('5')],
+          answer: expr('1'),
+          concept: '兩邊各自用分配律展開，再移項求解。',
+          steps: `${expr(`−4${v('x')} + 8 = 6${v('x')} − 2`)} ⇒ ${expr(`8 + 2 = 6${v('x')} + 4${v('x')}`)} ⇒ ${expr(`10 = 10${v('x')}`)} ⇒ ${expr(`${v('x')} = 1`)}。`,
+          trap: '−4x 移到右邊是 +4x，−2 移到左邊是 +2。'
+        },
+        {
+          topic: '去括號得解為 0',
+          prompt: `解一元一次方程式 ${expr(`5${v('x')} − 4 = −1 − (${v('x')} + 3)`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('0'), expr('1'), expr(f('1', '3')), expr('−1')],
+          answer: expr('0'),
+          concept: '括號前是負號，去括號內每項都要變號：−(x + 3) = −x − 3。',
+          steps: `${expr(`5${v('x')} − 4 = −1 − ${v('x')} − 3`)} ⇒ ${expr(`6${v('x')} = 0`)} ⇒ ${expr(`${v('x')} = 0`)}。`,
+          trap: '6x = 0 的解是 x = 0，不要誤以為無解或寫成 6！'
+        },
+        {
+          topic: '去括號分數解',
+          prompt: `解一元一次方程式 ${expr(`3(5 − 2${v('x')}) = −(${v('x')} − 2) − 4`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr(f('17', '5')), expr(`−${f('17', '5')}`), expr(f('21', '5')), expr(f('13', '5'))],
+          answer: expr(f('17', '5')),
+          concept: '去括號變號：−(x − 2) = −x + 2，再移項化簡。',
+          steps: `${expr(`15 − 6${v('x')} = −${v('x')} + 2 − 4`)} ⇒ ${expr(`−5${v('x')} = −17`)} ⇒ ${expr(`${v('x')} = ${f('17', '5')}`)}。`,
+          trap: '右邊 −(x − 2) 常漏變號寫成 −x − 2，導致常數項算錯。'
+        },
+        {
+          topic: '中括號求解',
+          prompt: `解一元一次方程式 ${expr(`3[2(1 − ${v('x')}) + 4${v('x')}] = 8`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr(f('1', '3')), expr('3'), expr(f('7', '3')), expr(`−${f('1', '3')}`)],
+          answer: expr(f('1', '3')),
+          concept: '由內而外去括號：先展開小括號、合併中括號內，再乘以 3。',
+          steps: `${expr(`3[2 − 2${v('x')} + 4${v('x')}] = 8`)} ⇒ ${expr(`3[2 + 2${v('x')}] = 8`)} ⇒ ${expr(`6 + 6${v('x')} = 8`)} ⇒ ${expr(`6${v('x')} = 2`)} ⇒ ${expr(`${v('x')} = ${f('1', '3')}`)}。`,
+          trap: '6x = 2 移項後是 x = 2 ÷ 6 = 1/3，不要反過來寫成 6 ÷ 2 = 3！'
+        },
+        {
+          topic: '中括號求解',
+          prompt: `解一元一次方程式 ${expr(`−2[3(${v('x')} − 2) − 2${v('x')}] = 4`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('4'), expr('8'), expr('−4'), expr('2')],
+          answer: expr('4'),
+          concept: '先化簡中括號內 3x − 6 − 2x = x − 6，再乘以 −2。',
+          steps: `${expr(`−2[${v('x')} − 6] = 4`)} ⇒ ${expr(`−2${v('x')} + 12 = 4`)} ⇒ ${expr(`−2${v('x')} = −8`)} ⇒ ${expr(`${v('x')} = 4`)}。`,
+          trap: '也可以先將等號兩邊同除以 −2，得到 x − 6 = −2，更快算出 x = 4！'
+        },
+        {
+          topic: '中括號求解',
+          prompt: `解一元一次方程式 ${expr(`9 − [3${v('x')} − (1 + ${v('x')})] = 4`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('3'), expr('2'), expr('−3'), expr('5')],
+          answer: expr('3'),
+          concept: '先去小括號得 3x − 1 − x = 2x − 1，再去中括號變號。',
+          steps: `${expr(`9 − [2${v('x')} − 1] = 4`)} ⇒ ${expr(`9 − 2${v('x')} + 1 = 4`)} ⇒ ${expr(`10 − 2${v('x')} = 4`)} ⇒ ${expr(`2${v('x')} = 6`)} ⇒ ${expr(`${v('x')} = 3`)}。`,
+          trap: '兩層括號前面都是負號，務必一層一層小心變號。'
+        },
+        {
+          topic: '小數方程式求解',
+          prompt: `解一元一次方程式 ${expr(`−2${v('x')} + 2 = 25 + 0.3${v('x')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−10'), expr('10'), expr('−1'), expr('−100')],
+          answer: expr('−10'),
+          concept: '移項合併小數係數，或先將兩邊同乘 10 化成整數再解。',
+          steps: `${expr(`−2${v('x')} − 0.3${v('x')} = 25 − 2`)} ⇒ ${expr(`−2.3${v('x')} = 23`)} ⇒ ${expr(`${v('x')} = −10`)}。`,
+          trap: '23 ÷ (−2.3) = −10，注意負號與小數點位數。'
+        },
+        {
+          topic: '小數同解判別',
+          prompt: `下列哪一個方程式的解與 ${expr(`0.2${v('x')} + 3 = 0.3${v('x')} − 0.5`)} 的解相同？`,
+          options: [expr(`2${v('x')} + 30 = 3${v('x')} − 5`), expr(`2${v('x')} + 3 = 3${v('x')} − 5`), expr(`2${v('x')} + 30 = 3${v('x')} − 50`), expr(`2${v('x')} + 3 = 3${v('x')} − 0.5`)],
+          answer: expr(`2${v('x')} + 30 = 3${v('x')} − 5`),
+          concept: '利用等量乘法公理，等號兩邊「每一項」都要同乘以 10。',
+          steps: `每一項同乘以 10：${expr(`0.2${v('x')} × 10 + 3 × 10 = 0.3${v('x')} × 10 − 0.5 × 10`)}，得 ${expr(`2${v('x')} + 30 = 3${v('x')} − 5`)}。`,
+          trap: '最常漏掉把整數項 +3 也乘以 10 變成 +30！'
+        }
+      ],
+      5: [
+        {
+          topic: '分數去分母',
+          prompt: `解一元一次方程式 ${expr(`${f('1', '3')}${v('x')} = ${f('7', '6')} − ${f('1', '4')}${v('x')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('2'), expr('−2'), expr(f('14', '5')), expr(f('1', '2'))],
+          answer: expr('2'),
+          concept: '找分母 3、6、4 的最小公倍數 12，等號兩邊同乘以 12 去分母。',
+          steps: `同乘 12 得 ${expr(`4${v('x')} = 14 − 3${v('x')}`)} ⇒ ${expr(`7${v('x')} = 14`)} ⇒ ${expr(`${v('x')} = 2`)}。`,
+          trap: '同乘 12 時每一項都要乘，且 −3x 移到左邊變 +3x。'
+        },
+        {
+          topic: '分數去分母',
+          prompt: `解一元一次方程式 ${expr(`${f(`7${v('x')}`, '5')} − ${f(`4${v('x')} − 5`, '3')} = 1`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('−10'), expr('40'), expr('−24'), expr('10')],
+          answer: expr('−10'),
+          concept: '兩邊同乘最小公倍數 15，減去分數時分子記得加括號！',
+          steps: `同乘 15 得 ${expr(`21${v('x')} − 5(4${v('x')} − 5) = 15`)} ⇒ ${expr(`21${v('x')} − 20${v('x')} + 25 = 15`)} ⇒ ${expr(`${v('x')} = −10`)}。`,
+          trap: '右邊常數 1 也要乘以 15；左邊 −5(4x − 5) 展開是 −20x + 25！'
+        },
+        {
+          topic: '分數去分母',
+          prompt: `解一元一次方程式 ${expr(`${f(v('x'), '2')} − ${f('1', '4')} = ${f('2', '3')} − ${v('x')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr(f('11', '18')), expr(f('5', '18')), expr(f('11', '7')), expr(f('11', '6'))],
+          answer: expr(f('11', '18')),
+          concept: '等號兩邊每一項同乘 12，包含右邊的 −x 也要乘 12。',
+          steps: `同乘 12 得 ${expr(`6${v('x')} − 3 = 8 − 12${v('x')}`)} ⇒ ${expr(`18${v('x')} = 11`)} ⇒ ${expr(`${v('x')} = ${f('11', '18')}`)}。`,
+          trap: '別忘了把沒有分母的 −x 也同乘 12 變成 −12x！'
+        },
+        {
+          topic: '分數去分母',
+          prompt: `解一元一次方程式 ${expr(`${f(`${v('x')} − 3`, '2')} = ${f(`${v('x')} + 5`, '3')} − 2`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('7'), expr('17'), expr('−11'), expr('19')],
+          answer: expr('7'),
+          concept: '兩邊同乘 6，記得常數項 −2 也要乘 6 變成 −12。',
+          steps: `同乘 6 得 ${expr(`3(${v('x')} − 3) = 2(${v('x')} + 5) − 12`)} ⇒ ${expr(`3${v('x')} − 9 = 2${v('x')} − 2`)} ⇒ ${expr(`${v('x')} = 7`)}。`,
+          trap: '若忘記將 −2 同乘 6，會誤算出 x = 17。'
+        },
+        {
+          topic: '分數與括號',
+          prompt: `解一元一次方程式 ${expr(`${f('1', '2')}(3${v('x')} + 6) + ${f('1', '3')}(${v('x')} − 1) = 1`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr(`−${f('10', '11')}`), expr(f('10', '11')), expr(`−${f('15', '11')}`), expr(`−${f('16', '11')}`)],
+          answer: expr(`−${f('10', '11')}`),
+          concept: '兩邊同乘 6 去掉分數係數，再展開括號移項。',
+          steps: `同乘 6 得 ${expr(`3(3${v('x')} + 6) + 2(${v('x')} − 1) = 6`)} ⇒ ${expr(`9${v('x')} + 18 + 2${v('x')} − 2 = 6`)} ⇒ ${expr(`11${v('x')} = −10`)} ⇒ ${expr(`${v('x')} = −${f('10', '11')}`)}。`,
+          trap: '等號右邊的 1 也要乘以 6 變成 6。'
+        },
+        {
+          topic: '分數型大數求解',
+          prompt: `解一元一次方程式 ${expr(`${f(`3${v('x')} − 1`, '2')} − ${f(`9 + ${v('x')}`, '3')} = 21`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('21'), expr('15'), expr('6'), expr('19')],
+          answer: expr('21'),
+          concept: '兩邊同乘 6：3(3x − 1) − 2(9 + x) = 126。',
+          steps: `${expr(`9${v('x')} − 3 − 18 − 2${v('x')} = 126`)} ⇒ ${expr(`7${v('x')} − 21 = 126`)} ⇒ ${expr(`7${v('x')} = 147`)} ⇒ ${expr(`${v('x')} = 21`)}。`,
+          trap: '−2(9 + x) 展開是 −18 − 2x，且右邊 21 × 6 = 126。'
+        },
+        {
+          topic: '課本經典挑錯題',
+          prompt: `解一元一次方程式 ${expr(`${f(`${v('x')} + 3`, '2')} = ${f(`${v('x')} − 1`, '3')} + 2`)}，正確的解為何？`,
+          options: [expr(`${v('x')} = 1`), expr(`${v('x')} = −9`), expr(`${v('x')} = 11`), expr(`${v('x')} = −1`)],
+          answer: expr(`${v('x')} = 1`),
+          concept: '同乘 6 去分母時，右邊的 +2 必須同乘 6 變成 +12。',
+          steps: `同乘 6 得 ${expr(`3(${v('x')} + 3) = 2(${v('x')} − 1) + 12`)} ⇒ ${expr(`3${v('x')} + 9 = 2${v('x')} + 10`)} ⇒ ${expr(`${v('x')} = 1`)}。`,
+          trap: '課本挑錯題：小翊忘了把 +2 乘以 6 而誤算出 x = −9，小妍才算對！'
+        },
+        {
+          topic: '分數與常數項',
+          prompt: `解一元一次方程式 ${expr(`${f(v('x'), '2')} − 3 = −${f('5', '6')} + ${f(`1 − ${v('x')}`, '3')}`)}，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('3'), expr('15'), expr('−3'), expr('5')],
+          answer: expr('3'),
+          concept: '兩邊同乘最小公倍數 6，化為整數方程式再移項。',
+          steps: `同乘 6 得 ${expr(`3${v('x')} − 18 = −5 + 2(1 − ${v('x')})`)} ⇒ ${expr(`3${v('x')} − 18 = −3 − 2${v('x')}`)} ⇒ ${expr(`5${v('x')} = 15`)} ⇒ ${expr(`${v('x')} = 3`)}。`,
+          trap: '左邊 −3 同乘 6 是 −18，右邊 −5/6 同乘 6 是 −5。'
+        },
+        {
+          topic: '同解求未知係數',
+          prompt: `已知 ${expr(`5(${v('x')} + 2) = 2${v('x')} − 2`)} 與 ${expr(`3${v('x')} + 8 = ${v('n')}${v('x')} − 6`)} 的解相同，則 ${expr(`${v('n')} = ?`)}`,
+          options: [expr(`−${f('1', '2')}`), expr(f('1', '2')), expr('−2'), expr('2')],
+          answer: expr(`−${f('1', '2')}`),
+          concept: '先解出第一個方程式的 x 值，再代入第二個方程式求 n。',
+          steps: `由前式得 ${expr(`5${v('x')} + 10 = 2${v('x')} − 2`)} ⇒ ${expr(`${v('x')} = −4`)}；代入後式得 ${expr(`−12 + 8 = −4${v('n')} − 6`)} ⇒ ${expr(`4${v('n')} = −2`)} ⇒ ${expr(`${v('n')} = −${f('1', '2')}`)}。`,
+          trap: '4n = −2 移項後是 n = −2/4 = −1/2，不要寫成 −2。'
+        },
+        {
+          topic: '相反數列式求解',
+          prompt: `若 ${expr(f(`3${v('x')} − 2`, '4'))} 與 ${expr(f(`−7${v('x')} + 11`, '3'))} 的值互為相反數，則 ${expr(`${v('x')} = ?`)}`,
+          options: [expr('2'), expr('−2'), expr('3'), expr('−1')],
+          answer: expr('2'),
+          concept: '兩數互為相反數，代表它們的和等於 0！',
+          steps: `列式 ${expr(`${f(`3${v('x')} − 2`, '4')} + ${f(`−7${v('x')} + 11`, '3')} = 0`)}，同乘 12 得 ${expr(`3(3${v('x')} − 2) + 4(−7${v('x')} + 11) = 0`)} ⇒ ${expr(`−19${v('x')} + 38 = 0`)} ⇒ ${expr(`${v('x')} = 2`)}。`,
+          trap: '互為相反數是「相加等於 0」，不是「兩式相等」喔！'
+        }
+      ]
+    };
+
+    // ==================== 3. 音效與彩帶動畫 ====================
+    let soundEnabled = true;
+    let synth = null;
+
+    function initAudio() {
+      if (!soundEnabled) return;
+      try {
+        if (typeof Tone !== 'undefined') {
+          if (Tone.context.state !== 'running') Tone.start();
+          if (!synth) synth = new Tone.PolySynth(Tone.Synth).toDestination();
+        }
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!synth) return;
+        const now = Tone.now();
+        if (type === 'correct') {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease(['E3', 'Eb3'], '8n', now);
+        } else if (type === 'win') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.1);
+          synth.triggerAttackRelease('G5', '16n', now + 0.2);
+          synth.triggerAttackRelease('C6', '4n', now + 0.3);
+        } else if (type === 'click') {
+          synth.triggerAttackRelease('A4', '32n', now);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? '已開啟音效' : '已靜音');
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      try { localStorage.setItem('math32_theme', theme); } catch (e) {}
+    }
+
+    // 彩帶動畫
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function fireConfetti(count = 55) {
+      const colors = ['#6366f1', '#ec4899', '#14b8a6', '#f59e0b', '#8b5cf6', '#10b981'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.3,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -Math.random() * 8 - 3,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 90 + Math.random() * 35
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.life > 0);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vrot;
+        p.life -= 1;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.globalAlpha = Math.min(1, p.life / 30);
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        confettiCtx.restore();
+      }
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const inner = document.getElementById('toast-inner');
+      inner.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-2');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+    }
+
+    // ==================== 4. 遊戲與連線狀態 ====================
+    const PLAYER_PALETTES = [
+      { bg: 'bg-indigo-50', border: 'border-indigo-300', text: 'text-indigo-700', badge: 'bg-indigo-600 text-white', label: 'P1' },
+      { bg: 'bg-rose-50', border: 'border-rose-300', text: 'text-rose-700', badge: 'bg-rose-600 text-white', label: 'P2' },
+      { bg: 'bg-teal-50', border: 'border-teal-300', text: 'text-teal-700', badge: 'bg-teal-600 text-white', label: 'P3' },
+      { bg: 'bg-amber-50', border: 'border-amber-300', text: 'text-amber-800', badge: 'bg-amber-500 text-white', label: 'P4' },
+      { bg: 'bg-violet-50', border: 'border-violet-300', text: 'text-violet-700', badge: 'bg-violet-600 text-white', label: 'P5' }
+    ];
+
+    const AI_NAMES = ['🤖 笛卡兒號', '🤖 花拉子米', '🤖 天平精靈', '🤖 移項大師'];
+
+    let isSandboxEnv = false;
+    let peer = null;
+    let hostConnections = {}; // host -> Map(peerId, conn)
+    let clientConn = null;    // client -> conn to host
+
+    let mode = 'home'; // 'home' | 'solo' | 'multi'
+    let isHost = false;
+    let myPlayerId = '';
+    let roomCode = '';
+    let maxPlayers = 2;
+    let selectedLevel = 1;
+    let rematchSelectedLevel = 1;
+
+    // 房間狀態（由房主權威維護並廣播）
+    let players = []; // { id, name, isHost, isAi, slot, score, totalTime, finished, results: [null|'correct'|'wrong'], chosenTexts: [] }
+    let roomHistory = []; // { round, level, winnerNames, isSpeedWin, summary }
+
+    // 單場對戰題目與作答狀態
+    let currentMatchLevel = 1;
+    let matchQuestions = []; // 5 題已洗牌選項
+    let currentQIndex = 0;
+    let qAnswered = false;
+    let qStartTs = 0;
+    let qTimerInterval = null;
+    let aiTimers = [];
+
+    // 結算逐題詳解與錯題複習狀態
+    let activeDetailIdx = 0;
+    let wrongItems = [];
+    let activeWrIdx = 0;
+    let wrState = {}; // idx -> { solved, showDetail, lastWrongText }
+
+    // 偵測是否為阻擋 WebSocket 的預覽環境
+    function detectEnvironment() {
+      try {
+        if (typeof Peer === 'undefined') {
+          isSandboxEnv = true;
+        } else if (window.location.protocol === 'about:' || window.location.hostname === '') {
+          isSandboxEnv = true;
+        } else if (window.location.hostname.includes('scf.usercontent.goog') || window.location.hostname.includes('googleusercontent')) {
+          isSandboxEnv = true;
+        }
+      } catch (e) {
+        isSandboxEnv = true;
+      }
+
+      if (isSandboxEnv) {
+        document.getElementById('env-notice').classList.remove('hidden');
+        setConnBadge('預覽模式（可加 AI）', 'amber');
+      } else {
+        setConnBadge('P2P 連線就緒', 'emerald');
+      }
+    }
+
+    function setConnBadge(text, color) {
+      const el = document.getElementById('conn-badge');
+      const dotColor = color === 'emerald' ? 'bg-emerald-500' : color === 'amber' ? 'bg-amber-500' : color === 'rose' ? 'bg-rose-500' : 'bg-slate-400';
+      const bgColor = color === 'emerald' ? 'bg-emerald-50 text-emerald-700' : color === 'amber' ? 'bg-amber-50 text-amber-800' : color === 'rose' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-600';
+      el.className = `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${bgColor}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${text}</span>`;
+    }
+
+    function switchView(viewId) {
+      ['view-home', 'view-lobby', 'view-game', 'view-waiting', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getMyName() {
+      const raw = document.getElementById('input-name').value.trim();
+      const name = raw || `同學${Math.floor(10 + Math.random() * 89)}`;
+      try { localStorage.setItem('math32_name', name); } catch (e) {}
+      return name;
+    }
+
+    function roomPeerId(code) {
+      return `tw-math32-room-${code}`;
+    }
+
+    function destroyPeer() {
+      clearAiTimers();
+      clearQuestionTimer();
+      try {
+        Object.values(hostConnections).forEach(c => { try { c.close(); } catch (e) {} });
+        hostConnections = {};
+        if (clientConn) { try { clientConn.close(); } catch (e) {} clientConn = null; }
+        if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+      } catch (e) {}
+    }
+
+    // ==================== 5. 建立房間與加入房間（P2P） ====================
+    function createRoom() {
+      initAudio();
+      playSound('click');
+      destroyPeer();
+
+      const name = getMyName();
+      mode = 'multi';
+      isHost = true;
+      roomCode = String(Math.floor(1000 + Math.random() * 9000));
+      myPlayerId = 'host_' + Math.random().toString(36).slice(2, 8);
+      maxPlayers = 2;
+      selectedLevel = 1;
+      roomHistory = [];
+      players = [{
+        id: myPlayerId,
+        name,
+        isHost: true,
+        isAi: false,
+        slot: 0,
+        score: 0,
+        totalTime: 0,
+        finished: false,
+        results: [null, null, null, null, null],
+        chosenTexts: [null, null, null, null, null]
+      }];
+
+      switchView('view-lobby');
+      renderLobby();
+
+      if (isSandboxEnv) {
+        showToast(`已建立房間 ${roomCode}（預覽環境可加 AI 測試）`);
+        return;
+      }
+
+      setConnBadge('連線建立中…', 'amber');
+      try {
+        peer = new Peer(roomPeerId(roomCode), { debug: 0 });
+        peer.on('open', () => {
+          setConnBadge(`房號 ${roomCode} 已上線`, 'emerald');
+          showToast(`房間 ${roomCode} 已開放跨載具加入！`);
+        });
+        peer.on('connection', conn => {
+          conn.on('data', data => handleHostReceive(conn, data));
+          conn.on('close', () => handleClientDisconnect(conn.peer));
+          conn.on('error', () => handleClientDisconnect(conn.peer));
+        });
+        peer.on('error', err => {
+          if (err && err.type === 'unavailable-id') {
+            createRoom();
+          } else {
+            setConnBadge('離線／預覽模式', 'amber');
+            showToast('P2P 伺服器暫時無法連線，仍可加入 AI 體驗對戰');
+          }
+        });
+      } catch (e) {
+        setConnBadge('離線／預覽模式', 'amber');
+      }
+    }
+
+    function joinRoom() {
+      initAudio();
+      playSound('click');
+      const code = document.getElementById('input-room-code').value.trim();
+      if (!/^\d{4}$/.test(code)) {
+        showToast('請輸入正確的 4 位數房號！');
+        return;
+      }
+      if (isSandboxEnv) {
+        showToast('預覽沙盒環境不支援跨載具連線，請下載檔案或使用「建立新房間 + AI 對手」測試');
+        return;
+      }
+
+      destroyPeer();
+      const name = getMyName();
+      mode = 'multi';
+      isHost = false;
+      roomCode = code;
+      myPlayerId = 'guest_' + Math.random().toString(36).slice(2, 8);
+      setConnBadge(`連線房號 ${code}…`, 'amber');
+
+      try {
+        peer = new Peer(undefined, { debug: 0 });
+        peer.on('open', () => {
+          clientConn = peer.connect(roomPeerId(code), { reliable: true });
+          clientConn.on('open', () => {
+            clientConn.send({ type: 'JOIN', playerId: myPlayerId, name });
+          });
+          clientConn.on('data', data => handleClientReceive(data));
+          clientConn.on('close', () => {
+            showToast('與房主連線已中斷');
+            setConnBadge('已斷線', 'rose');
+            exitToHome();
+          });
+          clientConn.on('error', () => {
+            showToast('找不到該房間或連線失敗');
+            setConnBadge('連線失敗', 'rose');
+          });
+        });
+        peer.on('error', () => {
+          showToast('無法連線至該房號，請確認房主已開啟房間');
+          setConnBadge('連線失敗', 'rose');
+        });
+      } catch (e) {
+        showToast('瀏覽器不支援 P2P 連線');
+      }
+    }
+
+    function handleHostReceive(conn, data) {
+      if (!data || !data.type) return;
+
+      if (data.type === 'JOIN') {
+        if (players.length >= maxPlayers) {
+          conn.send({ type: 'REJECT', reason: `房間人數已滿（上限 ${maxPlayers} 人）` });
+          return;
+        }
+        hostConnections[data.playerId] = conn;
+        conn._playerId = data.playerId;
+
+        const usedSlots = new Set(players.map(p => p.slot));
+        let slot = 0;
+        while (usedSlots.has(slot)) slot++;
+
+        players.push({
+          id: data.playerId,
+          name: data.name || `同學${slot + 1}`,
+          isHost: false,
+          isAi: false,
+          slot,
+          score: 0,
+          totalTime: 0,
+          finished: false,
+          results: [null, null, null, null, null],
+          chosenTexts: [null, null, null, null, null]
+        });
+
+        showToast(`${data.name} 加入了房間！`);
+        playSound('click');
+        broadcastRoomState();
+        renderLobby();
+      } else if (data.type === 'PROGRESS') {
+        const p = players.find(pl => pl.id === data.playerId);
+        if (!p) return;
+        p.score = data.score;
+        p.totalTime = data.totalTime;
+        p.results = data.results;
+        p.chosenTexts = data.chosenTexts;
+        p.finished = data.finished;
+        broadcastRoomState();
+        updateLiveScoreboards();
+        checkAllPlayersFinished();
+      }
+    }
+
+    function handleClientDisconnect(peerId) {
+      const targetId = Object.keys(hostConnections).find(pid => hostConnections[pid].peer === peerId);
+      if (!targetId) return;
+      delete hostConnections[targetId];
+      const leftPlayer = players.find(p => p.id === targetId);
+      players = players.filter(p => p.id !== targetId);
+      if (leftPlayer) showToast(`${leftPlayer.name} 離開了房間`);
+      broadcastRoomState();
+      if (!document.getElementById('view-lobby').classList.contains('hidden')) renderLobby();
+      updateLiveScoreboards();
+      checkAllPlayersFinished();
+    }
+
+    function handleClientReceive(data) {
+      if (!data || !data.type) return;
+
+      if (data.type === 'REJECT') {
+        showToast(data.reason || '無法加入房間');
+        destroyPeer();
+        switchView('view-home');
+      } else if (data.type === 'STATE') {
+        players = data.players;
+        maxPlayers = data.maxPlayers;
+        selectedLevel = data.selectedLevel;
+        roomHistory = data.roomHistory || [];
+        setConnBadge(`已連線房號 ${roomCode}`, 'emerald');
+
+        const lobbyHidden = document.getElementById('view-lobby').classList.contains('hidden');
+        const gameHidden = document.getElementById('view-game').classList.contains('hidden');
+        const waitHidden = document.getElementById('view-waiting').classList.contains('hidden');
+        const resHidden = document.getElementById('view-result').classList.contains('hidden');
+
+        if (gameHidden && waitHidden && resHidden) {
+          switchView('view-lobby');
+          renderLobby();
+        } else if (!lobbyHidden) {
+          renderLobby();
+        } else {
+          updateLiveScoreboards();
+        }
+      } else if (data.type === 'START_MATCH') {
+        closeWrongReview();
+        currentMatchLevel = data.level;
+        selectedLevel = data.level;
+        rematchSelectedLevel = data.level;
+        players = data.players;
+        matchQuestions = data.questions;
+        beginMatchView();
+      } else if (data.type === 'MATCH_OVER') {
+        players = data.players;
+        roomHistory = data.roomHistory || [];
+        renderResult();
+      } else if (data.type === 'BACK_TO_LOBBY') {
+        closeWrongReview();
+        players = data.players;
+        switchView('view-lobby');
+        renderLobby();
+      }
+    }
+
+    function broadcast(payload) {
+      Object.values(hostConnections).forEach(conn => {
+        try {
+          if (conn && conn.open) conn.send(payload);
+        } catch (e) {}
+      });
+    }
+
+    function broadcastRoomState() {
+      if (!isHost) return;
+      broadcast({
+        type: 'STATE',
+        players,
+        maxPlayers,
+        selectedLevel,
+        roomHistory
+      });
+    }
+
+    // ==================== 6. 大廳控制（人數、AI、選關、開戰） ====================
+    function setMaxPlayers(cap) {
+      if (!isHost) {
+        showToast('只有房主可以調整人數上限');
+        return;
+      }
+      if (cap < players.length) {
+        showToast(`目前已有 ${players.length} 位玩家，請先移除 AI 再調降人數`);
+        return;
+      }
+      maxPlayers = cap;
+      playSound('click');
+      broadcastRoomState();
+      renderLobby();
+    }
+
+    function addAiPlayer() {
+      if (!isHost) return;
+      if (players.length >= maxPlayers) {
+        showToast(`已達房間人數上限（${maxPlayers} 人），可先調高上限！`);
+        return;
+      }
+      const usedSlots = new Set(players.map(p => p.slot));
+      let slot = 0;
+      while (usedSlots.has(slot)) slot++;
+
+      const usedNames = new Set(players.map(p => p.name));
+      const aiName = AI_NAMES.find(n => !usedNames.has(n)) || `🤖 AI 選手 ${slot + 1}`;
+
+      players.push({
+        id: 'ai_' + Math.random().toString(36).slice(2, 7),
+        name: aiName,
+        isHost: false,
+        isAi: true,
+        slot,
+        score: 0,
+        totalTime: 0,
+        finished: false,
+        results: [null, null, null, null, null],
+        chosenTexts: [null, null, null, null, null]
+      });
+
+      playSound('click');
+      broadcastRoomState();
+      renderLobby();
+    }
+
+    function removeAiPlayer(aiId) {
+      if (!isHost) return;
+      players = players.filter(p => p.id !== aiId);
+      playSound('click');
+      broadcastRoomState();
+      renderLobby();
+    }
+
+    function selectLobbyLevel(lvl) {
+      if (!isHost) {
+        showToast('只有房主可以切換對戰關卡');
+        return;
+      }
+      selectedLevel = lvl;
+      playSound('click');
+      broadcastRoomState();
+      renderLobby();
+    }
+
+    function renderLevelCards(containerId, activeLvl, onClickName, disabled) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = LEVELS.map(l => {
+        const isSel = l.id === activeLvl;
+        const timeStr = formatTimeLimitLabel(l.timeLimit);
+        return `
+          <button
+            onclick="${disabled ? '' : `${onClickName}(${l.id})`}"
+            class="text-left p-3.5 rounded-2xl border-2 transition ${isSel ? 'bg-white ring-accent border-transparent shadow-md' : 'bg-white/75 border-slate-200/80 hover:bg-white'} ${disabled ? 'cursor-default opacity-90' : 'cursor-pointer'}"
+          >
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-black px-2 py-0.5 rounded-lg ${isSel ? 'badge-accent' : 'bg-slate-100 text-slate-600'}">${l.name}・${l.tag}</span>
+              <span class="text-[11px] font-black text-slate-500">⏱️ ${timeStr}</span>
+            </div>
+            <div class="text-sm font-black text-slate-800 leading-snug">${l.short}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${l.desc}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLobby() {
+      document.getElementById('lobby-room-code').textContent = roomCode;
+      document.getElementById('lobby-role-tag').textContent = isHost ? '👑 房主' : '🎮 參賽者';
+      document.getElementById('lobby-player-count').textContent = players.length;
+      document.getElementById('lobby-player-max').textContent = maxPlayers;
+
+      // 人數上限按鈕
+      document.querySelectorAll('.cap-btn').forEach(btn => {
+        const cap = Number(btn.dataset.cap);
+        const active = cap === maxPlayers;
+        btn.className = `cap-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border transition ${active ? 'btn-accent border-transparent' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'} ${!isHost ? 'opacity-60 cursor-not-allowed' : ''}`;
+      });
+
+      // 加入 AI 按鈕
+      const btnAi = document.getElementById('btn-add-ai');
+      btnAi.classList.toggle('hidden', !isHost || players.length >= maxPlayers);
+
+      // 玩家席位卡片
+      const grid = document.getElementById('lobby-players-grid');
+      let cardsHtml = '';
+      for (let i = 0; i < maxPlayers; i++) {
+        const p = players[i];
+        const pal = PLAYER_PALETTES[i % PLAYER_PALETTES.length];
+        if (p) {
+          cardsHtml += `
+            <div class="relative rounded-2xl p-3.5 border-2 ${pal.bg} ${pal.border}">
+              ${isHost && p.isAi ? `<button onclick="removeAiPlayer('${p.id}')" title="移除 AI" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 text-slate-500 hover:text-rose-600 text-xs font-black shadow-sm">✕</button>` : ''}
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-black ${pal.badge}">P${i + 1}</span>
+                ${p.isHost ? '<span class="text-xs font-bold text-amber-600">👑 房主</span>' : p.isAi ? '<span class="text-xs font-bold text-slate-500">AI</span>' : '<span class="text-xs font-bold text-emerald-600">已就緒</span>'}
+              </div>
+              <div class="text-sm font-black text-slate-800 truncate">${escapeHtml(p.name)}${p.id === myPlayerId ? '（你）' : ''}</div>
+            </div>
+          `;
+        } else {
+          cardsHtml += `
+            <div class="rounded-2xl p-3.5 border-2 border-dashed border-slate-300 bg-white/40 flex flex-col items-center justify-center text-center min-h-[76px]">
+              <span class="text-xs font-bold text-slate-400">P${i + 1} 等待加入…</span>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = cardsHtml;
+
+      // 關卡選擇
+      renderLevelCards('lobby-level-grid', selectedLevel, 'selectLobbyLevel', !isHost);
+      const tLabel = formatTimeLimitLabel(getQuestionTimeLimit(selectedLevel));
+      document.getElementById('lobby-level-time-info').textContent = `每關 5 題・每題限時 ${tLabel}`;
+
+      // 開始按鈕與提示
+      const btnStart = document.getElementById('btn-start-match');
+      const statusMsg = document.getElementById('lobby-status-msg');
+      if (isHost) {
+        btnStart.classList.remove('hidden');
+        const ready = players.length >= 2;
+        btnStart.disabled = !ready;
+        statusMsg.textContent = ready
+          ? `已就緒 ${players.length} 位選手，隨時可以開始第 ${selectedLevel} 關對戰！`
+          : '至少需要 2 位選手才能開始（可分享房號或點選「🤖 加入 AI 對手」）';
+      } else {
+        btnStart.classList.add('hidden');
+        statusMsg.textContent = `等待房主選擇關卡並按下開始（目前選定：第 ${selectedLevel} 關）⋯⋯`;
+      }
+
+      renderHistorySection('lobby-history-card', 'lobby-history-list');
+    }
+
+    function copyRoomCode() {
+      copyText(roomCode, `已複製房號：${roomCode}`);
+    }
+
+    function copyInviteLink() {
+      const url = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+      copyText(url, '已複製邀請連結！傳給同學點開即可自動填入房號');
+    }
+
+    function leaveRoom() {
+      destroyPeer();
+      mode = 'home';
+      players = [];
+      roomHistory = [];
+      switchView('view-home');
+      showToast('已離開房間');
+    }
+
+    // ==================== 7. 抽題與開始對戰／單人練習 ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildMatchQuestions(lvl) {
+      const pool = QUESTION_BANK[lvl] || QUESTION_BANK[1];
+      const picked = shuffleArray(pool).slice(0, 5);
+      return picked.map(q => ({
+        topic: q.topic,
+        prompt: q.prompt,
+        options: shuffleArray(q.options),
+        answer: q.answer,
+        concept: q.concept,
+        steps: q.steps,
+        trap: q.trap
+      }));
+    }
+
+    function startSoloLevel(lvl) {
+      initAudio();
+      playSound('click');
+      destroyPeer();
+      mode = 'solo';
+      isHost = true;
+      currentMatchLevel = lvl;
+      selectedLevel = lvl;
+      rematchSelectedLevel = lvl;
+      myPlayerId = 'solo_me';
+
+      players = [{
+        id: myPlayerId,
+        name: getMyName(),
+        isHost: true,
+        isAi: false,
+        slot: 0,
+        score: 0,
+        totalTime: 0,
+        finished: false,
+        results: [null, null, null, null, null],
+        chosenTexts: [null, null, null, null, null]
+      }];
+
+      matchQuestions = buildMatchQuestions(lvl);
+      beginMatchView();
+    }
+
+    function hostStartMatch(overrideLevel) {
+      if (!isHost) return;
+      if (players.length < 2) {
+        showToast('至少需要 2 位選手才能開始！');
+        return;
+      }
+      initAudio();
+      playSound('click');
+      closeWrongReview();
+
+      if (overrideLevel) selectedLevel = overrideLevel;
+      currentMatchLevel = selectedLevel;
+      rematchSelectedLevel = selectedLevel;
+
+      // 重置所有玩家本局資料
+      players.forEach(p => {
+        p.score = 0;
+        p.totalTime = 0;
+        p.finished = false;
+        p.results = [null, null, null, null, null];
+        p.chosenTexts = [null, null, null, null, null];
+      });
+
+      matchQuestions = buildMatchQuestions(currentMatchLevel);
+
+      broadcast({
+        type: 'START_MATCH',
+        level: currentMatchLevel,
+        players,
+        questions: matchQuestions
+      });
+
+      beginMatchView();
+      startAiSimulations();
+    }
+
+    function beginMatchView() {
+      currentQIndex = 0;
+      qAnswered = false;
+      clearQuestionTimer();
+      document.getElementById('game-solo-footer').classList.toggle('hidden', mode !== 'solo');
+      switchView('view-game');
+      updateLiveScoreboards();
+      renderCurrentQuestion();
+    }
+
+    // ==================== 8. AI 對手模擬 ====================
+    function clearAiTimers() {
+      aiTimers.forEach(t => clearTimeout(t));
+      aiTimers = [];
+    }
+
+    function startAiSimulations() {
+      clearAiTimers();
+      if (!isHost || mode !== 'multi') return;
+      const limit = getQuestionTimeLimit(currentMatchLevel);
+
+      players.filter(p => p.isAi).forEach(ai => {
+        let cumulativeDelayMs = 0;
+        for (let qIdx = 0; qIdx < 5; qIdx++) {
+          // 依關卡難度模擬合理作答秒數與正確率
+          const minSec = limit >= 90 ? 7 : 4;
+          const maxSec = limit >= 90 ? 22 : 13;
+          const spendSec = +(minSec + Math.random() * (maxSec - minSec)).toFixed(1);
+          cumulativeDelayMs += spendSec * 1000;
+
+          const accByLevel = { 1: 0.85, 2: 0.8, 3: 0.78, 4: 0.72, 5: 0.68 };
+          const isRight = Math.random() < (accByLevel[currentMatchLevel] || 0.75);
+
+          const tid = setTimeout(() => {
+            const target = players.find(p => p.id === ai.id);
+            if (!target || target.finished) return;
+            target.results[qIdx] = isRight ? 'correct' : 'wrong';
+            target.chosenTexts[qIdx] = isRight ? matchQuestions[qIdx].answer : '（AI 錯答）';
+            if (isRight) target.score += 20;
+            target.totalTime = +(target.totalTime + spendSec).toFixed(1);
+            if (qIdx === 4) target.finished = true;
+
+            broadcastRoomState();
+            updateLiveScoreboards();
+            checkAllPlayersFinished();
+          }, cumulativeDelayMs);
+          aiTimers.push(tid);
+        }
+      });
+    }
+
+    // ==================== 9. 作答、倒數計時器與即時回饋 ====================
+    function clearQuestionTimer() {
+      if (qTimerInterval) {
+        clearInterval(qTimerInterval);
+        qTimerInterval = null;
+      }
+    }
+
+    function updateTimerUI(remainingSec, limit) {
+      const badge = document.getElementById('q-timer-badge');
+      const text = document.getElementById('q-timer-text');
+      const bar = document.getElementById('q-timer-bar');
+
+      const totalLimit = limit || getQuestionTimeLimit(currentMatchLevel);
+      const clamped = Math.max(0, remainingSec);
+      text.textContent = `${clamped.toFixed(1)} 秒`;
+      const pct = (clamped / totalLimit) * 100;
+      bar.style.width = `${pct}%`;
+
+      const redThreshold = totalLimit >= 90 ? 15 : 7;
+      const amberThreshold = totalLimit >= 90 ? 30 : 12;
+
+      if (clamped <= redThreshold) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-100 text-rose-700 border border-rose-300 font-black text-sm tabular-nums timer-danger';
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-100';
+      } else if (clamped <= amberThreshold) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-black text-sm tabular-nums transition-colors';
+        bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-100';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-black text-sm tabular-nums transition-colors';
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-100';
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = matchQuestions[currentQIndex];
+      const lvlInfo = LEVELS.find(l => l.id === currentMatchLevel);
+      const limit = getQuestionTimeLimit(currentMatchLevel);
+
+      qAnswered = false;
+      document.getElementById('q-badge-num').textContent = `第 ${currentQIndex + 1} / 5 題`;
+      document.getElementById('q-badge-level').textContent = `${lvlInfo.name}・${lvlInfo.tag}`;
+      document.getElementById('q-badge-topic').textContent = q.topic;
+      document.getElementById('q-prompt').innerHTML = q.prompt;
+      document.getElementById('q-feedback').classList.add('hidden');
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const optWrap = document.getElementById('q-options');
+      optWrap.innerHTML = q.options.map((optHtml, idx) => `
+        <button
+          id="opt-btn-${idx}"
+          onclick="submitAnswer(${idx})"
+          class="option-btn text-left p-4 rounded-2xl bg-white/95 border-2 border-slate-200 flex items-center gap-3 min-h-[68px]"
+        >
+          <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">${labels[idx]}</span>
+          <span class="text-base sm:text-lg font-bold text-slate-800 leading-snug">${optHtml}</span>
+        </button>
+      `).join('');
+
+      updateLiveScoreboards();
+
+      // 啟動本題倒數計時器
+      clearQuestionTimer();
+      qStartTs = performance.now();
+      updateTimerUI(limit, limit);
+
+      qTimerInterval = setInterval(() => {
+        if (qAnswered) {
+          clearQuestionTimer();
+          return;
+        }
+        const elapsed = (performance.now() - qStartTs) / 1000;
+        const remaining = limit - elapsed;
+        if (remaining <= 0) {
+          updateTimerUI(0, limit);
+          clearQuestionTimer();
+          submitAnswer(-1); // 超時
+        } else {
+          updateTimerUI(remaining, limit);
+        }
+      }, 100);
+    }
+
+    function submitAnswer(optIdx) {
+      if (qAnswered) return;
+      qAnswered = true;
+      clearQuestionTimer();
+      initAudio();
+
+      const q = matchQuestions[currentQIndex];
+      const limit = getQuestionTimeLimit(currentMatchLevel);
+      const isTimeout = optIdx === -1;
+      const elapsedSec = isTimeout ? limit : Math.min(limit, Math.max(0.1, +((performance.now() - qStartTs) / 1000).toFixed(1)));
+      const chosenHtml = isTimeout ? '（超時未作答）' : q.options[optIdx];
+      const isCorrect = !isTimeout && chosenHtml === q.answer;
+
+      // 鎖定選項並標記對錯顏色
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (optHtml === q.answer) {
+          btn.classList.remove('border-slate-200', 'bg-white/95');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else if (idx === optIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white/95');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // 更新自己的進度
+      const me = players.find(p => p.id === myPlayerId);
+      if (me) {
+        if (isCorrect) me.score += 20;
+        me.totalTime = +(me.totalTime + elapsedSec).toFixed(1);
+        me.results[currentQIndex] = isCorrect ? 'correct' : 'wrong';
+        me.chosenTexts[currentQIndex] = chosenHtml;
+        if (currentQIndex === 4) me.finished = true;
+      }
+
+      // 同步給對手或房主
+      if (mode === 'multi' && me) {
+        if (isHost) {
+          broadcastRoomState();
+        } else if (clientConn && clientConn.open) {
+          clientConn.send({
+            type: 'PROGRESS',
+            playerId: myPlayerId,
+            score: me.score,
+            totalTime: me.totalTime,
+            results: me.results,
+            chosenTexts: me.chosenTexts,
+            finished: me.finished
+          });
+        }
+      }
+
+      updateLiveScoreboards();
+
+      // 顯示答題回饋
+      const fbBox = document.getElementById('q-feedback');
+      const fbTitle = document.getElementById('fb-title');
+      const fbTime = document.getElementById('fb-time');
+      const fbConcept = document.getElementById('fb-concept');
+      const fbSteps = document.getElementById('fb-steps');
+      const fbTrap = document.getElementById('fb-trap');
+      const btnNext = document.getElementById('btn-next-q');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-300', 'bg-rose-50/90', 'border-rose-300');
+      if (isCorrect) {
+        playSound('correct');
+        fireConfetti(32);
+        fbBox.classList.add('bg-emerald-50/90', 'border-emerald-300');
+        fbTitle.innerHTML = `<span class="text-emerald-700">🎉 答對了！+20 分</span>`;
+      } else if (isTimeout) {
+        playSound('wrong');
+        fbBox.classList.add('bg-rose-50/90', 'border-rose-300');
+        fbTitle.innerHTML = `<span class="text-rose-700">⏰ 超過 ${formatTimeLimitLabel(limit)} 未作答！正確答案：${q.answer}</span>`;
+      } else {
+        playSound('wrong');
+        fbBox.classList.add('bg-rose-50/90', 'border-rose-300');
+        fbTitle.innerHTML = `<span class="text-rose-700">💡 再接再厲！正確答案：${q.answer}</span>`;
+      }
+
+      fbTime.textContent = `本題耗時 ${elapsedSec.toFixed(1)} 秒`;
+      fbConcept.innerHTML = `📌 <b>核心觀念：</b>${q.concept}`;
+      fbSteps.innerHTML = `<b>標準步驟：</b>${q.steps}`;
+      fbTrap.innerHTML = `⚠️ <b>易錯提醒：</b>${q.trap}`;
+      btnNext.textContent = currentQIndex < 4 ? '下一題 ➡️' : '查看本局結果 🏁';
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentQIndex < 4) {
+        currentQIndex++;
+        renderCurrentQuestion();
+      } else {
+        // 已完成第 5 題
+        if (mode === 'solo') {
+          renderResult();
+        } else {
+          if (isHost) {
+            if (!checkAllPlayersFinished()) {
+              switchView('view-waiting');
+              updateLiveScoreboards();
+            }
+          } else {
+            const allDone = players.every(p => p.finished);
+            if (!allDone) {
+              switchView('view-waiting');
+              updateLiveScoreboards();
+            }
+          }
+        }
+      }
+    }
+
+    function updateLiveScoreboards() {
+      const renderCards = (containerId) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = players.map((p, idx) => {
+          const pal = PLAYER_PALETTES[idx % PLAYER_PALETTES.length];
+          const dots = p.results.map((r, qIdx) => {
+            if (r === 'correct') return `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-black flex items-center justify-center">✓</span>`;
+            if (r === 'wrong') return `<span class="w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">✕</span>`;
+            const isWorking = !p.finished && p.results.findIndex(x => x === null) === qIdx;
+            return `<span class="w-5 h-5 rounded-full ${isWorking ? 'bg-amber-300 dot-active' : 'bg-slate-200'} text-slate-600 text-[10px] font-bold flex items-center justify-center">${qIdx + 1}</span>`;
+          }).join('');
+
+          return `
+            <div class="rounded-2xl p-3 border-2 ${pal.bg} ${pal.border} ${p.id === myPlayerId ? 'ring-2 ring-slate-800/30' : ''}">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black ${pal.badge}">P${idx + 1}</span>
+                <span class="text-xs font-black ${pal.text} tabular-nums">${p.score} 分</span>
+              </div>
+              <div class="text-xs sm:text-sm font-black text-slate-800 truncate">${escapeHtml(p.name)}${p.id === myPlayerId ? '（你）' : ''}</div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mt-0.5 mb-2 tabular-nums">
+                <span>⏱️ ${p.totalTime.toFixed(1)} 秒</span>
+                <span>${p.finished ? '✅ 已完成' : '作答中'}</span>
+              </div>
+              <div class="flex items-center gap-1">${dots}</div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      renderCards('game-scoreboard');
+      renderCards('waiting-scoreboard');
+    }
+
+    function checkAllPlayersFinished() {
+      if (!isHost || mode !== 'multi') return false;
+      const allDone = players.length > 0 && players.every(p => p.finished);
+      if (!allDone) return false;
+
+      // 避免重複結算同一局
+      if (!document.getElementById('view-result').classList.contains('hidden')) return true;
+
+      clearAiTimers();
+
+      // 紀錄本房戰績
+      const sorted = getSortedPlayers();
+      const top = sorted[0];
+      const runnerUp = sorted[1];
+      const isSpeedWin = runnerUp && top.score === runnerUp.score && top.totalTime < runnerUp.totalTime;
+      const tiedExact = sorted.filter(p => p.score === top.score && p.totalTime === top.totalTime);
+
+      roomHistory.unshift({
+        round: roomHistory.length + 1,
+        level: currentMatchLevel,
+        winnerNames: tiedExact.map(p => p.name).join('、'),
+        isSpeedWin,
+        summary: sorted.map((p, i) => `${i + 1}.${p.name}(${p.score}分/${p.totalTime.toFixed(1)}秒)`).join('・')
+      });
+
+      broadcast({
+        type: 'MATCH_OVER',
+        players,
+        roomHistory
+      });
+
+      renderResult();
+      return true;
+    }
+
+    function getSortedPlayers() {
+      return [...players].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.totalTime - b.totalTime;
+      });
+    }
+
+    // ==================== 10. 結算畫面、逐題詳解與戰績 ====================
+    function renderResult() {
+      clearQuestionTimer();
+      clearAiTimers();
+      switchView('view-result');
+
+      const sorted = getSortedPlayers();
+      const top = sorted[0];
+      const runnerUp = sorted[1];
+      const isSpeedWin = runnerUp && top.score === runnerUp.score && top.totalTime < runnerUp.totalTime;
+      const me = players.find(p => p.id === myPlayerId);
+      const myRank = sorted.findIndex(p => p.id === myPlayerId) + 1;
+
+      const lvlInfo = LEVELS.find(l => l.id === currentMatchLevel);
+
+      if (mode === 'solo') {
+        document.getElementById('res-trophy').textContent = me.score >= 80 ? '🏆' : '🌟';
+        document.getElementById('res-title').textContent = `${lvlInfo.name}練習完成：${me.score} 分`;
+        document.getElementById('res-subtitle').textContent = `總作答時間 ${me.totalTime.toFixed(1)} 秒・答對 ${me.results.filter(r => r === 'correct').length} / 5 題`;
+        if (me.score >= 80) { playSound('win'); fireConfetti(70); }
+      } else {
+        const tiedTop = sorted.filter(p => p.score === top.score && p.totalTime === top.totalTime);
+        const iWon = tiedTop.some(p => p.id === myPlayerId);
+        if (tiedTop.length > 1) {
+          document.getElementById('res-trophy').textContent = '🤝';
+          document.getElementById('res-title').textContent = '勢均力敵！並列冠軍！';
+          document.getElementById('res-subtitle').textContent = `${tiedTop.map(p => p.name).join('、')} 同為 ${top.score} 分（${top.totalTime.toFixed(1)} 秒）`;
+        } else {
+          document.getElementById('res-trophy').textContent = iWon ? '🏆' : '👏';
+          document.getElementById('res-title').textContent = isSpeedWin
+            ? `⚡ 速度決勝！${top.name} 獲勝！`
+            : `🏆 冠軍：${top.name}！`;
+          document.getElementById('res-subtitle').textContent = isSpeedWin
+            ? `與 ${runnerUp.name} 同為 ${top.score} 分，但總耗時較短（${top.totalTime.toFixed(1)} 秒 vs ${runnerUp.totalTime.toFixed(1)} 秒）勝出！`
+            : `你的名次：第 ${myRank} 名（${me.score} 分・${me.totalTime.toFixed(1)} 秒）`;
+        }
+        if (iWon) { playSound('win'); fireConfetti(75); }
+      }
+
+      // 排名清單
+      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+      document.getElementById('res-ranking-list').innerHTML = sorted.map((p, i) => {
+        const isFirstSpeed = i === 0 && isSpeedWin;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 ${i === 0 ? 'bg-amber-50/90 border-amber-300 shadow-sm' : 'bg-white/85 border-slate-200'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-2xl shrink-0">${medals[i] || (i + 1)}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-slate-800 truncate">${escapeHtml(p.name)}${p.id === myPlayerId ? '（你）' : ''}</span>
+                  ${isFirstSpeed ? '<span class="px-2 py-0.5 rounded-lg bg-amber-400 text-amber-950 text-[11px] font-black shrink-0">⚡ 速度勝</span>' : ''}
+                </div>
+                <div class="text-xs text-slate-500 font-bold">答對 ${p.results.filter(r => r === 'correct').length} / 5 題</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0 tabular-nums">
+              <div class="text-lg font-black text-slate-800">${p.score} 分</div>
+              <div class="text-xs font-bold text-slate-500">⏱️ ${p.totalTime.toFixed(1)} 秒</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 錯題複習按鈕
+      wrongItems = [];
+      if (me) {
+        matchQuestions.forEach((q, idx) => {
+          if (me.results[idx] !== 'correct') {
+            wrongItems.push({
+              qIndex: idx,
+              question: q,
+              myChoice: me.chosenTexts[idx] || '（未作答）'
+            });
+          }
+        });
+      }
+      const btnWr = document.getElementById('btn-wrong-review');
+      if (wrongItems.length > 0) {
+        btnWr.disabled = false;
+        btnWr.className = 'px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base shadow-md transition';
+        btnWr.textContent = `📕 錯題複習 (${wrongItems.length} 題)`;
+      } else {
+        btnWr.disabled = true;
+        btnWr.className = 'px-5 py-3 rounded-2xl bg-emerald-100 text-emerald-700 border border-emerald-300 font-black text-sm sm:text-base cursor-default';
+        btnWr.textContent = '🎉 本局全對・無錯題';
+      }
+
+      // 直接挑戰下一關按鈕
+      const btnNextLvl = document.getElementById('btn-next-level');
+      const canAdvance = currentMatchLevel < 5 && (mode === 'solo' || isHost);
+      btnNextLvl.classList.toggle('hidden', !canAdvance);
+      if (canAdvance) {
+        const nextInfo = LEVELS.find(l => l.id === currentMatchLevel + 1);
+        btnNextLvl.textContent = `➡️ 直接挑戰第 ${nextInfo.id} 關（${nextInfo.tag}）`;
+      }
+
+      // 返回按鈕文字
+      document.getElementById('btn-back-lobby-or-home').textContent = mode === 'solo' ? '🏠 返回首頁' : '🏠 返回對戰大廳';
+
+      // 逐題對照
+      activeDetailIdx = 0;
+      renderResultQuestionTabs();
+      renderResultQuestionDetail(0);
+
+      // 再戰一局選關面板
+      rematchSelectedLevel = currentMatchLevel;
+      const rematchPanel = document.getElementById('res-rematch-panel');
+      rematchPanel.classList.remove('hidden');
+      if (mode === 'multi' && !isHost) {
+        document.getElementById('res-rematch-title').textContent = '🔥 等待房主選擇下一局關卡';
+        document.getElementById('res-rematch-hint').textContent = '你也可以趁現在點上方「錯題複習」或查看逐題詳解';
+        document.getElementById('res-host-start-wrap').classList.add('hidden');
+        renderLevelCards('res-level-grid', rematchSelectedLevel, 'selectRematchLevel', true);
+      } else {
+        document.getElementById('res-rematch-title').textContent = mode === 'solo' ? '🔥 再練一局・切換關卡' : '🔥 再戰一局・選擇關卡';
+        document.getElementById('res-rematch-hint').textContent = '點選任意關卡後按下開始';
+        document.getElementById('res-host-start-wrap').classList.remove('hidden');
+        document.getElementById('btn-res-rematch').textContent = mode === 'solo' ? '🎯 開始練習所選關卡' : '⚔️ 立即開始新對戰';
+        renderLevelCards('res-level-grid', rematchSelectedLevel, 'selectRematchLevel', false);
+      }
+
+      renderHistorySection('res-history-card', 'res-history-list');
+    }
+
+    function selectRematchLevel(lvl) {
+      rematchSelectedLevel = lvl;
+      playSound('click');
+      renderLevelCards('res-level-grid', rematchSelectedLevel, 'selectRematchLevel', false);
+    }
+
+    function rematchWithSelectedLevel() {
+      if (mode === 'solo') {
+        startSoloLevel(rematchSelectedLevel);
+      } else if (isHost) {
+        hostStartMatch(rematchSelectedLevel);
+      }
+    }
+
+    function challengeNextLevel() {
+      const nextLvl = Math.min(5, currentMatchLevel + 1);
+      if (mode === 'solo') {
+        startSoloLevel(nextLvl);
+      } else if (isHost) {
+        hostStartMatch(nextLvl);
+      }
+    }
+
+    function returnAfterMatch() {
+      closeWrongReview();
+      if (mode === 'solo') {
+        exitToHome();
+      } else if (isHost) {
+        broadcast({ type: 'BACK_TO_LOBBY', players });
+        switchView('view-lobby');
+        renderLobby();
+      } else {
+        switchView('view-lobby');
+        renderLobby();
+      }
+    }
+
+    function exitToHome() {
+      destroyPeer();
+      closeWrongReview();
+      mode = 'home';
+      switchView('view-home');
+    }
+
+    function renderResultQuestionTabs() {
+      const me = players.find(p => p.id === myPlayerId);
+      const wrap = document.getElementById('res-q-tabs');
+      wrap.innerHTML = matchQuestions.map((_, idx) => {
+        const res = me ? me.results[idx] : null;
+        const active = idx === activeDetailIdx;
+        const badgeIcon = res === 'correct' ? '✓' : '✕';
+        const colorCls = res === 'correct'
+          ? (active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-700 border-emerald-200')
+          : (active ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-700 border-rose-200');
+        return `
+          <button onclick="renderResultQuestionDetail(${idx})" class="py-2 rounded-xl border-2 font-black text-xs sm:text-sm transition ${colorCls}">
+            Q${idx + 1} ${badgeIcon}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderResultQuestionDetail(idx) {
+      activeDetailIdx = idx;
+      renderResultQuestionTabs();
+      const q = matchQuestions[idx];
+      const me = players.find(p => p.id === myPlayerId);
+      const myChoice = me ? me.chosenTexts[idx] : '';
+      const myCorrect = me && me.results[idx] === 'correct';
+
+      const playersRow = players.map((p, i) => {
+        const ok = p.results[i >= 0 ? idx : 0] === 'correct';
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">P${i + 1} ${escapeHtml(p.name)}：${ok ? '✓ 答對' : '✕ 答錯'}</span>`;
+      }).join('');
+
+      document.getElementById('res-q-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg badge-accent text-xs font-black">第 ${idx + 1} 題・${q.topic}</span>
+          <span class="text-xs font-black ${myCorrect ? 'text-emerald-600' : 'text-rose-600'}">你的作答：${myChoice}</span>
+        </div>
+        <div class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${q.prompt}</div>
+        <div class="text-sm font-black text-emerald-700 bg-emerald-50 rounded-xl px-3.5 py-2 border border-emerald-200">✅ 正確答案：${q.answer}</div>
+        <div class="text-sm text-slate-700 leading-relaxed"><b>標準步驟：</b>${q.steps}</div>
+        <div class="text-xs sm:text-sm text-amber-800 bg-amber-50 rounded-xl px-3 py-2 border border-amber-200">⚠️ <b>易錯提醒：</b>${q.trap}</div>
+        <div class="flex flex-wrap gap-1.5 pt-1">${playersRow}</div>
+      `;
+    }
+
+    function renderHistorySection(cardId, listId) {
+      const card = document.getElementById(cardId);
+      const list = document.getElementById(listId);
+      if (mode !== 'multi' || roomHistory.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      list.innerHTML = roomHistory.map(h => `
+        <div class="rounded-2xl bg-white/80 border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div class="font-black text-slate-800">
+            第 ${h.round} 局（第 ${h.level} 關）｜🏆 ${escapeHtml(h.winnerNames)} ${h.isSpeedWin ? '<span class="text-amber-600">⚡速度勝</span>' : ''}
+          </div>
+          <div class="text-xs text-slate-500 font-medium">${escapeHtml(h.summary)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 11. 互動式錯題複習 Modal ====================
+    function openWrongReview() {
+      if (wrongItems.length === 0) return;
+      playSound('click');
+      activeWrIdx = 0;
+      wrState = {};
+      wrongItems.forEach((item, idx) => {
+        wrState[idx] = {
+          solved: false,
+          showDetail: false,
+          lastWrongText: '',
+          shuffledOptions: shuffleArray(item.question.options)
+        };
+      });
+      document.getElementById('modal-wrong-review').classList.remove('hidden');
+      renderWrongReviewTabs();
+      renderWrongReviewCard();
+    }
+
+    function closeWrongReview() {
+      document.getElementById('modal-wrong-review').classList.add('hidden');
+    }
+
+    function selectWrongReviewTab(idx) {
+      activeWrIdx = idx;
+      playSound('click');
+      renderWrongReviewTabs();
+      renderWrongReviewCard();
+    }
+
+    function renderWrongReviewTabs() {
+      const wrap = document.getElementById('wr-tabs');
+      wrap.innerHTML = wrongItems.map((item, idx) => {
+        const st = wrState[idx];
+        const active = idx === activeWrIdx;
+        const cls = st.solved
+          ? (active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-700 border-emerald-300')
+          : (active ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-700 border-rose-200');
+        return `
+          <button onclick="selectWrongReviewTab(${idx})" class="px-3 py-1.5 rounded-xl border-2 text-xs font-black transition ${cls}">
+            原第 ${item.qIndex + 1} 題 ${st.solved ? '✓ 已訂正' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWrongReviewCard() {
+      const item = wrongItems[activeWrIdx];
+      const st = wrState[activeWrIdx];
+      const q = item.question;
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const optsHtml = st.shuffledOptions.map((optHtml, idx) => {
+        let cls = 'bg-white border-slate-200 hover:border-indigo-400';
+        if (st.solved && optHtml === q.answer) cls = 'bg-emerald-50 border-emerald-500';
+        else if (st.lastWrongText === optHtml) cls = 'bg-rose-50 border-rose-400';
+        return `
+          <button
+            onclick="answerWrongReview(${idx})"
+            ${st.solved ? 'disabled' : ''}
+            class="option-btn text-left p-3.5 rounded-2xl border-2 flex items-center gap-3 ${cls}"
+          >
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center shrink-0">${labels[idx]}</span>
+            <span class="text-sm sm:text-base font-bold text-slate-800">${optHtml}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('wr-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-50/80 border border-rose-200 rounded-2xl px-3.5 py-2 text-xs font-bold text-rose-800">
+          <span>原錯答紀錄：${item.myChoice}</span>
+          <span>主題：${q.topic}</span>
+        </div>
+        <div class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${q.prompt}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+        ${st.solved ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-300 px-4 py-2.5 text-sm font-black text-emerald-700">🎉 訂正成功！觀念完全掌握囉！</div>` : ''}
+        ${!st.solved && st.lastWrongText ? `<div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2 text-xs sm:text-sm font-bold text-amber-800">💡 還沒選對喔，可以再試一次，或點下方「直接看詳解」！</div>` : ''}
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button onclick="toggleWrongDetail()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-black transition">
+            ${st.showDetail ? '🙈 隱藏詳解' : '👀 直接看詳解'}
+          </button>
+          ${activeWrIdx < wrongItems.length - 1
+            ? `<button onclick="selectWrongReviewTab(${activeWrIdx + 1})" class="px-4 py-2 rounded-xl btn-accent text-xs sm:text-sm font-black">下一錯題 ➡️</button>`
+            : `<button onclick="closeWrongReview()" class="px-4 py-2 rounded-xl btn-accent text-xs sm:text-sm font-black">完成複習 ✓</button>`}
+        </div>
+        ${st.showDetail || st.solved ? `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-sm">
+            <div class="font-black text-emerald-700">✅ 正確答案：${q.answer}</div>
+            <div><b>核心觀念：</b>${q.concept}</div>
+            <div><b>標準步驟：</b>${q.steps}</div>
+            <div class="text-amber-800">⚠️ <b>易錯提醒：</b>${q.trap}</div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function answerWrongReview(optIdx) {
+      const item = wrongItems[activeWrIdx];
+      const st = wrState[activeWrIdx];
+      if (st.solved) return;
+
+      const chosen = st.shuffledOptions[optIdx];
+      if (chosen === item.question.answer) {
+        st.solved = true;
+        st.showDetail = true;
+        st.lastWrongText = '';
+        playSound('correct');
+        fireConfetti(28);
+      } else {
+        st.lastWrongText = chosen;
+        playSound('wrong');
+      }
+      renderWrongReviewTabs();
+      renderWrongReviewCard();
+    }
+
+    function toggleWrongDetail() {
+      wrState[activeWrIdx].showDetail = !wrState[activeWrIdx].showDetail;
+      renderWrongReviewCard();
+    }
+
+    // ==================== 12. 工具與初始化 ====================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      detectEnvironment();
+
+      // 載入儲存的暱稱與主題
+      try {
+        const savedTheme = localStorage.getItem('math32_theme');
+        if (savedTheme) setTheme(savedTheme);
+        const savedName = localStorage.getItem('math32_name');
+        if (savedName) document.getElementById('input-name').value = savedName;
+      } catch (e) {}
+
+      // 渲染首頁單人關卡卡片
+      renderLevelCards('home-solo-levels', 0, 'startSoloLevel', false);
+
+      // 若網址帶有 ?room=XXXX，自動填入房號
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const autoRoom = params.get('room');
+        if (autoRoom && /^\d{4}$/.test(autoRoom)) {
+          document.getElementById('input-room-code').value = autoRoom;
+          showToast(`已自動帶入房號 ${autoRoom}，輸入暱稱後即可加入！`);
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
