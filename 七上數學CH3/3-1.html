@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3-1 代數式的化簡｜雙人即時對戰</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-from: #f3e8ff;
+      --bg-via: #ede9fe;
+      --bg-to: #e0e7ff;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: #ede9fe;
+      --accent-border: #c4b5fd;
+      --badge-bg: #f5f3ff;
+      --badge-text: #5b21b6;
+    }
+
+    [data-theme="mint"] {
+      --bg-from: #ecfdf5;
+      --bg-via: #d1fae5;
+      --bg-to: #ccfbf1;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #d1fae5;
+      --accent-border: #6ee7b7;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+    }
+
+    [data-theme="sky"] {
+      --bg-from: #f0f9ff;
+      --bg-via: #e0f2fe;
+      --bg-to: #dbeafe;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-border: #7dd3fc;
+      --badge-bg: #f0f9ff;
+      --badge-text: #075985;
+    }
+
+    [data-theme="peach"] {
+      --bg-from: #fff7ed;
+      --bg-via: #ffedd5;
+      --bg-to: #fef3c7;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #ffedd5;
+      --accent-border: #fdba74;
+      --badge-bg: #fff7ed;
+      --badge-text: #9a3412;
+    }
+
+    [data-theme="sakura"] {
+      --bg-from: #fdf2f8;
+      --bg-via: #fce7f3;
+      --bg-to: #ffe4e6;
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-soft: #fce7f3;
+      --accent-border: #f9a8d4;
+      --badge-bg: #fdf2f8;
+      --badge-text: #9d174d;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-via) 50%, var(--bg-to) 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      transition: background 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 30px -10px rgba(30, 41, 59, 0.12);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    /* Accent Utilities */
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.18);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-accent:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn-accent:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+    .border-accent { border-color: var(--accent); }
+    .border-accent-soft { border-color: var(--accent-border); }
+    .badge-accent {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Taiwan Junior High Math Typography */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.12em;
+      line-height: 1.5;
+      vertical-align: middle;
+    }
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      padding: 0 0.06em;
+      font-size: 1.08em;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      line-height: 1.15;
+      font-size: 0.9em;
+    }
+    .math-frac .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 0.28em 0.1em;
+      text-align: center;
+      width: 100%;
+    }
+    .math-frac .den {
+      padding: 0.1em 0.28em 0;
+      text-align: center;
+      width: 100%;
+    }
+    .math-mixed {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    /* Option Buttons */
+    .option-btn {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e2e8f0;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 68px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.12);
+    }
+    .option-btn.correct {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+    .option-btn.wrong {
+      background: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    /* Progress Dots */
+    .q-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      transition: all 0.25s ease;
+    }
+    .q-dot-pending { background: #e2e8f0; color: #94a3b8; }
+    .q-dot-active { background: #fef3c7; color: #d97706; border: 2px solid #f59e0b; animation: pulseDot 1.2s infinite; }
+    .q-dot-correct { background: #10b981; color: #ffffff; }
+    .q-dot-wrong { background: #ef4444; color: #ffffff; }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-purple-200">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-800/90 text-white text-sm font-bold shadow-lg transition-opacity duration-300"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl btn-accent flex items-center justify-center font-black text-lg shadow-sm select-none">
+        3-1
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-black tracking-tight text-slate-800 leading-tight">代數式的化簡</h1>
+        <p class="text-xs text-slate-500 font-medium">國中七上數學・雙人即時對戰</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Sound Toggle -->
+      <button id="btn-sound" onclick="toggleSound()" title="開關音效"
+        class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-600 hover:text-slate-900 transition">
+        <span id="sound-icon" class="text-base">🔊</span>
+      </button>
+
+      <!-- 5-Color Theme Switcher -->
+      <div class="glass-card rounded-full px-2 py-1.5 flex items-center gap-1.5" title="切換主題色">
+        <button onclick="setTheme('lavender')" class="w-5 h-5 rounded-full bg-violet-500 ring-2 ring-white shadow-sm hover:scale-110 transition" aria-label="淡紫主題"></button>
+        <button onclick="setTheme('mint')" class="w-5 h-5 rounded-full bg-emerald-500 ring-2 ring-white shadow-sm hover:scale-110 transition" aria-label="薄荷綠主題"></button>
+        <button onclick="setTheme('sky')" class="w-5 h-5 rounded-full bg-sky-500 ring-2 ring-white shadow-sm hover:scale-110 transition" aria-label="晴空藍主題"></button>
+        <button onclick="setTheme('peach')" class="w-5 h-5 rounded-full bg-orange-500 ring-2 ring-white shadow-sm hover:scale-110 transition" aria-label="暖橘主題"></button>
+        <button onclick="setTheme('sakura')" class="w-5 h-5 rounded-full bg-pink-500 ring-2 ring-white shadow-sm hover:scale-110 transition" aria-label="櫻花粉主題"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-3 flex flex-col justify-center">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="animate-pop space-y-5">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full badge-accent text-xs font-bold">
+          <span>✨ 支援手機、平板、電腦跨載具即時連線</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">準備好接受代數化簡挑戰了嗎？</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+          共 5 大關卡由易到難，每關隨機抽出 5 題相同題目，每題限時 20 秒，分數相同時由耗時較少者獲勝！
+        </p>
+
+        <!-- Nickname Input -->
+        <div class="max-w-sm mx-auto text-left">
+          <label for="input-nickname" class="block text-xs font-bold text-slate-600 mb-1.5 ml-1">玩家暱稱（或班級座號）</label>
+          <input id="input-nickname" type="text" maxlength="12" placeholder="例如：701-05 小翊"
+            class="w-full px-4 py-3 rounded-2xl bg-white/90 border-2 border-slate-200 focus:border-accent focus:outline-none text-base font-bold text-slate-800 transition" />
+        </div>
+
+        <!-- Connection Status Indicator -->
+        <div id="conn-status" class="text-xs font-medium text-slate-500 flex items-center justify-center gap-1.5 flex-wrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-emerald-700 font-bold">P2P 跨載具即時連線就緒（免伺服器、免金鑰）</span>
+        </div>
+
+        <!-- Main Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-2">
+          <!-- Create Room -->
+          <button id="btn-create-room" onclick="createRoom()"
+            class="btn-accent rounded-2xl p-4 flex flex-col items-center justify-center gap-1 font-bold">
+            <span class="text-2xl">🏠</span>
+            <span class="text-lg">建立對戰房間</span>
+            <span class="text-xs opacity-90 font-normal">產生 4 位數房號邀請同學</span>
+          </button>
+
+          <!-- Join Room -->
+          <div class="glass-soft rounded-2xl p-4 flex flex-col justify-between gap-2.5 border-2 border-white">
+            <div class="flex items-center justify-center gap-1.5 font-bold text-slate-700">
+              <span>🔑</span><span>加入對戰房間</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="input-room-code" type="tel" maxlength="4" placeholder="4位數房號"
+                class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-accent focus:outline-none text-center font-black text-lg tracking-widest text-slate-800" />
+              <button id="btn-join-room" onclick="joinRoom()"
+                class="btn-accent px-4 py-2.5 rounded-xl font-bold whitespace-nowrap">加入</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solo Practice -->
+        <div class="pt-2 border-t border-slate-200/70 max-w-xl mx-auto">
+          <button onclick="openSoloModal()"
+            class="w-full py-3 px-4 rounded-2xl bg-white/80 hover:bg-white border border-slate-200 text-slate-700 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition shadow-sm">
+            <span>🎯</span>
+            <span>單人練習模式（免連線，立即選關練習）</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LOBBY ==================== -->
+    <section id="view-lobby" class="hidden animate-pop space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <!-- Room Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/70">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="px-4 py-2 rounded-2xl bg-accent-soft border border-accent-soft">
+              <div class="text-[11px] font-bold text-slate-500">對戰房號</div>
+              <div id="lobby-room-code" class="text-2xl sm:text-3xl font-black tracking-widest text-accent leading-none mt-0.5">----</div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyRoomCode()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition">
+                  📋 複製房號
+                </button>
+                <button onclick="copyInviteLink()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-accent shadow-sm transition">
+                  🔗 複製邀請連結
+                </button>
+              </div>
+              <div id="lobby-conn-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 px-1">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>連線中...</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="confirmLeaveRoom()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs sm:text-sm font-bold transition">
+            離開房間
+          </button>
+        </div>
+
+        <!-- Players Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Host Card -->
+          <div class="glass-soft rounded-2xl p-4 flex items-center justify-between border-2 border-white">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-lg">P1</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span id="lobby-p1-name" class="font-black text-slate-800">等待中...</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">房主</span>
+                </div>
+                <div id="lobby-p1-record" class="text-xs text-slate-500 font-medium mt-0.5">0 勝 0 平 0 敗</div>
+              </div>
+            </div>
+            <span id="lobby-p1-ready" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">已準備</span>
+          </div>
+
+          <!-- Guest Card -->
+          <div class="glass-soft rounded-2xl p-4 flex items-center justify-between border-2 border-white">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center font-black text-lg">P2</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span id="lobby-p2-name" class="font-black text-slate-400">等待對手加入...</span>
+                </div>
+                <div id="lobby-p2-record" class="text-xs text-slate-400 font-medium mt-0.5">輸入房號即可加入</div>
+              </div>
+            </div>
+            <span id="lobby-p2-ready" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400">等待中</span>
+          </div>
+        </div>
+
+        <!-- Level Selector -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="lobby-level-title" class="text-sm font-black text-slate-700">選擇對戰關卡（房主選擇並同步）</h3>
+            <span class="text-xs text-slate-500">每關隨機 5 題</span>
+          </div>
+          <div id="lobby-level-grid" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p id="lobby-hint" class="text-xs sm:text-sm text-slate-600 font-medium">
+            請將 4 位數房號告訴同學，等對手加入後即可開始對戰！
+          </p>
+          <div class="w-full sm:w-auto flex flex-col sm:flex-row gap-2">
+            <button id="btn-add-ai" onclick="addAiOpponent()"
+              class="hidden w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border-2 border-accent-soft text-accent font-black text-sm sm:text-base transition shadow-sm">
+              🤖 加入 AI 對手
+            </button>
+            <button id="btn-start-match" onclick="startMultiplayerMatch()" disabled
+              class="w-full sm:w-auto btn-accent px-8 py-3.5 rounded-2xl font-black text-base shadow-md">
+              🚀 開始對戰
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GAME ==================== -->
+    <section id="view-game" class="hidden animate-pop space-y-4">
+      <!-- Top Scoreboard (Multiplayer) -->
+      <div id="game-scoreboard-multi" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- P1 Live Card -->
+        <div class="glass-card rounded-2xl p-3.5 space-y-2 border-l-4 border-indigo-500">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 font-black text-xs">P1</span>
+              <span id="game-p1-name" class="font-black text-slate-800 truncate">玩家 1</span>
+            </div>
+            <div class="text-right">
+              <span id="game-p1-score" class="text-xl font-black text-indigo-600">0</span>
+              <span class="text-xs text-slate-500 font-bold">分</span>
+              <span id="game-p1-time" class="ml-1.5 text-xs font-bold text-slate-500">⏱️ 0.0秒</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+            <div id="game-p1-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="game-p1-dots" class="flex items-center gap-1.5 pt-0.5"></div>
+        </div>
+
+        <!-- P2 Live Card -->
+        <div class="glass-card rounded-2xl p-3.5 space-y-2 border-l-4 border-pink-500">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-lg bg-pink-100 text-pink-700 font-black text-xs">P2</span>
+              <span id="game-p2-name" class="font-black text-slate-800 truncate">玩家 2</span>
+            </div>
+            <div class="text-right">
+              <span id="game-p2-score" class="text-xl font-black text-pink-600">0</span>
+              <span class="text-xs text-slate-500 font-bold">分</span>
+              <span id="game-p2-time" class="ml-1.5 text-xs font-bold text-slate-500">⏱️ 0.0秒</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+            <div id="game-p2-bar" class="h-full bg-pink-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="game-p2-dots" class="flex items-center gap-1.5 pt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Top Scoreboard (Solo) -->
+      <div id="game-scoreboard-solo" class="hidden glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-accent-soft text-accent font-black text-xs">🎯 單人練習</span>
+          <div id="game-solo-dots" class="flex items-center gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <span id="game-solo-score" class="text-2xl font-black text-accent">0</span>
+            <span class="text-xs text-slate-500 font-bold">分</span>
+            <span id="game-solo-time" class="ml-1.5 text-xs font-bold text-slate-500">⏱️ 0.0秒</span>
+          </div>
+          <button onclick="exitSoloPractice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
+            回首頁
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="game-question-card" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="game-level-badge" class="px-3 py-1 rounded-full badge-accent text-xs font-black">第 1 關・簡記與列式</span>
+          <div class="flex items-center gap-2.5">
+            <span id="game-timer-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black tabular-nums transition-colors">⏱️ 20.0 秒</span>
+            <span id="game-q-counter" class="text-sm font-black text-slate-500">第 1 / 5 題</span>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden -mt-2">
+          <div id="game-timer-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-100" style="width: 100%"></div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="bg-white/75 rounded-2xl p-5 sm:p-6 border border-white shadow-inner min-h-[100px] flex items-center justify-center text-center">
+          <div id="game-question-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-relaxed">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 4 Options Grid -->
+        <div id="game-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="game-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 space-y-2.5 animate-pop border-2">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedback-header" class="font-black text-base sm:text-lg flex items-center gap-2"></div>
+            <button id="btn-next-q" onclick="nextQuestion()" class="btn-accent px-5 py-2.5 rounded-xl font-black text-sm shadow-sm whitespace-nowrap">
+              下一題 →
+            </button>
+          </div>
+          <div id="feedback-body" class="text-sm sm:text-base leading-relaxed space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Waiting for Opponent Card -->
+      <div id="game-waiting-card" class="hidden glass-card rounded-3xl p-8 text-center space-y-4 animate-pop">
+        <div class="text-5xl animate-bounce">⏳</div>
+        <h3 class="text-xl sm:text-2xl font-black text-slate-800">你已完成全部 5 題！</h3>
+        <p class="text-sm sm:text-base text-slate-600">正在等待對手完成剩餘題目，上方進度條會即時更新，完成後將自動進入結算畫面。</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULT ==================== -->
+    <section id="view-result" class="hidden animate-pop space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <!-- Result Banner -->
+        <div id="result-banner" class="rounded-2xl p-5 text-center space-y-1.5 bg-accent-soft border border-accent-soft">
+          <div id="result-emoji" class="text-4xl sm:text-5xl">🏆</div>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-800">對戰結算</h2>
+          <p id="result-subtitle" class="text-sm text-slate-600 font-medium"></p>
+        </div>
+
+        <!-- Players Final Scores & Cumulative Records -->
+        <div id="result-scores-area" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Question-by-Question Review -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-slate-700">📝 逐題對照與詳解（點擊題號展開）</h3>
+            <span class="text-xs text-slate-500">可檢視步驟與易錯提醒</span>
+          </div>
+          <div id="result-review-tabs" class="grid grid-cols-5 gap-2">
+            <!-- Q1..Q5 buttons -->
+          </div>
+          <div id="result-review-detail" class="hidden rounded-2xl bg-white/85 border border-slate-200 p-4 space-y-2 text-sm animate-pop">
+            <!-- Expanded question explanation -->
+          </div>
+        </div>
+
+        <!-- Match History (Multiplayer) -->
+        <div id="result-history-section" class="hidden space-y-2">
+          <h3 class="text-sm font-black text-slate-700">📊 本房對戰戰績紀錄</h3>
+          <div id="result-history-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <!-- Rematch & Level Select -->
+        <div class="pt-3 border-t border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 id="result-level-title" class="text-sm font-black text-slate-700">選擇下一局關卡</h3>
+            <span class="text-xs text-slate-500">共 5 關由易到難</span>
+          </div>
+          <div id="result-level-grid" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
+
+          <div id="result-actions" class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full text-center py-3 text-xs text-slate-400 font-medium select-none">
+    xtjh-yucc
+  </footer>
+
+  <!-- Custom Modal (Replaces alert/confirm) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="glass-card bg-white/95 rounded-3xl max-w-md w-full p-6 space-y-4 animate-pop shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-black text-slate-800">提示</h3>
+      <div id="modal-content" class="text-sm text-slate-600 leading-relaxed"></div>
+      <div id="modal-actions" class="flex justify-end gap-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- Game & PeerJS Logic -->
+  <script>
+    // ==================== 1. MATH RENDERING HELPERS ====================
+    const v = (ch) => `<i class="math-var">${ch}</i>`;
+    const frac = (num, den) => `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    const mixed = (whole, num, den) => `<span class="math-mixed"><span>${whole}</span>${frac(num, den)}</span>`;
+
+    // ==================== 2. LEVELS & QUESTION BANK (50 QUESTIONS) ====================
+    const LEVELS = [
+      { id: 1, name: "第 1 關", short: "簡記與列式", tag: "基礎", desc: "乘除法簡記、生活情境列式" },
+      { id: 2, name: "第 2 關", short: "求代數式的值", tag: "進階", desc: "正負數、小數、分數代入求值" },
+      { id: 3, name: "第 3 關", short: "同類項與乘除", tag: "中級", desc: "單項式乘除、同類項加減合併" },
+      { id: 4, name: "第 4 關", short: "括號與分配律", tag: "挑戰", desc: "去括號變號、分配律與中括號" },
+      { id: 5, name: "第 5 關", short: "分數與綜合應用", tag: "魔王", desc: "異分母通分化簡、應用題化簡" }
+    ];
+
+    const QUESTION_BANK = {
+      // ===== LEVEL 1: 代數式的簡記與列式（基礎）=====
+      1: [
+        {
+          q: `簡記下列代數式：${v('x')} × (−8) − 9`,
+          ans: `−8${v('x')} − 9`,
+          opts: [`−8${v('x')} − 9`, `8${v('x')} − 9`, `−8${v('x')} + 9`, `−17${v('x')}`],
+          tip: "數字要寫在文字符號前面，乘號省略，減號不可省略。",
+          explain: `${v('x')} × (−8) − 9 = (−8) × ${v('x')} − 9 = −8${v('x')} − 9。`,
+          warn: "注意：−8x 與 −9 不是同類項，不可合併成 −17x！"
+        },
+        {
+          q: `簡記下列代數式：${v('y')} ÷ (−${frac(5, 6)}) + 13`,
+          ans: `−${frac(6, 5)}${v('y')} + 13`,
+          opts: [`−${frac(6, 5)}${v('y')} + 13`, `−${frac(5, 6)}${v('y')} + 13`, `${frac(6, 5)}${v('y')} + 13`, `−${frac(6, 5)}${v('y')} − 13`],
+          tip: "除以一個不為 0 的分數，等於乘以它的倒數。",
+          explain: `${v('y')} ÷ (−${frac(5, 6)}) + 13 = ${v('y')} × (−${frac(6, 5)}) + 13 = −${frac(6, 5)}${v('y')} + 13。`,
+          warn: "易錯提醒：除以分數要先變「乘以倒數」，別忘了保留負號喔！"
+        },
+        {
+          q: `簡記下列代數式：(−1) × ${v('y')}`,
+          ans: `−${v('y')}`,
+          opts: [`−${v('y')}`, `−1${v('y')}`, `${v('y')} − 1`, `${v('y')}`],
+          tip: "係數為 1 或 −1 時，習慣上會將數字 1 省略不寫。",
+          explain: `(−1) × ${v('y')} = −(1${v('y')}) = −${v('y')}。`,
+          warn: "易錯提醒：−1 × y 簡記為 −y，不會寫成 −1y 或 y − 1。"
+        },
+        {
+          q: `簡記下列代數式：24 + ${v('x')} ÷ ${frac(1, 3)}`,
+          ans: `24 + 3${v('x')}`,
+          opts: [`24 + 3${v('x')}`, `24 + ${frac(1, 3)}${v('x')}`, `27${v('x')}`, `8 + ${v('x')}`],
+          tip: "先乘除後加減，除以 1/3 等於乘以 3。",
+          explain: `24 + ${v('x')} ÷ ${frac(1, 3)} = 24 + ${v('x')} × 3 = 24 + 3${v('x')}。`,
+          warn: "易錯提醒：先算除法 x ÷ (1/3) = 3x，且 24 與 3x 不可合併。"
+        },
+        {
+          q: `簡記下列代數式：${v('a')} × ${frac(5, 9)}`,
+          ans: `${frac(5, 9)}${v('a')}`,
+          opts: [`${frac(5, 9)}${v('a')}`, `${frac(9, 5)}${v('a')}`, `${v('a')}${frac(5, 9)}`, `${frac(5, '9' + v('a'))}`],
+          tip: "乘法具有交換律，習慣將數字（包含分數）寫在文字符號前面。",
+          explain: `${v('a')} × ${frac(5, 9)} = ${frac(5, 9)} × ${v('a')} = ${frac(5, 9)}${v('a')}。`,
+          warn: "易錯提醒：a 是乘在分子上，不是寫在分母喔！"
+        },
+        {
+          q: `簡記下列代數式：${v('x')} ÷ (−3)`,
+          ans: `−${frac(v('x'), 3)}`,
+          opts: [`−${frac(v('x'), 3)}`, `−3${v('x')}`, `${v('x')} − 3`, `−${frac(3, v('x'))}`],
+          tip: "除以 −3 等於乘以 −1/3，負號可寫在分數前面。",
+          explain: `${v('x')} ÷ (−3) = ${v('x')} × (−${frac(1, 3)}) = −${frac(v('x'), 3)}。`,
+          warn: "易錯提醒：x ÷ (−3) 是分數形式，不可寫成 −3x 或 x − 3。"
+        },
+        {
+          q: `已知小翊的體重是 ${v('x')} 公斤，爸爸的體重是小翊體重的 3 倍多 2 公斤，則爸爸的體重是多少公斤？`,
+          ans: `3${v('x')} + 2`,
+          opts: [`3${v('x')} + 2`, `3(${v('x')} + 2)`, `2${v('x')} + 3`, `3${v('x')} − 2`],
+          tip: "「x 的 3 倍」記為 3x，「多 2」代表加上 2。",
+          explain: `小翊體重的 3 倍為 3${v('x')}，多 2 公斤即為 3${v('x')} + 2 公斤。`,
+          warn: "易錯提醒：先算「3 倍」再「多 2」，所以是 3x + 2，不是 3(x + 2)。"
+        },
+        {
+          q: `已知一枝鉛筆賣 ${v('y')} 元，一枝原子筆比鉛筆貴 25 元，則買 3 枝原子筆要多少元？`,
+          ans: `3(${v('y')} + 25)`,
+          opts: [`3(${v('y')} + 25)`, `3${v('y')} + 25`, `${v('y')} + 75`, `3(${v('y')} − 25)`],
+          tip: "先表示出一枝原子筆的價錢 (y + 25) 元，再乘以 3 枝。",
+          explain: `一枝原子筆為 (${v('y')} + 25) 元，買 3 枝共需 3 × (${v('y')} + 25) = 3(${v('y')} + 25) 元。`,
+          warn: "易錯提醒：整枝原子筆的價格是 (y + 25)，乘以 3 時一定要加括號！"
+        },
+        {
+          q: `一杯美式咖啡賣 ${v('c')} 元，自備環保杯折 5 元。7 個小矮人各買一杯且都自備環保杯，共應付多少元？`,
+          ans: `7(${v('c')} − 5)`,
+          opts: [`7(${v('c')} − 5)`, `7${v('c')} − 5`, `7${v('c')} + 5`, `5(${v('c')} − 7)`],
+          tip: "每杯折價 5 元是 (c − 5) 元，7 杯都要折價，故乘以 7。",
+          explain: `每杯實付 (${v('c')} − 5) 元，7 杯共付 7 × (${v('c')} − 5) = 7(${v('c')} − 5) 元。`,
+          warn: "易錯提醒：7 個人都有自備環保杯，所以是 7(c − 5)，不是只折一次 5 元。"
+        },
+        {
+          q: `夜市套圈遊戲每次有 ${v('y')} 個套圈，若再增加 4 個，就能平分給 5 人，則每人可分得幾個套圈？`,
+          ans: `${frac(v('y') + ' + 4', 5)}`,
+          opts: [`${frac(v('y') + ' + 4', 5)}`, `${frac(v('y'), 5)} + 4`, `${frac(v('y') + ' − 4', 5)}`, `5(${v('y')} + 4)`],
+          tip: "先將總數 (y + 4) 算出來，再除以 5。",
+          explain: `增加 4 個後共有 (${v('y')} + 4) 個，平分給 5 人為 (${v('y')} + 4) ÷ 5 = ${frac(v('y') + ' + 4', 5)} 個。`,
+          warn: "易錯提醒：是「全部」平分給 5 人，所以 +4 也要寫在分子上。"
+        }
+      ],
+
+      // ===== LEVEL 2: 求代數式的值（進階）=====
+      2: [
+        {
+          q: `當 ${v('x')} = −0.6 時，求代數式 −4${v('x')} 的值。`,
+          ans: `2.4`,
+          opts: [`2.4`, `−2.4`, `−4.6`, `3.4`],
+          tip: "將 x = −0.6 代入，負負得正！",
+          explain: `−4${v('x')} = (−4) × (−0.6) = 2.4。`,
+          warn: "易錯提醒：−4x 代表 (−4) × x，負數乘以負數結果為正數。"
+        },
+        {
+          q: `當 ${v('x')} = −2 時，求代數式 15 − ${frac(2, 3)}${v('x')} 的值。`,
+          ans: `${mixed(16, 1, 3)}`,
+          opts: [`${mixed(16, 1, 3)}`, `${mixed(13, 2, 3)}`, `${mixed(15, 2, 3)}`, `${mixed(14, 1, 3)}`],
+          tip: "代入負數時記得加上括號，減去負數等於加上正數。",
+          explain: `15 − ${frac(2, 3)} × (−2) = 15 − (−${frac(4, 3)}) = 15 + ${mixed(1, 1, 3)} = ${mixed(16, 1, 3)}。`,
+          warn: "易錯提醒：減掉 (−4/3) 會變成 +4/3，別算成 15 − 4/3 了！"
+        },
+        {
+          q: `當 ${v('x')} = ${frac(1, 2)} 時，求代數式 15 − ${frac(2, 3)}${v('x')} 的值。`,
+          ans: `${mixed(14, 2, 3)}`,
+          opts: [`${mixed(14, 2, 3)}`, `${mixed(14, 1, 3)}`, `${mixed(15, 1, 3)}`, `${mixed(13, 2, 3)}`],
+          tip: "先算分數乘法並約分，再做減法。",
+          explain: `15 − ${frac(2, 3)} × ${frac(1, 2)} = 15 − ${frac(1, 3)} = ${mixed(14, 2, 3)}。`,
+          warn: "易錯提醒：15 借 1 變成 14 又 3/3，減去 1/3 得 14 又 2/3。"
+        },
+        {
+          q: `當 ${v('x')} = −5 時，求代數式 (−${v('x')}) ÷ 6 的值。`,
+          ans: `${frac(5, 6)}`,
+          opts: [`${frac(5, 6)}`, `−${frac(5, 6)}`, `−${frac(6, 5)}`, `${frac(1, 6)}`],
+          tip: "−x 表示 x 的相反數，當 x = −5 時，−x = −(−5) = 5。",
+          explain: `(−${v('x')}) ÷ 6 = [−(−5)] ÷ 6 = 5 ÷ 6 = ${frac(5, 6)}。`,
+          warn: "易錯提醒：式子前面已經有一個負號，代入 −5 會負負得正變成 +5！"
+        },
+        {
+          q: `當 ${v('x')} = 1.4 時，求代數式 2${v('x')} − 1 的值。`,
+          ans: `1.8`,
+          opts: [`1.8`, `2.8`, `3.8`, `0.8`],
+          tip: "先算 2 × 1.4 = 2.8，再減 1。",
+          explain: `2${v('x')} − 1 = 2 × 1.4 − 1 = 2.8 − 1 = 1.8。`,
+          warn: "易錯提醒：注意先乘後減，不要算成 2 × (1.4 − 1)。"
+        },
+        {
+          q: `當 ${v('x')} = −2 時，求代數式 2${v('x')} − 1 的值。`,
+          ans: `−5`,
+          opts: [`−5`, `−3`, `3`, `5`],
+          tip: "正負數乘法：2 × (−2) = −4，再減 1。",
+          explain: `2${v('x')} − 1 = 2 × (−2) − 1 = −4 − 1 = −5。`,
+          warn: "易錯提醒：−4 再減 1 是 −5，不是 −3 喔！"
+        },
+        {
+          q: `當 ${v('x')} = −${frac(1, 2)} 時，求代數式 2${v('x')} − 7 的值。`,
+          ans: `−8`,
+          opts: [`−8`, `−6`, `6`, `−9`],
+          tip: "2 × (−1/2) 約分後得 −1。",
+          explain: `2${v('x')} − 7 = 2 × (−${frac(1, 2)}) − 7 = −1 − 7 = −8。`,
+          warn: "易錯提醒：−1 − 7 = −8，同號相加取負號。"
+        },
+        {
+          q: `林百貨週年慶，原價 ${v('x')} 元的衣服改以 (${frac(3, 5)}${v('x')} − 1) 元出售。阿正買原價 300 元的衣服，應付幾元？`,
+          ans: `179 元`,
+          opts: [`179 元`, `180 元`, `181 元`, `299 元`],
+          tip: "將 x = 300 代入 (3/5)x − 1，先約分再減 1。",
+          explain: `${frac(3, 5)} × 300 − 1 = 180 − 1 = 179 (元)。`,
+          warn: "易錯提醒：300 ÷ 5 = 60，60 × 3 = 180，別忘了最後還要減 1！"
+        },
+        {
+          q: `男性標準體重公式為 (${v('x')} − 80) × 0.7 公斤（${v('x')} 為身高公分）。身高 170 公分的阿國，標準體重為幾公斤？`,
+          ans: `63 公斤`,
+          opts: [`63 公斤`, `70 公斤`, `56 公斤`, `114 公斤`],
+          tip: "有括號先算括號內：170 − 80 = 90。",
+          explain: `(170 − 80) × 0.7 = 90 × 0.7 = 63 (公斤)。`,
+          warn: "易錯提醒：要先算括號內的 170 − 80，再乘以 0.7。"
+        },
+        {
+          q: `當 ${v('x')} = 1.4 時，求代數式 3 + (−${frac(5, 7)}${v('x')}) 的值。`,
+          ans: `2`,
+          opts: [`2`, `4`, `1`, `−2`],
+          tip: "1.4 ÷ 7 = 0.2，再乘以 −5 得 −1。",
+          explain: `3 + (−${frac(5, 7)} × 1.4) = 3 + (−1) = 2。`,
+          warn: "易錯提醒：先約分 (−5/7) × 1.4 = −5 × 0.2 = −1，加上 3 得 2。"
+        }
+      ],
+
+      // ===== LEVEL 3: 同類項合併與乘除化簡（中級）=====
+      3: [
+        {
+          q: `化簡下列各式：(−2) · (4${v('x')})`,
+          ans: `−8${v('x')}`,
+          opts: [`−8${v('x')}`, `8${v('x')}`, `2${v('x')}`, `−6${v('x')}`],
+          tip: "利用乘法結合律，將數字係數相乘，再保留文字符號。",
+          explain: `(−2) · (4${v('x')}) = [(−2) · 4] · ${v('x')} = −8${v('x')}。`,
+          warn: "易錯提醒：係數相乘時注意負正得負。"
+        },
+        {
+          q: `化簡下列各式：(−6${v('x')}) ÷ ${frac(3, 5)}`,
+          ans: `−10${v('x')}`,
+          opts: [`−10${v('x')}`, `10${v('x')}`, `−${frac(18, 5)}${v('x')}`, `−2${v('x')}`],
+          tip: "除以 3/5 等於乘以倒數 5/3。",
+          explain: `(−6${v('x')}) ÷ ${frac(3, 5)} = (−6${v('x')}) × ${frac(5, 3)} = −10${v('x')}。`,
+          warn: "易錯提醒：除法要變「乘以倒數」，不可直接把 −6 乘以 3/5！"
+        },
+        {
+          q: `化簡下列各式：(−${frac(5, 8)}${v('x')}) ÷ (−${frac(3, 4)})`,
+          ans: `${frac(5, 6)}${v('x')}`,
+          opts: [`${frac(5, 6)}${v('x')}`, `−${frac(5, 6)}${v('x')}`, `${frac(15, 32)}${v('x')}`, `${frac(6, 5)}${v('x')}`],
+          tip: "負負得正，除以 3/4 變乘以 4/3，分子分母先約分。",
+          explain: `(−${frac(5, 8)}${v('x')}) × (−${frac(4, 3)}) = ${frac(5, 6)}${v('x')}。`,
+          warn: "易錯提醒：兩個負數相除為正數，且 4 與 8 可以先約分。"
+        },
+        {
+          q: `化簡下列各式：(−${frac(7, 3)}${v('x')}) · (−2)`,
+          ans: `${frac(14, 3)}${v('x')}`,
+          opts: [`${frac(14, 3)}${v('x')}`, `−${frac(14, 3)}${v('x')}`, `${frac(7, 6)}${v('x')}`, `${frac(5, 3)}${v('x')}`],
+          tip: "負負得正，整數 −2 乘在分子上。",
+          explain: `[(−${frac(7, 3)}) · (−2)] · ${v('x')} = ${frac(14, 3)}${v('x')}。`,
+          warn: "易錯提醒：整數與分數相乘，是乘在分子，不是分母喔！"
+        },
+        {
+          q: `化簡下列各式：8${v('x')} − (−5${v('x')})`,
+          ans: `13${v('x')}`,
+          opts: [`13${v('x')}`, `3${v('x')}`, `−3${v('x')}`, `−13${v('x')}`],
+          tip: "同類項相減，減去負數等於加上正數。",
+          explain: `8${v('x')} − (−5${v('x')}) = [8 − (−5)]${v('x')} = (8 + 5)${v('x')} = 13${v('x')}。`,
+          warn: "易錯提醒：8 − (−5) = 8 + 5 = 13，別看成 8 − 5 了！"
+        },
+        {
+          q: `化簡下列各式：${frac(1, 2)}${v('x')} − ${frac(2, 3)}${v('x')}`,
+          ans: `−${frac(1, 6)}${v('x')}`,
+          opts: [`−${frac(1, 6)}${v('x')}`, `${frac(1, 6)}${v('x')}`, `−${v('x')}`, `${frac(7, 6)}${v('x')}`],
+          tip: "分數同類項加減，先將係數通分成同分母 6。",
+          explain: `(${frac(1, 2)} − ${frac(2, 3)})${v('x')} = (${frac(3, 6)} − ${frac(4, 6)})${v('x')} = −${frac(1, 6)}${v('x')}。`,
+          warn: "易錯提醒：3/6 − 4/6 是小減大，結果為負數 −1/6。"
+        },
+        {
+          q: `化簡下列各式：2${v('x')} − 5 − 4${v('x')} + 1`,
+          ans: `−2${v('x')} − 4`,
+          opts: [`−2${v('x')} − 4`, `−2${v('x')} + 6`, `6${v('x')} − 4`, `−2${v('x')} − 6`],
+          tip: "x 項與 x 項合併，常數項與常數項合併。",
+          explain: `(2${v('x')} − 4${v('x')}) + (−5 + 1) = −2${v('x')} − 4。`,
+          warn: "易錯提醒：交換位置時，每一項前面的「正負號」要跟著一起移動！"
+        },
+        {
+          q: `化簡下列各式：−3${v('a')} + 2 − 2${v('a')} − 3`,
+          ans: `−5${v('a')} − 1`,
+          opts: [`−5${v('a')} − 1`, `−${v('a')} − 1`, `−5${v('a')} + 5`, `5${v('a')} − 1`],
+          tip: "將 −3a 與 −2a 合併，+2 與 −3 合併。",
+          explain: `(−3 − 2)${v('a')} + (2 − 3) = −5${v('a')} − 1。`,
+          warn: "易錯提醒：−3a − 2a 是同號相加，等於 −5a，不是 −a。"
+        },
+        {
+          q: `化簡下列各式：9${v('a')} − 5 + (−4${v('a')}) + 3`,
+          ans: `5${v('a')} − 2`,
+          opts: [`5${v('a')} − 2`, `13${v('a')} − 2`, `5${v('a')} − 8`, `5${v('a')} + 2`],
+          tip: "同類項合併：9a − 4a = 5a，−5 + 3 = −2。",
+          explain: `9${v('a')} − 4${v('a')} − 5 + 3 = 5${v('a')} − 2。`,
+          warn: "易錯提醒：−5 + 3 = −2，別算成 −8 或 +2。"
+        },
+        {
+          q: `化簡下列各式：−6${v('a')} + 9 + 5${v('a')} + 1`,
+          ans: `−${v('a')} + 10`,
+          opts: [`−${v('a')} + 10`, `${v('a')} + 10`, `−11${v('a')} + 10`, `−${v('a')} + 8`],
+          tip: "−6a + 5a = −1a，係數 −1 簡記為 −a。",
+          explain: `(−6 + 5)${v('a')} + (9 + 1) = −${v('a')} + 10。`,
+          warn: "易錯提醒：−6 + 5 = −1，記得把 −1a 簡記成 −a。"
+        }
+      ],
+
+      // ===== LEVEL 4: 去括號與分配律四則運算（挑戰）=====
+      4: [
+        {
+          q: `化簡下列各式：−(4${v('x')} − 3)`,
+          ans: `−4${v('x')} + 3`,
+          opts: [`−4${v('x')} + 3`, `−4${v('x')} − 3`, `4${v('x')} + 3`, `4${v('x')} − 3`],
+          tip: "括號前面是負號時，去括號後括號內每一項都要變號。",
+          explain: `−(4${v('x')} − 3) = −4${v('x')} − (−3) = −4${v('x')} + 3。`,
+          warn: "易錯提醒：最常忘記把後面的 −3 變號成 +3！"
+        },
+        {
+          q: `化簡下列各式：−(−3${v('x')} + 1)`,
+          ans: `3${v('x')} − 1`,
+          opts: [`3${v('x')} − 1`, `3${v('x')} + 1`, `−3${v('x')} − 1`, `−3${v('x')} + 1`],
+          tip: "括號前有負號，括號內的 −3x 變 +3x，+1 變 −1。",
+          explain: `−(−3${v('x')} + 1) = 3${v('x')} − 1。`,
+          warn: "易錯提醒：括號內的每一項都要變號，不可以只變第一項。"
+        },
+        {
+          q: `化簡下列各式：(${v('x')} + 4) × (−4)`,
+          ans: `−4${v('x')} − 16`,
+          opts: [`−4${v('x')} − 16`, `−4${v('x')} + 16`, `−4${v('x')} + 4`, `${v('x')} − 16`],
+          tip: "利用分配律，括號內每一項都要乘以 −4。",
+          explain: `${v('x')} × (−4) + 4 × (−4) = −4${v('x')} − 16。`,
+          warn: "易錯提醒：別忘了 x 也要乘以 −4，且 +4 × (−4) = −16。"
+        },
+        {
+          q: `化簡下列各式：−3(−12${v('x')} − 5)`,
+          ans: `36${v('x')} + 15`,
+          opts: [`36${v('x')} + 15`, `36${v('x')} − 15`, `−36${v('x')} + 15`, `36${v('x')} − 5`],
+          tip: "分配律展開，兩次乘法都是「負負得正」。",
+          explain: `(−3) × (−12${v('x')}) + (−3) × (−5) = 36${v('x')} + 15。`,
+          warn: "易錯提醒：(−3) × (−5) = +15，注意負負得正！"
+        },
+        {
+          q: `化簡下列各式：(−3${v('x')} − 7) × (−5)`,
+          ans: `15${v('x')} + 35`,
+          opts: [`15${v('x')} + 35`, `15${v('x')} − 35`, `−15${v('x')} + 35`, `15${v('x')} − 7`],
+          tip: "分配律展開，括號內兩項都乘以 −5。",
+          explain: `(−3${v('x')}) × (−5) − 7 × (−5) = 15${v('x')} + 35。`,
+          warn: "易錯提醒：兩個負數相乘都會變成正數喔！"
+        },
+        {
+          q: `化簡下列各式：−2(3${v('x')} − 5) + 3(−${v('x')} − 1)`,
+          ans: `−9${v('x')} + 7`,
+          opts: [`−9${v('x')} + 7`, `−9${v('x')} − 13`, `−3${v('x')} + 7`, `−9${v('x')} + 13`],
+          tip: "先各自用分配律去括號，再合併同類項。",
+          explain: `−6${v('x')} + 10 − 3${v('x')} − 3 = (−6 − 3)${v('x')} + (10 − 3) = −9${v('x')} + 7。`,
+          warn: "易錯提醒：−2 × (−5) = +10，3 × (−1) = −3，常數項為 10 − 3 = +7。"
+        },
+        {
+          q: `化簡下列各式：−7(${v('x')} − 1) − 5(${v('x')} + 2)`,
+          ans: `−12${v('x')} − 3`,
+          opts: [`−12${v('x')} − 3`, `−12${v('x')} + 17`, `−2${v('x')} − 3`, `−12${v('x')} − 17`],
+          tip: "注意第二組括號前面是 −5，乘進去都要變號。",
+          explain: `−7${v('x')} + 7 − 5${v('x')} − 10 = −12${v('x')} − 3。`,
+          warn: "易錯提醒：−7 × (−1) = +7，−5 × (+2) = −10，合併得 −3。"
+        },
+        {
+          q: `化簡下列各式：6(−${v('x')} + 2) − 2(−3${v('x')} − 2)`,
+          ans: `16`,
+          opts: [`16`, `8`, `−12${v('x')} + 16`, `−12${v('x')} + 8`],
+          tip: "展開後發現 x 項剛好互相抵消為 0！",
+          explain: `−6${v('x')} + 12 + 6${v('x')} + 4 = (−6 + 6)${v('x')} + 16 = 16。`,
+          warn: "易錯提醒：−2 × (−3x) = +6x，與 −6x 抵消；−2 × (−2) = +4。"
+        },
+        {
+          q: `化簡下列各式：11${v('x')} − 2[3${v('x')} − (5${v('x')} − 4)]`,
+          ans: `15${v('x')} − 8`,
+          opts: [`15${v('x')} − 8`, `15${v('x')} + 8`, `7${v('x')} − 8`, `15${v('x')} − 4`],
+          tip: "由內而外去括號：先去小括號，化簡中括號內，再去中括號。",
+          explain: `11${v('x')} − 2[3${v('x')} − 5${v('x')} + 4] = 11${v('x')} − 2[−2${v('x')} + 4] = 11${v('x')} + 4${v('x')} − 8 = 15${v('x')} − 8。`,
+          warn: "易錯提醒：小括號前有負號要變號，中括號前乘以 −2 也要變號！"
+        },
+        {
+          q: `化簡下列各式：6${v('x')} − 2[4${v('x')} − (−3${v('x')} + 2)]`,
+          ans: `−8${v('x')} + 4`,
+          opts: [`−8${v('x')} + 4`, `−8${v('x')} − 4`, `4${v('x')} + 4`, `20${v('x')} + 4`],
+          tip: "先去小括號得 4x + 3x − 2 = 7x − 2，再乘以 −2。",
+          explain: `6${v('x')} − 2[4${v('x')} + 3${v('x')} − 2] = 6${v('x')} − 2[7${v('x')} − 2] = 6${v('x')} − 14${v('x')} + 4 = −8${v('x')} + 4。`,
+          warn: "易錯提醒：−(−3x + 2) = +3x − 2，最後 −2 × (−2) = +4。"
+        }
+      ],
+
+      // ===== LEVEL 5: 分數型化簡與綜合應用（魔王）=====
+      5: [
+        {
+          q: `化簡下列各式：${frac(v('x') + ' − 3', 6)} − ${frac(v('x') + ' − 1', 10)}`,
+          ans: `${frac(v('x') + ' − 6', 15)}`,
+          opts: [`${frac(v('x') + ' − 6', 15)}`, `${frac(v('x') + ' − 9', 15)}`, `${frac(v('x') + ' − 12', 30)}`, `${frac('4' + v('x') + ' − 6', 15)}`],
+          tip: "先通分（最小公倍數 30），分子相減時記得加括號，最後約分！",
+          explain: `${frac('5(' + v('x') + ' − 3) − 3(' + v('x') + ' − 1)', 30)} = ${frac('5' + v('x') + ' − 15 − 3' + v('x') + ' + 3', 30)} = ${frac('2' + v('x') + ' − 12', 30)} = ${frac(v('x') + ' − 6', 15)}。`,
+          warn: "易錯提醒：−3(x − 1) 展開是 −3x + 3，且最後分子分母同除以 2 約分。"
+        },
+        {
+          q: `化簡下列各式：${frac('2' + v('x') + ' − 5', 6)} + ${frac('3' + v('x') + ' + 1', 4)}`,
+          ans: `${frac('13' + v('x') + ' − 7', 12)}`,
+          opts: [`${frac('13' + v('x') + ' − 7', 12)}`, `${frac('13' + v('x') + ' − 13', 12)}`, `${frac('5' + v('x') + ' − 4', 10)}`, `${frac('13' + v('x') + ' + 7', 12)}`],
+          tip: "6 和 4 的最小公倍數是 12，通分後再展開分子。",
+          explain: `${frac('2(2' + v('x') + ' − 5) + 3(3' + v('x') + ' + 1)', 12)} = ${frac('4' + v('x') + ' − 10 + 9' + v('x') + ' + 3', 12)} = ${frac('13' + v('x') + ' − 7', 12)}。`,
+          warn: "易錯提醒：分子每一項都要乘到擴分的倍數，不可只乘 x 項！"
+        },
+        {
+          q: `化簡下列各式：${frac(v('x') + ' + 3', 2)} − ${frac(v('x') + ' − 1', 3)}`,
+          ans: `${frac(v('x') + ' + 11', 6)}`,
+          opts: [`${frac(v('x') + ' + 11', 6)}`, `${frac(v('x') + ' + 7', 6)}`, `${frac(v('x') + ' + 4', 6)}`, `${frac('5' + v('x') + ' + 11', 6)}`],
+          tip: "通分母為 6，減號後面的分子一定要加括號再分配！",
+          explain: `${frac('3(' + v('x') + ' + 3) − 2(' + v('x') + ' − 1)', 6)} = ${frac('3' + v('x') + ' + 9 − 2' + v('x') + ' + 2', 6)} = ${frac(v('x') + ' + 11', 6)}。`,
+          warn: "易錯提醒：這是課本經典挑錯題！−2(x − 1) = −2x + 2，常數項是 9 + 2 = 11。"
+        },
+        {
+          q: `化簡下列各式：${frac(v('y') + ' − 1', 3)} − ${frac('3' + v('y') + ' + 1', 2)} + 1`,
+          ans: `${frac('−7' + v('y') + ' + 1', 6)}`,
+          opts: [`${frac('−7' + v('y') + ' + 1', 6)}`, `${frac('−7' + v('y') + ' − 5', 6)}`, `${frac('−7' + v('y') + ' + 7', 6)}`, `${frac('11' + v('y') + ' + 1', 6)}`],
+          tip: "整數 1 也要一起通分成 6/6！",
+          explain: `${frac('2(' + v('y') + ' − 1) − 3(3' + v('y') + ' + 1) + 6', 6)} = ${frac('2' + v('y') + ' − 2 − 9' + v('y') + ' − 3 + 6', 6)} = ${frac('−7' + v('y') + ' + 1', 6)}。`,
+          warn: "易錯提醒：常數 1 通分後分子是 +6，不是 +1；且 −3(+1) = −3。"
+        },
+        {
+          q: `化簡下列各式：2${v('y')} + 5[2 − ${frac(1, 3)}(3${v('y')} − 12)]`,
+          ans: `−3${v('y')} + 30`,
+          opts: [`−3${v('y')} + 30`, `−3${v('y')} − 10`, `7${v('y')} + 30`, `−3${v('y')} + 6`],
+          tip: "先將 −1/3 分配進小括號，剛好都能約分成整數！",
+          explain: `2${v('y')} + 5[2 − ${v('y')} + 4] = 2${v('y')} + 5[6 − ${v('y')}] = 2${v('y')} + 30 − 5${v('y')} = −3${v('y')} + 30。`,
+          warn: "易錯提醒：(−1/3) × (−12) = +4，別忘了負負得正！"
+        },
+        {
+          q: `夏威夷披薩每個 ${v('x')} 元，墨西哥披薩比夏威夷貴 75 元。買 6 個夏威夷與 4 個墨西哥披薩，由 10 人平分，每人應付幾元？`,
+          ans: `${v('x')} + 30`,
+          opts: [`${v('x')} + 30`, `10${v('x')} + 300`, `${v('x')} + 75`, `${v('x')} + 300`],
+          tip: "先算總金額 6x + 4(x + 75) = 10x + 300，再除以 10 人。",
+          explain: `總金額 = 6${v('x')} + 4(${v('x')} + 75) = 10${v('x')} + 300；每人付 ${frac('10' + v('x') + ' + 300', 10)} = ${v('x')} + 30 (元)。`,
+          warn: "易錯提醒：分子除以 10 時，10x 和 300 兩項都要除以 10！"
+        },
+        {
+          q: `撲滿有 5 元與 10 元硬幣共 ${v('x')} 個，其中 10 元有 32 個。若全部的錢剛好買 5 臺相同模型飛機，每臺多少元？`,
+          ans: `${v('x')} + 32`,
+          opts: [`${v('x')} + 32`, `5${v('x')} + 160`, `${v('x')} + 64`, `${v('x')} − 32`],
+          tip: "5 元硬幣有 (x − 32) 個，先算總金額再除以 5。",
+          explain: `總金額 = 5(${v('x')} − 32) + 10 × 32 = 5${v('x')} + 160；每臺為 ${frac('5' + v('x') + ' + 160', 5)} = ${v('x')} + 32 (元)。`,
+          warn: "易錯提醒：5(x − 32) + 320 = 5x − 160 + 320 = 5x + 160，最後再除以 5。"
+        },
+        {
+          q: `幼佳和 9 位同學去看電影，共付了 ${v('x')} 張壹仟元與 5 張壹佰元鈔票，平均每人應付多少元？`,
+          ans: `100${v('x')} + 50`,
+          opts: [`100${v('x')} + 50`, `100${v('x')} + 500`, `${frac('1000' + v('x') + ' + 500', 9)}`, `1000${v('x')} + 50`],
+          tip: "幼佳「和」9 位同學，總人數是 1 + 9 = 10 人！",
+          explain: `總金額 = 1000${v('x')} + 500，共 10 人，每人付 ${frac('1000' + v('x') + ' + 500', 10)} = 100${v('x')} + 50 (元)。`,
+          warn: "易錯提醒：別忘了把幼佳自己算進去，總人數是 10 人，不是 9 人喔！"
+        },
+        {
+          q: `化簡下列各式：${frac('3' + v('x') + ' − 2', 4)} − ${frac(v('x') + ' − 4', 2)}`,
+          ans: `${frac(v('x') + ' + 6', 4)}`,
+          opts: [`${frac(v('x') + ' + 6', 4)}`, `${frac(v('x') + ' − 10', 4)}`, `${frac(v('x') + ' − 6', 4)}`, `${frac('5' + v('x') + ' + 6', 4)}`],
+          tip: "通分母為 4，第二項分子分母同乘以 2。",
+          explain: `${frac('(3' + v('x') + ' − 2) − 2(' + v('x') + ' − 4)', 4)} = ${frac('3' + v('x') + ' − 2 − 2' + v('x') + ' + 8', 4)} = ${frac(v('x') + ' + 6', 4)}。`,
+          warn: "易錯提醒：−2(x − 4) = −2x + 8，常數項 −2 + 8 = +6。"
+        },
+        {
+          q: `化簡下列各式：${frac('2' + v('x') + ' + 1', 3)} + ${frac(v('x') + ' − 5', 6)}`,
+          ans: `${frac('5' + v('x') + ' − 3', 6)}`,
+          opts: [`${frac('5' + v('x') + ' − 3', 6)}`, `${frac('5' + v('x') + ' − 4', 6)}`, `${frac('3' + v('x') + ' − 4', 6)}`, `${frac('5' + v('x') + ' + 3', 6)}`],
+          tip: "通分母為 6，第一項分子分母同乘以 2。",
+          explain: `${frac('2(2' + v('x') + ' + 1) + (' + v('x') + ' − 5)', 6)} = ${frac('4' + v('x') + ' + 2 + ' + v('x') + ' − 5', 6)} = ${frac('5' + v('x') + ' − 3', 6)}。`,
+          warn: "易錯提醒：第一項的 +1 也要乘以 2 變成 +2，2 − 5 = −3。"
+        }
+      ]
+    };
+
+    // ==================== 3. GLOBAL GAME STATE ====================
+    const ROOM_PREFIX = 'xtjh-m31-';
+    const QUESTION_TIME_LIMIT = 20; // 每題限制 20 秒
+    let peer = null;
+    let conn = null;
+    let p2pAvailable = false;
+    let isAiOpponent = false;
+    let aiTimer = null;
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let mode = 'solo';          // 'solo' | 'multi'
+    let roomId = null;
+    let playerRole = 'p1';      // 'p1' (host) | 'p2' (guest)
+    let selectedLevel = 1;
+    let roomData = null;
+    let activeMatchId = null;
+
+    let currentQuestions = [];  // [{ qObj, shuffledOpts }]
+    let currentQIndex = 0;
+    let answeredCurrent = false;
+    let myAnswers = [];         // boolean[]
+    let myScore = 0;
+    let myTotalTime = 0;        // 累計作答耗時（秒，四捨五入至小數第一位）
+    let questionStartTime = 0;
+    let questionTimerInterval = null;
+    let expandedReviewIdx = null;
+
+    // ==================== 4. UI UTILITIES (THEME, AUDIO, CONFETTI, MODAL) ====================
+    window.setTheme = (theme) => {
+      if (theme === 'lavender') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      try { localStorage.setItem('m31_theme', theme); } catch (e) {}
+    };
+
+    window.toggleSound = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playTone(523.25, 0.08, 'sine', 0.12);
+    };
+
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.12, 'triangle', 0.16, 0);
+      playTone(659.25, 0.12, 'triangle', 0.16, 0.09);
+      playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(280, 0.16, 'sine', 0.14, 0);
+      playTone(220, 0.24, 'sine', 0.14, 0.13);
+    }
+
+    function playVictorySound() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, 0.22, 'triangle', 0.15, i * 0.1);
+      });
+    }
+
+    // Confetti Effect
+    let confettiParticles = [];
+    let confettiAnimating = false;
+    function fireConfetti(count = 45) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#7c3aed', '#10b981', '#0ea5e9', '#f59e0b', '#ec4899', '#f43f5e'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -4 - Math.random() * 8,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 80 + Math.random() * 40
+        });
+      }
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        requestAnimationFrame(animateConfetti);
+      }
+    }
+
+    function animateConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles = confettiParticles.filter(p => p.life > 0);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vrot;
+        p.life--;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.min(1, p.life / 30);
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('複製失敗，請手動複製：' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showModal(title, htmlContent, actions = [{ text: '我知道了', primary: true }]) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-content').innerHTML = htmlContent;
+      const actEl = document.getElementById('modal-actions');
+      actEl.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.textContent = act.text;
+        btn.className = act.primary
+          ? 'btn-accent px-5 py-2.5 rounded-xl font-bold text-sm'
+          : 'px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition';
+        btn.onclick = () => {
+          closeModal();
+          if (act.onClick) act.onClick();
+        };
+        actEl.appendChild(btn);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function showView(viewId) {
+      ['view-home', 'view-lobby', 'view-game', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getNickname() {
+      const raw = document.getElementById('input-nickname').value.trim();
+      if (raw) {
+        try { localStorage.setItem('m31_nick', raw); } catch (e) {}
+        return raw;
+      }
+      return '數學小將';
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ==================== 5. PEERJS P2P ENVIRONMENT & HELPERS ====================
+    function clearAiTimer() {
+      if (aiTimer) {
+        clearTimeout(aiTimer);
+        aiTimer = null;
+      }
+    }
+
+    function detectWebSocketSupport() {
+      if (typeof Peer === 'undefined' || typeof window.WebSocket !== 'function') {
+        return false;
+      }
+      try {
+        const ws = new WebSocket('wss://0.peerjs.com:443');
+        ws.onerror = () => {};
+        ws.onopen = () => { try { ws.close(); } catch (e) {} };
+        setTimeout(() => { try { ws.close(); } catch (e) {} }, 120);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateHomeConnStatus() {
+      p2pAvailable = detectWebSocketSupport();
+      const statusEl = document.getElementById('conn-status');
+      if (!statusEl) return;
+      if (p2pAvailable) {
+        statusEl.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-emerald-700 font-bold">P2P 跨載具即時連線就緒（免伺服器、免金鑰）</span>
+        `;
+      } else {
+        statusEl.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span class="text-amber-700 font-bold">預覽環境限制 WebSocket：可建立房間與 AI 模擬對戰；下載檔案後自動啟用跨載具連線</span>
+        `;
+      }
+    }
+
+    function destroyPeer() {
+      clearAiTimer();
+      if (conn) {
+        try { conn.close(); } catch (e) {}
+        conn = null;
+      }
+      if (peer) {
+        try { peer.destroy(); } catch (e) {}
+        peer = null;
+      }
+    }
+
+    function setLobbyConnBadge(state, text) {
+      const el = document.getElementById('lobby-conn-badge');
+      if (!el) return;
+      if (state === 'connected') {
+        el.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 px-1';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${text}</span>`;
+      } else if (state === 'error') {
+        el.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 px-1';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${text}</span>`;
+      } else {
+        el.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 px-1';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>${text}</span>`;
+      }
+    }
+
+    function broadcastRoomState() {
+      if (conn && conn.open && playerRole === 'p1') {
+        try {
+          conn.send({ type: 'STATE', roomData });
+        } catch (e) {}
+      }
+      syncUIWithRoom();
+    }
+
+    function bindConnectionEvents(connection, guestNick = '') {
+      connection.on('open', () => {
+        if (playerRole === 'p2') {
+          closeModal();
+          connection.send({ type: 'JOIN', name: guestNick });
+        }
+      });
+
+      connection.on('data', (msg) => {
+        if (!msg || !msg.type) return;
+
+        if (msg.type === 'ERROR') {
+          closeModal();
+          showModal('無法加入房間', msg.message || '連線遭到拒絕。', [
+            { text: '返回首頁', primary: true, onClick: leaveRoomCleanup }
+          ]);
+          return;
+        }
+
+        // Host handles guest messages
+        if (playerRole === 'p1') {
+          if (msg.type === 'JOIN') {
+            isAiOpponent = false;
+            roomData.p2 = {
+              name: msg.name || '同學 P2',
+              score: 0, progress: 0, correct: 0, answers: [], totalTime: 0, finished: false,
+              wins: 0, ties: 0, losses: 0
+            };
+            showToast(`🎉 ${roomData.p2.name} 加入了房間！`);
+            broadcastRoomState();
+          } else if (msg.type === 'ANSWER' && roomData && roomData.p2) {
+            roomData.p2.score = msg.score;
+            roomData.p2.progress = msg.progress;
+            roomData.p2.correct = msg.correct;
+            roomData.p2.answers = msg.answers;
+            roomData.p2.totalTime = typeof msg.totalTime === 'number' ? msg.totalTime : 0;
+            roomData.p2.finished = msg.finished;
+            checkAndFinalizeMatch();
+            broadcastRoomState();
+          }
+        }
+
+        // Guest handles host state sync
+        if (playerRole === 'p2' && msg.type === 'STATE') {
+          roomData = msg.roomData;
+          selectedLevel = roomData.selectedLevel;
+          syncUIWithRoom();
+        }
+      });
+
+      connection.on('close', () => {
+        if (mode !== 'multi') return;
+        if (playerRole === 'p1' && roomData && !isAiOpponent) {
+          roomData.p2 = null;
+          roomData.status = 'lobby';
+          activeMatchId = null;
+          conn = null;
+          showToast('對手已離開房間');
+          setLobbyConnBadge('waiting', '等待對手加入中...');
+          syncUIWithRoom();
+        } else if (playerRole === 'p2') {
+          showModal('連線已中斷', '房主已關閉房間或網路中斷，將返回首頁。', [
+            { text: '返回首頁', primary: true, onClick: leaveRoomCleanup }
+          ]);
+        }
+      });
+
+      connection.on('error', (err) => {
+        console.error('Connection error:', err);
+      });
+    }
+
+    // ==================== 6. QUESTION GENERATION & LOADING ====================
+    function generateMatchPayload(levelId) {
+      const bank = QUESTION_BANK[levelId];
+      const indices = shuffleArray(bank.map((_, idx) => idx)).slice(0, 5);
+      const optOrders = indices.map(() => shuffleArray([0, 1, 2, 3]));
+      return {
+        matchId: Date.now().toString(),
+        level: levelId,
+        qIndices: indices,
+        optOrders
+      };
+    }
+
+    function loadMatchQuestions(levelId, qIndices, optOrders) {
+      clearQuestionTimer();
+      const bank = QUESTION_BANK[levelId];
+      currentQuestions = qIndices.map((qIdx, i) => {
+        const qObj = bank[qIdx];
+        const order = (optOrders && optOrders[i] && optOrders[i].length === 4)
+          ? optOrders[i]
+          : [0, 1, 2, 3];
+        return {
+          qObj,
+          shuffledOpts: order.map(idx => qObj.opts[idx])
+        };
+      });
+      currentQIndex = 0;
+      answeredCurrent = false;
+      myAnswers = [];
+      myScore = 0;
+      myTotalTime = 0;
+      expandedReviewIdx = null;
+    }
+
+    // ==================== 7. MULTIPLAYER P2P & AI ACTIONS ====================
+    window.createRoom = () => {
+      destroyPeer();
+      isAiOpponent = false;
+      const nick = getNickname();
+      const code = Math.floor(1000 + Math.random() * 9000).toString();
+      mode = 'multi';
+      roomId = code;
+      playerRole = 'p1';
+      selectedLevel = 1;
+      activeMatchId = null;
+
+      roomData = {
+        roomId: code,
+        status: 'lobby',
+        selectedLevel: 1,
+        matchId: null,
+        qIndices: [],
+        optOrders: [],
+        p1: { name: nick, score: 0, progress: 0, correct: 0, answers: [], totalTime: 0, finished: false, wins: 0, ties: 0, losses: 0 },
+        p2: null,
+        history: []
+      };
+
+      showView('view-lobby');
+      renderLobby();
+
+      if (!p2pAvailable) {
+        setLobbyConnBadge('waiting', '預覽模式（請點「加入 AI 對手」測試對戰）');
+        return;
+      }
+
+      setLobbyConnBadge('waiting', '正在建立 P2P 房間...');
+
+      try {
+        peer = new Peer(ROOM_PREFIX + code, { debug: 1 });
+      } catch (err) {
+        p2pAvailable = false;
+        setLobbyConnBadge('waiting', '預覽模式（請點「加入 AI 對手」測試對戰）');
+        return;
+      }
+
+      peer.on('open', () => {
+        setLobbyConnBadge('waiting', '等待對手加入中...');
+      });
+
+      peer.on('connection', (incoming) => {
+        if (conn && conn.open) {
+          incoming.on('open', () => {
+            incoming.send({ type: 'ERROR', message: '房間已滿，目前已有兩位玩家。' });
+            setTimeout(() => incoming.close(), 300);
+          });
+          return;
+        }
+        conn = incoming;
+        bindConnectionEvents(conn);
+      });
+
+      peer.on('error', (err) => {
+        console.error('Peer host error:', err);
+        if (err.type === 'unavailable-id') {
+          createRoom();
+        } else {
+          setLobbyConnBadge('error', '連線受限（可改用 AI 對手測試）');
+        }
+      });
+    };
+
+    window.joinRoom = () => {
+      if (!p2pAvailable) {
+        showModal(
+          '預覽環境不支援跨載具連線',
+          '預覽視窗基於安全限制會阻擋 WebSocket 連線。<br><br>✅ <b>想立即測試雙人對戰</b>：請點選「建立對戰房間」再按「🤖 加入 AI 對手」。<br>🌐 <b>想跨載具真人對戰</b>：請下載此 HTML 檔案並部署至 GitHub Pages 或本機瀏覽器開啟，即可直接輸入房號連線！'
+        );
+        return;
+      }
+      const code = document.getElementById('input-room-code').value.trim();
+      if (!/^\d{4}$/.test(code)) {
+        showModal('房號格式錯誤', '請輸入正確的 4 位數房間號碼！');
+        return;
+      }
+      destroyPeer();
+      isAiOpponent = false;
+      const nick = getNickname();
+      mode = 'multi';
+      roomId = code;
+      playerRole = 'p2';
+      activeMatchId = null;
+
+      showModal('正在連線...', `正在嘗試加入房號 <b>${code}</b>，請稍候...`, [
+        { text: '取消連線', primary: false, onClick: leaveRoomCleanup }
+      ]);
+
+      try {
+        peer = new Peer({ debug: 1 });
+      } catch (err) {
+        closeModal();
+        p2pAvailable = false;
+        showModal('連線受限', '目前環境不支援 WebSocket 連線，請改用單人練習或建立房間與 AI 模擬對戰。', [
+          { text: '我知道了', primary: true, onClick: leaveRoomCleanup }
+        ]);
+        return;
+      }
+
+      peer.on('open', () => {
+        conn = peer.connect(ROOM_PREFIX + code, { reliable: true });
+        bindConnectionEvents(conn, nick);
+      });
+
+      peer.on('error', (err) => {
+        console.error('Peer guest error:', err);
+        closeModal();
+        const msg = err.type === 'peer-unavailable'
+          ? `找不到房號 <b>${code}</b>，請確認房主已建立房間且房號正確。`
+          : '無法連線至房主，可能是網路環境阻擋 P2P 連線，請重試或使用單人練習模式。';
+        showModal('加入房間失敗', msg, [{ text: '我知道了', primary: true, onClick: leaveRoomCleanup }]);
+      });
+    };
+
+    window.copyRoomCode = () => {
+      if (!roomId) return;
+      copyTextFallback(roomId, `已複製房號：${roomId}`);
+    };
+
+    window.copyInviteLink = () => {
+      if (!roomId) return;
+      const base = window.location.href.split('?')[0];
+      const link = `${base}?room=${roomId}`;
+      copyTextFallback(link, '已複製邀請連結！');
+    };
+
+    window.addAiOpponent = () => {
+      if (playerRole !== 'p1' || !roomData || roomData.p2) return;
+      isAiOpponent = true;
+      roomData.p2 = {
+        name: '🤖 數學機器人',
+        score: 0, progress: 0, correct: 0, answers: [], totalTime: 0, finished: false,
+        wins: 0, ties: 0, losses: 0
+      };
+      setLobbyConnBadge('connected', 'AI 對手已就緒（模擬對戰）');
+      renderLobby();
+    };
+
+    function startAiSimulation() {
+      clearAiTimer();
+      if (!isAiOpponent || !roomData || roomData.status !== 'playing') return;
+
+      const scheduleNextStep = () => {
+        const stepDelay = 2500 + Math.random() * 3500;
+        aiTimer = setTimeout(() => {
+          if (!isAiOpponent || !roomData || roomData.status !== 'playing' || !roomData.p2) return;
+          if (roomData.p2.progress >= 5) return;
+
+          const accuracy = Math.max(0.6, 0.88 - (roomData.selectedLevel - 1) * 0.06);
+          const isCorrect = Math.random() < accuracy;
+          const elapsedSec = Math.min(QUESTION_TIME_LIMIT, Number((stepDelay / 1000).toFixed(1)));
+          roomData.p2.answers.push(isCorrect);
+          roomData.p2.progress = roomData.p2.answers.length;
+          roomData.p2.totalTime = Number(((roomData.p2.totalTime || 0) + elapsedSec).toFixed(1));
+          if (isCorrect) {
+            roomData.p2.correct++;
+            roomData.p2.score += 20;
+          }
+          if (roomData.p2.progress >= 5) {
+            roomData.p2.finished = true;
+            checkAndFinalizeMatch();
+          }
+          syncUIWithRoom();
+
+          if (roomData.status === 'playing' && roomData.p2.progress < 5) {
+            scheduleNextStep();
+          }
+        }, stepDelay);
+      };
+
+      scheduleNextStep();
+    }
+
+    // ==================== 8. LOBBY & LEVEL SELECTION ====================
+    function renderLevelButtons(containerId, onSelect, disabled = false) {
+      const grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = '';
+      LEVELS.forEach(lvl => {
+        const isSelected = selectedLevel === lvl.id;
+        const btn = document.createElement('button');
+        btn.disabled = disabled;
+        btn.className = `rounded-2xl p-3 text-left border-2 transition flex flex-col justify-between gap-1 ${
+          isSelected
+            ? 'bg-accent-soft border-accent shadow-sm'
+            : 'bg-white/80 border-slate-200 hover:border-accent-soft'
+        } ${disabled ? 'opacity-75 cursor-not-allowed' : ''}`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-black ${isSelected ? 'text-accent' : 'text-slate-700'}">${lvl.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full font-bold ${isSelected ? 'bg-white text-accent' : 'bg-slate-100 text-slate-500'}">${lvl.tag}</span>
+          </div>
+          <div class="text-xs sm:text-sm font-black text-slate-800 leading-tight">${lvl.short}</div>
+          <div class="text-[11px] text-slate-500 leading-snug">${lvl.desc}</div>
+        `;
+        if (!disabled) {
+          btn.onclick = () => onSelect(lvl.id);
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectRoomLevel(lvl) {
+      if (playerRole !== 'p1' || !roomData) return;
+      selectedLevel = lvl;
+      roomData.selectedLevel = lvl;
+      broadcastRoomState();
+    }
+
+    function renderLobby() {
+      if (!roomData) return;
+      document.getElementById('lobby-room-code').textContent = roomData.roomId;
+
+      const p1 = roomData.p1;
+      const p2 = roomData.p2;
+
+      document.getElementById('lobby-p1-name').textContent = p1.name;
+      document.getElementById('lobby-p1-record').textContent = `${p1.wins} 勝 ${p1.ties} 平 ${p1.losses} 敗`;
+
+      const p2NameEl = document.getElementById('lobby-p2-name');
+      const p2RecEl = document.getElementById('lobby-p2-record');
+      const p2ReadyEl = document.getElementById('lobby-p2-ready');
+      const btnAddAi = document.getElementById('btn-add-ai');
+      const btnStart = document.getElementById('btn-start-match');
+      const hintEl = document.getElementById('lobby-hint');
+
+      if (p2) {
+        p2NameEl.textContent = p2.name;
+        p2NameEl.className = 'font-black text-slate-800';
+        p2RecEl.textContent = `${p2.wins} 勝 ${p2.ties} 平 ${p2.losses} 敗`;
+        p2RecEl.className = 'text-xs text-slate-500 font-medium mt-0.5';
+        p2ReadyEl.textContent = '已加入';
+        p2ReadyEl.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+        btnAddAi.classList.add('hidden');
+        if (!isAiOpponent) {
+          setLobbyConnBadge('connected', '雙方已連線就緒');
+        }
+      } else {
+        p2NameEl.textContent = '等待對手加入...';
+        p2NameEl.className = 'font-black text-slate-400';
+        p2RecEl.textContent = '輸入房號即可加入';
+        p2RecEl.className = 'text-xs text-slate-400 font-medium mt-0.5';
+        p2ReadyEl.textContent = '等待中';
+        p2ReadyEl.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-400';
+        if (playerRole === 'p1') {
+          btnAddAi.classList.remove('hidden');
+        } else {
+          btnAddAi.classList.add('hidden');
+        }
+      }
+
+      selectedLevel = roomData.selectedLevel;
+      document.getElementById('lobby-level-title').textContent =
+        playerRole === 'p1' ? '選擇對戰關卡（房主選擇並同步）' : '目前關卡（由房主選擇）';
+      renderLevelButtons('lobby-level-grid', selectRoomLevel, playerRole !== 'p1');
+
+      if (playerRole === 'p1') {
+        btnStart.classList.remove('hidden');
+        btnStart.disabled = !p2;
+        hintEl.textContent = p2
+          ? '雙方已就緒！選擇關卡後即可點擊「開始對戰」。'
+          : '請將 4 位數房號告訴同學，或點選「🤖 加入 AI 對手」立即試玩！';
+      } else {
+        btnStart.classList.add('hidden');
+        hintEl.textContent = '已成功加入房間！請等待房主選擇關卡並按下開始對戰...';
+      }
+    }
+
+    window.startMultiplayerMatch = () => {
+      if (playerRole !== 'p1' || !roomData || !roomData.p2) return;
+      const payload = generateMatchPayload(roomData.selectedLevel);
+
+      roomData.status = 'playing';
+      roomData.matchId = payload.matchId;
+      roomData.qIndices = payload.qIndices;
+      roomData.optOrders = payload.optOrders;
+
+      ['p1', 'p2'].forEach(role => {
+        roomData[role].score = 0;
+        roomData[role].progress = 0;
+        roomData[role].correct = 0;
+        roomData[role].answers = [];
+        roomData[role].totalTime = 0;
+        roomData[role].finished = false;
+      });
+
+      broadcastRoomState();
+      if (isAiOpponent) {
+        startAiSimulation();
+      }
+    };
+
+    function checkAndFinalizeMatch() {
+      if (!roomData || roomData.status !== 'playing' || !roomData.p1 || !roomData.p2) return;
+      if (!roomData.p1.finished || !roomData.p2.finished) return;
+
+      clearAiTimer();
+      const p1 = roomData.p1;
+      const p2 = roomData.p2;
+      const t1 = Number((p1.totalTime || 0).toFixed(1));
+      const t2 = Number((p2.totalTime || 0).toFixed(1));
+
+      let winner = 'tie';
+      let winByTime = false;
+
+      if (p1.score > p2.score) {
+        winner = 'p1';
+      } else if (p2.score > p1.score) {
+        winner = 'p2';
+      } else if (t1 < t2) {
+        winner = 'p1';
+        winByTime = true;
+      } else if (t2 < t1) {
+        winner = 'p2';
+        winByTime = true;
+      }
+
+      if (winner === 'p1') {
+        p1.wins++;
+        p2.losses++;
+      } else if (winner === 'p2') {
+        p2.wins++;
+        p1.losses++;
+      } else {
+        p1.ties++;
+        p2.ties++;
+      }
+
+      roomData.history.unshift({
+        round: roomData.history.length + 1,
+        level: roomData.selectedLevel,
+        p1Name: p1.name,
+        p2Name: p2.name,
+        p1Score: p1.score,
+        p2Score: p2.score,
+        p1Time: t1,
+        p2Time: t2,
+        winner,
+        winByTime
+      });
+
+      roomData.status = 'result';
+    }
+
+    function syncUIWithRoom() {
+      if (!roomData) return;
+
+      if (roomData.status === 'lobby') {
+        clearQuestionTimer();
+        clearAiTimer();
+        showView('view-lobby');
+        renderLobby();
+      } else if (roomData.status === 'playing') {
+        if (activeMatchId !== roomData.matchId) {
+          activeMatchId = roomData.matchId;
+          loadMatchQuestions(roomData.selectedLevel, roomData.qIndices, roomData.optOrders);
+          showView('view-game');
+          document.getElementById('game-scoreboard-multi').classList.remove('hidden');
+          document.getElementById('game-scoreboard-solo').classList.add('hidden');
+          document.getElementById('game-question-card').classList.remove('hidden');
+          document.getElementById('game-waiting-card').classList.add('hidden');
+          renderQuestion();
+        }
+        updateGameScoreboard();
+      } else if (roomData.status === 'result') {
+        clearQuestionTimer();
+        clearAiTimer();
+        const isResultHidden = document.getElementById('view-result').classList.contains('hidden');
+        if (isResultHidden) {
+          showView('view-result');
+          renderResult();
+        } else {
+          selectedLevel = roomData.selectedLevel;
+          renderLevelButtons('result-level-grid', (lvl) => selectRoomLevel(lvl), playerRole === 'p2');
+        }
+      }
+    }
+
+    // ==================== 9. SOLO PRACTICE MODE ====================
+    window.openSoloModal = () => {
+      const html = `
+        <p class="mb-3 text-slate-600">請選擇要練習的關卡（每關隨機抽出 5 題，每題限時 20 秒）：</p>
+        <div class="space-y-2">
+          ${LEVELS.map(l => `
+            <button onclick="closeModal(); startSoloMatch(${l.id})"
+              class="w-full text-left p-3 rounded-2xl bg-slate-50 hover:bg-accent-soft border border-slate-200 hover:border-accent transition flex items-center justify-between gap-2">
+              <div>
+                <div class="font-black text-sm text-slate-800">${l.name}・${l.short}</div>
+                <div class="text-xs text-slate-500">${l.desc}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white text-accent text-xs font-bold border border-accent-soft">${l.tag}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      showModal('🎯 單人練習選關', html, [{ text: '取消', primary: false }]);
+    };
+
+    window.startSoloMatch = (lvl) => {
+      mode = 'solo';
+      selectedLevel = lvl;
+      const payload = generateMatchPayload(lvl);
+      loadMatchQuestions(lvl, payload.qIndices, payload.optOrders);
+
+      showView('view-game');
+      document.getElementById('game-scoreboard-multi').classList.add('hidden');
+      document.getElementById('game-scoreboard-solo').classList.remove('hidden');
+      document.getElementById('game-question-card').classList.remove('hidden');
+      document.getElementById('game-waiting-card').classList.add('hidden');
+
+      updateGameScoreboard();
+      renderQuestion();
+    };
+
+    window.exitSoloPractice = () => {
+      clearQuestionTimer();
+      showView('view-home');
+    };
+
+    // ==================== 10. GAMEPLAY, 20s TIMER & FEEDBACK ====================
+    function clearQuestionTimer() {
+      if (questionTimerInterval) {
+        clearInterval(questionTimerInterval);
+        questionTimerInterval = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      clearQuestionTimer();
+      questionStartTime = Date.now();
+      updateTimerVisual(QUESTION_TIME_LIMIT);
+
+      questionTimerInterval = setInterval(() => {
+        const elapsed = (Date.now() - questionStartTime) / 1000;
+        const remain = Math.max(0, QUESTION_TIME_LIMIT - elapsed);
+        updateTimerVisual(remain);
+        if (remain <= 0) {
+          clearQuestionTimer();
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function updateTimerVisual(remain) {
+      const badge = document.getElementById('game-timer-badge');
+      const bar = document.getElementById('game-timer-bar');
+      if (!badge || !bar) return;
+
+      const pct = Math.max(0, Math.min(100, (remain / QUESTION_TIME_LIMIT) * 100));
+      badge.textContent = `⏱️ ${remain.toFixed(1)} 秒`;
+      bar.style.width = `${pct}%`;
+
+      if (remain <= 5) {
+        badge.className = 'px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-black tabular-nums animate-pulse';
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-100';
+      } else if (remain <= 10) {
+        badge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black tabular-nums';
+        bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-100';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black tabular-nums';
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-100';
+      }
+    }
+
+    function renderProgressDots(containerId, answers, currentIdx, isFinished) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        if (i < answers.length) {
+          const ok = answers[i];
+          html += `<span class="q-dot ${ok ? 'q-dot-correct' : 'q-dot-wrong'}">${ok ? '✓' : '✕'}</span>`;
+        } else if (!isFinished && i === currentIdx) {
+          html += `<span class="q-dot q-dot-active">${i + 1}</span>`;
+        } else {
+          html += `<span class="q-dot q-dot-pending">${i + 1}</span>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    function updateGameScoreboard() {
+      if (mode === 'solo') {
+        document.getElementById('game-solo-score').textContent = myScore;
+        document.getElementById('game-solo-time').textContent = `⏱️ ${myTotalTime.toFixed(1)}秒`;
+        renderProgressDots('game-solo-dots', myAnswers, currentQIndex, myAnswers.length >= 5);
+        return;
+      }
+      if (!roomData || !roomData.p1 || !roomData.p2) return;
+      const p1 = roomData.p1;
+      const p2 = roomData.p2;
+
+      document.getElementById('game-p1-name').textContent = p1.name;
+      document.getElementById('game-p1-score').textContent = p1.score;
+      document.getElementById('game-p1-time').textContent = `⏱️ ${(p1.totalTime || 0).toFixed(1)}秒`;
+      document.getElementById('game-p1-bar').style.width = `${(p1.progress / 5) * 100}%`;
+      renderProgressDots('game-p1-dots', p1.answers || [], p1.progress, p1.finished);
+
+      document.getElementById('game-p2-name').textContent = p2.name;
+      document.getElementById('game-p2-score').textContent = p2.score;
+      document.getElementById('game-p2-time').textContent = `⏱️ ${(p2.totalTime || 0).toFixed(1)}秒`;
+      document.getElementById('game-p2-bar').style.width = `${(p2.progress / 5) * 100}%`;
+      renderProgressDots('game-p2-dots', p2.answers || [], p2.progress, p2.finished);
+    }
+
+    function renderQuestion() {
+      const item = currentQuestions[currentQIndex];
+      if (!item) return;
+      answeredCurrent = false;
+
+      const lvlId = mode === 'solo' ? selectedLevel : roomData.selectedLevel;
+      const lvlInfo = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
+
+      document.getElementById('game-level-badge').textContent = `${lvlInfo.name}・${lvlInfo.short}`;
+      document.getElementById('game-q-counter').textContent = `第 ${currentQIndex + 1} / 5 題`;
+      document.getElementById('game-question-text').innerHTML = `<span class="math-expr justify-center">${item.qObj.q}</span>`;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const optGrid = document.getElementById('game-options-grid');
+      optGrid.innerHTML = '';
+
+      item.shuffledOpts.forEach((optHtml, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `opt-btn-${idx}`;
+        btn.className = 'option-btn rounded-2xl p-4 flex items-center gap-3.5 text-left';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-black text-sm flex items-center justify-center shrink-0">${labels[idx]}</span>
+          <span class="math-expr text-base sm:text-lg font-bold text-slate-800">${optHtml}</span>
+        `;
+        btn.onclick = () => selectOption(idx);
+        optGrid.appendChild(btn);
+      });
+
+      document.getElementById('game-feedback-box').classList.add('hidden');
+      startQuestionTimer();
+    }
+
+    function showQuestionFeedback(isCorrect, isTimeout, qObj, elapsedSec) {
+      const fbBox = document.getElementById('game-feedback-box');
+      const fbHeader = document.getElementById('feedback-header');
+      const fbBody = document.getElementById('feedback-body');
+      const nextBtn = document.getElementById('btn-next-q');
+
+      nextBtn.textContent = currentQIndex < 4 ? '下一題 →' : '查看結果 →';
+
+      if (isCorrect) {
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 space-y-2.5 animate-pop border-2 bg-emerald-50/90 border-emerald-300 text-emerald-900';
+        fbHeader.innerHTML = `<span>🎉 答對了！+20 分</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-800">耗時 ${elapsedSec.toFixed(1)} 秒</span>`;
+        fbBody.innerHTML = `
+          <div><span class="font-bold">💡 核心觀念：</span>${qObj.tip}</div>
+          <div class="text-xs sm:text-sm text-emerald-800"><span class="font-bold">📝 步驟：</span><span class="math-expr">${qObj.explain}</span></div>
+        `;
+      } else {
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 space-y-2.5 animate-pop border-2 bg-rose-50/90 border-rose-300 text-rose-900';
+        fbHeader.innerHTML = isTimeout
+          ? `<span>⏰ 時間到！（超時 20.0 秒）</span>`
+          : `<span>💪 差一點點！再看一次步驟</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-200/80 text-rose-800">耗時 ${elapsedSec.toFixed(1)} 秒</span>`;
+        fbBody.innerHTML = `
+          <div><span class="font-bold">✅ 正確答案：</span><span class="math-expr bg-white px-2 py-0.5 rounded-lg border border-rose-200 font-bold text-emerald-700">${qObj.ans}</span></div>
+          <div><span class="font-bold">📝 標準步驟：</span><span class="math-expr">${qObj.explain}</span></div>
+          <div class="text-xs bg-white/80 rounded-xl p-2 text-rose-700 font-medium">⚠️ ${qObj.warn}</div>
+        `;
+      }
+      fbBox.classList.remove('hidden');
+    }
+
+    function syncMyProgressToRoom(isFinished) {
+      if (mode !== 'multi' || !roomData) return;
+      const correctCount = myAnswers.filter(Boolean).length;
+
+      if (playerRole === 'p1') {
+        roomData.p1.score = myScore;
+        roomData.p1.progress = myAnswers.length;
+        roomData.p1.correct = correctCount;
+        roomData.p1.answers = [...myAnswers];
+        roomData.p1.totalTime = myTotalTime;
+        roomData.p1.finished = isFinished;
+        checkAndFinalizeMatch();
+        broadcastRoomState();
+      } else if (conn && conn.open) {
+        roomData.p2.score = myScore;
+        roomData.p2.progress = myAnswers.length;
+        roomData.p2.correct = correctCount;
+        roomData.p2.answers = [...myAnswers];
+        roomData.p2.totalTime = myTotalTime;
+        roomData.p2.finished = isFinished;
+        updateGameScoreboard();
+        try {
+          conn.send({
+            type: 'ANSWER',
+            score: myScore,
+            progress: myAnswers.length,
+            correct: correctCount,
+            answers: [...myAnswers],
+            totalTime: myTotalTime,
+            finished: isFinished
+          });
+        } catch (e) {}
+      }
+    }
+
+    function handleTimeout() {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = currentQuestions[currentQIndex];
+      const elapsedSec = QUESTION_TIME_LIMIT;
+      myTotalTime = Number((myTotalTime + elapsedSec).toFixed(1));
+      myAnswers.push(false);
+      playWrongSound();
+
+      item.shuffledOpts.forEach((optHtml, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (optHtml === item.qObj.ans) {
+          btn.classList.add('correct');
+        }
+      });
+
+      showQuestionFeedback(false, true, item.qObj, elapsedSec);
+      updateGameScoreboard();
+      syncMyProgressToRoom(myAnswers.length >= 5);
+    }
+
+    window.selectOption = (optIndex) => {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearQuestionTimer();
+
+      const elapsedRaw = (Date.now() - questionStartTime) / 1000;
+      const elapsedSec = Math.min(QUESTION_TIME_LIMIT, Math.max(0.1, Number(elapsedRaw.toFixed(1))));
+      myTotalTime = Number((myTotalTime + elapsedSec).toFixed(1));
+
+      const item = currentQuestions[currentQIndex];
+      const chosenHtml = item.shuffledOpts[optIndex];
+      const isCorrect = chosenHtml === item.qObj.ans;
+
+      myAnswers.push(isCorrect);
+      if (isCorrect) {
+        myScore += 20;
+        playCorrectSound();
+        fireConfetti(28);
+      } else {
+        playWrongSound();
+      }
+
+      item.shuffledOpts.forEach((optHtml, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (optHtml === item.qObj.ans) {
+          btn.classList.add('correct');
+        } else if (idx === optIndex && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      showQuestionFeedback(isCorrect, false, item.qObj, elapsedSec);
+      updateGameScoreboard();
+      syncMyProgressToRoom(myAnswers.length >= 5);
+    };
+
+    window.nextQuestion = () => {
+      if (currentQIndex < 4) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        if (mode === 'solo') {
+          showView('view-result');
+          renderResult();
+        } else if (roomData) {
+          if (roomData.status === 'result') {
+            showView('view-result');
+            renderResult();
+          } else {
+            document.getElementById('game-question-card').classList.add('hidden');
+            document.getElementById('game-waiting-card').classList.remove('hidden');
+          }
+        }
+      }
+    };
+
+    // ==================== 11. RESULT SCREEN & REVIEW ====================
+    function renderResult() {
+      clearQuestionTimer();
+      const emojiEl = document.getElementById('result-emoji');
+      const titleEl = document.getElementById('result-title');
+      const subEl = document.getElementById('result-subtitle');
+      const scoresArea = document.getElementById('result-scores-area');
+      const historySec = document.getElementById('result-history-section');
+      const actionsEl = document.getElementById('result-actions');
+      const lvlId = mode === 'solo' ? selectedLevel : roomData.selectedLevel;
+      const lvlInfo = LEVELS.find(l => l.id === lvlId) || LEVELS[0];
+
+      if (mode === 'solo') {
+        const correctCount = myAnswers.filter(Boolean).length;
+        if (myScore === 100) {
+          emojiEl.textContent = '👑';
+          titleEl.textContent = '滿分通關！太強啦！';
+          playVictorySound();
+          fireConfetti(60);
+        } else if (myScore >= 60) {
+          emojiEl.textContent = '🌟';
+          titleEl.textContent = '表現很棒，繼續保持！';
+          fireConfetti(30);
+        } else {
+          emojiEl.textContent = '💪';
+          titleEl.textContent = '多練習幾次會更熟練喔！';
+        }
+        subEl.textContent = `${lvlInfo.name}・${lvlInfo.short}（單人練習結算）`;
+
+        scoresArea.className = 'grid grid-cols-1 gap-3.5';
+        scoresArea.innerHTML = `
+          <div class="glass-soft rounded-2xl p-5 border-2 border-accent-soft flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-slate-500">本次練習成績</div>
+              <div class="text-lg font-black text-slate-800 mt-0.5">${getNickname()}</div>
+              <div class="text-xs text-slate-500 font-medium mt-1">答對 ${correctCount} / 5 題・⏱️ 總耗時 ${myTotalTime.toFixed(1)} 秒</div>
+            </div>
+            <div class="text-4xl font-black text-accent">${myScore}<span class="text-sm text-slate-500 ml-1">分</span></div>
+          </div>
+        `;
+
+        historySec.classList.add('hidden');
+        document.getElementById('result-level-title').textContent = '選擇下一關繼續練習';
+        const onSoloResultLevelSelect = (lvl) => {
+          selectedLevel = lvl;
+          renderLevelButtons('result-level-grid', onSoloResultLevelSelect, false);
+        };
+        renderLevelButtons('result-level-grid', onSoloResultLevelSelect, false);
+
+        actionsEl.innerHTML = `
+          <button onclick="exitSoloPractice()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            返回首頁
+          </button>
+          <button onclick="startSoloMatch(selectedLevel)" class="btn-accent px-6 py-3 rounded-2xl font-black text-sm shadow-md">
+            🔄 挑戰選定關卡
+          </button>
+        `;
+      } else if (roomData) {
+        const p1 = roomData.p1;
+        const p2 = roomData.p2;
+        const myP = playerRole === 'p1' ? p1 : p2;
+        const oppP = playerRole === 'p1' ? p2 : p1;
+        const myT = Number((myP.totalTime || 0).toFixed(1));
+        const oppT = Number((oppP.totalTime || 0).toFixed(1));
+
+        let myOutcome = 'tie';
+        let decidedByTime = false;
+        if (myP.score > oppP.score) {
+          myOutcome = 'win';
+        } else if (myP.score < oppP.score) {
+          myOutcome = 'lose';
+        } else if (myT < oppT) {
+          myOutcome = 'win';
+          decidedByTime = true;
+        } else if (myT > oppT) {
+          myOutcome = 'lose';
+          decidedByTime = true;
+        }
+
+        if (myOutcome === 'win') {
+          emojiEl.textContent = decidedByTime ? '⚡' : '🏆';
+          titleEl.textContent = decidedByTime ? '同分速度勝！恭喜獲勝！' : '恭喜你獲得勝利！';
+          playVictorySound();
+          fireConfetti(60);
+        } else if (myOutcome === 'lose') {
+          emojiEl.textContent = '🔥';
+          titleEl.textContent = decidedByTime ? '同分惜敗！對手速度更快！' : '惜敗對手，再戰一局！';
+        } else {
+          emojiEl.textContent = '🤝';
+          titleEl.textContent = '分數與時間完全相同，平手！';
+          fireConfetti(35);
+        }
+        subEl.textContent = `${lvlInfo.name}・${lvlInfo.short}（每題限時 20 秒，同分由耗時較少者勝出）`;
+
+        const p1WonCard = (p1.score > p2.score) || (p1.score === p2.score && (p1.totalTime || 0) <= (p2.totalTime || 0));
+        const p2WonCard = (p2.score > p1.score) || (p2.score === p1.score && (p2.totalTime || 0) <= (p1.totalTime || 0));
+
+        scoresArea.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+        scoresArea.innerHTML = `
+          <div class="glass-soft rounded-2xl p-4 border-2 ${p1WonCard ? 'border-indigo-400 bg-indigo-50/50' : 'border-white'}">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 font-black text-xs">P1 房主</span>
+              <span class="text-xs font-bold text-slate-500">累計 ${p1.wins}勝 ${p1.ties}平 ${p1.losses}敗</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="font-black text-lg text-slate-800 truncate">${p1.name}</span>
+              <span class="text-3xl font-black text-indigo-600">${p1.score}<span class="text-xs text-slate-500 ml-0.5">分</span></span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 mt-1 font-medium">
+              <span>答對 ${p1.correct} / 5 題</span>
+              <span class="font-bold text-indigo-600">⏱️ 總耗時 ${(p1.totalTime || 0).toFixed(1)} 秒</span>
+            </div>
+          </div>
+          <div class="glass-soft rounded-2xl p-4 border-2 ${p2WonCard ? 'border-pink-400 bg-pink-50/50' : 'border-white'}">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-lg bg-pink-100 text-pink-700 font-black text-xs">P2 挑戰者</span>
+              <span class="text-xs font-bold text-slate-500">累計 ${p2.wins}勝 ${p2.ties}平 ${p2.losses}敗</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="font-black text-lg text-slate-800 truncate">${p2.name}</span>
+              <span class="text-3xl font-black text-pink-600">${p2.score}<span class="text-xs text-slate-500 ml-0.5">分</span></span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-500 mt-1 font-medium">
+              <span>答對 ${p2.correct} / 5 題</span>
+              <span class="font-bold text-pink-600">⏱️ 總耗時 ${(p2.totalTime || 0).toFixed(1)} 秒</span>
+            </div>
+          </div>
+        `;
+
+        // History list
+        if (roomData.history && roomData.history.length > 0) {
+          historySec.classList.remove('hidden');
+          document.getElementById('result-history-list').innerHTML = roomData.history.map(h => {
+            const l = LEVELS.find(x => x.id === h.level);
+            const badge = h.winner === 'tie'
+              ? '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold">平手</span>'
+              : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">${h.winner === 'p1' ? h.p1Name : h.p2Name} ${h.winByTime ? '⚡速度勝' : '勝'}</span>`;
+            const timeInfo = (typeof h.p1Time === 'number' && typeof h.p2Time === 'number')
+              ? `<span class="text-[11px] text-slate-400 font-medium">(${h.p1Time.toFixed(1)}s : ${h.p2Time.toFixed(1)}s)</span>`
+              : '';
+            return `
+              <div class="flex items-center justify-between gap-2 bg-white/75 rounded-xl px-3 py-2 text-xs font-bold border border-white">
+                <span class="text-slate-500">第 ${h.round} 局・${l ? l.name : ''}</span>
+                <span class="text-slate-800">${h.p1Score} : ${h.p2Score} ${timeInfo}</span>
+                ${badge}
+              </div>
+            `;
+          }).join('');
+        } else {
+          historySec.classList.add('hidden');
+        }
+
+        document.getElementById('result-level-title').textContent = playerRole === 'p1'
+          ? '房主選擇下一局關卡'
+          : '等待房主選擇下一局關卡...';
+
+        renderLevelButtons('result-level-grid', (lvl) => selectRoomLevel(lvl), playerRole === 'p2');
+
+        if (playerRole === 'p1') {
+          actionsEl.innerHTML = `
+            <button onclick="confirmLeaveRoom()" class="px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">
+              離開房間
+            </button>
+            <button onclick="backToLobby()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              返回大廳
+            </button>
+            <button onclick="startMultiplayerMatch()" class="btn-accent px-6 py-3 rounded-2xl font-black text-sm shadow-md">
+              ⚔️ 再戰一局
+            </button>
+          `;
+        } else {
+          actionsEl.innerHTML = `
+            <span class="text-xs font-bold text-slate-500 mr-auto">等待房主發起下一局或返回大廳...</span>
+            <button onclick="confirmLeaveRoom()" class="px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-sm transition">
+              離開房間
+            </button>
+          `;
+        }
+      }
+
+      renderReviewTabs();
+    }
+
+    function renderReviewTabs() {
+      const tabsEl = document.getElementById('result-review-tabs');
+      tabsEl.innerHTML = '';
+      for (let i = 0; i < currentQuestions.length; i++) {
+        const btn = document.createElement('button');
+        const active = expandedReviewIdx === i;
+        let marksHtml = '';
+        if (mode === 'solo') {
+          const ok = myAnswers[i];
+          marksHtml = `<span class="${ok ? 'text-emerald-600' : 'text-rose-500'} font-black text-base">${ok ? '✓' : '✕'}</span>`;
+        } else if (roomData) {
+          const ok1 = roomData.p1.answers[i];
+          const ok2 = roomData.p2 ? roomData.p2.answers[i] : false;
+          marksHtml = `
+            <div class="flex items-center justify-center gap-1.5 text-xs font-black">
+              <span class="${ok1 ? 'text-emerald-600' : 'text-rose-500'}">P1:${ok1 ? '✓' : '✕'}</span>
+              <span class="${ok2 ? 'text-emerald-600' : 'text-rose-500'}">P2:${ok2 ? '✓' : '✕'}</span>
+            </div>
+          `;
+        }
+        btn.className = `rounded-xl p-2 border-2 transition flex flex-col items-center gap-0.5 ${
+          active ? 'bg-accent-soft border-accent' : 'bg-white/80 border-slate-200 hover:border-accent-soft'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xs font-black text-slate-600">Q${i + 1}</span>
+          ${marksHtml}
+        `;
+        btn.onclick = () => toggleReviewDetail(i);
+        tabsEl.appendChild(btn);
+      }
+      if (expandedReviewIdx === null) {
+        document.getElementById('result-review-detail').classList.add('hidden');
+      }
+    }
+
+    function toggleReviewDetail(idx) {
+      const detailEl = document.getElementById('result-review-detail');
+      if (expandedReviewIdx === idx) {
+        expandedReviewIdx = null;
+        detailEl.classList.add('hidden');
+        renderReviewTabs();
+        return;
+      }
+      expandedReviewIdx = idx;
+      const qObj = currentQuestions[idx].qObj;
+      detailEl.innerHTML = `
+        <div class="font-black text-slate-800">第 ${idx + 1} 題：<span class="math-expr font-bold">${qObj.q}</span></div>
+        <div class="text-emerald-700 font-bold">✅ 正確答案：<span class="math-expr bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">${qObj.ans}</span></div>
+        <div class="text-slate-700"><span class="font-bold">📝 標準步驟：</span><span class="math-expr">${qObj.explain}</span></div>
+        <div class="text-xs text-rose-700 bg-rose-50 rounded-xl p-2 font-medium">⚠️ ${qObj.warn}</div>
+      `;
+      detailEl.classList.remove('hidden');
+      renderReviewTabs();
+    }
+
+    window.backToLobby = () => {
+      if (mode === 'multi' && playerRole === 'p1' && roomData) {
+        clearAiTimer();
+        clearQuestionTimer();
+        roomData.status = 'lobby';
+        activeMatchId = null;
+        broadcastRoomState();
+      }
+    };
+
+    window.confirmLeaveRoom = () => {
+      showModal('確定要離開嗎？', '離開後將返回首頁，目前的對戰房間連線將會關閉。', [
+        { text: '繼續留下', primary: false },
+        { text: '確定離開', primary: true, onClick: leaveRoomCleanup }
+      ]);
+    };
+
+    function leaveRoomCleanup() {
+      clearQuestionTimer();
+      destroyPeer();
+      isAiOpponent = false;
+      roomId = null;
+      roomData = null;
+      activeMatchId = null;
+      showView('view-home');
+    }
+
+    // ==================== 12. APP INITIALIZATION ====================
+    (function initApp() {
+      try {
+        const savedTheme = localStorage.getItem('m31_theme');
+        if (savedTheme) setTheme(savedTheme);
+        const savedNick = localStorage.getItem('m31_nick');
+        if (savedNick) document.getElementById('input-nickname').value = savedNick;
+      } catch (e) {}
+
+      updateHomeConnStatus();
+
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('room');
+      if (code && /^\d{4}$/.test(code)) {
+        document.getElementById('input-room-code').value = code;
+      }
+    })();
+  </script>
+</body>
+</html>
