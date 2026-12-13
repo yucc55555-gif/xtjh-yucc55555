@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>神鵰俠侶：江湖公民道 - 國中七上公民三段 3D RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #0f172a;
+      overscroll-behavior: none;
+    }
+    .font-wuxia {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    }
+    #app-container {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #game-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Ink-wash & Gold Wuxia Panels */
+    .wuxia-panel {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 56, 0.94) 100%);
+      border: 2px solid rgba(217, 119, 6, 0.78);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(251, 191, 36, 0.25);
+      backdrop-filter: blur(10px);
+    }
+    .wuxia-hud {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(245, 158, 11, 0.6);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+    .title-clamp {
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
+    }
+    .prompt-clamp {
+      font-size: clamp(0.95rem, 2.1vw, 1.12rem);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 2.5s ease-in-out infinite; }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.5); border-radius: 999px; }
+
+    /* 3D Projected Floating Labels */
+    .projected-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      will-change: left, top;
+    }
+
+    /* Dynamic Floating Drag Joystick (Wuxia Style) */
+    #floating-joystick {
+      position: fixed;
+      width: 114px;
+      height: 114px;
+      margin-left: -57px;
+      margin-top: -57px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.36);
+      border: 2.5px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.38);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #floating-joystick-knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #d97706);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transform: translate(0px, 0px);
+    }
+
+    /* Touch-friendly buttons */
+    .rpg-btn {
+      min-height: 44px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn-sm {
+      min-height: 36px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn:active, .rpg-btn-sm:active {
+      transform: translateY(2px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-container">
+    <!-- 3D WebGL Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 3D Projected Labels Layer (Zone Archways + NPC Nameplates) -->
+    <div id="labels-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+    <!-- Dynamic Floating Drag Joystick -->
+    <div id="floating-joystick">
+      <div id="floating-joystick-knob"></div>
+    </div>
+
+    <!-- ==================== HUD OVERLAY ==================== -->
+    <div id="hud" class="fixed inset-0 pointer-events-none z-20 hidden">
+      <!-- TOP BAR -->
+      <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-2">
+        <!-- Top Left: Yang Guo Stats -->
+        <div class="pointer-events-auto wuxia-hud text-white rounded-2xl p-2.5 sm:p-3 w-[186px] sm:w-[238px] shrink-0">
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-lg">⚔️</span>
+              <span class="font-wuxia font-black text-xs sm:text-sm text-amber-200">神鵰俠・楊過</span>
+            </div>
+            <span class="bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[11px] font-black px-2 py-0.5 rounded-full">
+              <span id="hud-score">0</span> 俠義
+            </span>
+          </div>
+          <!-- HP Bar -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-black text-rose-400">氣血</span>
+            <div class="flex-1 h-2.5 sm:h-3 bg-slate-800 rounded-full overflow-hidden border border-white/15">
+              <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+            <span id="hud-hp-text" class="text-[11px] font-bold text-white w-11 text-right">100/100</span>
+          </div>
+        </div>
+
+        <!-- Top Center: Dynamic Current Unit Badge (Desktop/Tablet) -->
+        <div class="hidden md:flex flex-col items-center gap-1.5 pointer-events-auto">
+          <div id="hud-unit-badge-desktop" class="px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 bg-slate-800/95 border-amber-300 text-amber-100">
+            <span>🦅</span>
+            <span>終南山廣場 — 神鵰指引處</span>
+          </div>
+          <!-- Quick Warp Bar -->
+          <div class="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-xl border border-amber-400/35">
+            <span class="text-[11px] text-amber-200 font-bold">輕功傳送：</span>
+            <button onclick="warpToZone('ch5')" class="rpg-btn-sm text-[11px] bg-teal-600/40 hover:bg-teal-600/65 border border-teal-300/50 text-teal-100 px-2 py-0.5 rounded-lg font-bold">第5章 全真學堂</button>
+            <button onclick="warpToZone('ch6')" class="rpg-btn-sm text-[11px] bg-amber-600/40 hover:bg-amber-600/65 border border-amber-300/50 text-amber-100 px-2 py-0.5 rounded-lg font-bold">第6章 原鄉聚落</button>
+            <button onclick="warpToZone('boss')" class="rpg-btn-sm text-[11px] bg-purple-600/45 hover:bg-purple-600/70 border border-purple-300/50 text-purple-100 px-2 py-0.5 rounded-lg font-bold">絕情谷魔王關</button>
+          </div>
+        </div>
+
+        <!-- Top Right: Quest Toggle, Sound, Mistake Scroll -->
+        <div class="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleQuestPanel()" class="rpg-btn wuxia-hud hover:bg-slate-800 text-amber-100 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-black">
+              <span>📜</span>
+              <span class="hidden sm:inline">武林任務卷軸</span>
+              <span class="sm:hidden">任務</span>
+              <span id="hud-total-progress" class="bg-amber-400/25 text-amber-300 px-1.5 py-0.5 rounded-lg text-xs font-black">0/6</span>
+            </button>
+            <button id="btn-sound" onclick="toggleSound()" title="音效開關" class="rpg-btn wuxia-hud hover:bg-slate-800 text-white rounded-2xl w-11 h-11 flex items-center justify-center text-base">
+              🔊
+            </button>
+          </div>
+          <button onclick="openMistakeScroll()" class="rpg-btn bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm px-3 py-1.5 rounded-2xl shadow-lg border-2 border-amber-100 flex items-center gap-1.5">
+            <span>📖</span>
+            <span>錯題秘笈</span>
+            <span id="hud-mistake-count" class="bg-slate-900 text-amber-300 text-xs px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Compact Current Unit Badge (< md) -->
+      <div class="md:hidden absolute top-[90px] left-2.5 right-2.5 flex justify-center pointer-events-none">
+        <div id="hud-unit-badge-mobile" class="pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 bg-slate-800/95 border-amber-300 text-amber-100 max-w-full truncate">
+          <span>🦅</span>
+          <span class="truncate">終南山廣場 — 神鵰指引處</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Right-Side Quest Panel ("武林任務卷軸") -->
+      <div id="quest-panel" class="hidden pointer-events-auto absolute top-[130px] md:top-[116px] right-2.5 sm:right-4 w-[280px] sm:w-[310px] max-h-[58dvh] overflow-y-auto custom-scroll wuxia-hud text-white rounded-2xl p-3.5 space-y-3 animate-pop">
+        <div class="flex items-center justify-between border-b border-amber-400/30 pb-2">
+          <span class="font-wuxia font-black text-sm text-amber-300">📜 武林任務卷軸（單元進度）</span>
+          <button onclick="toggleQuestPanel()" class="text-slate-300 hover:text-white text-xs font-bold px-2 py-1 rounded-lg bg-white/10">收合 ✕</button>
+        </div>
+        <!-- Chapter 5 -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-teal-300">🎋 第5章 學生權利與校園生活</span>
+            <button onclick="warpToZone('ch5')" class="text-[10px] bg-teal-600/45 hover:bg-teal-600/70 text-teal-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-ch5" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Chapter 6 -->
+        <div class="space-y-1.5 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-amber-300">🔥 第6章 部落與公民參與</span>
+            <button onclick="warpToZone('ch6')" class="text-[10px] bg-amber-600/45 hover:bg-amber-600/70 text-amber-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-ch6" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Boss Stage -->
+        <div class="space-y-1.5 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-purple-300">☸️ 第5&6章 綜合魔王關</span>
+            <button onclick="warpToZone('boss')" class="text-[10px] bg-purple-600/45 hover:bg-purple-600/70 text-purple-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-boss" class="space-y-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CENTER: Interact Button & Controls Hint -->
+      <div class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none w-full px-4">
+        <button id="btn-interact" onclick="tryInteract()" class="hidden pointer-events-auto rpg-btn px-6 py-3 rounded-full bg-gradient-to-r from-amber-600 via-rose-600 to-purple-700 text-white font-black text-sm sm:text-base shadow-2xl border-2 border-amber-200 flex items-center gap-2 animate-bounce">
+          <span class="text-lg">⚔️</span>
+          <span id="btn-interact-text">切磋問答</span>
+        </button>
+
+        <div class="bg-slate-900/75 backdrop-blur-md text-amber-100 text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full border border-amber-400/35 shadow-lg text-center">
+          <span class="hidden md:inline">🖱️ <b>滑鼠按住拖曳</b>施展輕功（或 WASD）• <b>點擊俠客</b>直接切磋 • <b>滾輪</b>縮放視角</span>
+          <span class="md:hidden">👆 <b>單指按住拖曳</b>移動 • <b>輕點俠客</b>直接切磋 • <b>雙指</b>縮放視角</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== START TITLE OVERLAY ==================== -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-sm">
+      <div class="wuxia-panel text-slate-100 rounded-3xl max-w-xl w-full max-h-[92dvh] overflow-y-auto custom-scroll p-5 sm:p-7 text-center animate-pop">
+        <div class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 text-xs font-black px-3.5 py-1 rounded-full mb-2.5 border border-amber-400/50">
+          <span>📚 國中七年級上學期 公民科第三次段考（第5～6章）</span>
+        </div>
+        <h1 class="title-clamp font-wuxia font-black text-amber-200 tracking-wide mb-0.5">
+          ⚔️ 神鵰俠侶：江湖公民道
+        </h1>
+        <p class="text-xs sm:text-sm font-bold text-teal-300 mb-3">
+          Condor Heroes: Civics Jianghu — 3D 武俠互動段考測驗 (24題)
+        </p>
+
+        <!-- Story Box -->
+        <div class="bg-slate-800/80 border border-amber-500/40 rounded-2xl p-3 mb-4 text-left text-xs sm:text-sm text-slate-200 leading-relaxed">
+          🦅 <b>江湖急報：</b>金輪國師在絕情谷斷腸崖設下結界困住了<b>小龍女</b>！請化身為背負玄鐵重劍的<b>楊過</b>，在終南山全真學堂與襄陽城外原鄉聚落向五大武林前輩請益公民心法，集齊智慧後擊敗金輪國師、解救姑姑！
+        </div>
+
+        <!-- 3 Zones Overview -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-left">
+          <div class="bg-teal-950/80 border border-teal-400/50 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-teal-300">🎋 第5章 校園生活</div>
+            <div class="text-[11px] font-bold text-white">終南山・全真學堂 (12題)</div>
+            <div class="text-[11px] text-teal-200/80 mt-0.5">郭靖、黃蓉、周伯通</div>
+          </div>
+          <div class="bg-amber-950/80 border border-amber-400/50 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-amber-300">🔥 第6章 部落參與</div>
+            <div class="text-[11px] font-bold text-white">襄陽城外・原鄉聚落 (8題)</div>
+            <div class="text-[11px] text-amber-200/80 mt-0.5">洪七公、黃藥師</div>
+          </div>
+          <div class="bg-purple-950/80 border border-purple-400/50 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-purple-300">☸️ 第5&6章 魔王關</div>
+            <div class="text-[11px] font-bold text-white">絕情谷・斷腸崖 (4題)</div>
+            <div class="text-[11px] text-purple-200/80 mt-0.5">金輪國師（解救小龍女）</div>
+          </div>
+        </div>
+
+        <!-- Controls Guide -->
+        <div class="bg-slate-950/70 rounded-2xl p-3 mb-5 text-left text-xs text-slate-300 space-y-1 border border-white/10">
+          <div class="font-black text-amber-300 mb-1">🎮 全裝置操作方式（自動適配電腦／平板／手機）：</div>
+          <div>• <b>移動楊過</b>：按住滑鼠左鍵拖曳（電腦）或單指按住拖曳（平板/手機）即浮現搖桿；亦支援 WASD／方向鍵。</div>
+          <div>• <b>切磋問答</b>：走近俠客點擊「⚔️ 切磋問答」，或直接<b>輕點 3D 畫面中的俠客／神鵰</b>！</div>
+        </div>
+
+        <button onclick="startGame()" class="rpg-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 via-rose-600 to-purple-700 hover:brightness-110 text-white font-wuxia font-black text-lg shadow-xl border-2 border-amber-200">
+          ⚔️ 踏入江湖・開始闖關！
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== QUIZ / BATTLE MODAL ==================== -->
+    <div id="battle-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+      <div id="battle-card" class="wuxia-panel text-slate-100 rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden animate-pop">
+        <!-- Modal Header -->
+        <div class="bg-slate-950/80 p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0 border-b border-amber-500/40">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="battle-npc-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0">
+              🥋
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="battle-npc-name" class="font-wuxia font-black text-base sm:text-lg text-amber-200 truncate">郭靖</h2>
+                <span id="battle-q-badge" class="bg-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full shrink-0">第 1 / 4 題</span>
+              </div>
+              <!-- Prominent Colored Pill Badge with Exact Chapter & Section -->
+              <div id="battle-unit-pill" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full mt-1 bg-teal-500/25 border border-teal-400/60 text-teal-200">
+                📘 第5章 5-1 校園中的權利與維護
+              </div>
+            </div>
+          </div>
+          <button onclick="closeBattleModal()" class="rpg-btn-sm bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold border border-white/15 shrink-0">
+            暫退 ✕
+          </button>
+        </div>
+
+        <!-- Progress / Boss HP Bar -->
+        <div class="bg-slate-900/90 px-4 py-2 border-b border-white/10 flex items-center gap-2.5 shrink-0">
+          <span id="battle-bar-label" class="text-xs font-black text-amber-300 shrink-0">切磋進度</span>
+          <div class="flex-1 h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-white/10">
+            <div id="battle-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-amber-400 rounded-full transition-all duration-300" style="width: 25%;"></div>
+          </div>
+          <span id="battle-unit-short" class="text-[11px] font-black text-slate-300 shrink-0">第5章 5-1</span>
+        </div>
+
+        <!-- Scrollable Question Content -->
+        <div class="p-3.5 sm:p-5 overflow-y-auto custom-scroll flex-1 space-y-3.5">
+          <!-- Optional Inline SVG Diagram -->
+          <div id="battle-visual-box" class="hidden rounded-2xl border-2 border-amber-400/50 bg-slate-50 p-3 text-slate-900 overflow-x-auto shadow-inner"></div>
+
+          <!-- Question Prompt -->
+          <div class="bg-slate-800/80 border border-amber-400/35 rounded-2xl p-3.5 sm:p-4">
+            <p id="battle-question-text" class="prompt-clamp font-bold text-white leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Answer Options -->
+          <div id="battle-answer-zone" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Feedback Box ("俠客心法解析") -->
+          <div id="battle-feedback-box" class="hidden rounded-2xl p-3.5 sm:p-4 border-2 animate-pop">
+            <div class="flex items-start gap-2.5">
+              <div id="feedback-icon" class="text-2xl shrink-0">🦅</div>
+              <div class="flex-1 min-w-0">
+                <h3 id="feedback-title" class="font-wuxia font-black text-sm sm:text-base mb-1">俠客心法解析</h3>
+                <p id="feedback-text" class="text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button id="feedback-next-btn" onclick="handleFeedbackNext()" class="rpg-btn px-5 py-2 rounded-xl font-black text-sm shadow-md text-slate-950 bg-amber-400 hover:bg-amber-300">
+                繼續 ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== WRONG QUESTION SCROLL ("錯題秘笈") ==================== -->
+    <div id="mistake-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+      <div class="wuxia-panel text-slate-100 rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden animate-pop">
+        <div class="bg-slate-950/85 p-4 flex items-center justify-between shrink-0 border-b border-amber-500/40">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📖</span>
+            <div>
+              <h2 class="font-wuxia font-black text-base sm:text-lg text-amber-200">錯題秘笈與各單元修煉統計</h2>
+              <p class="text-[11px] sm:text-xs text-slate-300">重挑戰錯題答對可回復楊過 +15 氣血 HP 並移出秘笈！</p>
+            </div>
+          </div>
+          <button onclick="closeMistakeScroll()" class="rpg-btn-sm bg-white/15 hover:bg-white/25 text-white rounded-xl px-3 py-1.5 text-xs font-bold">
+            關閉 ✕
+          </button>
+        </div>
+        <!-- Per-Unit Accuracy Bars (5 Units) -->
+        <div id="mistake-unit-stats" class="p-3.5 bg-slate-900/70 border-b border-white/10 shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <!-- Mistake List -->
+        <div id="mistake-list" class="p-3.5 sm:p-4 overflow-y-auto custom-scroll flex-1 space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VICTORY MODAL ==================== -->
+    <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-slate-950/80 backdrop-blur-md">
+      <div class="wuxia-panel text-slate-100 rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto custom-scroll p-6 text-center animate-pop">
+        <div class="text-5xl mb-1 animate-float">🌸⚔️🦅</div>
+        <h2 class="font-wuxia text-2xl sm:text-3xl font-black text-amber-200 mb-1">神鵰俠侶・重逢圓滿！</h2>
+        <p class="text-xs sm:text-sm font-bold text-pink-300 mb-4">金輪國師敗退，結界碎裂，小龍女已成功獲救！</p>
+
+        <div class="bg-slate-900/80 rounded-2xl p-4 border border-amber-400/50 mb-4">
+          <div class="text-xs font-bold text-slate-400">江湖公民評級</div>
+          <div id="victory-rank" class="text-5xl font-black text-amber-400 my-1">S</div>
+          <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/10">
+            <div>
+              <div class="text-[11px] text-slate-400 font-bold">俠義積分</div>
+              <div id="victory-score" class="text-lg font-black text-amber-200">0</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-400 font-bold">總答對率</div>
+              <div id="victory-accuracy" class="text-lg font-black text-emerald-400">100%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-left mb-5">
+          <div class="text-xs font-black text-amber-300 mb-2">📊 各測驗單元答對率統計：</div>
+          <div id="victory-unit-breakdown" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button onclick="closeVictoryAndOpenMistakes()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 font-black text-sm border border-amber-400/50">
+            📖 檢視錯題秘笈
+          </button>
+          <button onclick="location.reload()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 text-white font-black text-sm shadow-lg">
+            🔄 再闖江湖
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REVIVE MODAL ==================== -->
+    <div id="revive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+      <div class="wuxia-panel text-slate-100 rounded-3xl max-w-sm w-full p-6 text-center animate-pop">
+        <div class="text-5xl mb-2">💊🦅</div>
+        <h2 class="font-wuxia text-2xl font-black text-amber-200 mb-2">內力耗盡・氣血不足！</h2>
+        <p class="text-sm text-slate-300 mb-5">神鵰叼來「玉蜂漿」為你療傷，立刻恢復 100% 氣血再戰江湖！</p>
+        <button onclick="revivePlayer()" class="rpg-btn w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 text-white font-black text-base shadow-lg">
+          ✨ 服用玉蜂漿恢復氣血 (100%)
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-950/92 text-amber-200 text-xs sm:text-sm font-black px-4 py-2 rounded-2xl shadow-xl border border-amber-400/60 text-center max-w-[90vw]"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UNIT METADATA (5 TRACKED SUB-UNITS + 4 ZONE BADGES)
+    // =========================================================================
+    const ZONE_BADGES = {
+      plaza: { icon: '🦅', text: '終南山廣場 — 神鵰指引處', cls: 'bg-slate-800/95 border-amber-300 text-amber-100' },
+      ch5: { icon: '🎋', text: '第5章 學生權利與校園生活 — 終南山・全真學堂', cls: 'bg-teal-700/95 border-teal-200 text-white' },
+      ch6: { icon: '🔥', text: '第6章 部落與公民參與 — 襄陽城外・原鄉聚落', cls: 'bg-amber-700/95 border-amber-200 text-white' },
+      boss: { icon: '☸️', text: '第5&6章 綜合魔王關 — 絕情谷・斷腸崖', cls: 'bg-purple-800/95 border-amber-300 text-amber-100' }
+    };
+
+    const SUB_UNITS = [
+      { id: 'ch5_1', label: '第5章 5-1 校園權利', full: '📘 第5章 5-1 校園中的權利與維護', pillClass: 'bg-teal-500/25 border-teal-400/60 text-teal-200', barColor: 'from-teal-500 to-cyan-400' },
+      { id: 'ch5_2', label: '第5章 5-2 自治與議事', full: '📘 第5章 5-2 學生自治與議事規則', pillClass: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200', barColor: 'from-emerald-500 to-teal-400' },
+      { id: 'ch6_1', label: '第6章 6-1 部落意義', full: '📙 第6章 6-1 部落的意義與重要性', pillClass: 'bg-amber-500/25 border-amber-400/60 text-amber-200', barColor: 'from-amber-500 to-orange-400' },
+      { id: 'ch6_2', label: '第6章 6-2 部落挑戰', full: '📙 第6章 6-2 部落的挑戰與公民參與', pillClass: 'bg-orange-500/25 border-orange-400/60 text-orange-200', barColor: 'from-orange-500 to-rose-400' },
+      { id: 'boss',  label: '第5&6章 綜合魔王關', full: '☸️ 第5&6章 段考素養魔王戰', pillClass: 'bg-purple-500/30 border-purple-400/70 text-purple-200', barColor: 'from-purple-500 to-fuchsia-400' }
+    ];
+
+    // =========================================================================
+    // 2. INLINE SVG CIVICS DIAGRAMS (Q12, Q21, Q22, Q23)
+    // =========================================================================
+    const SVG_Q12_BLACKBOARD = `
+      <svg viewBox="0 0 360 165" class="w-full max-w-[360px] mx-auto block">
+        <rect x="6" y="6" width="348" height="153" rx="10" fill="#14532d" stroke="#92400e" stroke-width="6"/>
+        <text x="180" y="30" fill="#fef08a" font-size="14" font-weight="900" text-anchor="middle">📋 7年甲班 班會流程表</text>
+        <line x1="30" y1="38" x2="330" y2="38" stroke="#86efac" stroke-width="1" stroke-dasharray="4 3"/>
+        <g fill="#f8fafc" font-size="12" font-weight="700">
+          <text x="42" y="58">一、主席宣布開會</text>
+          <text x="42" y="78">二、主席與班級幹部報告</text>
+          <rect x="34" y="84" width="290" height="22" rx="4" fill="#dc2626" opacity="0.45"/>
+          <text x="42" y="99" fill="#fde047" font-weight="900">三、提案後直接表決 ◄（有誤！）</text>
+          <text x="42" y="120">四、臨時動議</text>
+          <text x="42" y="140">五、散會 → 六、導師講評</text>
+        </g>
+      </svg>
+    `;
+
+    const SVG_Q21_VOTING = `
+      <svg viewBox="0 0 360 158" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="158" rx="10" fill="#f8fafc"/>
+        <text x="180" y="18" fill="#0f172a" font-size="11.5" font-weight="900" text-anchor="middle">某國中學生自治組織選舉「願意投票比例」調查（114會考改）</text>
+        <line x1="42" y1="28" x2="42" y2="124" stroke="#475569" stroke-width="1.5"/>
+        <line x1="42" y1="124" x2="340" y2="124" stroke="#475569" stroke-width="1.5"/>
+        <g fill="#64748b" font-size="9" text-anchor="end">
+          <text x="36" y="34">100%</text><text x="36" y="78">50%</text><text x="36" y="126">0%</text>
+        </g>
+        <!-- Grade 7: 48% vs 93% -->
+        <rect x="65" y="79" width="26" height="45" fill="#94a3b8"/><text x="78" y="75" font-size="9" font-weight="900" fill="#475569" text-anchor="middle">48%</text>
+        <rect x="95" y="37" width="26" height="87" fill="#0d9488"/><text x="108" y="33" font-size="9" font-weight="900" fill="#0f766e" text-anchor="middle">93%</text>
+        <text x="93" y="138" font-size="10.5" font-weight="900" fill="#1e293b" text-anchor="middle">七年級</text>
+        <!-- Grade 8: 49% vs 95% -->
+        <rect x="165" y="78" width="26" height="46" fill="#94a3b8"/><text x="178" y="74" font-size="9" font-weight="900" fill="#475569" text-anchor="middle">49%</text>
+        <rect x="195" y="35" width="26" height="89" fill="#0d9488"/><text x="208" y="31" font-size="9" font-weight="900" fill="#0f766e" text-anchor="middle">95%</text>
+        <text x="193" y="138" font-size="10.5" font-weight="900" fill="#1e293b" text-anchor="middle">八年級</text>
+        <!-- Grade 9: 42% vs 90% -->
+        <rect x="265" y="85" width="26" height="39" fill="#94a3b8"/><text x="278" y="81" font-size="9" font-weight="900" fill="#475569" text-anchor="middle">42%</text>
+        <rect x="295" y="40" width="26" height="84" fill="#0d9488"/><text x="308" y="36" font-size="9" font-weight="900" fill="#0f766e" text-anchor="middle">90%</text>
+        <text x="293" y="138" font-size="10.5" font-weight="900" fill="#1e293b" text-anchor="middle">九年級</text>
+        <!-- Legend -->
+        <rect x="105" y="145" width="10" height="8" fill="#94a3b8"/><text x="118" y="152" font-size="9.5" font-weight="700" fill="#334155">實體投票</text>
+        <rect x="195" y="145" width="10" height="8" fill="#0d9488"/><text x="208" y="152" font-size="9.5" font-weight="700" fill="#0f766e">網路投票</text>
+      </svg>
+    `;
+
+    const SVG_Q22_RITUAL = `
+      <div class="text-xs">
+        <div class="font-black text-amber-900 mb-1.5 text-sm">🌾 高雄茂林區魯凱族・多納部落「黑米祭」儀式表</div>
+        <table class="w-full border-collapse text-left bg-white rounded-lg overflow-hidden">
+          <tbody class="divide-y divide-amber-200">
+            <tr><td class="p-1.5 font-black bg-amber-100 w-20 text-amber-950">報訊・祈福</td><td class="p-1.5">部落祭司報信通知祭典開始，並祈求上蒼賜予來年作物豐收。</td></tr>
+            <tr class="bg-amber-50"><td class="p-1.5 font-black bg-amber-200 text-amber-950">貢賦分配</td><td class="p-1.5 font-bold text-amber-950">家家戶戶將黑米、獵物等貢物帶到大頭目家，召集部落耆老與大家族，一同商討如何分配。</td></tr>
+            <tr><td class="p-1.5 font-black bg-amber-100 text-amber-950">勇士舞・傳情</td><td class="p-1.5">勇士大跳勇士舞，並以黑米束與年糕致贈女方家表達愛慕之意。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const SVG_Q23_CHALLENGES = `
+      <svg viewBox="0 0 360 120" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="120" rx="10" fill="#faf5ff"/>
+        <text x="180" y="20" fill="#581c87" font-size="12" font-weight="900" text-anchor="middle">當代原住民族部落面臨的四大挑戰</text>
+        <g font-size="10.5" font-weight="900" text-anchor="middle">
+          <rect x="12" y="32" width="162" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="93" y="53" fill="#92400e">1. 傳統文化的斷層（族語流失）</text>
+          <rect x="186" y="32" width="162" height="34" rx="8" fill="#dcfce7" stroke="#22c55e"/>
+          <text x="267" y="53" fill="#166534">2. 部落經濟的停滯（人口外移）</text>
+          <rect x="12" y="76" width="162" height="34" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+          <text x="93" y="97" fill="#6b21a8">3. 傳統領域的爭議（土地/溪流）</text>
+          <rect x="186" y="76" width="162" height="34" rx="8" fill="#ffe4e6" stroke="#f43f5e"/>
+          <text x="267" y="97" fill="#9f1239">4. 文化與法律的衝突（狩獵）</text>
+        </g>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 3. COMPLETE 24-QUESTION CIVICS EXAM BANK (6 NPCs)
+    // =========================================================================
+    const NPCS_DATA = [
+      // ---- WEST ZONE: CHAPTER 5 ----
+      {
+        id: 'guojing',
+        zoneId: 'ch5',
+        subUnitId: 'ch5_1',
+        name: '郭靖',
+        shortUnit: '第5章 5-1 校園權利',
+        icon: '🥋',
+        pos: { x: -20, y: 0, z: 6.5 },
+        style: { robe: 0x1e3a8a, accent: 0x92400e, hair: 0x1e293b },
+        questions: [
+          {
+            id: 'q1', subUnitId: 'ch5_1',
+            prompt: '阿本在未經小智的許可下，擅自翻閱他的聯絡簿並大聲朗讀其內容給全班同學聽，讓小智成為全班的笑柄。阿本侵犯了小智的哪項權利？',
+            options: ['(A) 生存權', '(B) 學習權', '(C) 人格發展權', '(D) 身體自主權'],
+            answer: 2, displayAnswer: '(C) 人格發展權',
+            explanation: '人格發展權包含名譽與隱私，未經同意翻閱私人物品或聯絡簿即侵害隱私與尊嚴。'
+          },
+          {
+            id: 'q2', subUnitId: 'ch5_1',
+            prompt: '小明在學校長期受到同學毆打與肢體暴力，被家長發現後通報學校。這些施暴同學嚴重侵害小明的哪種權益？',
+            options: ['(A) 隱私權', '(B) 身體自主權', '(C) 投票權', '(D) 受教育權'],
+            answer: 1, displayAnswer: '(B) 身體自主權',
+            explanation: '每個人都是自己身心的主人，未經同意不得任意碰觸或施以暴力，屬於身體自主權。'
+          },
+          {
+            id: 'q3', subUnitId: 'ch5_1',
+            prompt: '均一教育平台透過線上學習資源協助偏鄉弱勢孩子，並有學校修繕偏鄉硬體與開設多元探索課程，這主要保障學生的何項權利？',
+            options: ['(A) 性別平權', '(B) 身體自主權', '(C) 人格發展權', '(D) 受教育權與學習權'],
+            answer: 3, displayAnswer: '(D) 受教育權與學習權',
+            explanation: '受教育權與學習權保障學生自主學習、獲取知識與適性發展的權益。'
+          },
+          {
+            id: 'q4', subUnitId: 'ch5_1',
+            prompt: '小丁在學校遭同學長期嘲笑與言語霸凌，若想尋求適當管道保障自身權益，下列哪項做法最正確？',
+            options: [
+              '(A) 找學長姊私下算帳',
+              '(B) 假裝沒看見忍耐即可',
+              '(C) 撥打教育部防制校園霸凌專線 1953 或向師長求助',
+              '(D) 未動手打人就不算霸凌'
+            ],
+            answer: 2, displayAnswer: '(C) 撥打教育部防制校園霸凌專線 1953 或向師長求助',
+            explanation: '《教育基本法》規定學生不受任何形式霸凌（含言語、排擠），可向師長求助或撥打 1953 專線；若遭學校不當侵害則可向「學生申訴評議委員會」申訴。'
+          }
+        ]
+      },
+      {
+        id: 'huangrong',
+        zoneId: 'ch5',
+        subUnitId: 'ch5_2',
+        name: '黃蓉',
+        shortUnit: '第5章 5-2 學生自治',
+        icon: '🎋',
+        pos: { x: -19, y: 0, z: -2.5 },
+        style: { robe: 0x059669, accent: 0xfacc15, hair: 0x0f172a, staff: true },
+        questions: [
+          {
+            id: 'q5', subUnitId: 'ch5_2',
+            prompt: '學生自治讓學生參與班會、社團等校園公共事務，其「先決條件」為何？',
+            options: ['(A) 要有充足的自治經費', '(B) 成績必須排全校前 10 名', '(C) 必須符合校規與社會規範', '(D) 凡事皆須經校長批准'],
+            answer: 2, displayAnswer: '(C) 必須符合校規與社會規範',
+            explanation: '學生自治是在遵守校規與社會規範的前提下，自主管理與參與校園公共事務。'
+          },
+          {
+            id: 'q6', subUnitId: 'ch5_2',
+            prompt: '佳佳想在學校創辦「模擬聯合國社團」，依學生自治實施步驟：(甲)訂定社團公約、(乙)成立社員大會、(丙)推動跨校交流活動，正確順序為何？',
+            options: ['(A) 甲→乙→丙', '(B) 乙→丙→甲', '(C) 乙→甲→丙', '(D) 丙→乙→甲'],
+            answer: 2, displayAnswer: '(C) 乙→甲→丙',
+            explanation: '學生自治三步驟為「1.成立自治組織 → 2.訂定自治規範 → 3.推展各項自治活動」。'
+          },
+          {
+            id: 'q7', subUnitId: 'ch5_2',
+            prompt: '園遊會當天，慧如原想穿名牌便服，但想到班會已決議全班穿班服，最後決定配合穿班服。她實踐了哪種公民德性？',
+            options: ['(A) 極力發展個人獨特性', '(B) 遵守共同的團體規範', '(C) 放棄個人受教育權', '(D) 盲目服從權威'],
+            answer: 1, displayAnswer: '(B) 遵守共同的團體規範',
+            explanation: '在群體生活中，個人權利須與群體利益取得平衡，遵守大家共同制定的規範。'
+          },
+          {
+            id: 'q8', subUnitId: 'ch5_2',
+            prompt: '關於學生自治範圍，下列哪項提議「合乎」學生自治的精神？',
+            options: [
+              '(A) 英文不及格者不得參加班會',
+              '(B) 班會表決要求老師必須穿班服',
+              '(C) 班級啦啦隊代表經由班會表決產生，且討論表決時老師不參與',
+              '(D) 由導師直接指派所有班級幹部'
+            ],
+            answer: 2, displayAnswer: '(C) 班級啦啦隊代表經由班會表決產生，且討論表決時老師不參與',
+            explanation: '班級事務應由學生透過班會民主表決，且導師不參與意見與表決，僅提示規則與講評。'
+          }
+        ]
+      },
+      {
+        id: 'zhoubotong',
+        zoneId: 'ch5',
+        subUnitId: 'ch5_2',
+        name: '周伯通',
+        shortUnit: '第5章 5-2 班會議事',
+        icon: '🤪',
+        pos: { x: -11.5, y: 0, z: 2.5 },
+        style: { robe: 0xe2e8f0, accent: 0x0284c7, hair: 0xf8fafc, beard: 0xf8fafc },
+        questions: [
+          {
+            id: 'q9', subUnitId: 'ch5_2',
+            prompt: '開班會時，發生下列哪種情況應該提出「權宜問題」？',
+            options: [
+              '(A) 主席採「先提名後表決」方式',
+              '(B) 討論班遊地點時有人提議換班長',
+              '(C) 教室突然停電或同學大聲喧鬧爭吵，影響會議進行',
+              '(D) 同學未經舉手同意就逕行發言'
+            ],
+            answer: 2, displayAnswer: '(C) 教室突然停電或同學大聲喧鬧爭吵，影響會議進行',
+            explanation: '「權宜問題」針對議場偶發緊急事故（如停電、校狗闖入、喧鬧）；程序錯誤或離題則是「秩序問題」。'
+          },
+          {
+            id: 'q10', subUnitId: 'ch5_2',
+            prompt: '7年5班開班會討論班遊地點，同學先後提議：1.南科考古館、2.曾文水庫、3.四草綠色隧道、4.新化林場。依議事規則，主席應「最後」表決哪個地點？',
+            options: ['(A) 南科考古館', '(B) 新化林場', '(C) 曾文水庫', '(D) 四草綠色隧道'],
+            answer: 1, displayAnswer: '(B) 新化林場',
+            explanation: '表決順序採「先提議（名），先表決」，因此最後提議的新化林場最後表決。'
+          },
+          {
+            id: 'q11', subUnitId: 'ch5_2',
+            prompt: '開班會討論班服圖案時，【第一案：天鵝】與【第二案：勝利手勢】表決竟然同票！此外，若選舉班長時兩位候選人同票，兩者應分別如何處理？',
+            options: [
+              '(A) 對事抽籤；對人由主席投票',
+              '(B) 對事由主席決定是否加入投票；對人以抽籤決定',
+              '(C) 皆由導師直接裁決',
+              '(D) 皆無限期重新投票'
+            ],
+            answer: 1, displayAnswer: '(B) 對事由主席決定是否加入投票；對人以抽籤決定',
+            explanation: '同票處理口訣：「對事主席決，對人抽籤決」！'
+          },
+          {
+            id: 'q12', subUnitId: 'ch5_2',
+            visualHtml: SVG_Q12_BLACKBOARD,
+            prompt: '觀察黑板上的班會流程表，哪一項程序違反會議規範，應如何修正？',
+            options: [
+              '(A) 流程一應由司儀宣布開會',
+              '(B) 流程二只能由幹部報告',
+              '(C) 流程三提案後須先充分討論，再做表決',
+              '(D) 臨時動議應排在討論事項之前'
+            ],
+            answer: 2, displayAnswer: '(C) 流程三提案後須先充分討論，再做表決',
+            explanation: '提案（會前書面＋附署）或動議（會中口頭＋附議）成立後，必須經過「充分討論」才能進行多數決表決。'
+          }
+        ]
+      },
+
+      // ---- EAST ZONE: CHAPTER 6 ----
+      {
+        id: 'hongqigong',
+        zoneId: 'ch6',
+        subUnitId: 'ch6_1',
+        name: '洪七公',
+        shortUnit: '第6章 6-1 部落意義',
+        icon: '🍶',
+        pos: { x: 11.5, y: 0, z: 4.5 },
+        style: { robe: 0x64748b, accent: 0xb45309, hair: 0xe2e8f0, beard: 0xe2e8f0, gourd: true },
+        questions: [
+          {
+            id: 'q13', subUnitId: 'ch6_1',
+            prompt: '依據《原住民族基本法》，關於臺灣原住民族「部落」的敘述，何者正確？',
+            options: [
+              '(A) 部落是自然形成，無須政府核定',
+              '(B) 部落領袖皆由中央政府直接指派',
+              '(C) 部落是依傳統規範共同生活結合而成的團體，並經政府（原住民族委員會）核定者',
+              '(D) 每個部落皆由多個族群混合組成'
+            ],
+            answer: 2, displayAnswer: '(C) 部落是依傳統規範共同生活結合而成的團體，並經政府（原住民族委員會）核定者',
+            explanation: '依《原住民族基本法》，部落須經原住民族委員會核定，目前全臺共 16 族、739 個法定部落。'
+          },
+          {
+            id: 'q14', subUnitId: 'ch6_1',
+            prompt: '排灣族老屋重建時族人啟動「共工互助」，太魯閣族狩獵後將獵物由共同狩獵者平分不獨占。這展現了部落作為何種單位的理念？',
+            options: [
+              '(A) 重視共享互助的生產與分配單位',
+              '(B) 追求個人利潤的商業組織',
+              '(C) 現代化都市福利機構',
+              '(D) 政府派駐的行政機關'
+            ],
+            answer: 0, displayAnswer: '(A) 重視共享互助的生產與分配單位',
+            explanation: '原住民族部落在生產與分配上，非常重視資源共享、互助合作與生態平衡。'
+          },
+          {
+            id: 'q15', subUnitId: 'ch6_1',
+            prompt: '泰雅族長老每年春天將小苦花魚背到深山溪流放養（稱「種魚」），鄒族獵人也遵守「山給你什麼，就只能拿什麼」、不獵母鹿與放生小鹿的規範。這凸顯原住民族何種觀念？',
+            options: [
+              '(A) 強調人定勝天',
+              '(B) 重視與大自然和諧共存、資源永續',
+              '(C) 以擴大土地開發為目標',
+              '(D) 強調尊老敬賢的政治制度'
+            ],
+            answer: 1, displayAnswer: '(B) 重視與大自然和諧共存、資源永續',
+            explanation: '原住民族與自然共生，透過傳統規範維持生態平衡與永續利用。'
+          },
+          {
+            id: 'q16', subUnitId: 'ch6_1',
+            prompt: '新竹司馬庫斯部落面臨觀光利益分配衝突時，族人透過多次討論達成「土地共有共管」共識；阿里山山美部落也凝聚五大氏族共識推動達娜伊谷護魚。這主要展現何種精神？',
+            options: [
+              '(A) 中央政府強制主導',
+              '(B) 落實部落自治與部落會議凝聚共識',
+              '(C) 文化傳承斷層',
+              '(D) 放棄部落傳統土地'
+            ],
+            answer: 1, displayAnswer: '(B) 落實部落自治與部落會議凝聚共識',
+            explanation: '部落是自治的基礎，透過「部落會議」共同討論、凝聚共識，作為族人共同遵行的依據。'
+          }
+        ]
+      },
+      {
+        id: 'huangyaoshi',
+        zoneId: 'ch6',
+        subUnitId: 'ch6_2',
+        name: '黃藥師',
+        shortUnit: '第6章 6-2 部落挑戰',
+        icon: '🪈',
+        pos: { x: 19, y: 0, z: -2.5 },
+        style: { robe: 0x0e7490, accent: 0x99f6e4, hair: 0x1e293b, flute: true },
+        questions: [
+          {
+            id: 'q17', subUnitId: 'ch6_2',
+            prompt: '我國於 2017 年通過《原住民族語言發展法》，將原住民族語列為「國家語言」，並規定歲時祭儀可放假 3 日。此政策最主要希望改善部落面臨的哪項挑戰？',
+            options: ['(A) 傳統文化的斷層', '(B) 部落經濟的停滯', '(C) 傳統領域的爭議', '(D) 文化與法律的衝突'],
+            answer: 0, displayAnswer: '(A) 傳統文化的斷層',
+            explanation: '年輕人口外移導致族語與文化流失，立法保障國家語言與歲時祭儀放假有助於文化傳承。'
+          },
+          {
+            id: 'q18', subUnitId: 'ch6_2',
+            prompt: '南投縣政府首創「原住民烤大豬認證」培訓課程，屏東縣辦理「部落經紀人」課程協助工藝家行銷，指導族人開設傳統編織體驗。這些作法主要解決部落的哪項困境？',
+            options: ['(A) 傳統領域的爭議', '(B) 部落經濟的停滯', '(C) 文化與法律的衝突', '(D) 無法恢復傳統姓名'],
+            answer: 1, displayAnswer: '(B) 部落經濟的停滯',
+            explanation: '結合部落傳統文化與創意觀光、特色認證產業，能活化部落經濟並增加族人就業機會。'
+          },
+          {
+            id: 'q19', subUnitId: 'ch6_2',
+            prompt: '過去法律禁止擅自狩獵與砍伐，導致林務局與原住民族摩擦不斷；近年推動「山林共管」政策，嘉義鄒族亦頒發「獵人證」自律管理合法狩獵。這主要是為了解決哪項挑戰？',
+            options: ['(A) 傳統文化的斷層', '(B) 部落經濟的停滯', '(C) 文化與法律的衝突', '(D) 人口老化問題'],
+            answer: 2, displayAnswer: '(C) 文化與法律的衝突',
+            explanation: '當傳統狩獵習慣與現代法律衝突時，透過山林共管與獵人證自律機制，兼顧傳統文化與生態保育。'
+          },
+          {
+            id: 'q20', subUnitId: 'ch6_2',
+            prompt: '我們身為現代公民，前往蘭嶼等原住民族部落旅遊參觀時，下列哪種公民態度最為適當？',
+            options: [
+              '(A) 認為原住民都很會唱歌跳舞',
+              '(B) 未經同意自由近距離拍攝拼板舟與祭典',
+              '(C) 尊重多元文化，遵守當地部落的禁忌與禮儀',
+              '(D) 以漢人觀點指導部落如何現代化'
+            ],
+            answer: 2, displayAnswer: '(C) 尊重多元文化，遵守當地部落的禁忌與禮儀',
+            explanation: '應破除刻板印象，參觀部落與祭典時尊重並遵守當地規範與禁忌（如不隨意拍攝拼板舟）。'
+          }
+        ]
+      },
+
+      // ---- NORTH BOSS ARENA ----
+      {
+        id: 'jinlun',
+        zoneId: 'boss',
+        subUnitId: 'boss',
+        name: '金輪國師',
+        shortUnit: '第5&6章 綜合魔王戰',
+        icon: '☸️',
+        pos: { x: 0, y: 1.4, z: -21 },
+        isBoss: true,
+        questions: [
+          {
+            id: 'q21', subUnitId: 'boss',
+            visualHtml: SVG_Q21_VOTING,
+            prompt: '觀察這張國中學生自治組織選舉的投票意願調查圖（114會考改編），下列哪項推論最適當？',
+            options: [
+              '(A) 實體投票比網路投票更能形成共識',
+              '(B) 網路投票因個資風險而被全面排斥',
+              '(C) 實體投票比網路投票更符合公共事務參與',
+              '(D) 合理使用科技能提升學生參與公共事務的程度'
+            ],
+            answer: 3, displayAnswer: '(D) 合理使用科技能提升學生參與公共事務的程度',
+            explanation: '三個年級的網路投票意願皆超過 90%，遠高於實體投票，顯示善用科技有助提升學生自治參與度。'
+          },
+          {
+            id: 'q22', subUnitId: 'boss',
+            visualHtml: SVG_Q22_RITUAL,
+            prompt: '根據高雄茂林區魯凱族多納部落「黑米祭」儀式表，下列敘述何者正確？',
+            options: [
+              '(A) 貢物分配展現部落對共享互助的重視',
+              '(B) 由大頭目一人獨斷決定貢物歸屬',
+              '(C) 黑米祭主要是為了向遊客收取門票',
+              '(D) 代表部落放棄了與土地的連結'
+            ],
+            answer: 0, displayAnswer: '(A) 貢物分配展現部落對共享互助的重視',
+            explanation: '由耆老與大家族共同商討貢賦分配，展現原住民族部落重視資源共享與互助的精神。'
+          },
+          {
+            id: 'q23', subUnitId: 'boss',
+            visualHtml: SVG_Q23_CHALLENGES,
+            prompt: '卑南族卡大地布部落曾抗議開發案破壞土地，魯凱族達魯瑪克部落亦成立綠能電廠並倡議取回溪流自主權。這些公民行動主要回應部落面臨的哪項挑戰？',
+            options: ['(A) 傳統文化的斷層', '(B) 傳統領域的爭議', '(C) 學生權利的侵害', '(D) 議事程序的錯誤'],
+            answer: 1, displayAnswer: '(B) 傳統領域的爭議',
+            explanation: '傳統領域因歷史演變成為公有或私有地，部落透過公民參與爭取傳統領域保護與自治權。'
+          },
+          {
+            id: 'q24', subUnitId: 'boss',
+            prompt: '綜合檢視校園生活與部落社會：美芳在班上制止霸凌並尋求師長協助，阿布到戶政機關登記恢復原住民傳統族名。兩人的行動分別展現了什麼價值？',
+            options: [
+              '(A) 維護校園學生權利與友善環境；彰顯對自身族群文化的認同',
+              '(B) 侵害他人身體自主權；放棄部落自治基礎',
+              '(C) 提出班會秩序問題；解決部落經濟停滯',
+              '(D) 遵守班會抽籤規則；推動山林共管政策'
+            ],
+            answer: 0, displayAnswer: '(A) 維護校園學生權利與友善環境；彰顯對自身族群文化的認同',
+            explanation: '制止霸凌與求助維護了同儕的身體自主與人格權；恢復族名則展現對原住民族文化的認同與珍視！'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. WEB AUDIO WUXIA SYNTHESIZER (GUZHENG PENTATONIC, GONG, SWORD)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playPluck(freq, delay = 0, dur = 0.35, vol = 0.14) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playSound(name) {
+      initAudio();
+      if (!soundEnabled || !audioCtx) return;
+      if (name === 'correct') {
+        // Pentatonic Guzheng chime (C5, D5, E5, G5)
+        playPluck(523.25, 0, 0.3, 0.14);
+        playPluck(659.25, 0.07, 0.32, 0.14);
+        playPluck(783.99, 0.14, 0.45, 0.16);
+      } else if (name === 'wrong') {
+        // Dull gong
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(88, audioCtx.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.38);
+        } catch (e) {}
+      } else if (name === 'victory') {
+        // Celebratory pentatonic arpeggio
+        [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5].forEach((f, i) => playPluck(f, i * 0.08, 0.45, 0.15));
+      } else if (name === 'click') {
+        // Light sword chime
+        playPluck(880, 0, 0.08, 0.06);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    // =========================================================================
+    // 5. GAME STATE & PER-UNIT STATS
+    // =========================================================================
+    const gameState = {
+      started: false,
+      inBattle: false,
+      hp: 100,
+      maxHp: 100,
+      score: 0,
+      xiaolongnuFreed: false,
+      unitStats: {
+        ch5_1: { attempts: 0, correct: 0 },
+        ch5_2: { attempts: 0, correct: 0 },
+        ch6_1: { attempts: 0, correct: 0 },
+        ch6_2: { attempts: 0, correct: 0 },
+        boss:  { attempts: 0, correct: 0 }
+      },
+      defeatedNpcs: new Set(),
+      mistakes: [], // { npcName, subUnitId, question }
+      currentZone: 'plaza',
+      currentNpc: null,
+      currentQIndex: 0,
+      isRetryMistakeMode: false,
+      retryMistakeItem: null,
+      awaitingNext: false,
+      lastAnswerCorrect: false
+    };
+
+    // =========================================================================
+    // 6. THREE.JS 3D LOW-POLY WUXIA WORLD
+    // =========================================================================
+    let scene, camera, renderer, raycaster;
+    let yangGuoGroup, ygLeftLeg, ygRightLeg, ygLeftArm, ygRightArm;
+    let condorGroup, condorLeftWing, condorRightWing, condorLabelEl;
+    let jinlunWheelsGroup, xiaolongnuGroup, barrierMesh;
+    let campfireLight;
+    let npcObjects = [];
+    let zoneBanners = [];
+    const peachPetals = [];
+    const clouds = [];
+    const clock = new THREE.Clock();
+
+    let zoomFactor = 1.0;
+    const keys = {};
+    let dragVec = { x: 0, y: 0 };
+    let nearestTarget = null; // { type: 'npc' | 'condor', data }
+
+    function initThree() {
+      const canvas = document.getElementById('game-canvas');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x94a3b8);
+      scene.fog = new THREE.FogExp2(0xcbd5e1, 0.0085);
+
+      camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 220);
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      raycaster = new THREE.Raycaster();
+
+      updateCameraResponsive();
+
+      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.82);
+      hemiLight.position.set(0, 50, 0);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfff7ed, 0.92);
+      dirLight.position.set(24, 44, 24);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 2048;
+      dirLight.shadow.mapSize.height = 2048;
+      const d = 44;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      buildWuxiaWorld();
+      buildYangGuo();
+      buildGiantCondor();
+      buildNPCs();
+      buildZoneBanners();
+      setupPointerAndInputEvents();
+    }
+
+    function updateCameraResponsive() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / h;
+      camera.fov = aspect < 0.85 ? 58 : aspect < 1.2 ? 52 : 46;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function makeMesh(geo, color, x = 0, y = 0, z = 0, cast = true, receive = true) {
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.78, metalness: 0.1, flatShading: true });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      return mesh;
+    }
+
+    function buildWuxiaWorld() {
+      // Misty Mountain Lake
+      const lake = makeMesh(new THREE.PlaneGeometry(260, 260), 0x38bdf8, 0, -1.2, 0, false, true);
+      lake.rotation.x = -Math.PI / 2;
+      scene.add(lake);
+
+      // Mountain Island Base
+      scene.add(makeMesh(new THREE.CylinderGeometry(39, 43, 1.4, 18), 0x64748b, 0, -0.7, -4, false, true));
+
+      // Central Stone Plaza
+      scene.add(makeMesh(new THREE.CylinderGeometry(7.5, 8.2, 0.45, 12), 0xe2e8f0, 0, 0.05, 5.5, false, true));
+      // Stone Bridges connecting West & East
+      scene.add(makeMesh(new THREE.BoxGeometry(8, 0.35, 3.2), 0xcbd5e1, -7, 0.1, 4, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(8, 0.35, 3.2), 0xcbd5e1, 7, 0.1, 4, false, true));
+
+      // ---- WEST ZONE: Ch 5 終南山・全真學堂與竹林 (Jade/Teal) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(22, 0.4, 24), 0x10b981, -17, 0, 0, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(14, 0.45, 14), 0xd1d5db, -17, 0.05, 1, false, true)); // Courtyard
+
+      // Chinese Archway (牌坊)
+      const arch = new THREE.Group();
+      arch.position.set(-17, 0.2, -9.5);
+      arch.add(makeMesh(new THREE.CylinderGeometry(0.32, 0.38, 5.2, 8), 0x991b1b, -3.2, 2.6, 0));
+      arch.add(makeMesh(new THREE.CylinderGeometry(0.32, 0.38, 5.2, 8), 0x991b1b, 3.2, 2.6, 0));
+      arch.add(makeMesh(new THREE.BoxGeometry(7.8, 0.65, 0.9), 0x0f766e, 0, 5.1, 0));
+      arch.add(makeMesh(new THREE.BoxGeometry(8.8, 0.45, 1.4), 0x1e293b, 0, 5.7, 0));
+      scene.add(arch);
+
+      // Bamboo Grove
+      [[-25, 7], [-24, 3], [-25, -2], [-23, -7], [-11, -7.5], [-10, 9]].forEach(([bx, bz]) => {
+        for (let k = 0; k < 3; k++) {
+          const ox = (k - 1) * 0.65;
+          const oz = (k % 2) * 0.5;
+          scene.add(makeMesh(new THREE.CylinderGeometry(0.12, 0.15, 4.8 + k * 0.6, 6), 0x15803d, bx + ox, 2.4, bz + oz));
+          scene.add(makeMesh(new THREE.ConeGeometry(0.8, 1.3, 5), 0x22c55e, bx + ox, 4.8 + k * 0.5, bz + oz));
+        }
+      });
+
+      // ---- EAST ZONE: Ch 6 襄陽城外・百花山寨與原鄉聚落 (Amber/Crimson) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(22, 0.4, 24), 0xd97706, 17, 0, 0, false, true));
+
+      // Traditional Stone-Slate House (石板屋)
+      const slateHouse = new THREE.Group();
+      slateHouse.position.set(22, 0.2, 5.5);
+      slateHouse.add(makeMesh(new THREE.BoxGeometry(4.8, 2.6, 4.0), 0x475569, 0, 1.3, 0));
+      const slateRoof = makeMesh(new THREE.ConeGeometry(3.8, 1.8, 4), 0x334155, 0, 3.4, 0);
+      slateRoof.rotation.y = Math.PI / 4;
+      slateHouse.add(slateRoof);
+      slateHouse.add(makeMesh(new THREE.BoxGeometry(1.1, 1.6, 0.2), 0x78350f, -2.42, 0.8, 0));
+      scene.add(slateHouse);
+
+      // Elevated Meeting Hall (傳統聚會所)
+      const hall = new THREE.Group();
+      hall.position.set(17, 0.2, -8.5);
+      [[-2.2, -1.8], [2.2, -1.8], [-2.2, 1.8], [2.2, 1.8]].forEach(([px, pz]) => {
+        hall.add(makeMesh(new THREE.CylinderGeometry(0.22, 0.24, 3.6, 6), 0x78350f, px, 1.8, pz));
+      });
+      hall.add(makeMesh(new THREE.BoxGeometry(5.2, 0.3, 4.2), 0x92400e, 0, 1.5, 0));
+      hall.add(makeMesh(new THREE.ConeGeometry(4.2, 2.4, 6), 0xb45309, 0, 4.4, 0));
+      scene.add(hall);
+
+      // Glowing Campfire + Totem Pole
+      const fireX = 15.5, fireZ = 0.5;
+      scene.add(makeMesh(new THREE.CylinderGeometry(1.0, 1.1, 0.25, 8), 0x57534e, fireX, 0.3, fireZ));
+      scene.add(makeMesh(new THREE.ConeGeometry(0.55, 1.2, 6), 0xf97316, fireX, 0.9, fireZ, false, false));
+      campfireLight = new THREE.PointLight(0xf97316, 1.4, 12);
+      campfireLight.position.set(fireX, 1.8, fireZ);
+      scene.add(campfireLight);
+
+      // Maple Trees
+      [[10, -7], [24, -4], [24, 9.5], [10, 9]].forEach(([mx, mz]) => {
+        const g = new THREE.Group();
+        g.position.set(mx, 0.2, mz);
+        g.add(makeMesh(new THREE.CylinderGeometry(0.28, 0.42, 2.4, 6), 0x78350f, 0, 1.2, 0));
+        g.add(makeMesh(new THREE.DodecahedronGeometry(1.8, 0), 0xdc2626, 0, 3.4, 0));
+        g.add(makeMesh(new THREE.DodecahedronGeometry(1.2, 0), 0xea580c, 1.0, 3.0, 0.4));
+        scene.add(g);
+      });
+
+      // ---- NORTH ZONE: Boss Arena 絕情谷・斷腸崖 (Purple/Gold) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(20, 1.4, 18), 0x3b0764, 0, 0.5, -21, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(18.5, 0.2, 16.5), 0x581c87, 0, 1.25, -21, false, true));
+      // Stone Staircase
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.4, 1.6), 0xc4b5fd, 0, 0.35, -11.4, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.8, 1.4), 0xa78bfa, 0, 0.65, -12.6, false, true));
+
+      // Ancient Pavilion Pillars + Red Lanterns
+      [[-7.5, -15], [7.5, -15], [-7.5, -26.5], [7.5, -26.5]].forEach(([px, pz]) => {
+        scene.add(makeMesh(new THREE.CylinderGeometry(0.45, 0.52, 6.2, 8), 0x7f1d1d, px, 4.3, pz));
+        scene.add(makeMesh(new THREE.SphereGeometry(0.45, 8, 8), 0xef4444, px, 6.0, pz + (pz < -20 ? 0.9 : -0.9), false, false));
+      });
+
+      // Captive 小龍女 (Xiaolongnü) behind Boss inside Purple-Gold Barrier
+      xiaolongnuGroup = new THREE.Group();
+      xiaolongnuGroup.position.set(0, 2.2, -25.8);
+      xiaolongnuGroup.add(makeMesh(new THREE.ConeGeometry(0.85, 1.5, 10), 0xf8fafc, 0, 0.75, 0)); // White flowing dress
+      xiaolongnuGroup.add(makeMesh(new THREE.BoxGeometry(0.6, 0.7, 0.38), 0xffffff, 0, 1.6, 0));
+      xiaolongnuGroup.add(makeMesh(new THREE.SphereGeometry(0.36, 10, 10), 0xfef3c7, 0, 2.25, 0)); // Face
+      xiaolongnuGroup.add(makeMesh(new THREE.BoxGeometry(0.55, 1.35, 0.16), 0x0f172a, 0, 1.85, -0.26)); // Long black hair
+      scene.add(xiaolongnuGroup);
+
+      const barMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, emissiveIntensity: 0.35, transparent: true, opacity: 0.45, roughness: 0.1 });
+      barrierMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 4.2, 16), barMat);
+      barrierMesh.position.set(0, 3.4, -25.8);
+      scene.add(barrierMesh);
+
+      // Floating Clouds
+      [[-22, 13, -5], [0, 14, -12], [20, 12.5, -4]].forEach(([cx, cy, cz]) => {
+        const c = new THREE.Group();
+        c.position.set(cx, cy, cz);
+        c.add(makeMesh(new THREE.DodecahedronGeometry(1.5, 0), 0xffffff, 0, 0, 0, false, false));
+        c.add(makeMesh(new THREE.DodecahedronGeometry(1.1, 0), 0xf1f5f9, 1.2, -0.2, 0, false, false));
+        scene.add(c);
+        clouds.push(c);
+      });
+    }
+
+    // Player: 楊過 (Yang Guo) with 玄鐵重劍
+    function buildYangGuo() {
+      yangGuoGroup = new THREE.Group();
+      yangGuoGroup.position.set(0, 0.25, 9.5);
+
+      // Dark Teal/Navy Martial Arts Robe
+      yangGuoGroup.add(makeMesh(new THREE.BoxGeometry(0.82, 1.05, 0.48), 0x115e59, 0, 1.25, 0));
+      yangGuoGroup.add(makeMesh(new THREE.BoxGeometry(0.86, 0.18, 0.52), 0xd97706, 0, 0.95, 0)); // Gold belt
+      // Head & Topknot
+      yangGuoGroup.add(makeMesh(new THREE.SphereGeometry(0.38, 10, 10), 0xfde68a, 0, 2.15, 0));
+      yangGuoGroup.add(makeMesh(new THREE.SphereGeometry(0.4, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), 0x0f172a, 0, 2.22, -0.02));
+      yangGuoGroup.add(makeMesh(new THREE.CylinderGeometry(0.14, 0.16, 0.28, 8), 0x0f172a, 0, 2.66, -0.04)); // Topknot
+      // Heavy Iron Sword (玄鐵重劍) on back
+      const sword = new THREE.Group();
+      sword.position.set(0, 1.5, -0.34);
+      sword.rotation.z = -0.38;
+      sword.add(makeMesh(new THREE.BoxGeometry(0.28, 2.2, 0.08), 0x1e293b, 0, 0.2, 0));
+      sword.add(makeMesh(new THREE.BoxGeometry(0.55, 0.12, 0.12), 0xb45309, 0, -0.88, 0));
+      sword.add(makeMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.45, 6), 0x451a03, 0, -1.12, 0));
+      yangGuoGroup.add(sword);
+
+      // Legs & Arms
+      ygLeftLeg = makeMesh(new THREE.BoxGeometry(0.28, 0.72, 0.28), 0x0f172a, -0.22, 0.36, 0);
+      ygRightLeg = makeMesh(new THREE.BoxGeometry(0.28, 0.72, 0.28), 0x0f172a, 0.22, 0.36, 0);
+      ygLeftArm = makeMesh(new THREE.BoxGeometry(0.22, 0.72, 0.22), 0x0f766e, -0.56, 1.25, 0);
+      ygRightArm = makeMesh(new THREE.BoxGeometry(0.22, 0.72, 0.22), 0x0f766e, 0.56, 1.25, 0);
+      yangGuoGroup.add(ygLeftLeg, ygRightLeg, ygLeftArm, ygRightArm);
+
+      // Golden Glow Ring under Yang Guo
+      const pRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.75, 0.95, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      pRing.rotation.x = -Math.PI / 2;
+      pRing.position.y = 0.04;
+      yangGuoGroup.add(pRing);
+
+      scene.add(yangGuoGroup);
+    }
+
+    // Companion: 神鵰 (Giant Condor) on a rock near Central Plaza
+    function buildGiantCondor() {
+      condorGroup = new THREE.Group();
+      condorGroup.position.set(4.5, 0.25, 5.5);
+      condorGroup.userData = { targetType: 'condor' };
+
+      // Hitbox
+      const hb = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 3.8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+      hb.position.y = 1.8;
+      hb.userData = { targetType: 'condor' };
+      condorGroup.add(hb);
+
+      // Rock pedestal
+      condorGroup.add(makeMesh(new THREE.DodecahedronGeometry(1.0, 0), 0x475569, 0, 0.55, 0));
+      // Condor Body
+      condorGroup.add(makeMesh(new THREE.ConeGeometry(0.65, 1.6, 7), 0x334155, 0, 1.75, 0));
+      condorGroup.add(makeMesh(new THREE.SphereGeometry(0.36, 8, 8), 0x1e293b, 0, 2.65, 0.25));
+      const beak = makeMesh(new THREE.ConeGeometry(0.14, 0.45, 5), 0xfacc15, 0, 2.58, 0.65);
+      beak.rotation.x = Math.PI / 2;
+      condorGroup.add(beak);
+      // Flapping Wings
+      condorLeftWing = makeMesh(new THREE.BoxGeometry(1.5, 0.14, 0.85), 0x1e293b, -1.0, 2.1, -0.1);
+      condorRightWing = makeMesh(new THREE.BoxGeometry(1.5, 0.14, 0.85), 0x1e293b, 1.0, 2.1, -0.1);
+      condorGroup.add(condorLeftWing, condorRightWing);
+      scene.add(condorGroup);
+
+      const labelsLayer = document.getElementById('labels-layer');
+      condorLabelEl = document.createElement('div');
+      condorLabelEl.className = 'projected-label z-15';
+      condorLabelEl.innerHTML = `<div class="bg-slate-900/90 text-amber-200 text-[11px] font-black px-2.5 py-1 rounded-xl border border-amber-400/60 shadow-lg whitespace-nowrap">🦅 神鵰（點擊開啟錯題秘笈）</div>`;
+      labelsLayer.appendChild(condorLabelEl);
+    }
+
+    function buildNPCs() {
+      const labelsLayer = document.getElementById('labels-layer');
+      NPCS_DATA.forEach(npc => {
+        const group = new THREE.Group();
+        group.position.set(npc.pos.x, npc.pos.y + 0.2, npc.pos.z);
+        group.userData = { targetType: 'npc', npcId: npc.id };
+
+        const hitBox = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 4.4, 8), new THREE.MeshBasicMaterial({ visible: false }));
+        hitBox.position.y = 2.0;
+        hitBox.userData = { targetType: 'npc', npcId: npc.id };
+        group.add(hitBox);
+
+        if (npc.isBoss) {
+          // 金輪國師 (Crimson-Gold Monk Robe + Spinning Golden Wheels)
+          group.add(makeMesh(new THREE.ConeGeometry(0.95, 2.0, 10), 0x991b1b, 0, 1.0, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.85, 0.9, 0.55), 0xb91c1c, 0, 1.95, 0));
+          group.add(makeMesh(new THREE.SphereGeometry(0.42, 10, 10), 0xfde68a, 0, 2.7, 0));
+          group.add(makeMesh(new THREE.ConeGeometry(0.42, 0.65, 6), 0xfacc15, 0, 3.25, 0)); // Golden Hat
+          jinlunWheelsGroup = new THREE.Group();
+          jinlunWheelsGroup.position.set(0, 2.1, 0);
+          for (let i = 0; i < 5; i++) {
+            const ang = (i * Math.PI * 2) / 5;
+            const wheel = makeMesh(new THREE.TorusGeometry(0.42, 0.08, 6, 12), 0xfacc15, Math.cos(ang) * 1.65, 0, Math.sin(ang) * 1.65);
+            jinlunWheelsGroup.add(wheel);
+          }
+          group.add(jinlunWheelsGroup);
+        } else {
+          const s = npc.style;
+          group.add(makeMesh(new THREE.CylinderGeometry(0.48, 0.62, 1.5, 8), s.robe, 0, 0.85, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.8, 0.2, 0.55), s.accent, 0, 1.0, 0));
+          group.add(makeMesh(new THREE.SphereGeometry(0.38, 10, 10), 0xfde68a, 0, 1.95, 0));
+          group.add(makeMesh(new THREE.SphereGeometry(0.4, 8, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), s.hair, 0, 2.02, -0.02));
+          if (s.beard) group.add(makeMesh(new THREE.ConeGeometry(0.24, 0.5, 6), s.beard, 0, 1.65, 0.28));
+          if (s.staff) group.add(makeMesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 6), 0x22c55e, 0.68, 1.3, 0.15)); // Dog Beating Staff
+          if (s.gourd) group.add(makeMesh(new THREE.SphereGeometry(0.26, 8, 8), 0xd97706, 0.65, 1.1, 0.2)); // Wine Gourd
+          if (s.flute) {
+            const fl = makeMesh(new THREE.CylinderGeometry(0.04, 0.04, 1.1, 6), 0x5eead4, 0.45, 1.6, 0.35);
+            fl.rotation.z = Math.PI / 2.4;
+            group.add(fl);
+          }
+        }
+
+        const ringColor = npc.zoneId === 'ch5' ? 0x14b8a6 : npc.zoneId === 'ch6' ? 0xf59e0b : 0xc084fc;
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.45, 1.85, 24),
+          new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.06;
+        group.add(ring);
+
+        const marker = makeMesh(new THREE.OctahedronGeometry(0.3, 0), 0xfacc15, 0, npc.isBoss ? 4.3 : 3.2, 0, false, false);
+        group.add(marker);
+        scene.add(group);
+
+        // Floating HTML Nameplate with exact Civics Unit
+        const tagBg = npc.zoneId === 'ch5' ? 'bg-teal-600 text-white' : npc.zoneId === 'ch6' ? 'bg-amber-600 text-white' : 'bg-purple-700 text-amber-200';
+        const labelEl = document.createElement('div');
+        labelEl.className = 'projected-label z-15';
+        labelEl.innerHTML = `
+          <div class="bg-slate-900/92 text-white text-[11px] font-black px-2.5 py-1 rounded-xl border border-amber-400/55 shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+            <span>${npc.icon} ${npc.name}</span>
+            <span class="${tagBg} text-[9.5px] px-1.5 py-0.5 rounded-md">${npc.shortUnit}</span>
+            <span class="npc-status-badge text-amber-300 font-black">!</span>
+          </div>
+        `;
+        labelsLayer.appendChild(labelEl);
+        npcObjects.push({ data: npc, group, marker, ring, labelEl });
+      });
+    }
+
+    function buildZoneBanners() {
+      const labelsLayer = document.getElementById('labels-layer');
+      const banners = [
+        { pos: new THREE.Vector3(-17, 6.8, -9.5), html: '<div class="bg-teal-700/95 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-teal-200 shadow-lg whitespace-nowrap">🎋 第5章 學生權利與校園生活｜終南山全真學堂</div>' },
+        { pos: new THREE.Vector3(17, 6.8, -8.5), html: '<div class="bg-amber-700/95 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-amber-200 shadow-lg whitespace-nowrap">🔥 第6章 部落與公民參與｜襄陽原鄉聚落</div>' },
+        { pos: new THREE.Vector3(0, 8.6, -26.5), html: '<div class="bg-purple-800/95 text-amber-100 text-xs font-black px-3 py-1 rounded-full border-2 border-amber-300 shadow-lg whitespace-nowrap">☸️ 第5&6章 綜合魔王關｜絕情谷斷腸崖</div>' }
+      ];
+      banners.forEach(b => {
+        const el = document.createElement('div');
+        el.className = 'projected-label z-10';
+        el.innerHTML = b.html;
+        labelsLayer.appendChild(el);
+        zoneBanners.push({ pos: b.pos, labelEl: el });
+      });
+    }
+
+    function spawnPeachBlossoms() {
+      const petalGeo = new THREE.PlaneGeometry(0.28, 0.28);
+      const petalMat = new THREE.MeshBasicMaterial({ color: 0xf9a8d4, side: THREE.DoubleSide });
+      for (let i = 0; i < 65; i++) {
+        const p = new THREE.Mesh(petalGeo, petalMat);
+        p.position.set((Math.random() - 0.5) * 18, 4 + Math.random() * 8, -22 + (Math.random() - 0.5) * 16);
+        p.userData = { vy: 0.7 + Math.random() * 0.9, vx: (Math.random() - 0.5) * 0.6 };
+        scene.add(p);
+        peachPetals.push(p);
+      }
+    }
+
+    // =========================================================================
+    // 7. UNIFIED POINTER EVENTS (FLOATING DRAG JOYSTICK + TAP + PINCH ZOOM)
+    // =========================================================================
+    function setupPointerAndInputEvents() {
+      window.addEventListener('resize', updateCameraResponsive);
+      window.addEventListener('orientationchange', () => setTimeout(updateCameraResponsive, 120));
+
+      window.addEventListener('keydown', e => {
+        keys[e.code] = true;
+        if ((e.code === 'Space' || e.code === 'Enter') && gameState.started && !gameState.inBattle) {
+          tryInteract();
+        }
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      const canvas = document.getElementById('game-canvas');
+      const joyEl = document.getElementById('floating-joystick');
+      const knobEl = document.getElementById('floating-joystick-knob');
+      const maxRadius = 42;
+
+      const activePointers = new Map();
+      let primaryPointerId = null;
+      let startX = 0, startY = 0;
+      let hasDragged = false;
+      let lastPinchDist = null;
+
+      canvas.addEventListener('pointerdown', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          primaryPointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          hasDragged = false;
+          dragVec.x = 0;
+          dragVec.y = 0;
+        } else if (activePointers.size === 2) {
+          joyEl.style.display = 'none';
+          dragVec.x = 0;
+          dragVec.y = 0;
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist !== null) {
+            zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + (lastPinchDist - dist) * 0.004));
+          }
+          lastPinchDist = dist;
+          return;
+        }
+
+        if (e.pointerId === primaryPointerId && !gameState.inBattle) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const dist = Math.hypot(dx, dy);
+          if (dist >= 8) {
+            hasDragged = true;
+            joyEl.style.display = 'flex';
+            joyEl.style.left = `${startX}px`;
+            joyEl.style.top = `${startY}px`;
+            const clamped = Math.min(dist, maxRadius);
+            const nx = (dx / dist) * clamped;
+            const ny = (dy / dist) * clamped;
+            knobEl.style.transform = `translate(${nx}px, ${ny}px)`;
+            dragVec.x = nx / maxRadius;
+            dragVec.y = ny / maxRadius;
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+
+        if (e.pointerId === primaryPointerId) {
+          if (!hasDragged && !gameState.inBattle && gameState.started) {
+            handleCanvasTap(e.clientX, e.clientY);
+          }
+          primaryPointerId = null;
+          joyEl.style.display = 'none';
+          knobEl.style.transform = 'translate(0px, 0px)';
+          dragVec.x = 0;
+          dragVec.y = 0;
+        }
+        if (activePointers.size < 2) lastPinchDist = null;
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      canvas.addEventListener('wheel', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + e.deltaY * 0.0008));
+      }, { passive: true });
+    }
+
+    function handleCanvasTap(clientX, clientY) {
+      const ndc = new THREE.Vector2(
+        (clientX / window.innerWidth) * 2 - 1,
+        -(clientY / window.innerHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const targets = [...npcObjects.map(o => o.group), condorGroup];
+      const hits = raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.targetType) obj = obj.parent;
+        if (obj && obj.userData.targetType === 'condor') {
+          playSound('click');
+          openMistakeScroll();
+        } else if (obj && obj.userData.targetType === 'npc') {
+          const found = npcObjects.find(n => n.data.id === obj.userData.npcId);
+          if (found) {
+            playSound('click');
+            openBattle(found.data);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. ANIMATION LOOP & MOVEMENT
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (gameState.started && !gameState.inBattle) {
+        updatePlayerMovement(dt, t);
+      }
+
+      // Condor flapping wings
+      if (condorLeftWing && condorRightWing) {
+        const flap = Math.sin(t * 4.5) * 0.45;
+        condorLeftWing.rotation.z = flap;
+        condorRightWing.rotation.z = -flap;
+      }
+      // Jinlun spinning golden wheels
+      if (jinlunWheelsGroup) {
+        jinlunWheelsGroup.rotation.y += dt * 2.2;
+      }
+      // Campfire flicker
+      if (campfireLight) {
+        campfireLight.intensity = 1.2 + Math.sin(t * 10) * 0.3;
+      }
+      // Xiaolongnü celebration if freed
+      if (xiaolongnuGroup && gameState.xiaolongnuFreed) {
+        xiaolongnuGroup.position.y = 1.45 + Math.abs(Math.sin(t * 3.5)) * 0.45;
+        xiaolongnuGroup.rotation.y += dt * 1.4;
+      }
+      // Peach blossom petals
+      peachPetals.forEach(p => {
+        p.position.y -= p.userData.vy * dt;
+        p.position.x += p.userData.vx * dt;
+        p.rotation.x += dt * 2;
+        p.rotation.y += dt * 1.5;
+        if (p.position.y < 1.3) p.position.y = 10 + Math.random() * 4;
+      });
+      clouds.forEach((c, idx) => { c.position.x += Math.sin(t * 0.35 + idx) * 0.005; });
+
+      npcObjects.forEach((obj, i) => {
+        const baseY = obj.data.isBoss ? 4.3 : 3.2;
+        obj.marker.position.y = baseY + Math.sin(t * 3 + i) * 0.22;
+        obj.marker.rotation.y += dt * 1.8;
+      });
+
+      // Responsive 3rd-person camera follow
+      const isPortrait = window.innerWidth < window.innerHeight;
+      const baseDist = (isPortrait ? 15.2 : 12.2) * zoomFactor;
+      const baseHeight = (isPortrait ? 9.6 : 7.6) * zoomFactor;
+
+      camera.position.x += (yangGuoGroup.position.x - camera.position.x) * 0.1;
+      camera.position.y += (yangGuoGroup.position.y + baseHeight - camera.position.y) * 0.1;
+      camera.position.z += (yangGuoGroup.position.z + baseDist - camera.position.z) * 0.1;
+      camera.lookAt(yangGuoGroup.position.x, yangGuoGroup.position.y + 1.3, yangGuoGroup.position.z);
+
+      updateProjectedLabels();
+      renderer.render(scene, camera);
+    }
+
+    function updatePlayerMovement(dt, t) {
+      let mx = dragVec.x;
+      let mz = dragVec.y;
+      if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+
+      const len = Math.hypot(mx, mz);
+      if (len > 0.08) {
+        mx /= Math.max(len, 1);
+        mz /= Math.max(len, 1);
+        const speed = 10.0;
+        const nx = Math.max(-27, Math.min(26, yangGuoGroup.position.x + mx * speed * dt));
+        const nz = Math.max(-28, Math.min(13, yangGuoGroup.position.z + mz * speed * dt));
+        yangGuoGroup.position.x = nx;
+        yangGuoGroup.position.z = nz;
+
+        const onBossArena = (nx > -10 && nx < 10 && nz < -12);
+        const targetY = onBossArena ? 1.4 : 0.25;
+        yangGuoGroup.position.y += (targetY - yangGuoGroup.position.y) * 0.25 + Math.abs(Math.sin(t * 14)) * 0.04;
+
+        yangGuoGroup.rotation.y = Math.atan2(mx, mz);
+        const swing = Math.sin(t * 14) * 0.58;
+        ygLeftLeg.rotation.x = swing;
+        ygRightLeg.rotation.x = -swing;
+        ygLeftArm.rotation.x = -swing * 0.75;
+        ygRightArm.rotation.x = swing * 0.75;
+      } else {
+        const onBossArena = (yangGuoGroup.position.x > -10 && yangGuoGroup.position.x < 10 && yangGuoGroup.position.z < -12);
+        const targetY = onBossArena ? 1.4 : 0.25;
+        yangGuoGroup.position.y += (targetY - yangGuoGroup.position.y) * 0.25;
+        ygLeftLeg.rotation.x *= 0.8;
+        ygRightLeg.rotation.x *= 0.8;
+        ygLeftArm.rotation.x *= 0.8;
+        ygRightArm.rotation.x *= 0.8;
+      }
+
+      // Dynamic Zone Badge Update
+      const px = yangGuoGroup.position.x;
+      const pz = yangGuoGroup.position.z;
+      let detected = 'plaza';
+      if (pz < -12 && px > -11 && px < 11) detected = 'boss';
+      else if (px < -6.5) detected = 'ch5';
+      else if (px > 6.5) detected = 'ch6';
+
+      if (detected !== gameState.currentZone) {
+        gameState.currentZone = detected;
+        updateCurrentZoneBadge(detected);
+      }
+
+      // Proximity check for NPCs & Condor
+      nearestTarget = null;
+      let minDist = 4.6;
+      npcObjects.forEach(obj => {
+        const d = Math.hypot(px - obj.data.pos.x, pz - obj.data.pos.z);
+        if (d < minDist) {
+          minDist = d;
+          nearestTarget = { type: 'npc', data: obj.data };
+        }
+      });
+      const condorDist = Math.hypot(px - 4.5, pz - 5.5);
+      if (condorDist < minDist) {
+        nearestTarget = { type: 'condor' };
+      }
+
+      const btn = document.getElementById('btn-interact');
+      const txt = document.getElementById('btn-interact-text');
+      if (nearestTarget) {
+        btn.classList.remove('hidden');
+        txt.textContent = nearestTarget.type === 'condor'
+          ? '開啟錯題秘笈（神鵰）'
+          : `切磋問答：${nearestTarget.data.name}`;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function updateCurrentZoneBadge(zoneKey) {
+      const z = ZONE_BADGES[zoneKey];
+      const dEl = document.getElementById('hud-unit-badge-desktop');
+      const mEl = document.getElementById('hud-unit-badge-mobile');
+      dEl.className = `px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 ${z.cls}`;
+      dEl.innerHTML = `<span>${z.icon}</span><span>${z.text}</span>`;
+      mEl.className = `pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 max-w-full truncate ${z.cls}`;
+      mEl.innerHTML = `<span>${z.icon}</span><span class="truncate">${z.text}</span>`;
+    }
+
+    function updateProjectedLabels() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const projectItem = (vec3, el) => {
+        const p = vec3.clone().project(camera);
+        if (p.z > 1 || !gameState.started) {
+          el.style.opacity = '0';
+          return;
+        }
+        el.style.left = `${(p.x * 0.5 + 0.5) * w}px`;
+        el.style.top = `${(-p.y * 0.5 + 0.5) * h}px`;
+        el.style.opacity = '1';
+      };
+
+      npcObjects.forEach(o => {
+        projectItem(new THREE.Vector3(o.data.pos.x, o.data.pos.y + (o.data.isBoss ? 4.9 : 3.8), o.data.pos.z), o.labelEl);
+      });
+      zoneBanners.forEach(b => projectItem(b.pos, b.labelEl));
+      if (condorLabelEl) projectItem(new THREE.Vector3(4.5, 3.8, 5.5), condorLabelEl);
+    }
+
+    // =========================================================================
+    // 9. HUD, QUEST PANEL & WARP
+    // =========================================================================
+    function startGame() {
+      initAudio();
+      playSound('victory');
+      gameState.started = true;
+      document.getElementById('start-overlay').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      if (window.innerWidth >= 768) {
+        document.getElementById('quest-panel').classList.remove('hidden');
+      }
+      renderQuestPanel();
+      updateCurrentZoneBadge('plaza');
+      showToast('🦅 拖曳畫面移動楊過，或直接點擊俠客開始切磋！');
+    }
+
+    function toggleQuestPanel() {
+      playSound('click');
+      document.getElementById('quest-panel').classList.toggle('hidden');
+    }
+
+    function renderQuestPanel() {
+      ['ch5', 'ch6', 'boss'].forEach(zId => {
+        const container = document.getElementById(`quest-list-${zId}`);
+        container.innerHTML = '';
+        NPCS_DATA.filter(n => n.zoneId === zId).forEach(npc => {
+          const done = gameState.defeatedNpcs.has(npc.id);
+          const row = document.createElement('button');
+          row.className = `w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-xl transition-colors ${done ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/5 hover:bg-white/15 text-slate-200'}`;
+          row.onclick = () => {
+            warpToZone(zId);
+            showToast(`🧭 已輕功飛往 ${npc.name} 所在區域！`);
+          };
+          row.innerHTML = `
+            <span class="truncate">${npc.icon} ${npc.name}｜${npc.shortUnit} (${npc.questions.length}題)</span>
+            <span class="font-black shrink-0 ml-1 ${done ? 'text-emerald-400' : 'text-amber-300'}">${done ? '✓' : '前往'}</span>
+          `;
+          container.appendChild(row);
+        });
+      });
+      document.getElementById('hud-total-progress').textContent = `${gameState.defeatedNpcs.size}/${NPCS_DATA.length}`;
+    }
+
+    function warpToZone(zId) {
+      playSound('click');
+      if (zId === 'ch5') yangGuoGroup.position.set(-15, 0.25, 4);
+      else if (zId === 'ch6') yangGuoGroup.position.set(15, 0.25, 4);
+      else yangGuoGroup.position.set(0, 1.4, -15);
+      showToast(`✨ 輕功抵達：${ZONE_BADGES[zId].text}`);
+      if (window.innerWidth < 768) document.getElementById('quest-panel').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = gameState.score;
+      const pct = Math.max(0, Math.min(100, (gameState.hp / gameState.maxHp) * 100));
+      document.getElementById('hud-hp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-hp-text').textContent = `${gameState.hp}/${gameState.maxHp}`;
+      document.getElementById('hud-mistake-count').textContent = gameState.mistakes.length;
+      renderQuestPanel();
+    }
+
+    // =========================================================================
+    // 10. QUIZ / BATTLE SYSTEM
+    // =========================================================================
+    function tryInteract() {
+      if (!nearestTarget) return;
+      playSound('click');
+      if (nearestTarget.type === 'condor') openMistakeScroll();
+      else openBattle(nearestTarget.data);
+    }
+
+    function openBattle(npcData) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = false;
+      gameState.currentNpc = npcData;
+      gameState.currentQIndex = 0;
+
+      document.getElementById('battle-npc-icon').textContent = npcData.icon;
+      document.getElementById('battle-npc-name').textContent = npcData.name;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function closeBattleModal() {
+      gameState.inBattle = false;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCurrentQuestion() {
+      const q = gameState.isRetryMistakeMode
+        ? gameState.retryMistakeItem.question
+        : gameState.currentNpc.questions[gameState.currentQIndex];
+
+      gameState.awaitingNext = false;
+
+      const uMeta = SUB_UNITS.find(u => u.id === q.subUnitId) || SUB_UNITS[0];
+      const pill = document.getElementById('battle-unit-pill');
+      pill.className = `inline-flex items-center gap-1 text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full mt-1 border ${uMeta.pillClass}`;
+      pill.textContent = uMeta.full;
+      document.getElementById('battle-unit-short').textContent = uMeta.label;
+
+      const barLabel = document.getElementById('battle-bar-label');
+      const bar = document.getElementById('battle-progress-bar');
+
+      if (gameState.isRetryMistakeMode) {
+        document.getElementById('battle-q-badge').textContent = '錯題療傷修煉';
+        barLabel.textContent = '修煉進度';
+        bar.style.width = '100%';
+      } else {
+        const total = gameState.currentNpc.questions.length;
+        document.getElementById('battle-q-badge').textContent = `第 ${gameState.currentQIndex + 1} / ${total} 題`;
+        if (gameState.currentNpc.isBoss) {
+          barLabel.textContent = '金輪國師 HP';
+          bar.className = 'h-full bg-gradient-to-r from-rose-500 to-purple-500 rounded-full transition-all duration-300';
+          bar.style.width = `${((total - gameState.currentQIndex) / total) * 100}%`;
+        } else {
+          barLabel.textContent = '切磋進度';
+          bar.className = 'h-full bg-gradient-to-r from-teal-400 to-amber-400 rounded-full transition-all duration-300';
+          bar.style.width = `${((gameState.currentQIndex + 1) / total) * 100}%`;
+        }
+      }
+
+      const visualBox = document.getElementById('battle-visual-box');
+      if (q.visualHtml) {
+        visualBox.innerHTML = q.visualHtml;
+        visualBox.classList.remove('hidden');
+      } else {
+        visualBox.classList.add('hidden');
+      }
+
+      document.getElementById('battle-question-text').innerText = q.prompt;
+      document.getElementById('battle-feedback-box').classList.add('hidden');
+
+      const zone = document.getElementById('battle-answer-zone');
+      zone.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'rpg-btn w-full text-left p-3.5 rounded-2xl bg-slate-800/90 border-2 border-slate-600 hover:border-amber-400 hover:bg-slate-700 font-bold text-slate-100 text-sm sm:text-base transition-colors';
+        btn.textContent = opt;
+        btn.onclick = () => submitAnswer(idx === q.answer, q);
+        zone.appendChild(btn);
+      });
+    }
+
+    function submitAnswer(isCorrect, q) {
+      if (gameState.awaitingNext) return;
+      gameState.awaitingNext = true;
+      gameState.lastAnswerCorrect = isCorrect;
+
+      const st = gameState.unitStats[q.subUnitId];
+      if (st) {
+        st.attempts++;
+        if (isCorrect) st.correct++;
+      }
+
+      document.querySelectorAll('#battle-answer-zone button').forEach(b => { b.disabled = true; });
+
+      const fbBox = document.getElementById('battle-feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbText = document.getElementById('feedback-text');
+      const fbBtn = document.getElementById('feedback-next-btn');
+      const card = document.getElementById('battle-card');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-400', 'text-emerald-100', 'bg-rose-950/80', 'border-rose-400', 'text-rose-100');
+
+      if (isCorrect) {
+        playSound('correct');
+        gameState.score += 100;
+
+        if (gameState.isRetryMistakeMode) {
+          gameState.hp = Math.min(gameState.maxHp, gameState.hp + 15);
+          gameState.mistakes = gameState.mistakes.filter(m => m.question.id !== q.id);
+          fbTitle.textContent = '✨ 錯題修煉成功！回復 +15 氣血 (+100 俠義)';
+          fbBtn.textContent = '重返江湖 ➔';
+        } else {
+          const total = gameState.currentNpc.questions.length;
+          if (gameState.currentNpc.isBoss) {
+            document.getElementById('battle-progress-bar').style.width = `${((total - (gameState.currentQIndex + 1)) / total) * 100}%`;
+          }
+          fbTitle.textContent = '⚔️ 招式精妙・答對了！(+100 俠義)';
+          fbBtn.textContent = (gameState.currentQIndex + 1 >= total) ? '完成切磋！🏆' : '下一招 ➔';
+        }
+
+        fbBox.classList.add('bg-emerald-950/80', 'border-emerald-400', 'text-emerald-100');
+        fbIcon.textContent = '🦅';
+        fbText.innerHTML = `<b class="text-amber-300">正解：</b>${q.displayAnswer}<br/><span class="text-emerald-200">${q.explanation}</span>`;
+      } else {
+        playSound('wrong');
+        gameState.hp = Math.max(0, gameState.hp - 15);
+
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        if (!gameState.mistakes.some(m => m.question.id === q.id)) {
+          gameState.mistakes.push({
+            npcName: gameState.isRetryMistakeMode ? gameState.retryMistakeItem.npcName : gameState.currentNpc.name,
+            subUnitId: q.subUnitId,
+            question: q
+          });
+        }
+
+        fbBox.classList.add('bg-rose-950/80', 'border-rose-400', 'text-rose-100');
+        fbIcon.textContent = '📖';
+        fbTitle.textContent = '俠客心法解析（氣血 -15 • 已錄入錯題秘笈）';
+        fbText.innerHTML = `${q.explanation}<br/><span class="text-xs font-bold text-amber-300 mt-1 inline-block">💡 領悟心法後，再出招一次！</span>`;
+        fbBtn.textContent = '重新作答 💪';
+      }
+
+      updateHUD();
+      if (gameState.hp <= 0) {
+        setTimeout(() => {
+          const rev = document.getElementById('revive-modal');
+          rev.classList.remove('hidden');
+          rev.classList.add('flex');
+        }, 400);
+      }
+    }
+
+    function handleFeedbackNext() {
+      playSound('click');
+      if (!gameState.lastAnswerCorrect) {
+        renderCurrentQuestion();
+        return;
+      }
+      if (gameState.isRetryMistakeMode) {
+        closeBattleModal();
+        showToast('✨ 錯題修煉成功，氣血回復 +15！');
+        return;
+      }
+
+      gameState.currentQIndex++;
+      if (gameState.currentQIndex >= gameState.currentNpc.questions.length) {
+        const npcId = gameState.currentNpc.id;
+        gameState.defeatedNpcs.add(npcId);
+        markNpcDefeatedVisual(npcId);
+        updateHUD();
+        closeBattleModal();
+        playSound('victory');
+
+        if (npcId === 'jinlun') {
+          // Shatter barrier, free 小龍女 & spawn peach blossoms!
+          gameState.xiaolongnuFreed = true;
+          if (barrierMesh) barrierMesh.visible = false;
+          spawnPeachBlossoms();
+          showToast('🌸 金輪國師敗退！結界碎裂，小龍女成功獲救！');
+          setTimeout(openVictoryModal, 850);
+        } else {
+          showToast(`🏆 通過 ${gameState.currentNpc.name}（${gameState.currentNpc.shortUnit}）切磋考驗！`);
+        }
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function markNpcDefeatedVisual(npcId) {
+      const obj = npcObjects.find(o => o.data.id === npcId);
+      if (!obj) return;
+      obj.marker.material.color.setHex(0x22c55e);
+      obj.ring.material.color.setHex(0x22c55e);
+      const badge = obj.labelEl.querySelector('.npc-status-badge');
+      if (badge) {
+        badge.textContent = '✓';
+        badge.className = 'npc-status-badge text-emerald-400 font-black';
+      }
+    }
+
+    // =========================================================================
+    // 11. WRONG QUESTION SCROLL ("錯題秘笈") & VICTORY STATS
+    // =========================================================================
+    function renderUnitBarsHTML() {
+      return SUB_UNITS.map(u => {
+        const st = gameState.unitStats[u.id];
+        const pct = st.attempts > 0 ? Math.round((st.correct / st.attempts) * 100) : 0;
+        const label = st.attempts > 0 ? `${pct}% (${st.correct}/${st.attempts})` : '尚未修煉';
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-200">
+              <span>${u.label}</span>
+              <span class="text-amber-300 font-black">${label}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${u.barColor} transition-all duration-300" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMistakeScroll() {
+      playSound('click');
+      document.getElementById('mistake-unit-stats').innerHTML = renderUnitBarsHTML();
+
+      const list = document.getElementById('mistake-list');
+      list.innerHTML = '';
+      if (gameState.mistakes.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-amber-200">
+            <div class="text-4xl mb-2">✨</div>
+            <div class="font-wuxia font-black text-base">錯題秘笈空無一物，少俠武功蓋世！</div>
+          </div>
+        `;
+      } else {
+        gameState.mistakes.forEach(item => {
+          const u = SUB_UNITS.find(x => x.id === item.subUnitId) || SUB_UNITS[0];
+          const card = document.createElement('div');
+          card.className = 'bg-slate-800/85 rounded-2xl p-3.5 border border-amber-400/40 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded-full border ${u.pillClass}">${u.label}</span>
+                <span class="text-xs font-bold text-slate-300">${item.npcName}</span>
+              </div>
+              <button class="retry-btn rpg-btn-sm text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-xl shadow">
+                💚 重挑戰療傷 (+15 HP)
+              </button>
+            </div>
+            <p class="text-sm font-bold text-white">${item.question.prompt}</p>
+            <div class="text-xs bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2.5 text-emerald-200">
+              <b class="text-amber-300">正解：</b>${item.question.displayAnswer}<br/>
+              <span class="text-slate-300">${item.question.explanation}</span>
+            </div>
+          `;
+          card.querySelector('.retry-btn').onclick = () => {
+            closeMistakeScroll();
+            startMistakeRetry(item);
+          };
+          list.appendChild(card);
+        });
+      }
+
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMistakeScroll() {
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function startMistakeRetry(item) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = true;
+      gameState.retryMistakeItem = item;
+      document.getElementById('battle-npc-icon').textContent = '📖';
+      document.getElementById('battle-npc-name').textContent = `秘笈修煉（${item.npcName}）`;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function openVictoryModal() {
+      let totalAtt = 0, totalCor = 0;
+      SUB_UNITS.forEach(u => {
+        totalAtt += gameState.unitStats[u.id].attempts;
+        totalCor += gameState.unitStats[u.id].correct;
+      });
+      const acc = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) : 100;
+      const rank = acc >= 90 ? 'S' : acc >= 75 ? 'A' : 'B';
+
+      document.getElementById('victory-rank').textContent = rank;
+      document.getElementById('victory-score').textContent = gameState.score;
+      document.getElementById('victory-accuracy').textContent = `${acc}%`;
+      document.getElementById('victory-unit-breakdown').innerHTML = renderUnitBarsHTML();
+
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVictoryAndOpenMistakes() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      openMistakeScroll();
+    }
+
+    function revivePlayer() {
+      playSound('victory');
+      gameState.hp = gameState.maxHp;
+      updateHUD();
+      const rev = document.getElementById('revive-modal');
+      rev.classList.add('hidden');
+      rev.classList.remove('flex');
+      showToast('✨ 玉蜂漿生效！氣血已完全恢復！');
+    }
+
+    // =========================================================================
+    // 12. BOOTSTRAP
+    // =========================================================================
+    window.onload = function () {
+      initThree();
+      updateHUD();
+      animate();
+    };
+  </script>
+</body>
+</html>
