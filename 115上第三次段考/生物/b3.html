@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>航海王島嶼大冒險 3D：第三段考生物遠征</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #061326;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      color: #f8fafc;
+      touch-action: none;
+    }
+    #game-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
+    }
+    /* Glassmorphism panels */
+    .glass {
+      background: rgba(10, 22, 42, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-game {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .btn-game:active { transform: scale(0.95); }
+    .btn-game:hover { filter: brightness(1.08); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.5); border-radius: 999px; }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 24px rgba(250, 204, 21, 0.75); }
+    }
+    .pulse-glow { animation: pulseGlow 2s infinite; }
+
+    /* Touch Controls */
+    .dpad-btn {
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1.5px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe; font-size: 20px; font-weight: 800;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      touch-action: none;
+    }
+    .dpad-btn.active, .dpad-btn:active {
+      background: rgba(56, 189, 248, 0.55);
+      transform: scale(0.93);
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 3D Sea Floating Island Labels Layer -->
+  <div id="sea-labels-layer" class="fixed inset-0 z-10 pointer-events-none overflow-hidden hidden"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- Transition Overlay (Auto-landing & Boss Rift) -->
+  <div id="transition-overlay" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md transition-opacity duration-300">
+    <div class="glass rounded-3xl px-8 py-6 text-center max-w-md mx-4 border-2 border-cyan-400/50 animate-float">
+      <div id="transition-icon" class="text-5xl mb-3">🏝️</div>
+      <h2 id="transition-title" class="text-2xl font-black text-amber-300 tracking-wide">正在自動登陸島嶼...</h2>
+      <p id="transition-sub" class="text-sm text-cyan-100 mt-2">準備迎戰干擾靈，守護臺灣保育生態！</p>
+    </div>
+  </div>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud" class="fixed inset-0 z-20 pointer-events-none hidden flex-col justify-between p-2 sm:p-3">
+    <!-- Top HUD Wrapper -->
+    <div class="flex flex-col gap-2 w-full max-w-6xl mx-auto">
+      <!-- Top Status & Action Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+        <!-- Stats Pill -->
+        <div class="glass rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+          <span id="hud-zone" class="px-2.5 py-0.5 rounded-xl bg-cyan-500/25 text-cyan-200 border border-cyan-400/30">🏝️ 臺灣保育群島海域</span>
+          <span class="text-amber-300">🏆 <span id="hud-score">0</span></span>
+          <span class="text-yellow-300">🪙 <span id="hud-coins">0</span></span>
+          <span class="text-orange-400">🔥 <span id="hud-combo">0</span></span>
+          <!-- Player HP Bar -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-rose-400">❤️</span>
+            <div class="w-20 sm:w-28 h-3 bg-slate-800 rounded-full overflow-hidden border border-rose-400/40">
+              <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+            <span id="hud-hp-text" class="text-xs text-slate-200">100/100</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-leaderboard" class="glass btn-game rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-amber-300 hover:bg-amber-500/20">
+            🏆 排行榜 <span id="hud-rank">#-</span>
+          </button>
+          <button id="btn-return-sea" class="glass btn-game rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-cyan-200 hover:bg-cyan-500/20">
+            ⛵ 返回群島海域
+          </button>
+          <button id="btn-invincible" class="glass btn-game rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-200 hover:bg-emerald-500/20">
+            🛡️ 無敵模式: 關
+          </button>
+          <button id="btn-wrong-bank" class="glass btn-game rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-rose-300 hover:bg-rose-500/20">
+            🎯 錯題 <span id="hud-wrong-count">0</span>
+          </button>
+          <button id="btn-manual-save" class="glass btn-game rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-emerald-300 hover:bg-emerald-500/20">
+            💾 存檔
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Island Progress Bar & Stage Info -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+        <div class="glass rounded-2xl px-3 py-1.5 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold">
+          <span id="prog-bear" class="px-2 py-0.5 rounded-lg bg-slate-800/70 text-slate-200 border border-slate-600/50">🐻 玉山黑熊島 (CH5)</span>
+          <span id="prog-cat" class="px-2 py-0.5 rounded-lg bg-slate-800/70 text-slate-200 border border-slate-600/50">🐆 淺山石虎島 (CH6)</span>
+          <span id="prog-bird" class="px-2 py-0.5 rounded-lg bg-slate-800/70 text-slate-200 border border-slate-600/50">🦢 溼地黑琵島 (段考複習)</span>
+        </div>
+
+        <!-- Wave Banner -->
+        <div id="stage-banner" class="hidden glass rounded-2xl px-3.5 py-1.5 items-center gap-3 text-xs sm:text-sm font-bold border border-amber-400/40">
+          <span id="stage-wave-text" class="text-amber-300">👾 干擾靈 Wave 1 / 6</span>
+        </div>
+      </div>
+
+      <!-- Boss HP & Warning Banner -->
+      <div id="boss-hud" class="hidden flex-col items-center gap-1.5 w-full max-w-xl mx-auto">
+        <div class="glass rounded-2xl px-4 py-2 w-full border-2 border-fuchsia-500/60">
+          <div class="flex justify-between items-center text-xs sm:text-sm font-black mb-1">
+            <span class="text-fuchsia-300">👑 異次元守護魔王</span>
+            <span id="boss-hp-text" class="text-amber-300">HP: 300 / 300</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-fuchsia-400/40">
+            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-400 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="px-3 py-1 rounded-full bg-rose-600/85 text-white text-xs sm:text-sm font-bold shadow-lg animate-pulse">
+          ⚠️ 閃避火球與震盪波！靠近揮劍破除生物護盾
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls: D-Pad (Left) & Jump/Slash (Right) -->
+    <div class="flex items-end justify-between w-full px-1 sm:px-4 pb-2">
+      <!-- Virtual D-Pad -->
+      <div id="touch-dpad" class="pointer-events-auto grid grid-cols-3 gap-1.5 w-[168px]">
+        <div></div>
+        <button class="dpad-btn" data-dir="up" aria-label="上">▲</button>
+        <div></div>
+        <button class="dpad-btn" data-dir="left" aria-label="左">◀</button>
+        <button class="dpad-btn" data-dir="down" aria-label="下">▼</button>
+        <button class="dpad-btn" data-dir="right" aria-label="右">▶</button>
+      </div>
+
+      <!-- Center Hint -->
+      <div id="control-hint" class="hidden md:block glass rounded-xl px-3 py-1.5 text-xs text-cyan-100/90 font-medium">
+        WASD / 方向鍵 / 滑鼠拖曳移動 • 空白鍵 跳躍 • J 揮劍淨化
+      </div>
+
+      <!-- Action Buttons (Jump & Slash) -->
+      <div id="touch-actions" class="pointer-events-auto flex items-center gap-3">
+        <button id="btn-jump" class="btn-game w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 border-2 border-sky-200/70 shadow-xl flex flex-col items-center justify-center font-black text-white text-sm sm:text-base">
+          <span>⬆️</span>
+          <span class="text-xs">跳躍</span>
+        </button>
+        <button id="btn-slash" class="btn-game w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 border-2 border-amber-200/80 shadow-xl flex flex-col items-center justify-center font-black text-white text-sm sm:text-base pulse-glow">
+          <span class="text-xl">⚔️</span>
+          <span>淨化</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOBBY MODAL ==================== -->
+  <div id="lobby-screen" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-sm overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-4xl p-5 sm:p-7 my-auto border-2 border-cyan-400/40">
+      <!-- Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-2">
+            🏴‍☠️ 航海王 3D 動作闖關・生物第三段考遠征
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-cyan-300 bg-clip-text text-transparent">
+            航海王島嶼大冒險 3D：第三段考生物遠征
+          </h1>
+        </div>
+        <div class="flex flex-col items-start sm:items-end gap-1.5">
+          <div id="conn-badge" class="px-3 py-1 rounded-full bg-slate-800/90 border border-cyan-400/40 text-xs font-bold text-cyan-300">
+            🌐 連線中...
+          </div>
+          <div class="flex items-center gap-2 glass-light rounded-xl px-2.5 py-1">
+            <span class="text-sm">🪪</span>
+            <input id="player-name-input" type="text" maxlength="14" placeholder="輸入勇者暱稱"
+              class="bg-transparent outline-none text-sm font-bold text-white w-28 sm:w-36 placeholder-slate-400" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Save Detection Banner -->
+      <div id="autosave-banner" class="hidden mt-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/45 p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm font-bold text-emerald-200" id="autosave-text">
+          💾 偵測到同帳號自動存檔紀錄・已守護 0 座島嶼 • 累計 0 積分
+        </div>
+        <button id="btn-continue-save" class="btn-game px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs sm:text-sm font-black shadow-lg shrink-0">
+          ▶️ 自動接關繼續
+        </button>
+      </div>
+
+      <!-- 3 Conservation Islands Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+        <div class="glass-light rounded-2xl p-4 border border-emerald-400/30 hover:border-emerald-300/70 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-2xl">🐻</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 font-bold">CH5・20題</span>
+          </div>
+          <h3 class="text-lg font-black text-emerald-300">玉山黑熊島</h3>
+          <div class="text-xs font-bold text-emerald-200/90 mt-0.5">CH5 生物體的協調作用</div>
+          <p class="text-xs text-slate-300 mt-1">基礎10題＋進階10題 • 翠綠高山與白雪山頂</p>
+        </div>
+        <div class="glass-light rounded-2xl p-4 border border-amber-400/30 hover:border-amber-300/70 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-2xl">🐆</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 font-bold">CH6・20題</span>
+          </div>
+          <h3 class="text-lg font-black text-amber-300">淺山石虎島</h3>
+          <div class="text-xs font-bold text-amber-200/90 mt-0.5">CH6 生物體的恆定</div>
+          <p class="text-xs text-slate-300 mt-1">基礎10題＋進階10題 • 金黃丘陵與石虎岩石</p>
+        </div>
+        <div class="glass-light rounded-2xl p-4 border border-sky-400/30 hover:border-sky-300/70 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-2xl">🦢</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 font-bold">總複習・20題</span>
+          </div>
+          <h3 class="text-lg font-black text-sky-300">溼地黑琵島</h3>
+          <div class="text-xs font-bold text-sky-200/90 mt-0.5">第三次段考總複習</div>
+          <p class="text-xs text-slate-300 mt-1">CH5~CH6 精選20題 • 濱海沙洲與黑面琵鷺</p>
+        </div>
+      </div>
+
+      <!-- Controls Guide -->
+      <div class="mt-4 glass-light rounded-2xl p-3 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div>💻 <b>電腦</b>：WASD / 方向鍵 / 滑鼠拖曳移動 • <kbd class="px-1.5 py-0.5 bg-slate-700 rounded">Space</kbd> 跳躍 • <kbd class="px-1.5 py-0.5 bg-slate-700 rounded">J</kbd> 揮劍淨化</div>
+        <div>📱 <b>平板／手機</b>：左下十字鍵或畫布拖曳移動 • 右下 跳躍 / ⚔️ 淨化</div>
+      </div>
+
+      <!-- Main CTA Buttons -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-start-sail" class="btn-game px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-black text-base sm:text-lg shadow-xl border border-cyan-300/50">
+          ⛵ 出航探索臺灣保育群島！
+        </button>
+        <button id="btn-lobby-wrong" class="btn-game px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm sm:text-base shadow-lg">
+          🎯 錯題重測 (<span id="lobby-wrong-count">0</span>)
+        </button>
+        <button id="btn-lobby-rank" class="btn-game px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm sm:text-base shadow-lg">
+          🏆 全服英雄榜
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIZ BATTLE MODAL ==================== -->
+  <div id="quiz-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-2xl p-4 sm:p-6 border-2 border-cyan-400/50 my-auto">
+      <!-- Top Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="quiz-unit-badge" class="px-2.5 py-1 rounded-xl bg-cyan-500/25 text-cyan-200 text-xs font-bold border border-cyan-400/40">CH5 協調作用</span>
+          <span id="quiz-diff-badge" class="px-2.5 py-1 rounded-xl bg-emerald-500/25 text-emerald-200 text-xs font-bold">基礎</span>
+        </div>
+        <span id="quiz-enemy-name" class="text-sm sm:text-base font-black text-amber-300">👾 干擾靈 Wave 1/6</span>
+      </div>
+
+      <!-- Countdown Bar -->
+      <div class="mb-3">
+        <div class="flex justify-between items-center text-xs font-bold mb-1">
+          <span id="quiz-timer-label" class="text-cyan-300">⚡ 次元共鳴 15.0s</span>
+          <span id="quiz-dmg-hint" class="text-amber-300">⚔️ 答對傷害淨化干擾靈！</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-300 transition-all duration-100" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Text -->
+      <div class="glass-light rounded-2xl p-4 mb-4">
+        <p id="quiz-question" class="text-base sm:text-lg font-bold leading-relaxed text-white"></p>
+      </div>
+
+      <!-- 4 Options -->
+      <div id="quiz-options" class="grid grid-cols-1 gap-2.5 mb-4"></div>
+
+      <!-- Feedback Box -->
+      <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 mb-4 text-sm font-medium"></div>
+
+      <!-- Tactical Items Bar -->
+      <div class="border-t border-white/15 pt-3">
+        <div class="text-xs font-bold text-slate-300 mb-2">🎒 保育戰術道具列（點擊即時生效）</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button id="item-heal" class="btn-game glass-light rounded-xl p-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20 flex flex-col items-center">
+            <span>💊 生命甘露</span>
+            <span class="text-[11px] text-slate-300">補血+35 (剩 <span id="cnt-heal">2</span>)</span>
+          </button>
+          <button id="item-5050" class="btn-game glass-light rounded-xl p-2 text-xs font-bold text-sky-300 hover:bg-sky-500/20 flex flex-col items-center">
+            <span>🔍 刪去透視</span>
+            <span class="text-[11px] text-slate-300">刪2錯項 (剩 <span id="cnt-5050">2</span>)</span>
+          </button>
+          <button id="item-freeze" class="btn-game glass-light rounded-xl p-2 text-xs font-bold text-indigo-300 hover:bg-indigo-500/20 flex flex-col items-center">
+            <span>⏳ 時空凝結</span>
+            <span class="text-[11px] text-slate-300">凍結計時 (剩 <span id="cnt-freeze">2</span>)</span>
+          </button>
+          <button id="item-boost" class="btn-game glass-light rounded-xl p-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 flex flex-col items-center">
+            <span>⚡ 聖劍增幅</span>
+            <span class="text-[11px] text-slate-300">暴擊增傷 (剩 <span id="cnt-boost">2</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY SUMMARY MODAL ==================== -->
+  <div id="victory-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-3xl p-5 sm:p-7 border-2 border-amber-400/60 my-auto max-h-[92vh] flex flex-col">
+      <div class="text-center mb-4">
+        <div class="text-5xl mb-1">🎉</div>
+        <h2 id="victory-title" class="text-2xl sm:text-3xl font-black text-amber-300">島嶼守護成功！</h2>
+        <p id="victory-sub" class="text-sm text-cyan-200 mt-1">異次元守護魔王已被淨化，保育生態恢復和平！</p>
+      </div>
+
+      <!-- 3 Key Stats -->
+      <div class="grid grid-cols-3 gap-2.5 mb-4">
+        <div class="glass-light rounded-2xl p-3 text-center">
+          <div class="text-xs text-slate-300">累計總積分</div>
+          <div id="vic-score" class="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">0</div>
+        </div>
+        <div class="glass-light rounded-2xl p-3 text-center">
+          <div class="text-xs text-slate-300">已守護島嶼</div>
+          <div id="vic-islands" class="text-xl sm:text-2xl font-black text-emerald-300 mt-0.5">1 / 3</div>
+        </div>
+        <div class="glass-light rounded-2xl p-3 text-center">
+          <div class="text-xs text-slate-300">待複習錯題</div>
+          <div id="vic-wrong" class="text-xl sm:text-2xl font-black text-rose-300 mt-0.5">0 題</div>
+        </div>
+      </div>
+
+      <!-- Answer Review List -->
+      <div class="text-sm font-bold text-cyan-200 mb-2">📋 本次闖關答題解析回顧</div>
+      <div id="victory-review-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1 mb-4 max-h-60 sm:max-h-72"></div>
+
+      <!-- Bottom 3 Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button id="vic-btn-rank" class="btn-game py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm">
+          🏆 查看全服排名
+        </button>
+        <button id="vic-btn-wrong" class="btn-game py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm">
+          🎯 立即重測錯題
+        </button>
+        <button id="vic-btn-sea" class="btn-game py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm">
+          ⛵ 返回群島海域繼續遠征
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEADERBOARD MODAL ==================== -->
+  <div id="leaderboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass rounded-3xl w-full max-w-xl p-5 sm:p-6 border-2 border-amber-400/50 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-amber-300">🏆 全服保育段考即時英雄榜</h2>
+          <p id="lb-total-players" class="text-xs text-cyan-200 mt-0.5">全服參賽人數 1 位勇者</p>
+        </div>
+        <button id="lb-close" class="btn-game w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold">✕</button>
+      </div>
+
+      <!-- Pinned My Stats -->
+      <div class="rounded-2xl bg-gradient-to-r from-cyan-500/25 to-blue-600/25 border border-cyan-300/50 p-3 mb-3 flex items-center justify-between text-xs sm:text-sm font-bold">
+        <span id="lb-my-card" class="text-white">我 (即時同步)｜最高積分：0 分 • 已守護 0 島</span>
+        <span id="lb-my-rank" class="px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-300">#-</span>
+      </div>
+
+      <!-- List Header -->
+      <div class="grid grid-cols-12 text-xs font-bold text-slate-400 px-3 pb-1.5 border-b border-white/10">
+        <div class="col-span-2">名次</div>
+        <div class="col-span-5">勇者暱稱</div>
+        <div class="col-span-3 text-right">最高積分</div>
+        <div class="col-span-2 text-right">守護</div>
+      </div>
+
+      <!-- List Body -->
+      <div id="lb-list" class="flex-1 overflow-y-auto divide-y divide-white/10 mt-1 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== WRONG QUESTION TRAINING MODAL ==================== -->
+  <div id="wrong-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass rounded-3xl w-full max-w-2xl p-5 sm:p-6 border-2 border-rose-400/50 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-rose-300">🎯 生物段考錯題重測特訓</h2>
+          <p class="text-xs text-amber-200 mt-0.5">答對即可消除錯題並獲得 +50 復習積分！</p>
+        </div>
+        <button id="wrong-close" class="btn-game w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold">✕</button>
+      </div>
+      <div id="wrong-list" class="flex-1 overflow-y-auto space-y-3 mt-3 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GAME & FIREBASE SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+       1. COMPLETE 60-QUESTION BIOLOGY QUESTION BANK
+    ===================================================================== */
+    const QUESTION_BANK = {
+      bear: {
+        id: 'bear', name: '🐻 玉山黑熊島', unit: 'CH5 生物體的協調作用', color: 0x10b981,
+        questions: [
+          // 基礎 10 題
+          { id:'b1', diff:'基礎', q:'動物所產生的各種生理反應，主要是由哪兩個器官系統共同控制與協調？', opts:['(A)消化系統、循環系統','(B)循環系統、神經系統','(C)神經系統、內分泌系統','(D)內分泌系統、呼吸系統'], ans:2, exp:'動物的協調作用主要由神經系統與內分泌系統共同控制。' },
+          { id:'b2', diff:'基礎', q:'當受器連續接受相同刺激，有時會降低對刺激的敏感度，此現象稱為什麼？', opts:['(A)神經衰弱','(B)知覺失調','(C)感覺遲鈍','(D)感覺疲勞'], ans:3, exp:'如吃完糖果再吃水果覺得不甜、久處吵雜環境不覺吵，皆屬感覺疲勞。' },
+          { id:'b3', diff:'基礎', q:'若將電腦的運作模式與人體神經系統比較，電腦「鍵盤」與「螢幕」分別相當於神經系統的哪一部位？', opts:['(A)動器、受器','(B)受器、動器','(C)大腦、脊髓','(D)脊髓、大腦'], ans:1, exp:'鍵盤輸入訊息如同受器，主機如同中樞神經系統，螢幕輸出如同動器。' },
+          { id:'b4', diff:'基礎', q:'人體神經系統中，負責傳遞訊息的基本單位是什麼？', opts:['(A)紅血球','(B)神經元','(C)肺泡','(D)腎臟'], ans:1, exp:'神經細胞又稱神經元，由細胞本體與細長的神經纖維構成。' },
+          { id:'b5', diff:'基礎', q:'鳥類動作敏捷且能平穩停在細樹枝上不掉落，是因為哪一部位特別發達，可協調全身肌肉、維持平衡？', opts:['(A)大腦','(B)小腦','(C)腦幹','(D)脊髓'], ans:1, exp:'小腦位於大腦後下方，負責協調全身肌肉與維持身體平衡。' },
+          { id:'b6', diff:'基礎', q:'人體內控制心跳、呼吸、眨眼、打噴嚏等生命機能的「生命中樞」位於何處？', opts:['(A)大腦','(B)小腦','(C)腦幹','(D)脊髓'], ans:2, exp:'腦幹為生命中樞，控制心跳與呼吸，嚴重受損可能危及生命。' },
+          { id:'b7', diff:'基礎', q:'下列何者「不屬於」反射作用？', opts:['(A)砂子飛入眼中自然眨眼','(B)腳踩到鐵釘立刻縮回','(C)臉頰被蚊子叮覺得很癢，用手抓癢','(D)手無意中被火燙到立刻移開'], ans:2, exp:'覺得癢並用手去抓是由大腦意識控制，不屬於反射作用。' },
+          { id:'b8', diff:'基礎', q:'人體內分泌系統中，哪一個腺體能分泌生長激素，並調控其他多種內分泌腺的分泌，被稱為內分泌系統的主宰？', opts:['(A)腦垂腺','(B)甲狀腺','(C)副甲狀腺','(D)胰島'], ans:0, exp:'腦垂腺位於大腦下方，分泌生長激素並調控多種內分泌腺。' },
+          { id:'b9', diff:'基礎', q:'人類進入青春期後，分泌激素使男女分別表現出喉結、鬍鬚或乳房發育等第二性徵的腺體是？', opts:['(A)腦垂腺','(B)甲狀腺','(C)腎上腺','(D)性腺'], ans:3, exp:'男性睪丸分泌雄性激素、女性卵巢分泌雌性激素，促使第二性徵表現。' },
+          { id:'b10', diff:'基礎', q:'含羞草的小葉受到碰觸時會立刻閉合，此現象稱為什麼？', opts:['(A)向光性','(B)睡眠運動','(C)向觸性','(D)觸發運動'], ans:3, exp:'含羞草受碰觸快速閉合屬於觸發運動，為植物短時間的自我保護感應。' },
+          // 進階 10 題
+          { id:'b11', diff:'進階', q:'爸爸開車時突然看到石虎從路旁衝出，趕緊腳踩煞車並感覺鬆了一口氣。下列關於此過程的敘述何者正確？', opts:['(A)踩煞車為反射動作','(B)此過程的受器在腳部肌肉','(C)神經傳導路徑會經過脊髓','(D)鬆了一口氣的感覺由感覺神經元產生'], ans:2, exp:'眼睛受器→感覺神經元→大腦→脊髓→運動神經元→腳部肌肉，因此會經過脊髓。' },
+          { id:'b12', diff:'進階', q:'進行「反應時間測定（接尺實驗）」時，訊息傳導路徑為：眼睛受器→感覺神經元→(甲)→(乙)→運動神經元→手指肌肉。請問(甲)、(乙)分別為何？', opts:['(A)脊髓、大腦','(B)大腦、脊髓','(C)小腦、脊髓','(D)腦幹、脊髓'], ans:1, exp:'接尺是有意識的反應，由大腦整合判斷後，經脊髓傳至手部肌肉。' },
+          { id:'b13', diff:'進階', q:'安安做接尺實驗 5 次，落下距離依序為 30cm、28cm、26cm、24cm、22cm（平均 26cm）。關於本實驗下列推論何者正確？', opts:['(A)接尺的反應路徑不需經過大腦','(B)接尺可經由反覆練習使反應時間縮短','(C)距離越長代表反應越快','(D)接尺的動器是眼睛'], ans:1, exp:'接尺屬於大腦意識控制的行為，經由反覆練習可使反應時間愈來愈短。' },
+          { id:'b14', diff:'進階', q:'左手放入 10℃ 冰水、右手放入 40℃ 熱水 1 分鐘後，同時放入 25℃ 溫水中，此時兩手感覺為何？', opts:['(A)兩手都覺得冷','(B)兩手都覺得熱','(C)左手覺得溫熱、右手覺得冰冷','(D)左手覺得冰冷、右手覺得溫熱'], ans:2, exp:'因感覺疲勞，泡過冷水的左手對 25℃ 覺得溫熱，泡過熱水的右手則覺得冰冷。' },
+          { id:'b15', diff:'進階', q:'凝視「綠色蘋果、紅色葉子」圖片 20 秒後移至白紙黑點，看到洋紅色蘋果與青色葉子，此現象稱為？', opts:['(A)正片後像，僅因視覺暫留','(B)負片後像，因視覺疲勞與視覺暫留','(C)反射作用','(D)感覺失調'], ans:1, exp:'凝視過久產生視覺疲勞，移開視線看到互補色影像稱為負片後像。' },
+          { id:'b16', diff:'進階', q:'關於「甲狀腺」與「副甲狀腺」功能的敘述，下列何者正確？', opts:['(A)甲狀腺素分泌不足會造成神經興奮、體重減輕','(B)副甲狀腺素可調節血鈣濃度，不足時會肌肉抽搐','(C)幼年副甲狀腺不足會影響智力發展','(D)兩者皆具有導管運送激素'], ans:1, exp:'副甲狀腺調節血鈣濃度，不足會造成抽搐；甲狀腺素過多才會亢奮消瘦，幼年不足影響智力。' },
+          { id:'b17', diff:'進階', q:'火災中原本瘦小的母親竟能抱起兩個孩子逃出火場，此時體內哪種激素大量分泌，使血糖升高、心跳加快、肌肉強力收縮？', opts:['(A)胰島素','(B)生長激素','(C)腎上腺素','(D)褪黑激素'], ans:2, exp:'緊急狀況下腎上腺分泌腎上腺素，促使肝糖分解、心跳加快與肌肉強力收縮。' },
+          { id:'b18', diff:'進階', q:'關於動物的「本能（與生俱來）」與「學習行為」，下列何者屬於「學習行為」？', opts:['(A)蜘蛛結網捕食','(B)候鳥秋天南遷渡冬','(C)導盲犬引導盲人過馬路','(D)飛蛾撲火的正趨光性'], ans:2, exp:'導盲犬引導盲人需經後天學習與訓練而來，其餘皆為與生俱來的本能行為。' },
+          { id:'b19', diff:'進階', q:'將一盆栽植物橫放傾倒數天後，其根與莖的生長方向分別會呈現何種向性？', opts:['(A)根向下（向地性）、莖向上（背地性）','(B)根向上（背地性）、莖向下（向地性）','(C)根與莖皆水平生長','(D)根與莖皆向下生長'], ans:0, exp:'根具向地性向下生長以固定並吸收水分，莖具背地性向上生長以利獲取陽光。' },
+          { id:'b20', diff:'進階', q:'關於促進睡眠的「褪黑激素」，下列敘述何者正確？', opts:['(A)由腎上腺分泌','(B)照光越多分泌越旺盛','(C)睡前滑 3C 產品會抑制分泌、影響睡眠','(D)老年人分泌量比兒童高'], ans:2, exp:'褪黑激素由腦部分泌，黑暗有利分泌、照光會減少分泌，且隨年齡增長分泌逐漸減少。' }
+        ]
+      },
+      cat: {
+        id: 'cat', name: '🐆 淺山石虎島', unit: 'CH6 生物體的恆定', color: 0xf59e0b,
+        questions: [
+          // 基礎 10 題
+          { id:'c1', diff:'基礎', q:'生物細胞進行呼吸作用，利用氧氣分解葡萄糖，主要在哪一個構造中進行以產生能量？', opts:['(A)葉綠體','(B)粒線體','(C)液胞','(D)細胞壁'], ans:1, exp:'呼吸作用主要在細胞的粒線體中進行，分解葡萄糖產生能量、水與二氧化碳。' },
+          { id:'c2', diff:'基礎', q:'有關動植物呼吸作用的敘述，下列何者正確？', opts:['(A)魚類和人類呼吸產生的氣體不同','(B)動物與植物行呼吸作用產生的氣體皆相同','(C)植物行呼吸作用與光合作用釋放的氣體相同','(D)植物只在夜晚行呼吸作用'], ans:1, exp:'不論動物或植物，行呼吸作用皆消耗氧氣，產生二氧化碳與水。' },
+          { id:'c3', diff:'基礎', q:'下列各種生物與其主要氣體交換構造的配對，何者「錯誤」？', opts:['(A)草履蟲—直接擴散','(B)蚯蚓—溼潤的皮膚','(C)木本植物的莖—皮孔','(D)青蛙—僅用鰓呼吸'], ans:3, exp:'蝌蚪用鰓呼吸，成蛙則改用肺與溼潤的皮膚進行氣體交換。' },
+          { id:'c4', diff:'基礎', q:'人體進行「吸氣」運動時，肋骨與橫膈的變化為何？', opts:['(A)肋骨上升、橫膈上升','(B)肋骨上升、橫膈下降','(C)肋骨下降、橫膈上升','(D)肋骨下降、橫膈下降'], ans:1, exp:'吸氣時肋骨上升、橫膈下降，胸腔擴大、肺臟隨之擴大，體外空氣進入肺內。' },
+          { id:'c5', diff:'基礎', q:'激烈運動後呼吸會加快，是因為血液中哪一種氣體濃度升高，刺激腦幹所引起？', opts:['(A)氧氣','(B)氮氣','(C)二氧化碳','(D)水蒸氣'], ans:2, exp:'血液中二氧化碳濃度增加會刺激腦幹（呼吸控制中樞），促使呼吸運動加快以排除過多二氧化碳。' },
+          { id:'c6', diff:'基礎', q:'下列有關人體排出體外物質的過程，何者「不可」稱為排泄作用？', opts:['(A)水分經皮膚排汗排出','(B)二氧化碳經肺部呼出','(C)尿素經腎臟形成尿液排出','(D)食物殘渣由肛門以糞便排出'], ans:3, exp:'排泄是排除細胞代謝廢物；糞便是未消化的食物殘渣，由肛門排出稱為排遺，非排泄作用。' },
+          { id:'c7', diff:'基礎', q:'下列哪一種生物代謝蛋白質後產生的含氮廢物，是以毒性最強的「氨」直接擴散排至水中？', opts:['(A)變形蟲與多數魚類','(B)人類與臺灣黑熊','(C)麻雀與黑面琵鷺','(D)蝗蟲與獨角仙'], ans:0, exp:'水中小生物與多數魚類直接排氨；哺乳類排尿素；鳥類與昆蟲則排尿酸。' },
+          { id:'c8', diff:'基礎', q:'人體泌尿系統中，負責過濾血液形成尿液的器官，以及暫時儲存尿液的構造，依序分別是？', opts:['(A)肝臟、膀胱','(B)腎臟、膀胱','(C)腎臟、輸尿管','(D)輸尿管、尿道'], ans:1, exp:'腎臟過濾血液形成尿液，經輸尿管送至膀胱暫時儲存，最後經尿道排出。' },
+          { id:'c9', diff:'基礎', q:'根據體熱來源分類，狐狸與蛇分別屬於哪一類動物？', opts:['(A)狐狸為外溫動物、蛇為內溫動物','(B)狐狸為內溫動物、蛇為外溫動物','(C)兩者皆為內溫動物','(D)兩者皆為外溫動物'], ans:1, exp:'哺乳類（狐狸）與鳥類為內溫動物；爬蟲類（蛇、蜥蜴）為外溫動物。' },
+          { id:'c10', diff:'基礎', q:'關於人體血糖的恆定，下列哪一種激素能使過高的血糖濃度「下降」？', opts:['(A)升糖素','(B)腎上腺素','(C)胰島素','(D)甲狀腺素'], ans:2, exp:'胰島素促進細胞利用葡萄糖並將多餘血糖轉為肝糖儲存，使血糖濃度下降。' },
+          // 進階 10 題
+          { id:'c11', diff:'進階', q:'在「寶特瓶呼吸模型」探討活動中，將底部氣球膜向下拉時，瓶內氣球會變大。請問底部氣球膜相當於人體何種構造？此動作模擬吸氣或呼氣？', opts:['(A)肺臟；吸氣','(B)橫膈；吸氣','(C)肋骨；呼氣','(D)橫膈；呼氣'], ans:1, exp:'底部氣球膜相當於橫膈，下拉相當於橫膈下降、胸腔擴大，模擬人體吸氣動作。' },
+          { id:'c12', diff:'進階', q:'在「植物呼吸作用」實驗中，甲瓶裝乾燥綠豆、乙瓶裝萌芽綠豆，靜置後將瓶內氣體趕入澄清石灰水中，何者會使石灰水明顯變混濁？原因為何？', opts:['(A)甲瓶，因光合作用產生氧氣','(B)乙瓶，因呼吸作用旺盛產生大量二氧化碳','(C)兩瓶皆會明顯變混濁','(D)兩瓶皆無變化'], ans:1, exp:'萌芽綠豆呼吸作用旺盛，釋出大量二氧化碳，會使澄清石灰水變混濁。' },
+          { id:'c13', diff:'進階', q:'對著乾燥的氯化亞鈷試紙呼氣數次，試紙的顏色變化與所檢測出的成分分別為何？', opts:['(A)由粉紅變藍；二氧化碳','(B)由藍變粉紅；水氣','(C)由澄清變混濁；氧氣','(D)由藍變粉紅；氧氣'], ans:1, exp:'氯化亞鈷試紙乾燥時呈藍色、潮溼時呈粉紅色，證明人體呼出氣體含有水氣。' },
+          { id:'c14', diff:'進階', q:'在「人體呼出氣體」實驗中，丙袋吹入人體呼出的氣體，丁袋以打氣筒灌入空氣。為何需將兩袋灌入「相同容量」的氣體？', opts:['(A)讓裝置較美觀','(B)證明空氣中完全沒有二氧化碳','(C)氣體體積是控制變因，兩組應相同以公平比較','(D)為了節省石灰水'], ans:2, exp:'控制氣體體積相同，才能準確比較呼出氣體與一般空氣中二氧化碳含量的高低。' },
+          { id:'c15', diff:'進階', q:'比較人體血液流入甲器官前後的成分變化：流入前「氨」較高、流出後「氨」變少且「尿素」變多。請問甲器官最可能是？', opts:['(A)腎臟','(B)肝臟','(C)肺臟','(D)膀胱'], ans:1, exp:'哺乳類在肝臟將毒性強的氨代謝成毒性較弱的尿素，再由血液送至腎臟形成尿液排出。' },
+          { id:'c16', diff:'進階', q:'夜晚多數植物氣孔關閉，若此時土壤水分過多，植物多餘的水分會如何排出？', opts:['(A)由皮孔直接噴出','(B)由葉片邊緣或尖端（葉脈末端）排出形成水珠','(C)由根部倒流回土壤','(D)轉變成二氧化碳排出'], ans:1, exp:'夜晚氣孔關閉蒸散不及時，根部吸收過多的水會從葉片邊緣或尖端排出形成水珠。' },
+          { id:'c17', diff:'進階', q:'下列陸生動物與其「防止水分散失構造」的配對，何者「錯誤」？', opts:['(A)瓢蟲—外骨骼','(B)蛇—鱗片','(C)人類—皮膚角質層','(D)青蛙—乾燥鱗片'], ans:3, exp:'蛙類皮膚無法有效防止水分散失，因此必須生活在潮溼的環境中。' },
+          { id:'c18', diff:'進階', q:'寒流來襲時，人們在戶外臉色較蒼白、甚至會發抖且食慾增加。請問臉色蒼白與發抖的原因分別為何？', opts:['(A)血管擴張增加散熱；減少產熱','(B)血管收縮減少散熱；肌肉顫抖增加體熱產生','(C)汗腺分泌增加；血糖下降','(D)呼吸變慢；血壓降低'], ans:1, exp:'天冷時體表血管收縮減少散熱故臉色蒼白，肌肉顫抖可增加體熱的產生。' },
+          { id:'c19', diff:'進階', q:'當人體長時間未進食導致血糖濃度過低時，身體會產生何種反應來維持血糖恆定？', opts:['(A)促進胰島素分泌，合成肝糖','(B)促進升糖素分泌，將肝糖分解為葡萄糖並產生飢餓感','(C)減少腎上腺素分泌','(D)由腎臟製造葡萄糖'], ans:1, exp:'血糖過低會刺激升糖素分泌，將肝糖分解為葡萄糖提升血糖，並刺激腦部產生飢餓感。' },
+          { id:'c20', diff:'進階', q:'下列哪一組狀況都會使人體的「血糖濃度升高」？(甲)小腸吸收消化後的葡萄糖 (乙)胰島素分泌增加 (丙)升糖素分泌增加 (丁)緊急時腎上腺素分泌增加', opts:['(A)甲乙丙','(B)甲丙丁','(C)乙丙丁','(D)甲乙丁'], ans:1, exp:'小腸吸收、升糖素與腎上腺素皆使血糖上升；胰島素則使血糖下降。' }
+        ]
+      },
+      bird: {
+        id: 'bird', name: '🦢 溼地黑琵島', unit: '第三次段考總複習', color: 0x38bdf8,
+        questions: [
+          { id:'r1', diff:'總複習', q:'佛經《心經》中提到「眼、耳、鼻、舌、身」與「色、聲、香、味、觸」的配對，與人體哪一種系統的受器最有關？', opts:['(A)神經系統','(B)呼吸系統','(C)消化系統','(D)內分泌系統'], ans:0, exp:'眼、耳、鼻、舌與皮膚皆為接收外界刺激的受器，與神經系統最有關。' },
+          { id:'r2', diff:'總複習', q:'關於人類受器的敘述，下列何者「錯誤」？', opts:['(A)眼睛可接受光線刺激傳到大腦視覺區','(B)舌頭受器可接受化學分子刺激','(C)皮膚有冷、熱、觸、壓、痛等不同受器','(D)眼睛亦可偵測到聲波'], ans:3, exp:'聲波需由耳朵的聽覺受器接收，眼睛無法偵測聲波。' },
+          { id:'r3', diff:'總複習', q:'某人因中風而不能言語、右半身行動不便，最可能是中樞神經系統中哪一部位受損？', opts:['(A)大腦（左半球）','(B)小腦','(C)腦幹','(D)脊髓'], ans:0, exp:'大腦主管語言與意識運動，且大腦左半球控制人體右半身的活動。' },
+          { id:'r4', diff:'總複習', q:'翰翰將右手放入甲杯熱水中立刻縮回，感覺熱燙疼痛；之後放入乙杯冷水覺得清涼。下列敘述何者「錯誤」？', opts:['(A)痛的感覺是在脊髓產生','(B)甲杯水溫高於乙杯水溫','(C)手立刻縮回是脊髓控制的反射動作','(D)反射動作不需經由大腦思考'], ans:0, exp:'痛覺等所有感覺皆在大腦感覺區產生，脊髓僅控制手立刻縮回的反射動作。' },
+          { id:'r5', diff:'總複習', q:'下列哪一項反應「不是」反射作用？', opts:['(A)手遇熱立刻縮回','(B)吸入胡椒粉打噴嚏','(C)手燙到時感覺疼痛','(D)吃到酸梅唾腺分泌唾液'], ans:2, exp:'感覺疼痛是由大腦感覺區產生的意識感覺，不屬於反射作用。' },
+          { id:'r6', diff:'總複習', q:'有關內分泌系統的敘述，下列何者正確？', opts:['(A)具有專門導管來運送激素','(B)激素由血液輸送，對特定細胞發生作用','(C)激素分泌量越多，身體機能越好','(D)作用速度比神經傳導更迅速'], ans:1, exp:'內分泌腺無導管，激素由血液運送至特定目標細胞，適量即可，作用較神經慢但持久。' },
+          { id:'r7', diff:'總複習', q:'運動員在比賽前若違法注射「腎上腺素」，會有違公平競賽精神，因為腎上腺素能產生何種作用？', opts:['(A)增進食慾補充營養','(B)使血糖上升、心跳加快、肌肉做強而有力的收縮','(C)使情緒放鬆不緊張','(D)減緩呼吸與循環'], ans:1, exp:'腎上腺素能迅速提升血糖、加快心跳並使肌肉強而有力收縮。' },
+          { id:'r8', diff:'總複習', q:'關於動物行為的敘述，下列何者「錯誤」？', opts:['(A)動物會利用特殊方式進行溝通、求偶與遷徙','(B)趨性屬於本能行為','(C)內分泌腺可控制某些行為的產生','(D)動物的行為皆是與生俱來，永遠不會改變'], ans:3, exp:'許多動物的行為可經由後天學習與訓練而改變，並非永遠不變。' },
+          { id:'r9', diff:'總複習', q:'下列哪一種現象屬於植物的「向性」？', opts:['(A)梅花在冬天開花','(B)碰觸含羞草葉片閉合','(C)酢漿草葉片夜晚下垂閉合','(D)橫放的豆苗盆栽，其莖彎曲向上生長'], ans:3, exp:'橫放豆苗的莖向上彎曲生長屬於背地性，為植物的向性表現。' },
+          { id:'r10', diff:'總複習', q:'關於「開跑後呼吸加快」的研究敘述，下列何者「錯誤」？', opts:['(A)運動使血液中二氧化碳增加','(B)增加的二氧化碳刺激腦幹的呼吸中樞','(C)血液中氧氣減少是引發呼吸加快的主因','(D)呼吸加快可使血液中二氧化碳濃度降低'], ans:2, exp:'引發人體呼吸加快的主因是血液中「二氧化碳」濃度升高，而非氧氣減少。' },
+          { id:'r11', diff:'總複習', q:'關於人體「呼氣」與「吸氣」的比較，下列哪一項敘述是「錯誤」的？', opts:['(A)呼氣時肺縮小、吸氣時肺脹大','(B)呼氣時胸腔縮小、吸氣時胸腔擴大','(C)呼氣時肋骨上舉、吸氣時肋骨下降','(D)呼氣時橫膈上升、吸氣時橫膈下降'], ans:2, exp:'正確為吸氣時肋骨上升、呼氣時肋骨下降。' },
+          { id:'r12', diff:'總複習', q:'肺部進行氣體交換時，由微血管擴散進入肺泡、最後被呼出體外的氣體，具有下列何種特性？', opts:['(A)會使乾燥氯化亞鈷試紙變藍','(B)會使澄清石灰水變混濁','(C)會使血液呈鮮紅色','(D)可幫助助燃'], ans:1, exp:'由微血管擴散進入肺泡排出的是二氧化碳，會使澄清石灰水變混濁。' },
+          { id:'r13', diff:'總複習', q:'生物進行呼吸作用的「最主要目的」為何？', opts:['(A)獲取維持生命所需的能量','(B)散熱降溫','(C)排出多餘水分','(D)製造葡萄糖'], ans:0, exp:'呼吸作用的核心目的是分解養分以獲取維持生命所需的能量。' },
+          { id:'r14', diff:'總複習', q:'關於不同動物排除含氮廢物的方式，下列敘述何者正確？', opts:['(A)單細胞生物直接將氨擴散排到細胞外','(B)昆蟲形成尿素隨糞便排出','(C)人類在腎臟將氨合成尿素','(D)淡水魚形成尿酸由腎臟排出'], ans:0, exp:'單細胞生物直接排氨；昆蟲排尿酸；人類在肝臟合成尿素；魚類主要排氨。' },
+          { id:'r15', diff:'總複習', q:'冬天寒流來襲時，常有老年人中風送醫，下列何者是最可能發生的生理原因？', opts:['(A)血管擴張導致血壓過低','(B)周邊血管收縮以減少散熱，導致血壓上升','(C)汗腺大量排汗造成脫水','(D)肌肉顫抖使血糖飆升'], ans:1, exp:'天冷時周邊血管收縮減少散熱，容易導致血壓上升而增加中風風險。' },
+          { id:'r16', diff:'總複習', q:'翰翰進食後血糖先升高，但在進食後 2～3 小時之間血糖逐漸下降至正常值，最主要的原因為何？', opts:['(A)胰島素分泌增加，促進血糖進入細胞被利用或轉為肝糖儲存','(B)升糖素促使肝糖轉變為血糖','(C)腎上腺素大量分泌','(D)血糖直接隨尿液全部排出'], ans:0, exp:'進食後血糖升高會刺激胰島素分泌，促進細胞利用或轉為肝糖儲存使血糖下降。' },
+          { id:'r17', diff:'總複習', q:'琳琳參加「飢餓三十」活動連續 30 小時沒吃東西，此時身體會產生哪些反應來調節血糖恆定？(甲)促進胰島素分泌 (乙)抑制胰島素分泌 (丙)促進升糖素分泌 (丁)抑制升糖素分泌', opts:['(A)甲丙','(B)甲丁','(C)乙丙','(D)乙丁'], ans:2, exp:'血糖偏低時會抑制胰島素分泌，並促進升糖素分泌以分解肝糖提升血糖。' },
+          { id:'r18', diff:'總複習', q:'人體肝臟具有多種重要功能，請問下列何者「不是」肝臟的功能？', opts:['(A)將有毒的氨轉換成尿素','(B)分泌膽汁協助消化脂質','(C)過濾血液並將尿素形成尿液排出','(D)儲存與分解肝糖以調節血糖'], ans:2, exp:'過濾血液並形成尿液排出是腎臟的功能，肝臟負責將氨轉換成尿素。' },
+          { id:'r19', diff:'總複習', q:'在高山上進行登山活動時，若想刻意「用意識調整呼吸節奏」，以及平時「體內自動依二氧化碳濃度調節呼吸」，分別由腦中哪兩個部位執行？', opts:['(A)腦幹、大腦','(B)大腦、小腦','(C)大腦、腦幹','(D)小腦、腦幹'], ans:2, exp:'意識控制呼吸訓練由大腦執行；自動偵測二氧化碳調節呼吸節奏由腦幹執行。' },
+          { id:'r20', diff:'總複習', q:'巴夫洛夫的「制約反應實驗」中，狗原本看到食物會流口水，經反覆「搖鈴＋給食物」訓練後，最後「只搖鈴不給食物」狗也會流口水。請問「只聽鈴聲就流口水」屬於何種行為？', opts:['(A)天生反射作用','(B)學習行為（制約反應）','(C)動物的趨性','(D)內分泌調節'], ans:1, exp:'只聽鈴聲就流口水是經過後天訓練與連結而成的學習行為（制約反應）。' }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       2. WEB AUDIO API SOUND ENGINE
+    ===================================================================== */
+    const Sound = (() => {
+      let ctx = null;
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+      function tone(freq, type, dur, vol = 0.15, slideTo = null) {
+        try {
+          init();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+          gain.gain.setValueAtTime(vol, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (e) {}
+      }
+      return {
+        slash: () => { tone(520, 'sawtooth', 0.12, 0.16, 140); tone(900, 'triangle', 0.08, 0.1, 220); },
+        jump: () => tone(240, 'sine', 0.16, 0.14, 520),
+        correct: () => {
+          tone(523, 'triangle', 0.12, 0.16);
+          setTimeout(() => tone(659, 'triangle', 0.12, 0.16), 90);
+          setTimeout(() => tone(784, 'triangle', 0.2, 0.18), 180);
+        },
+        wrong: () => {
+          tone(220, 'sawtooth', 0.18, 0.15, 140);
+          setTimeout(() => tone(160, 'sawtooth', 0.22, 0.15, 110), 140);
+        },
+        hit: () => tone(120, 'square', 0.18, 0.18, 60),
+        boss: () => {
+          tone(110, 'sawtooth', 0.35, 0.18, 55);
+          setTimeout(() => tone(165, 'sawtooth', 0.35, 0.16, 82), 200);
+        },
+        victory: () => {
+          [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 'triangle', 0.25, 0.18), i * 120));
+        }
+      };
+    })();
+
+    /* =====================================================================
+       3. GAME STATE & STORAGE / FIREBASE SYNC
+    ===================================================================== */
+    const state = {
+      uid: 'local_' + Math.random().toString(36).slice(2, 9),
+      name: '草帽勇者' + Math.floor(100 + Math.random() * 899),
+      score: 0,
+      coins: 0,
+      combo: 0,
+      hp: 100,
+      maxHp: 100,
+      invincible: false,
+      clearedIslands: [],
+      wrongBank: [],
+      mode: 'lobby', // 'lobby' | 'sea' | 'island' | 'boss' | 'transition'
+      currentIsland: null,
+      wave: 1,
+      maxWaves: 6,
+      bossHp: 300,
+      bossMaxHp: 300,
+      items: { heal: 2, fifty: 2, freeze: 2, boost: 2 },
+      boostActive: false,
+      sessionHistory: [],
+      usedQuestionIds: new Set(),
+      leaderboard: [],
+      firebaseReady: false,
+      quizOpen: false
+    };
+
+    let db = null, auth = null, currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'onepiece-bio-3d';
+
+    function showToast(msg, color = 'cyan') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        cyan: 'border-cyan-400/60 text-cyan-100',
+        emerald: 'border-emerald-400/60 text-emerald-200',
+        amber: 'border-amber-400/60 text-amber-200',
+        rose: 'border-rose-400/60 text-rose-200'
+      };
+      el.className = `glass px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold border ${colors[color] || colors.cyan} shadow-xl transition-all duration-300`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-10px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function showTransition(icon, title, sub, duration, cb) {
+      const ov = document.getElementById('transition-overlay');
+      document.getElementById('transition-icon').textContent = icon;
+      document.getElementById('transition-title').textContent = title;
+      document.getElementById('transition-sub').textContent = sub;
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+      setTimeout(() => {
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+        if (cb) cb();
+      }, duration);
+    }
+
+    async function initCloudAndSave() {
+      const connBadge = document.getElementById('conn-badge');
+      try {
+        const localRaw = localStorage.getItem('onepiece_bio_save_v1');
+        if (localRaw) {
+          const parsed = JSON.parse(localRaw);
+          if (parsed.name) state.name = parsed.name;
+          if (parsed.score) state.score = parsed.score;
+          if (parsed.coins) state.coins = parsed.coins;
+          if (Array.isArray(parsed.clearedIslands)) state.clearedIslands = parsed.clearedIslands;
+          if (Array.isArray(parsed.wrongBank)) state.wrongBank = parsed.wrongBank;
+          showAutoSaveBanner();
+        }
+      } catch (e) {}
+
+      document.getElementById('player-name-input').value = state.name;
+      updateHUD();
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+          if (currentUser) {
+            state.uid = currentUser.uid;
+            state.firebaseReady = true;
+            connBadge.textContent = '🌐 雲端即時同步';
+            connBadge.className = 'px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-xs font-bold text-emerald-300';
+            await loadCloudSave();
+            subscribeLeaderboard();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Cloud sync unavailable, using local mode:', err);
+      }
+      connBadge.textContent = '💾 本機離線存檔模式';
+      renderLeaderboard();
+    }
+
+    async function loadCloudSave() {
+      if (!currentUser || !db) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'saveData', 'profile');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const d = snap.data();
+          if ((d.score || 0) >= state.score) {
+            state.name = d.name || state.name;
+            state.score = d.score || 0;
+            state.coins = d.coins || 0;
+            state.clearedIslands = Array.isArray(d.clearedIslands) ? d.clearedIslands : [];
+            state.wrongBank = Array.isArray(d.wrongBank) ? d.wrongBank : [];
+            document.getElementById('player-name-input').value = state.name;
+            showAutoSaveBanner();
+            updateHUD();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveProgress(silent = true) {
+      const nameInput = document.getElementById('player-name-input').value.trim();
+      if (nameInput) state.name = nameInput;
+      const payload = {
+        uid: state.uid,
+        name: state.name,
+        score: state.score,
+        coins: state.coins,
+        clearedIslands: state.clearedIslands,
+        wrongBank: state.wrongBank,
+        updatedAt: Date.now()
+      };
+      try { localStorage.setItem('onepiece_bio_save_v1', JSON.stringify(payload)); } catch (e) {}
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'saveData', 'profile'), payload);
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', currentUser.uid), {
+            uid: currentUser.uid,
+            name: state.name,
+            score: state.score,
+            clearedCount: state.clearedIslands.length,
+            updatedAt: Date.now()
+          });
+        } catch (e) {}
+      }
+      if (!silent) showToast('💾 進度已儲存並同步！', 'emerald');
+      updateHUD();
+      renderLeaderboard();
+    }
+
+    function subscribeLeaderboard() {
+      if (!currentUser || !db) return;
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+      onSnapshot(colRef, (snap) => {
+        const list = [];
+        snap.forEach((docSnap) => list.push(docSnap.data()));
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+        state.leaderboard = list;
+        renderLeaderboard();
+      }, (err) => console.warn('Leaderboard error:', err));
+    }
+
+    function showAutoSaveBanner() {
+      if (state.score > 0 || state.clearedIslands.length > 0 || state.wrongBank.length > 0) {
+        const banner = document.getElementById('autosave-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('autosave-text').textContent =
+          `💾 偵測到同帳號自動存檔紀錄・已守護 ${state.clearedIslands.length} 座島嶼 • 累計 ${state.score} 積分`;
+      }
+    }
+
+    function renderLeaderboard() {
+      let list = state.leaderboard.length > 0 ? [...state.leaderboard] : [{
+        uid: state.uid, name: state.name, score: state.score, clearedCount: state.clearedIslands.length
+      }];
+      if (!list.some(x => x.uid === state.uid)) {
+        list.push({ uid: state.uid, name: state.name, score: state.score, clearedCount: state.clearedIslands.length });
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+      }
+      const myIdx = list.findIndex(x => x.uid === state.uid);
+      const myRank = myIdx >= 0 ? `#${myIdx + 1}` : '#-';
+      document.getElementById('hud-rank').textContent = myRank;
+      document.getElementById('lb-my-rank').textContent = myRank;
+      document.getElementById('lb-total-players').textContent = `全服參賽人數 ${list.length} 位勇者`;
+      document.getElementById('lb-my-card').textContent =
+        `我 (即時同步)｜最高積分：${state.score} 分 • 已守護 ${state.clearedIslands.length} 島`;
+
+      const container = document.getElementById('lb-list');
+      container.innerHTML = '';
+      list.slice(0, 50).forEach((row, idx) => {
+        const isMe = row.uid === state.uid;
+        const div = document.createElement('div');
+        div.className = `grid grid-cols-12 items-center py-2.5 px-3 text-xs sm:text-sm ${isMe ? 'bg-cyan-500/20 rounded-xl font-black text-amber-200' : 'text-slate-200'}`;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        div.innerHTML = `
+          <div class="col-span-2 font-black">${medal}</div>
+          <div class="col-span-5 truncate">${row.name || '匿名勇者'}</div>
+          <div class="col-span-3 text-right font-bold text-amber-300">${row.score || 0}</div>
+          <div class="col-span-2 text-right font-bold text-emerald-300">${row.clearedCount || 0}/3</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-coins').textContent = state.coins;
+      document.getElementById('hud-combo').textContent = state.combo;
+      document.getElementById('hud-hp-text').textContent = `${Math.max(0, state.hp)}/${state.maxHp}`;
+      document.getElementById('hud-hp-bar').style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
+      document.getElementById('hud-wrong-count').textContent = state.wrongBank.length;
+      document.getElementById('lobby-wrong-count').textContent = state.wrongBank.length;
+
+      const marks = [
+        { id: 'bear', el: 'prog-bear', label: '🐻 玉山黑熊島 (CH5)' },
+        { id: 'cat', el: 'prog-cat', label: '🐆 淺山石虎島 (CH6)' },
+        { id: 'bird', el: 'prog-bird', label: '🦢 溼地黑琵島 (段考複習)' }
+      ];
+      marks.forEach(m => {
+        const cleared = state.clearedIslands.includes(m.id);
+        const el = document.getElementById(m.el);
+        el.textContent = cleared ? `${m.label} ✔` : m.label;
+        el.className = cleared
+          ? 'px-2 py-0.5 rounded-lg bg-emerald-500/30 text-emerald-200 border border-emerald-400/60'
+          : 'px-2 py-0.5 rounded-lg bg-slate-800/70 text-slate-300 border border-slate-600/50';
+      });
+    }
+
+    function updateBossHUD() {
+      document.getElementById('boss-hp-text').textContent = `HP: ${Math.max(0, state.bossHp)} / ${state.bossMaxHp}`;
+      document.getElementById('boss-hp-bar').style.width = `${Math.max(0, (state.bossHp / state.bossMaxHp) * 100)}%`;
+    }
+
+    /* =====================================================================
+       4. THREE.JS 3D SCENE SETUP & LOW-POLY MODELS
+    ===================================================================== */
+    const canvas = document.getElementById('game-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0ea5e9);
+    scene.fog = new THREE.FogExp2(0x0ea5e9, 0.009);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 300);
+    camera.position.set(0, 14, 30);
+
+    // Lights
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.9);
+    scene.add(hemiLight);
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.1);
+    dirLight.position.set(25, 40, 20);
+    scene.add(dirLight);
+
+    // World Stage Groups
+    const seaGroup = new THREE.Group();
+    const islandGroup = new THREE.Group();
+    const bossGroup = new THREE.Group();
+    scene.add(seaGroup);
+    scene.add(islandGroup);
+    scene.add(bossGroup);
+    islandGroup.visible = false;
+    bossGroup.visible = false;
+
+    // ---- STAGE 1: SEA WORLD ----
+    let oceanMesh, boatGroup;
+    const seaIslands = [];
+    const ISLAND_LABEL_META = {
+      bear: { title: '🐻 玉山黑熊島', unit: 'CH5 生物體的協調作用', sub: '基礎10題＋進階10題', accent: 'border-emerald-400/70 text-emerald-200' },
+      cat:  { title: '🐆 淺山石虎島', unit: 'CH6 生物體的恆定', sub: '基礎10題＋進階10題', accent: 'border-amber-400/70 text-amber-200' },
+      bird: { title: '🦢 溼地黑琵島', unit: '第三次段考總複習', sub: 'CH5~CH6 精選20題', accent: 'border-sky-400/70 text-sky-200' }
+    };
+
+    function createSeaLabelEl(id) {
+      const meta = ISLAND_LABEL_META[id];
+      const layer = document.getElementById('sea-labels-layer');
+      const el = document.createElement('div');
+      el.id = `sea-label-${id}`;
+      el.className = `glass absolute rounded-2xl px-2.5 py-1.5 text-center border-2 ${meta.accent} transition-shadow duration-200 whitespace-nowrap`;
+      el.innerHTML = `
+        <div class="flex items-center justify-center gap-1">
+          <span class="text-xs sm:text-sm font-black text-white">${meta.title}</span>
+          <span id="sea-badge-${id}" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400/90 text-slate-950 text-[10px] font-black">✔ 已守護</span>
+        </div>
+        <div class="text-[11px] sm:text-xs font-bold mt-0.5">${meta.unit}</div>
+        <div class="text-[10px] text-slate-300">${meta.sub}</div>
+        <div id="sea-near-${id}" class="hidden mt-0.5 text-[10px] font-black text-amber-300 animate-pulse">⛵ 即將自動登陸...</div>
+      `;
+      layer.appendChild(el);
+      return el;
+    }
+
+    function updateSeaLabels() {
+      const layer = document.getElementById('sea-labels-layer');
+      if (state.mode !== 'sea') {
+        layer.classList.add('hidden');
+        return;
+      }
+      layer.classList.remove('hidden');
+
+      const projVec = new THREE.Vector3();
+      seaIslands.forEach(isl => {
+        if (!isl.labelEl) return;
+        // Project from the front/bottom edge of each island so the label sits cleanly below it
+        projVec.set(isl.x, 0, isl.z + isl.radius + 0.6);
+        projVec.project(camera);
+
+        if (projVec.z > 1) {
+          isl.labelEl.style.display = 'none';
+          return;
+        }
+        const sx = (projVec.x * 0.5 + 0.5) * window.innerWidth;
+        const sy = (-projVec.y * 0.5 + 0.5) * window.innerHeight;
+        const camDist = camera.position.distanceTo(new THREE.Vector3(isl.x, 0, isl.z));
+        const scale = THREE.MathUtils.clamp(36 / Math.max(camDist, 18), 0.72, 1.0);
+
+        isl.labelEl.style.display = 'block';
+        isl.labelEl.style.left = `${sx}px`;
+        isl.labelEl.style.top = `${sy}px`;
+        isl.labelEl.style.transform = `translate(-50%, 6px) scale(${scale.toFixed(3)})`;
+
+        const cleared = state.clearedIslands.includes(isl.id);
+        const badgeEl = document.getElementById(`sea-badge-${isl.id}`);
+        if (badgeEl) badgeEl.classList.toggle('hidden', !cleared);
+
+        const dBoat = Math.hypot(boatGroup.position.x - isl.x, boatGroup.position.z - isl.z);
+        const isNear = dBoat < isl.radius + 4.0;
+        const nearEl = document.getElementById(`sea-near-${isl.id}`);
+        if (nearEl) nearEl.classList.toggle('hidden', !isNear);
+        isl.labelEl.classList.toggle('pulse-glow', isNear);
+      });
+    }
+
+    function buildSeaWorld() {
+      // Animated Low-Poly Ocean
+      const oceanGeo = new THREE.PlaneGeometry(240, 240, 32, 32);
+      oceanGeo.rotateX(-Math.PI / 2);
+      const oceanMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7, roughness: 0.35, metalness: 0.15, flatShading: true
+      });
+      oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+      seaGroup.add(oceanMesh);
+
+      // 3 Conservation Islands (compact layout so all 3 fit in one viewport)
+      const configs = [
+        { id: 'bear', x: -12, z: -4,  baseColor: 0x059669, peakColor: 0xe2e8f0, ringColor: 0x34d399 },
+        { id: 'cat',  x: 0,   z: -13, baseColor: 0xd97706, peakColor: 0xfde68a, ringColor: 0xfbbf24 },
+        { id: 'bird', x: 12,  z: -4,  baseColor: 0x0284c7, peakColor: 0xf8fafc, ringColor: 0x38bdf8 }
+      ];
+
+      configs.forEach(cfg => {
+        const g = new THREE.Group();
+        g.position.set(cfg.x, 0, cfg.z);
+        g.scale.setScalar(0.52);
+
+        // Sandy Shore
+        const shore = new THREE.Mesh(
+          new THREE.CylinderGeometry(8.5, 10.5, 1.4, 9),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, flatShading: true })
+        );
+        shore.position.y = 0.5;
+        g.add(shore);
+
+        // Island Main Terrain
+        const mound = new THREE.Mesh(
+          new THREE.CylinderGeometry(6.8, 8.2, 2.2, 9),
+          new THREE.MeshStandardMaterial({ color: cfg.baseColor, flatShading: true })
+        );
+        mound.position.y = 1.9;
+        g.add(mound);
+
+        // Landmark Feature per Island
+        if (cfg.id === 'bear') {
+          const peak = new THREE.Mesh(
+            new THREE.ConeGeometry(4.4, 7.2, 6),
+            new THREE.MeshStandardMaterial({ color: 0x047857, flatShading: true })
+          );
+          peak.position.y = 5.6;
+          g.add(peak);
+          const snow = new THREE.Mesh(
+            new THREE.ConeGeometry(2.0, 3.0, 6),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true })
+          );
+          snow.position.y = 7.8;
+          g.add(snow);
+        } else if (cfg.id === 'cat') {
+          const hill = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(3.6, 0),
+            new THREE.MeshStandardMaterial({ color: 0xb45309, flatShading: true })
+          );
+          hill.position.y = 4.6;
+          g.add(hill);
+          const rock = new THREE.Mesh(
+            new THREE.OctahedronGeometry(2.2, 0),
+            new THREE.MeshStandardMaterial({ color: 0xf59e0b, flatShading: true })
+          );
+          rock.position.set(2.5, 4.2, 1.5);
+          g.add(rock);
+        } else {
+          const lagoon = new THREE.Mesh(
+            new THREE.CylinderGeometry(4.8, 4.8, 0.3, 12),
+            new THREE.MeshStandardMaterial({ color: 0x7dd3fc, flatShading: true })
+          );
+          lagoon.position.y = 3.1;
+          g.add(lagoon);
+          const tower = new THREE.Mesh(
+            new THREE.ConeGeometry(2.2, 6.2, 5),
+            new THREE.MeshStandardMaterial({ color: 0xf8fafc, flatShading: true })
+          );
+          tower.position.set(0, 5.5, -1);
+          g.add(tower);
+        }
+
+        // Glowing Beacon Ring
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(10.6, 0.22, 8, 32),
+          new THREE.MeshBasicMaterial({ color: cfg.ringColor, transparent: true, opacity: 0.75 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.35;
+        g.add(ring);
+
+        seaGroup.add(g);
+        const labelEl = createSeaLabelEl(cfg.id);
+        seaIslands.push({ id: cfg.id, group: g, x: cfg.x, z: cfg.z, radius: 5.5, labelEl });
+      });
+
+      // 3D Patrol Boat
+      boatGroup = new THREE.Group();
+      const hull = new THREE.Mesh(
+        new THREE.BoxGeometry(2.2, 0.9, 4.2),
+        new THREE.MeshStandardMaterial({ color: 0x92400e, flatShading: true })
+      );
+      hull.position.y = 0.45;
+      boatGroup.add(hull);
+
+      const bow = new THREE.Mesh(
+        new THREE.ConeGeometry(1.4, 2.0, 4),
+        new THREE.MeshStandardMaterial({ color: 0xb45309, flatShading: true })
+      );
+      bow.rotation.x = -Math.PI / 2;
+      bow.rotation.z = Math.PI / 4;
+      bow.position.set(0, 0.55, -2.8);
+      boatGroup.add(bow);
+
+      const mast = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.14, 4.2, 6),
+        new THREE.MeshStandardMaterial({ color: 0x78350f })
+      );
+      mast.position.set(0, 2.6, 0);
+      boatGroup.add(mast);
+
+      const sail = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 2.4, 0.12),
+        new THREE.MeshStandardMaterial({ color: 0xfef3c7, flatShading: true })
+      );
+      sail.position.set(0, 2.9, -0.2);
+      boatGroup.add(sail);
+
+      const emblem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 0.18, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+      );
+      emblem.rotation.x = Math.PI / 2;
+      emblem.position.set(0, 2.9, -0.3);
+      boatGroup.add(emblem);
+
+      boatGroup.scale.setScalar(0.75);
+      boatGroup.position.set(0, 0.2, 8.5);
+      seaGroup.add(boatGroup);
+    }
+
+    // ---- STAGE 2 & 3: HERO, ISLAND ARENA, BOSS ARENA ----
+    let heroGroup, heroSword, slashTimer = 0;
+    let heroVelY = 0, heroOnGround = true;
+    let currentMonster = null;
+    let bossMesh = null, bossShieldMesh = null;
+    const bossProjectiles = [];
+    const bossShockwaves = [];
+    let bossAttackCooldown = 1.6;
+    let hitInvulnTimer = 0;
+
+    function createHeroMesh() {
+      const g = new THREE.Group();
+      // Body
+      const torso = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 1.2, 0.6),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, flatShading: true })
+      );
+      torso.position.y = 1.1;
+      g.add(torso);
+      // Shorts
+      const legs = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 0.65, 0.55),
+        new THREE.MeshStandardMaterial({ color: 0x2563eb, flatShading: true })
+      );
+      legs.position.y = 0.35;
+      g.add(legs);
+      // Head
+      const head = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.45, 0),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a, flatShading: true })
+      );
+      head.position.y = 2.05;
+      g.add(head);
+      // Straw Hat
+      const hatBrim = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.85, 0.85, 0.1, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, flatShading: true })
+      );
+      hatBrim.position.y = 2.38;
+      g.add(hatBrim);
+      const hatTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.48, 0.54, 0.35, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, flatShading: true })
+      );
+      hatTop.position.y = 2.55;
+      g.add(hatTop);
+      const hatBand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.51, 0.53, 0.1, 12),
+        new THREE.MeshStandardMaterial({ color: 0xdc2626 })
+      );
+      hatBand.position.y = 2.45;
+      g.add(hatBand);
+
+      // Sword Pivot
+      heroSword = new THREE.Group();
+      heroSword.position.set(0.65, 1.2, 0);
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(0.14, 1.8, 0.25),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7 })
+      );
+      blade.position.y = 0.85;
+      heroSword.add(blade);
+      heroSword.rotation.x = Math.PI / 5;
+      g.add(heroSword);
+
+      return g;
+    }
+
+    function clearGroup(group) {
+      while (group.children.length > 0) {
+        group.remove(group.children[0]);
+      }
+    }
+
+    function buildIslandArena(islandId) {
+      clearGroup(islandGroup);
+      const data = QUESTION_BANK[islandId];
+
+      // Arena Ground
+      const ground = new THREE.Mesh(
+        new THREE.CylinderGeometry(20, 22, 2, 16),
+        new THREE.MeshStandardMaterial({ color: data.color, flatShading: true })
+      );
+      ground.position.y = -1;
+      islandGroup.add(ground);
+
+      // Decorative Low-Poly Trees / Rocks around edge
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2;
+        const r = 16.8;
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.3, 0.45, 2.2, 6),
+          new THREE.MeshStandardMaterial({ color: 0x78350f, flatShading: true })
+        );
+        trunk.position.y = 1.1;
+        tree.add(trunk);
+        const foliage = new THREE.Mesh(
+          new THREE.ConeGeometry(1.6, 3.2, 6),
+          new THREE.MeshStandardMaterial({ color: islandId === 'cat' ? 0xf59e0b : 0x047857, flatShading: true })
+        );
+        foliage.position.y = 3.2;
+        tree.add(foliage);
+        tree.position.set(Math.cos(ang) * r, 0, Math.sin(ang) * r);
+        islandGroup.add(tree);
+      }
+
+      heroGroup = createHeroMesh();
+      heroGroup.position.set(0, 0, 10);
+      heroVelY = 0;
+      heroOnGround = true;
+      islandGroup.add(heroGroup);
+
+      spawnWaveMonster();
+    }
+
+    function spawnWaveMonster() {
+      if (currentMonster) {
+        islandGroup.remove(currentMonster);
+        currentMonster = null;
+      }
+      const m = new THREE.Group();
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.35, 0),
+        new THREE.MeshStandardMaterial({ color: 0xc026d3, emissive: 0x701a75, emissiveIntensity: 0.7, flatShading: true })
+      );
+      core.position.y = 1.8;
+      m.add(core);
+
+      const aura = new THREE.Mesh(
+        new THREE.TorusGeometry(1.9, 0.12, 8, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+      );
+      aura.rotation.x = Math.PI / 2;
+      aura.position.y = 0.25;
+      m.add(aura);
+
+      const ang = Math.random() * Math.PI * 2;
+      m.position.set(Math.cos(ang) * 7, 0, Math.sin(ang) * 7 - 2);
+      islandGroup.add(m);
+      currentMonster = m;
+    }
+
+    function buildBossArena() {
+      clearGroup(bossGroup);
+      bossProjectiles.length = 0;
+      bossShockwaves.length = 0;
+      bossAttackCooldown = 1.5;
+
+      // Floating Cyber Platform
+      const plat = new THREE.Mesh(
+        new THREE.CylinderGeometry(22, 20, 1.5, 16),
+        new THREE.MeshStandardMaterial({ color: 0x1e1b4b, emissive: 0x312e81, emissiveIntensity: 0.35, flatShading: true })
+      );
+      plat.position.y = -0.75;
+      bossGroup.add(plat);
+
+      const gridRing = new THREE.Mesh(
+        new THREE.TorusGeometry(21.5, 0.25, 8, 48),
+        new THREE.MeshBasicMaterial({ color: 0xd946ef })
+      );
+      gridRing.rotation.x = Math.PI / 2;
+      gridRing.position.y = 0.05;
+      bossGroup.add(gridRing);
+
+      // Starfield Cubes
+      for (let i = 0; i < 40; i++) {
+        const star = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.4, 0),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x38bdf8 : 0xf472b6 })
+        );
+        star.position.set((Math.random() - 0.5) * 90, 6 + Math.random() * 28, (Math.random() - 0.5) * 90);
+        bossGroup.add(star);
+      }
+
+      // Boss Model
+      bossMesh = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.6, 0),
+        new THREE.MeshStandardMaterial({ color: 0x9333ea, emissive: 0x581c87, emissiveIntensity: 0.8, flatShading: true })
+      );
+      body.position.y = 3.5;
+      bossMesh.add(body);
+
+      const crown = new THREE.Mesh(
+        new THREE.ConeGeometry(1.6, 2.0, 5),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.5, flatShading: true })
+      );
+      crown.position.y = 6.5;
+      bossMesh.add(crown);
+
+      // Bio Shield Sphere
+      bossShieldMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(3.8, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.65 })
+      );
+      bossShieldMesh.position.y = 3.5;
+      bossMesh.add(bossShieldMesh);
+
+      bossMesh.position.set(0, 0, -9);
+      bossGroup.add(bossMesh);
+
+      heroGroup = createHeroMesh();
+      heroGroup.position.set(0, 0, 12);
+      heroVelY = 0;
+      heroOnGround = true;
+      bossGroup.add(heroGroup);
+    }
+
+    function spawnBossAttack() {
+      if (!bossMesh || !heroGroup) return;
+      if (Math.random() < 0.6) {
+        // Fireball aimed toward hero
+        const fb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.75, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xf97316 })
+        );
+        fb.position.set(bossMesh.position.x, 1.3, bossMesh.position.z + 2);
+        const dir = new THREE.Vector3().subVectors(heroGroup.position, fb.position);
+        dir.y = 0;
+        dir.normalize();
+        bossGroup.add(fb);
+        bossProjectiles.push({ mesh: fb, dir, speed: 12.5, life: 4 });
+      } else {
+        // Ground Shockwave Ring
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.0, 0.25, 8, 32),
+          new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.9 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(bossMesh.position.x, 0.35, bossMesh.position.z);
+        bossGroup.add(ring);
+        bossShockwaves.push({ mesh: ring, radius: 2.0, speed: 10.5, hit: false });
+      }
+    }
+
+    /* =====================================================================
+       5. STAGE TRANSITIONS
+    ===================================================================== */
+    function enterSeaMode() {
+      state.mode = 'sea';
+      state.quizOpen = false;
+      seaGroup.visible = true;
+      islandGroup.visible = false;
+      bossGroup.visible = false;
+      scene.background = new THREE.Color(0x0ea5e9);
+      scene.fog = new THREE.FogExp2(0x0ea5e9, 0.009);
+
+      document.getElementById('lobby-screen').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      document.getElementById('hud').classList.add('flex');
+      document.getElementById('stage-banner').classList.add('hidden');
+      document.getElementById('boss-hud').classList.add('hidden');
+      document.getElementById('hud-zone').textContent = '🏝️ 臺灣保育群島海域';
+
+      boatGroup.position.set(0, 0.2, 8.5);
+      boatGroup.rotation.y = 0;
+      updateHUD();
+      updateSeaLabels();
+    }
+
+    function enterIslandMode(islandId) {
+      const data = QUESTION_BANK[islandId];
+      state.mode = 'transition';
+      updateSeaLabels();
+      showTransition('🏝️', '正在自動登陸島嶼...', `登陸 ${data.name}（${data.unit}）`, 1300, () => {
+        state.mode = 'island';
+        state.currentIsland = islandId;
+        state.wave = 1;
+        state.hp = state.maxHp;
+        state.items = { heal: 2, fifty: 2, freeze: 2, boost: 2 };
+        state.boostActive = false;
+        state.sessionHistory = [];
+        state.usedQuestionIds.clear();
+
+        seaGroup.visible = false;
+        islandGroup.visible = true;
+        bossGroup.visible = false;
+        scene.background = new THREE.Color(0x38bdf8);
+        scene.fog = new THREE.FogExp2(0x38bdf8, 0.012);
+
+        buildIslandArena(islandId);
+        document.getElementById('hud-zone').textContent = `${data.name}｜${data.unit}`;
+        document.getElementById('stage-banner').classList.remove('hidden');
+        document.getElementById('stage-banner').classList.add('flex');
+        document.getElementById('stage-wave-text').textContent = `👾 干擾靈 Wave ${state.wave} / ${state.maxWaves}`;
+        document.getElementById('boss-hud').classList.add('hidden');
+        updateHUD();
+        showToast('⚔️ 靠近發光干擾靈並按 J 或點擊「淨化」發動答題攻擊！', 'amber');
+      });
+    }
+
+    function enterBossMode() {
+      state.mode = 'transition';
+      Sound.boss();
+      showTransition('🌀', '時空裂縫開啟 • 轉移至異次元保育聖域！', '低重力戰場啟動！跳躍閃避火球與震盪波並揮劍破盾', 1800, () => {
+        state.mode = 'boss';
+        state.bossHp = state.bossMaxHp;
+        seaGroup.visible = false;
+        islandGroup.visible = false;
+        bossGroup.visible = true;
+        scene.background = new THREE.Color(0x09051a);
+        scene.fog = new THREE.FogExp2(0x09051a, 0.014);
+
+        buildBossArena();
+        const data = QUESTION_BANK[state.currentIsland];
+        document.getElementById('hud-zone').textContent = `🌀 異次元聖域｜${data.name}（${data.unit}）`;
+        document.getElementById('stage-banner').classList.add('hidden');
+        document.getElementById('boss-hud').classList.remove('hidden');
+        document.getElementById('boss-hud').classList.add('flex');
+        updateBossHUD();
+      });
+    }
+
+    /* =====================================================================
+       6. QUIZ BATTLE SYSTEM & TACTICAL ITEMS
+    ===================================================================== */
+    let activeQuiz = null;
+    let quizTimerId = null;
+    let quizTimeLeft = 15.0;
+    let quizFrozen = false;
+    let quizLocked = false;
+
+    function pickQuestion() {
+      const bank = QUESTION_BANK[state.currentIsland].questions;
+      const unused = bank.filter(q => !state.usedQuestionIds.has(q.id));
+      const pool = unused.length > 0 ? unused : bank;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.usedQuestionIds.add(chosen.id);
+      return chosen;
+    }
+
+    function updateItemButtons() {
+      document.getElementById('cnt-heal').textContent = state.items.heal;
+      document.getElementById('cnt-5050').textContent = state.items.fifty;
+      document.getElementById('cnt-freeze').textContent = state.items.freeze;
+      document.getElementById('cnt-boost').textContent = state.items.boost;
+    }
+
+    function openQuizBattle(isBoss) {
+      if (state.quizOpen) return;
+      state.quizOpen = true;
+      quizLocked = false;
+      quizFrozen = false;
+      quizTimeLeft = 15.0;
+      state.boostActive = false;
+
+      const islandData = QUESTION_BANK[state.currentIsland];
+      const qObj = pickQuestion();
+      activeQuiz = { qObj, isBoss };
+
+      document.getElementById('quiz-unit-badge').textContent = islandData.unit;
+      document.getElementById('quiz-diff-badge').textContent = qObj.diff;
+      document.getElementById('quiz-enemy-name').textContent = isBoss
+        ? '👑 異次元守護魔王（破盾重擊）'
+        : `👾 干擾靈 Wave ${state.wave} / ${state.maxWaves}`;
+      document.getElementById('quiz-dmg-hint').textContent = isBoss
+        ? '⚔️ 答對給予魔王重擊（100傷害）！'
+        : '⚔️ 答對立即淨化干擾靈！';
+      document.getElementById('quiz-question').textContent = qObj.q;
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+      fb.innerHTML = '';
+
+      const optsBox = document.getElementById('quiz-options');
+      optsBox.innerHTML = '';
+      qObj.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-game text-left glass-light rounded-2xl px-4 py-3 text-sm sm:text-base font-bold text-slate-100 hover:bg-cyan-500/25 border border-white/15 transition';
+        btn.textContent = optText;
+        btn.dataset.idx = idx;
+        btn.addEventListener('click', () => submitQuizAnswer(idx));
+        optsBox.appendChild(btn);
+      });
+
+      updateItemButtons();
+      const modal = document.getElementById('quiz-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(quizTimerId);
+      updateTimerUI();
+      quizTimerId = setInterval(() => {
+        if (quizLocked || quizFrozen) return;
+        quizTimeLeft = Math.max(0, quizTimeLeft - 0.1);
+        updateTimerUI();
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimerId);
+          submitQuizAnswer(-1); // Timeout
+        }
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      const label = document.getElementById('quiz-timer-label');
+      label.textContent = quizFrozen
+        ? `⏳ 時空凝結中 (${quizTimeLeft.toFixed(1)}s)`
+        : `⚡ 次元共鳴 ${quizTimeLeft.toFixed(1)}s`;
+      document.getElementById('quiz-timer-bar').style.width = `${(quizTimeLeft / 15.0) * 100}%`;
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (quizLocked || !activeQuiz) return;
+      quizLocked = true;
+      clearInterval(quizTimerId);
+
+      const { qObj, isBoss } = activeQuiz;
+      const isCorrect = selectedIdx === qObj.ans;
+      const btns = document.querySelectorAll('#quiz-options button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === qObj.ans) {
+          b.classList.add('bg-emerald-500/40', 'border-emerald-400', 'text-emerald-100');
+        } else if (i === selectedIdx && !isCorrect) {
+          b.classList.add('bg-rose-500/40', 'border-rose-400', 'text-rose-100');
+        }
+      });
+
+      state.sessionHistory.push({
+        q: qObj.q,
+        opts: qObj.opts,
+        ans: qObj.ans,
+        selected: selectedIdx,
+        correct: isCorrect,
+        exp: qObj.exp,
+        unit: QUESTION_BANK[state.currentIsland].unit
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        Sound.correct();
+        state.combo++;
+        const pts = (isBoss ? 150 : 100) + state.combo * 15 + (state.boostActive ? 80 : 0);
+        state.score += pts;
+        state.coins += isBoss ? 30 : 15;
+
+        let dmgText = '';
+        if (isBoss) {
+          const dmg = state.boostActive ? 150 : 100;
+          state.bossHp = Math.max(0, state.bossHp - dmg);
+          updateBossHUD();
+          dmgText = `造成魔王 ${dmg} 點暴擊傷害！`;
+        } else {
+          dmgText = `成功淨化干擾靈！`;
+        }
+        fb.className = 'rounded-2xl p-3.5 mb-4 text-sm font-medium bg-emerald-500/20 border border-emerald-400/60 text-emerald-100';
+        fb.innerHTML = `<div class="font-black text-emerald-300 mb-1">✅ 答對了！+${pts} 積分 • ${dmgText}</div><div>💡 解析：${qObj.exp}</div>`;
+      } else {
+        Sound.wrong();
+        state.combo = 0;
+        if (!state.invincible) {
+          state.hp = Math.max(10, state.hp - 15);
+        }
+        if (!state.wrongBank.some(w => w.id === qObj.id)) {
+          state.wrongBank.push({ ...qObj, unit: QUESTION_BANK[state.currentIsland].unit });
+        }
+        fb.className = 'rounded-2xl p-3.5 mb-4 text-sm font-medium bg-rose-500/20 border border-rose-400/60 text-rose-100';
+        fb.innerHTML = `<div class="font-black text-rose-300 mb-1">${selectedIdx === -1 ? '⏰ 時間到！' : '❌ 答錯了！'} 正確答案：${qObj.opts[qObj.ans]}</div><div>💡 解析：${qObj.exp}</div>`;
+      }
+
+      updateHUD();
+      saveProgress(true);
+
+      setTimeout(() => {
+        document.getElementById('quiz-modal').classList.add('hidden');
+        document.getElementById('quiz-modal').classList.remove('flex');
+        state.quizOpen = false;
+
+        if (isCorrect) {
+          if (isBoss) {
+            if (state.bossHp <= 0) {
+              triggerIslandVictory();
+            } else {
+              showToast(`⚡ 魔王剩餘 HP: ${state.bossHp}/${state.bossMaxHp}，繼續閃招破盾！`, 'amber');
+            }
+          } else {
+            if (state.wave < state.maxWaves) {
+              state.wave++;
+              document.getElementById('stage-wave-text').textContent = `👾 干擾靈 Wave ${state.wave} / ${state.maxWaves}`;
+              spawnWaveMonster();
+            } else {
+              enterBossMode();
+            }
+          }
+        }
+      }, 1700);
+    }
+
+    function triggerIslandVictory() {
+      Sound.victory();
+      if (!state.clearedIslands.includes(state.currentIsland)) {
+        state.clearedIslands.push(state.currentIsland);
+        state.score += 300;
+      }
+      saveProgress(true);
+
+      const data = QUESTION_BANK[state.currentIsland];
+      document.getElementById('victory-title').textContent = `🎉 ${data.name}守護成功！`;
+      document.getElementById('victory-sub').textContent = `已完成「${data.unit}」挑戰並淨化異次元守護魔王！`;
+      document.getElementById('vic-score').textContent = state.score;
+      document.getElementById('vic-islands').textContent = `${state.clearedIslands.length} / 3`;
+      document.getElementById('vic-wrong').textContent = `${state.wrongBank.length} 題`;
+
+      const list = document.getElementById('victory-review-list');
+      list.innerHTML = '';
+      state.sessionHistory.forEach((h, idx) => {
+        const card = document.createElement('div');
+        card.className = `glass-light rounded-2xl p-3 text-xs sm:text-sm border ${h.correct ? 'border-emerald-400/40' : 'border-rose-400/50'}`;
+        card.innerHTML = `
+          <div class="font-bold text-white mb-1">${idx + 1}. ${h.q}</div>
+          <div class="font-bold ${h.correct ? 'text-emerald-300' : 'text-rose-300'}">
+            ${h.correct ? '✅ 答對' : '❌ 答錯'} ｜正確答案：${h.opts[h.ans]}
+          </div>
+          <div class="text-slate-300 mt-1">💡 ${h.exp}</div>
+        `;
+        list.appendChild(card);
+      });
+
+      const vm = document.getElementById('victory-modal');
+      vm.classList.remove('hidden');
+      vm.classList.add('flex');
+    }
+
+    /* =====================================================================
+       7. WRONG QUESTION TRAINING MODAL
+    ===================================================================== */
+    function openWrongModal() {
+      const list = document.getElementById('wrong-list');
+      list.innerHTML = '';
+      if (state.wrongBank.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-emerald-300 font-bold">🎉 太棒了！目前沒有待複習的錯題！</div>`;
+      } else {
+        state.wrongBank.forEach((w) => {
+          const card = document.createElement('div');
+          card.className = 'glass-light rounded-2xl p-4 border border-rose-400/35';
+          const optsHtml = w.opts.map((o, i) => `
+            <button data-wid="${w.id}" data-idx="${i}" class="wrong-opt-btn btn-game w-full text-left px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-cyan-500/30 text-xs sm:text-sm font-bold text-slate-100 border border-white/10">
+              ${o}
+            </button>
+          `).join('');
+          card.innerHTML = `
+            <div class="text-xs font-bold text-cyan-300 mb-1">${w.unit || '生物段考'} • ${w.diff || '特訓'}</div>
+            <div class="text-sm sm:text-base font-bold text-white mb-2.5">${w.q}</div>
+            <div class="grid grid-cols-1 gap-1.5">${optsHtml}</div>
+            <div class="wrong-fb hidden mt-2 text-xs font-bold"></div>
+          `;
+          list.appendChild(card);
+        });
+
+        list.querySelectorAll('.wrong-opt-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const wid = e.currentTarget.dataset.wid;
+            const idx = Number(e.currentTarget.dataset.idx);
+            const qItem = state.wrongBank.find(x => x.id === wid);
+            if (!qItem) return;
+            const card = e.currentTarget.closest('.glass-light');
+            const fb = card.querySelector('.wrong-fb');
+            fb.classList.remove('hidden');
+            if (idx === qItem.ans) {
+              Sound.correct();
+              state.score += 50;
+              state.wrongBank = state.wrongBank.filter(x => x.id !== wid);
+              fb.className = 'wrong-fb mt-2 text-xs font-bold text-emerald-300';
+              fb.textContent = `✅ 答對了！+50 復習積分，已移出錯題庫！💡 ${qItem.exp}`;
+              saveProgress(true);
+              setTimeout(() => openWrongModal(), 1100);
+            } else {
+              Sound.wrong();
+              fb.className = 'wrong-fb mt-2 text-xs font-bold text-rose-300';
+              fb.textContent = '❌ 再想想看喔！仔細確認課本觀念。';
+            }
+          });
+        });
+      }
+      const wm = document.getElementById('wrong-modal');
+      wm.classList.remove('hidden');
+      wm.classList.add('flex');
+    }
+
+    /* =====================================================================
+       8. INPUT CONTROLS (KEYBOARD + MOUSE/TOUCH DRAG + VIRTUAL D-PAD)
+    ===================================================================== */
+    const keys = { up: false, down: false, left: false, right: false };
+    const dragVec = { active: false, startX: 0, startY: 0, dx: 0, dy: 0 };
+
+    function triggerJump() {
+      if (state.quizOpen || (state.mode !== 'island' && state.mode !== 'boss')) return;
+      if (heroOnGround) {
+        Sound.jump();
+        heroVelY = state.mode === 'boss' ? 14.5 : 10.5;
+        heroOnGround = false;
+      }
+    }
+
+    function triggerSlash() {
+      if (state.quizOpen || (state.mode !== 'island' && state.mode !== 'boss')) return;
+      Sound.slash();
+      slashTimer = 0.28;
+
+      if (state.mode === 'island' && currentMonster && heroGroup) {
+        const dist = heroGroup.position.distanceTo(currentMonster.position);
+        if (dist < 4.8) {
+          openQuizBattle(false);
+        } else {
+          showToast('⚔️ 再靠近一點干擾靈再揮劍淨化！', 'cyan');
+        }
+      } else if (state.mode === 'boss' && bossMesh && heroGroup) {
+        const dist = Math.hypot(heroGroup.position.x - bossMesh.position.x, heroGroup.position.z - bossMesh.position.z);
+        if (dist < 6.5) {
+          openQuizBattle(true);
+        } else {
+          showToast('⚔️ 閃避招式並靠近魔王破除生物護盾！', 'amber');
+        }
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') keys.up = true;
+      if (k === 's' || e.key === 'ArrowDown') keys.down = true;
+      if (k === 'a' || e.key === 'ArrowLeft') keys.left = true;
+      if (k === 'd' || e.key === 'ArrowRight') keys.right = true;
+      if (e.code === 'Space') { e.preventDefault(); triggerJump(); }
+      if (k === 'j') triggerSlash();
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') keys.up = false;
+      if (k === 's' || e.key === 'ArrowDown') keys.down = false;
+      if (k === 'a' || e.key === 'ArrowLeft') keys.left = false;
+      if (k === 'd' || e.key === 'ArrowRight') keys.right = false;
+    });
+
+    // Mouse / Touch drag movement on canvas
+    canvas.addEventListener('pointerdown', (e) => {
+      if (state.mode === 'lobby' || state.quizOpen) return;
+      dragVec.active = true;
+      dragVec.startX = e.clientX;
+      dragVec.startY = e.clientY;
+      dragVec.dx = 0;
+      dragVec.dy = 0;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragVec.active) return;
+      dragVec.dx = THREE.MathUtils.clamp((e.clientX - dragVec.startX) / 55, -1, 1);
+      dragVec.dy = THREE.MathUtils.clamp((e.clientY - dragVec.startY) / 55, -1, 1);
+    });
+    window.addEventListener('pointerup', () => {
+      dragVec.active = false;
+      dragVec.dx = 0;
+      dragVec.dy = 0;
+    });
+
+    // Virtual D-Pad
+    document.querySelectorAll('.dpad-btn').forEach(btn => {
+      const dir = btn.dataset.dir;
+      const setOn = (e) => { e.preventDefault(); keys[dir] = true; btn.classList.add('active'); };
+      const setOff = (e) => { e.preventDefault(); keys[dir] = false; btn.classList.remove('active'); };
+      btn.addEventListener('pointerdown', setOn);
+      btn.addEventListener('pointerup', setOff);
+      btn.addEventListener('pointerleave', setOff);
+      btn.addEventListener('pointercancel', setOff);
+    });
+
+    /* =====================================================================
+       9. UI BUTTON LISTENERS
+    ===================================================================== */
+    document.getElementById('btn-start-sail').addEventListener('click', () => {
+      saveProgress(true);
+      enterSeaMode();
+    });
+    document.getElementById('btn-continue-save').addEventListener('click', () => {
+      saveProgress(true);
+      enterSeaMode();
+    });
+    document.getElementById('btn-return-sea').addEventListener('click', () => {
+      if (state.quizOpen) {
+        clearInterval(quizTimerId);
+        document.getElementById('quiz-modal').classList.add('hidden');
+        document.getElementById('quiz-modal').classList.remove('flex');
+      }
+      enterSeaMode();
+    });
+    document.getElementById('btn-invincible').addEventListener('click', (e) => {
+      state.invincible = !state.invincible;
+      e.currentTarget.textContent = state.invincible ? '🛡️ 無敵模式: 開' : '🛡️ 無敵模式: 關';
+      showToast(state.invincible ? '🛡️ 無敵模式已開啟（不會扣血）' : '🛡️ 無敵模式已關閉', 'emerald');
+    });
+    document.getElementById('btn-manual-save').addEventListener('click', () => saveProgress(false));
+    document.getElementById('btn-jump').addEventListener('click', triggerJump);
+    document.getElementById('btn-slash').addEventListener('click', triggerSlash);
+
+    // Modals open/close
+    const openLB = () => {
+      renderLeaderboard();
+      const m = document.getElementById('leaderboard-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    document.getElementById('btn-leaderboard').addEventListener('click', openLB);
+    document.getElementById('btn-lobby-rank').addEventListener('click', openLB);
+    document.getElementById('vic-btn-rank').addEventListener('click', openLB);
+    document.getElementById('lb-close').addEventListener('click', () => {
+      document.getElementById('leaderboard-modal').classList.add('hidden');
+      document.getElementById('leaderboard-modal').classList.remove('flex');
+    });
+
+    document.getElementById('btn-wrong-bank').addEventListener('click', openWrongModal);
+    document.getElementById('btn-lobby-wrong').addEventListener('click', openWrongModal);
+    document.getElementById('vic-btn-wrong').addEventListener('click', openWrongModal);
+    document.getElementById('wrong-close').addEventListener('click', () => {
+      document.getElementById('wrong-modal').classList.add('hidden');
+      document.getElementById('wrong-modal').classList.remove('flex');
+    });
+
+    document.getElementById('vic-btn-sea').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
+      document.getElementById('victory-modal').classList.remove('flex');
+      enterSeaMode();
+    });
+
+    // Tactical Items
+    document.getElementById('item-heal').addEventListener('click', () => {
+      if (state.items.heal <= 0 || quizLocked) return;
+      state.items.heal--;
+      state.hp = Math.min(state.maxHp, state.hp + 35);
+      updateHUD();
+      updateItemButtons();
+      showToast('💊 使用生命甘露，恢復 35 點生命值！', 'emerald');
+    });
+    document.getElementById('item-5050').addEventListener('click', () => {
+      if (state.items.fifty <= 0 || quizLocked || !activeQuiz) return;
+      state.items.fifty--;
+      const ans = activeQuiz.qObj.ans;
+      const wrongBtns = [...document.querySelectorAll('#quiz-options button')].filter(b => Number(b.dataset.idx) !== ans && !b.disabled);
+      wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+        b.disabled = true;
+        b.style.opacity = '0.25';
+      });
+      updateItemButtons();
+      showToast('🔍 刪去透視生效！已排除 2 個錯誤選項', 'cyan');
+    });
+    document.getElementById('item-freeze').addEventListener('click', () => {
+      if (state.items.freeze <= 0 || quizLocked || quizFrozen) return;
+      state.items.freeze--;
+      quizFrozen = true;
+      updateTimerUI();
+      updateItemButtons();
+      showToast('⏳ 時空凝結！倒數計時已暫停', 'cyan');
+    });
+    document.getElementById('item-boost').addEventListener('click', () => {
+      if (state.items.boost <= 0 || quizLocked || state.boostActive) return;
+      state.items.boost--;
+      state.boostActive = true;
+      updateItemButtons();
+      showToast('⚡ 聖劍增幅啟動！本題答對將造成暴擊增傷！', 'amber');
+    });
+
+    // Responsive Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* =====================================================================
+       10. MAIN 3D ANIMATION & GAME LOOP
+    ===================================================================== */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // Compute movement vector
+      let mx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      let mz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+      if (dragVec.active) {
+        mx += dragVec.dx;
+        mz += dragVec.dy;
+      }
+      const len = Math.hypot(mx, mz);
+      if (len > 1) { mx /= len; mz /= len; }
+
+      if (state.mode === 'lobby') {
+        // Gentle orbital camera over archipelago in lobby
+        camera.position.set(Math.sin(elapsed * 0.18) * 26, 15, Math.cos(elapsed * 0.18) * 26 - 4);
+        camera.lookAt(0, 1, -6);
+      } else if (state.mode === 'sea') {
+        // Animate Ocean Waves
+        if (oceanMesh) {
+          const pos = oceanMesh.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const z = pos.getZ(i);
+            pos.setY(i, Math.sin(x * 0.14 + elapsed * 2.1) * 0.35 + Math.cos(z * 0.14 + elapsed * 1.7) * 0.35);
+          }
+          pos.needsUpdate = true;
+        }
+
+        // Move Patrol Boat
+        const boatSpeed = 12;
+        if (Math.hypot(mx, mz) > 0.05) {
+          boatGroup.position.x = THREE.MathUtils.clamp(boatGroup.position.x + mx * boatSpeed * dt, -24, 24);
+          boatGroup.position.z = THREE.MathUtils.clamp(boatGroup.position.z + mz * boatSpeed * dt, -22, 16);
+          const targetAngle = Math.atan2(-mx, -mz);
+          boatGroup.rotation.y = targetAngle;
+        }
+        boatGroup.position.y = 0.25 + Math.sin(elapsed * 3.2) * 0.12;
+
+        // Responsive overview camera so all 3 islands stay visible in one viewport
+        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+        const zoomOut = aspect < 1 ? (1 / Math.max(aspect, 0.52)) : 1;
+        const camX = boatGroup.position.x * 0.28;
+        const camY = 17.5 * Math.min(zoomOut, 1.55);
+        const camZ = 18.5 * Math.min(zoomOut, 1.65) + boatGroup.position.z * 0.22;
+        camera.position.lerp(new THREE.Vector3(camX, camY, camZ), 0.08);
+        camera.lookAt(boatGroup.position.x * 0.2, 0.5, -5.5 + boatGroup.position.z * 0.15);
+        updateSeaLabels();
+
+        // Check island auto-landing
+        for (const isl of seaIslands) {
+          const dist = Math.hypot(boatGroup.position.x - isl.x, boatGroup.position.z - isl.z);
+          if (dist < isl.radius) {
+            enterIslandMode(isl.id);
+            break;
+          }
+        }
+      } else if ((state.mode === 'island' || state.mode === 'boss') && !state.quizOpen) {
+        // Hero Movement
+        const moveSpeed = 11.5;
+        if (heroGroup) {
+          if (Math.hypot(mx, mz) > 0.05) {
+            heroGroup.position.x += mx * moveSpeed * dt;
+            heroGroup.position.z += mz * moveSpeed * dt;
+            const r = Math.hypot(heroGroup.position.x, heroGroup.position.z);
+            const maxR = state.mode === 'boss' ? 19.5 : 17.5;
+            if (r > maxR) {
+              heroGroup.position.x = (heroGroup.position.x / r) * maxR;
+              heroGroup.position.z = (heroGroup.position.z / r) * maxR;
+            }
+            heroGroup.rotation.y = Math.atan2(mx, mz);
+          }
+
+          // Gravity & Jump (Low gravity in Boss mode)
+          const gravity = state.mode === 'boss' ? -15.5 : -28.0;
+          if (!heroOnGround) {
+            heroVelY += gravity * dt;
+            heroGroup.position.y += heroVelY * dt;
+            if (heroGroup.position.y <= 0) {
+              heroGroup.position.y = 0;
+              heroVelY = 0;
+              heroOnGround = true;
+            }
+          }
+
+          // Sword Slash Animation
+          if (slashTimer > 0) {
+            slashTimer -= dt;
+            if (heroSword) heroSword.rotation.x = Math.PI / 5 + Math.sin((slashTimer / 0.28) * Math.PI) * 1.9;
+          } else if (heroSword) {
+            heroSword.rotation.x = Math.PI / 5;
+          }
+
+          // Camera Follow Hero
+          camera.position.lerp(new THREE.Vector3(heroGroup.position.x * 0.7, 12.5, heroGroup.position.z + 15), 0.08);
+          camera.lookAt(heroGroup.position.x * 0.5, 1.5, heroGroup.position.z - 3);
+        }
+
+        if (hitInvulnTimer > 0) hitInvulnTimer -= dt;
+
+        // Island Monster Idle Animation
+        if (state.mode === 'island' && currentMonster) {
+          currentMonster.rotation.y += dt * 1.8;
+          currentMonster.position.y = Math.sin(elapsed * 3.5) * 0.35;
+        }
+
+        // Boss AI, Fireballs & Shockwaves
+        if (state.mode === 'boss' && bossMesh && heroGroup) {
+          bossMesh.position.x = Math.sin(elapsed * 0.9) * 8;
+          bossMesh.rotation.y += dt * 0.9;
+          if (bossShieldMesh) bossShieldMesh.rotation.y -= dt * 1.5;
+
+          bossAttackCooldown -= dt;
+          if (bossAttackCooldown <= 0) {
+            spawnBossAttack();
+            bossAttackCooldown = 2.1;
+          }
+
+          // Update Fireballs
+          for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+            const p = bossProjectiles[i];
+            p.mesh.position.addScaledVector(p.dir, p.speed * dt);
+            p.life -= dt;
+            const d = p.mesh.position.distanceTo(new THREE.Vector3(heroGroup.position.x, heroGroup.position.y + 1.0, heroGroup.position.z));
+            if (d < 1.35 && hitInvulnTimer <= 0) {
+              Sound.hit();
+              hitInvulnTimer = 1.0;
+              if (!state.invincible) {
+                state.hp = Math.max(10, state.hp - 12);
+                updateHUD();
+              }
+              showToast('🔥 被魔王火球擊中！善用低重力跳躍閃避', 'rose');
+              bossGroup.remove(p.mesh);
+              bossProjectiles.splice(i, 1);
+              continue;
+            }
+            if (p.life <= 0) {
+              bossGroup.remove(p.mesh);
+              bossProjectiles.splice(i, 1);
+            }
+          }
+
+          // Update Shockwaves
+          for (let i = bossShockwaves.length - 1; i >= 0; i--) {
+            const sw = bossShockwaves[i];
+            sw.radius += sw.speed * dt;
+            const scaleVal = sw.radius / 2.0;
+            sw.mesh.scale.set(scaleVal, scaleVal, 1);
+            const distHero = Math.hypot(heroGroup.position.x - sw.mesh.position.x, heroGroup.position.z - sw.mesh.position.z);
+            if (!sw.hit && Math.abs(distHero - sw.radius) < 0.85 && heroGroup.position.y < 1.1 && hitInvulnTimer <= 0) {
+              sw.hit = true;
+              Sound.hit();
+              hitInvulnTimer = 1.0;
+              if (!state.invincible) {
+                state.hp = Math.max(10, state.hp - 10);
+                updateHUD();
+              }
+              showToast('💥 被震盪波掃中！快按空白鍵跳躍躲開', 'rose');
+            }
+            if (sw.radius > 24) {
+              bossGroup.remove(sw.mesh);
+              bossShockwaves.splice(i, 1);
+            }
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Initialize World & Start Animation Loop on Load
+    function startApp() {
+      buildSeaWorld();
+      initCloudAndSave();
+      animate();
+    }
+
+    if (document.readyState === 'complete') {
+      startApp();
+    } else {
+      window.addEventListener('load', startApp);
+    }
+  </script>
+</body>
+</html>
