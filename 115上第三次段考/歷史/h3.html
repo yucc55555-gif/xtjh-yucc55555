@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小叮噹時光機大冒險｜清代臺灣歷史 RPG 測驗</title>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-from: #dff4ff;
+      --bg-via: #eef9ff;
+      --bg-to: #d7efff;
+      --primary: #0096e6;
+      --primary-dark: #0073b5;
+      --accent: #ff5c8a;
+      --glow: rgba(0, 150, 230, 0.35);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 五色主題變數 */
+    body[data-theme="blue"] {
+      --bg-from: #cfefff; --bg-via: #edf8ff; --bg-to: #d2e7ff;
+      --primary: #0096e6; --primary-dark: #006eb0; --accent: #ff5c8a;
+      --glow: rgba(0, 150, 230, 0.38);
+    }
+    body[data-theme="orange"] {
+      --bg-from: #ffecd6; --bg-via: #fff7ec; --bg-to: #ffe0c2;
+      --primary: #f57c00; --primary-dark: #c65d00; --accent: #ff4d6d;
+      --glow: rgba(245, 124, 0, 0.38);
+    }
+    body[data-theme="pink"] {
+      --bg-from: #ffe0ee; --bg-via: #fff3f8; --bg-to: #ffd6eb;
+      --primary: #ec4899; --primary-dark: #be185d; --accent: #0096e6;
+      --glow: rgba(236, 72, 153, 0.38);
+    }
+    body[data-theme="green"] {
+      --bg-from: #d8f8e8; --bg-via: #f0fdf6; --bg-to: #ccf2e3;
+      --primary: #10b981; --primary-dark: #047857; --accent: #f59e0b;
+      --glow: rgba(16, 185, 129, 0.38);
+    }
+    body[data-theme="purple"] {
+      --bg-from: #ebe0ff; --bg-via: #f7f2ff; --bg-to: #dfd4ff;
+      --primary: #8b5cf6; --primary-dark: #6d28d9; --accent: #ec4899;
+      --glow: rgba(139, 92, 246, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-via) 50%, var(--bg-to) 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    }
+
+    .theme-btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      box-shadow: 0 6px 18px -4px var(--glow);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .theme-btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+    .theme-btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* 漂浮與飛行關鍵影格 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes floatCloud {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes spinBlade {
+      0% { transform: scaleX(1); }
+      50% { transform: scaleX(0.15); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes boostDash {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.14) rotate(8deg); }
+      70% { transform: translateY(-6px) scale(1.06) rotate(-4deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(14px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes flyReward {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.6); }
+      25% { opacity: 1; transform: translate(-50%, -20px) scale(1.2); }
+      80% { opacity: 1; transform: translate(-50%, -75px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -115px) scale(0.7); }
+    }
+    @keyframes doorSwing {
+      0% { transform: perspective(900px) rotateY(0deg); }
+      45% { transform: perspective(900px) rotateY(-105deg); }
+      85% { transform: perspective(900px) rotateY(-105deg); }
+      100% { transform: perspective(900px) rotateY(0deg); }
+    }
+
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-cloud { animation: floatCloud 6s ease-in-out infinite; }
+    .copter-blade { transform-origin: center; animation: spinBlade 0.14s linear infinite; }
+    .animate-boost { animation: boostDash 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-shake { animation: shakeSoft 0.45s ease-in-out; }
+    .animate-pop { animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-fly-reward { animation: flyReward 1.25s ease-out forwards; }
+
+    /* 任意門 3D 效果 */
+    .anywhere-door-leaf {
+      transform-origin: left center;
+      animation: doorSwing 2.2s ease-in-out forwards;
+    }
+
+    /* 選項按鈕樣式 */
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: rgba(255, 255, 255, 0.96);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -4px var(--glow);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.5); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.7); }
+  </style>
+</head>
+<body data-theme="blue" class="relative selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- 全螢幕粒子與煙火畫布 -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 頂部導覽與主題/音效控制列 -->
+  <header class="sticky top-0 z-30 w-full px-3 sm:px-6 py-2.5">
+    <div class="max-w-5xl mx-auto glass-card rounded-2xl px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl sm:text-2xl">🔔</span>
+        <span class="font-black text-sm sm:text-base tracking-wide text-slate-800">小叮噹時光機大冒險</span>
+        <span class="hidden md:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-600 border border-slate-200">國一歷史 第5、6課</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 已登入冒險者徽章與切換帳號按鈕 -->
+        <div id="headerAccountBox" class="hidden flex items-center gap-1.5 bg-sky-50/90 px-2.5 py-1 rounded-full border border-sky-200 shadow-sm">
+          <span class="text-xs sm:text-sm font-black text-sky-800" id="headerAccountBadge">👤 701班 05號</span>
+          <button onclick="switchAccount()" class="text-[11px] sm:text-xs font-black px-2 py-0.5 rounded-full bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 transition active:scale-95">
+            切換帳號
+          </button>
+        </div>
+
+        <!-- 五色主題切換器 -->
+        <div class="flex items-center gap-1.5 bg-white/70 px-2 py-1 rounded-full border border-white/80" title="切換主題色">
+          <button onclick="setTheme('blue')" class="w-5 h-5 rounded-full bg-[#0096e6] ring-2 ring-white shadow hover:scale-110 transition" aria-label="哆啦藍" title="哆啦藍"></button>
+          <button onclick="setTheme('orange')" class="w-5 h-5 rounded-full bg-[#f57c00] ring-2 ring-white shadow hover:scale-110 transition" aria-label="銅鑼燒橘" title="銅鑼燒橘"></button>
+          <button onclick="setTheme('pink')" class="w-5 h-5 rounded-full bg-[#ec4899] ring-2 ring-white shadow hover:scale-110 transition" aria-label="任意門粉" title="任意門粉"></button>
+          <button onclick="setTheme('green')" class="w-5 h-5 rounded-full bg-[#10b981] ring-2 ring-white shadow hover:scale-110 transition" aria-label="竹蜻蜓綠" title="竹蜻蜓綠"></button>
+          <button onclick="setTheme('purple')" class="w-5 h-5 rounded-full bg-[#8b5cf6] ring-2 ring-white shadow hover:scale-110 transition" aria-label="時光機紫" title="時光機紫"></button>
+        </div>
+
+        <!-- 音效開關 -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 shadow-sm transition">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline" id="soundText">音效開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pb-12 pt-2 relative z-10">
+
+    <!-- ==================== 1. 首頁登入畫面 ==================== -->
+    <section id="homeScreen" class="animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <!-- 背景雲朵裝飾 -->
+        <div class="absolute top-6 left-8 text-4xl sm:text-5xl opacity-50 animate-cloud pointer-events-none select-none">☁️</div>
+        <div class="absolute top-14 right-10 text-3xl sm:text-4xl opacity-45 animate-cloud pointer-events-none select-none" style="animation-delay: 1.5s;">☁️</div>
+        <div class="absolute bottom-8 left-16 text-3xl opacity-35 animate-cloud pointer-events-none select-none" style="animation-delay: 2.8s;">✨</div>
+
+        <!-- 自繪 SVG 哆啦A夢戴竹蜻蜓 -->
+        <div class="flex justify-center mb-4 relative">
+          <div class="animate-float w-36 h-40 sm:w-44 sm:h-48">
+            <svg viewBox="0 0 180 200" class="w-full h-full drop-shadow-xl">
+              <!-- 竹蜻蜓 -->
+              <rect x="86" y="16" width="8" height="22" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <ellipse cx="90" cy="36" rx="14" ry="5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <g class="copter-blade">
+                <ellipse cx="90" cy="16" rx="46" ry="5.5" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+              </g>
+              <circle cx="90" cy="16" r="4" fill="#d97706"/>
+              <!-- 身體 -->
+              <rect x="48" y="128" width="84" height="54" rx="28" fill="#0096e6" stroke="#0f172a" stroke-width="3"/>
+              <!-- 白肚子與四次元口袋 -->
+              <ellipse cx="90" cy="154" rx="30" ry="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M68 154 L112 154 A22 20 0 0 1 68 154 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- 小手 -->
+              <circle cx="42" cy="144" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <circle cx="138" cy="144" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- 小腳 -->
+              <ellipse cx="68" cy="182" rx="16" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <ellipse cx="112" cy="182" rx="16" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- 頭 -->
+              <circle cx="90" cy="86" r="52" fill="#0096e6" stroke="#0f172a" stroke-width="3"/>
+              <!-- 白臉 -->
+              <ellipse cx="90" cy="96" rx="42" ry="37" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- 眼睛 -->
+              <ellipse cx="77" cy="68" rx="11" ry="14" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <ellipse cx="103" cy="68" rx="11" ry="14" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <circle cx="81" cy="69" r="4" fill="#0f172a"/>
+              <circle cx="82.5" cy="67.5" r="1.4" fill="#ffffff"/>
+              <circle cx="99" cy="69" r="4" fill="#0f172a"/>
+              <circle cx="100.5" cy="67.5" r="1.4" fill="#ffffff"/>
+              <!-- 紅鼻子 -->
+              <circle cx="90" cy="83" r="7.5" fill="#ef4444" stroke="#0f172a" stroke-width="2.2"/>
+              <circle cx="87.5" cy="80.5" r="2.2" fill="#ffffff"/>
+              <!-- 嘴巴與笑容 -->
+              <line x1="90" y1="90.5" x2="90" y2="112" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M64 103 Q90 124 116 103" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- 鬍鬚 -->
+              <line x1="52" y1="88" x2="72" y2="91" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="50" y1="97" x2="71" y2="97" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="53" y1="106" x2="72" y2="103" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="128" y1="88" x2="108" y2="91" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="130" y1="97" x2="109" y2="97" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="127" y1="106" x2="108" y2="103" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <!-- 紅項圈與金鈴鐺 -->
+              <rect x="52" y="128" width="76" height="9" rx="4.5" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+              <circle cx="90" cy="138" r="9.5" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>
+              <line x1="82" y1="136" x2="98" y2="136" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="90" cy="141" r="2.2" fill="#0f172a"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 text-amber-800 font-bold text-xs sm:text-sm mb-3 border border-amber-200">
+          <span>🕰️ 國一上歷史第三次段考</span>
+          <span>•</span>
+          <span>第5、6課 清帝國時期</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-800 mb-3 tracking-tight">
+          哆啦A夢時光機大冒險！
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+          搭乘時光機穿越清代臺灣四大歷史時空！每答對一題就能獲得<strong class="text-amber-600">銅鑼燒 🥞</strong>、累積連勝能量，並解鎖 1 件<strong class="text-sky-600">四次元口袋秘密道具 🎒</strong>！
+        </p>
+
+        <!-- ===== A. 時光機身分認證（未登入狀態） ===== -->
+        <div id="loginCard" class="max-w-xl mx-auto bg-white/80 rounded-3xl p-5 sm:p-6 border-2 border-sky-200 shadow-md text-left mb-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🪪</span>
+              <div>
+                <h2 class="font-black text-base sm:text-lg text-slate-800">時光機身分認證（帳號登入）</h2>
+                <p class="text-xs text-slate-500 font-bold">登入後自動雲端存檔，下次登入可直接接續未完成進度！</p>
+              </div>
+            </div>
+            <span id="cloudStatusBadge" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 shrink-0">
+              ☁️ 存檔就緒
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3">
+            <div>
+              <label for="loginClassInput" class="block text-xs font-bold text-slate-600 mb-1 ml-1">班級（如 701）</label>
+              <input id="loginClassInput" type="text" maxlength="8" placeholder="例如：701"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-slate-800 font-bold text-sm transition" />
+            </div>
+            <div>
+              <label for="loginSeatInput" class="block text-xs font-bold text-slate-600 mb-1 ml-1">座號（如 05）</label>
+              <input id="loginSeatInput" type="text" maxlength="4" placeholder="例如：05"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-slate-800 font-bold text-sm transition" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label for="loginNameInput" class="block text-xs font-bold text-slate-600 mb-1 ml-1">姓名／暱稱</label>
+              <input id="loginNameInput" type="text" maxlength="12" placeholder="例如：小明"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-sky-400 focus:outline-none text-slate-800 font-bold text-sm transition" />
+            </div>
+          </div>
+
+          <div id="loginErrorMsg" class="hidden text-xs font-black text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mb-3">
+            ⚠️ 請輸入「班級與座號」或「姓名／暱稱」來建立你的專屬時光機帳號！
+          </div>
+
+          <button onclick="handleAccountLogin()" class="w-full theme-btn-primary text-white font-black py-3 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+            <span>🚀 登入時光機並載入存檔</span>
+          </button>
+
+          <!-- 快速登入最近帳號 -->
+          <div id="recentAccountsSection" class="hidden mt-4 pt-3 border-t border-slate-200/80">
+            <div class="text-xs font-bold text-slate-500 mb-2">⚡ 快速登入最近帳號：</div>
+            <div id="recentAccountsList" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- ===== B. 已登入冒險者控制台 ===== -->
+        <div id="loggedInDashboard" class="hidden space-y-4">
+          <!-- 冒險者歡迎列與歷史最佳紀錄 -->
+          <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white/75 border border-sky-200/80">
+            <div class="text-left">
+              <span class="text-xs font-bold text-slate-500">歡迎回來，冒險者：</span>
+              <span id="dashboardAccountTitle" class="font-black text-sky-800 text-sm sm:text-base">701-05 小明</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="dashboardBestScore" class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                🏆 最佳紀錄：尚未挑戰
+              </span>
+            </div>
+          </div>
+
+          <!-- ⏳ 時光機續航存檔卡（有未完成進度時顯示） -->
+          <div id="resumeSaveCard" class="hidden max-w-2xl mx-auto rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-sky-50 via-white to-amber-50 border-2 border-sky-400 shadow-lg text-left animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">⏳</span>
+                <span class="font-black text-base sm:text-lg text-sky-900">時光機續航存檔卡</span>
+              </div>
+              <span id="resumeSavedTime" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">
+                上次存檔：剛剛
+              </span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-center">
+              <div class="bg-white/90 rounded-xl p-2 border border-sky-100">
+                <div class="text-[11px] font-bold text-slate-500">測驗模式</div>
+                <div id="resumeModeText" class="text-xs sm:text-sm font-black text-sky-700 mt-0.5">劇情闖關</div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2 border border-sky-100">
+                <div class="text-[11px] font-bold text-slate-500">停留進度</div>
+                <div id="resumeStageText" class="text-xs sm:text-sm font-black text-slate-800 mt-0.5">第 8 / 20 題</div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2 border border-amber-100">
+                <div class="text-[11px] font-bold text-slate-500">已獲銅鑼燒</div>
+                <div id="resumeDorayakiText" class="text-xs sm:text-sm font-black text-amber-600 mt-0.5">🥞 6</div>
+              </div>
+              <div class="bg-white/90 rounded-xl p-2 border border-purple-100">
+                <div class="text-[11px] font-bold text-slate-500">秘密道具</div>
+                <div id="resumeGadgetText" class="text-xs sm:text-sm font-black text-purple-600 mt-0.5">🎒 6 件</div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button onclick="resumeSavedGame()" class="flex-1 theme-btn-primary text-white font-black py-3 px-5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>🚀 接續上次進度</span>
+              </button>
+              <button onclick="openAbandonModal()" class="sm:w-auto px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border-2 border-rose-200 font-black text-xs sm:text-sm transition active:scale-95">
+                🔄 放棄舊進度重新開始
+              </button>
+            </div>
+          </div>
+
+          <!-- 模式選擇按鈕 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <button onclick="startGame('story')" class="theme-btn-primary text-white rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4">
+              <div class="text-3xl sm:text-4xl bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">🗺️</div>
+              <div>
+                <div class="font-black text-lg">劇情闖關模式</div>
+                <div class="text-xs sm:text-sm text-white/90 mt-0.5">依第5、6課四大歷史時空順序冒險（共20題）</div>
+              </div>
+            </button>
+
+            <button onclick="startGame('random')" class="bg-gradient-to-br from-pink-500 to-rose-500 hover:brightness-105 text-white rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 shadow-lg shadow-pink-500/25 transition active:scale-95">
+              <div class="text-3xl sm:text-4xl bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">🎲</div>
+              <div>
+                <div class="font-black text-lg">隨機挑戰模式</div>
+                <div class="text-xs sm:text-sm text-white/90 mt-0.5">20題全隨機亂數出題，考前實戰大考驗！</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- 首頁：記憶吐司錯題本重測入口 -->
+          <div class="max-w-2xl mx-auto">
+            <div id="homeWrongBookCard" class="rounded-2xl p-3.5 sm:p-4 bg-amber-50/90 border-2 border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3 transition">
+              <button id="homeRetestBtn" onclick="startRetest('book')" class="w-full sm:flex-1 text-left flex items-center gap-3.5 group disabled:opacity-60 disabled:cursor-not-allowed">
+                <div class="text-3xl bg-amber-200/80 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition">📖</div>
+                <div>
+                  <div id="homeRetestTitle" class="font-black text-base sm:text-lg text-amber-900">記憶吐司錯題本重測 (共 0 題)</div>
+                  <div id="homeRetestDesc" class="text-xs sm:text-sm text-amber-700 font-bold">目前無錯題，繼續保持！</div>
+                </div>
+              </button>
+              <button id="clearWrongBookBtn" onclick="openClearModal()" class="hidden shrink-0 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-black shadow-sm transition active:scale-95">
+                🗑️ 清空錯題本
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 遊戲進行畫面 ==================== -->
+    <section id="gameScreen" class="hidden space-y-4">
+
+      <!-- 上方 RPG 動態冒險舞台 -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+        <!-- 狀態列 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="zoneBadge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-black text-white shadow-sm" style="background: var(--primary);">
+              🌾 區域1：水圳拓墾大草原
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">
+              關卡 <strong id="stageText" class="text-slate-900">1 / 20</strong>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-amber-100/90 text-amber-800 px-3 py-1 rounded-full text-xs sm:text-sm font-black border border-amber-200" id="dorayakiBox">
+              <span>🥞</span><span id="dorayakiCount">0</span>
+            </div>
+            <div class="flex items-center gap-1 bg-orange-100/90 text-orange-700 px-3 py-1 rounded-full text-xs sm:text-sm font-black border border-orange-200" id="comboBox">
+              <span>🔥</span><span id="comboCount">0 連勝</span>
+            </div>
+            <button onclick="openPocketModal()" class="flex items-center gap-1 bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1 rounded-full text-xs sm:text-sm font-black border border-sky-200 transition active:scale-95">
+              <span>🎒</span><span>口袋道具 <span id="gadgetCount">0</span>/20</span>
+            </button>
+            <button onclick="saveAndReturnHome()" class="flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-xs sm:text-sm font-black border border-emerald-200 transition active:scale-95" title="儲存目前進度並回到首頁">
+              <span>💾</span><span>暫存並回首頁</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- EXP 能量條 -->
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-xs font-black text-slate-500">EXP</span>
+          <div class="flex-1 h-2.5 bg-white/80 rounded-full overflow-hidden border border-slate-200/80">
+            <div id="expBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, #facc15, #f97316);"></div>
+          </div>
+          <span id="expText" class="text-xs font-black text-amber-600 min-w-[68px] text-right">0 EXP</span>
+        </div>
+
+        <!-- 動態冒險舞台 + 哆啦A夢飛行軌道 -->
+        <div class="relative bg-gradient-to-b from-sky-100/70 via-white/60 to-emerald-100/50 rounded-2xl p-3 sm:p-4 border border-white/80">
+          <!-- 哆啦A夢對話氣泡 -->
+          <div class="flex items-center gap-3 mb-2">
+            <div id="doraSpeech" class="bg-white/95 border-2 border-sky-200 text-slate-700 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-2xl rounded-bl-sm shadow-sm transition-all">
+              🚀 準備好了嗎？一起出發探索清代臺灣的歷史吧！
+            </div>
+          </div>
+
+          <!-- 飛行軌道容器 -->
+          <div class="relative pt-12 pb-2 px-2">
+            <!-- 飛行的 SVG 哆啦A夢 -->
+            <div id="doraAvatar" class="absolute top-0 transition-all duration-700 ease-out z-20" style="left: 2%; transform: translateX(-50%);">
+              <div id="doraAvatarInner" class="w-12 h-12 sm:w-14 sm:h-14 relative">
+                <!-- 星光尾焰（答對加速時顯示） -->
+                <div id="starTrail" class="hidden absolute -left-6 top-5 text-lg animate-pulse">✨💨</div>
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                  <!-- 竹蜻蜓 -->
+                  <rect x="57" y="4" width="6" height="14" rx="2" fill="#f59e0b"/>
+                  <g class="copter-blade"><ellipse cx="60" cy="5" rx="28" ry="4" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/></g>
+                  <!-- 頭 -->
+                  <circle cx="60" cy="64" r="42" fill="#0096e6" stroke="#0f172a" stroke-width="3"/>
+                  <ellipse cx="60" cy="72" rx="34" ry="30" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                  <!-- 眼睛 -->
+                  <ellipse cx="50" cy="49" rx="8.5" ry="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                  <ellipse cx="70" cy="49" rx="8.5" ry="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                  <circle cx="53" cy="50" r="3.2" fill="#0f172a"/>
+                  <circle cx="67" cy="50" r="3.2" fill="#0f172a"/>
+                  <!-- 鼻 -->
+                  <circle cx="60" cy="61" r="6" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+                  <!-- 嘴（可切換） -->
+                  <line x1="60" y1="67" x2="60" y2="84" stroke="#0f172a" stroke-width="2.2"/>
+                  <path id="doraMouth" d="M40 77 Q60 94 80 77" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- 擦汗滴（答錯時顯示） -->
+                  <path id="doraSweat" class="hidden" d="M92 38 Q97 48 92 53 Q87 48 92 38 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                  <!-- 項圈鈴鐺 -->
+                  <rect x="30" y="99" width="60" height="7" rx="3.5" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+                  <circle cx="60" cy="107" r="7.5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 20 個發光節點進度軌道 -->
+            <div class="relative flex items-center justify-between">
+              <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-2 bg-slate-200/90 rounded-full"></div>
+              <div id="trackFill" class="absolute left-0 top-1/2 -translate-y-1/2 h-2 rounded-full transition-all duration-700" style="width: 0%; background: linear-gradient(90deg, var(--primary), #f59e0b);"></div>
+              <div id="nodesContainer" class="relative z-10 w-full flex items-center justify-between"></div>
+            </div>
+
+            <!-- 四大區域標籤 -->
+            <div id="zoneLabels" class="grid grid-cols-4 gap-1 mt-2 text-[10px] sm:text-xs font-bold text-slate-500 text-center">
+              <div>🌾 水圳草原</div>
+              <div>⛵ 商船港口</div>
+              <div>🏛️ 府城書院</div>
+              <div>⛰️ 淡水後山</div>
+            </div>
+            <!-- 記憶吐司特訓軌道提示 -->
+            <div id="retestTrackLabel" class="hidden mt-2 text-xs font-black text-amber-700 text-center">
+              🍞 記憶吐司特訓軌道：答對即可將錯題移出錯題本！
+            </div>
+          </div>
+        </div>
+
+        <!-- 浮動獎勵飛入容器 -->
+        <div id="floatingRewardLayer" class="pointer-events-none absolute inset-0 overflow-hidden z-30"></div>
+      </div>
+
+      <!-- 題目與作答卡片 -->
+      <div id="questionCard" class="glass-card rounded-3xl p-5 sm:p-7 relative">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="lessonTag" class="inline-block px-3 py-1 rounded-xl bg-sky-100 text-sky-800 font-black text-xs sm:text-sm">
+            第5課
+          </span>
+          <span id="playerBadge" class="text-xs sm:text-sm font-bold text-slate-500">
+            👤 時光探險家
+          </span>
+        </div>
+
+        <h2 id="questionText" class="text-lg sm:text-xl font-black text-slate-800 leading-relaxed mb-5">
+          題目載入中...
+        </h2>
+
+        <!-- 四個選項 -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- 解鎖秘密道具橫幅（答對時顯示） -->
+        <div id="gadgetUnlockBanner" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 border-2 border-amber-300 shadow-md animate-pop">
+          <div class="flex items-center gap-3">
+            <div id="unlockedGadgetIcon" class="text-4xl bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm shrink-0">🚁</div>
+            <div class="flex-1">
+              <div class="text-xs font-black text-amber-700 uppercase tracking-wider">🎁 獲得秘密道具！已收入四次元口袋</div>
+              <div id="unlockedGadgetName" class="text-base sm:text-lg font-black text-slate-800">竹蜻蜓</div>
+              <div id="unlockedGadgetDesc" class="text-xs sm:text-sm text-slate-600 font-medium">戴在頭上就能自由飛翔的經典道具！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 記憶吐司重點解析卡片 -->
+        <div id="explanationBox" class="hidden mt-4 p-4 sm:p-5 rounded-2xl bg-amber-50/95 border-2 border-amber-200 animate-pop">
+          <div class="flex items-center gap-2 font-black text-amber-800 text-sm sm:text-base mb-1.5">
+            <span>🍞 記憶吐司重點解析</span>
+          </div>
+          <p id="explanationText" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></p>
+          <div class="mt-4 flex justify-end">
+            <button id="nextBtn" onclick="nextQuestion()" class="theme-btn-primary text-white font-black px-6 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+              <span id="nextBtnText">繼續前進</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 結算畫面 ==================== -->
+    <section id="resultScreen" class="hidden space-y-5 animate-pop">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="text-5xl sm:text-6xl mb-2">🏆</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-500 mb-1" id="resultPlayerName">時光探險家 的冒險成果</div>
+        <h2 id="resultTitle" class="text-2xl sm:text-4xl font-black text-slate-800 mb-2">傳說級時空歷史大博士</h2>
+        <p id="resultSubtitle" class="text-slate-600 text-sm sm:text-base mb-6">你成功完成了清代臺灣歷史大冒險！</p>
+
+        <!-- 數據卡片 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">答對題數 / 正確率</div>
+            <div id="statAccuracy" class="text-xl sm:text-2xl font-black text-sky-600 mt-1">20/20 (100%)</div>
+          </div>
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">獲得銅鑼燒</div>
+            <div id="statDorayaki" class="text-xl sm:text-2xl font-black text-amber-600 mt-1">🥞 20</div>
+          </div>
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">最高連勝</div>
+            <div id="statMaxCombo" class="text-xl sm:text-2xl font-black text-orange-600 mt-1">🔥 20</div>
+          </div>
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">總經驗值</div>
+            <div id="statExp" class="text-xl sm:text-2xl font-black text-purple-600 mt-1">2000 EXP</div>
+          </div>
+        </div>
+
+        <!-- 四次元口袋道具牆 -->
+        <div class="text-left bg-white/70 rounded-2xl p-4 sm:p-5 border border-white mb-6">
+          <h3 class="font-black text-slate-800 text-base sm:text-lg mb-3 flex items-center gap-2">
+            <span>🎒 本次收集的四次元口袋秘密道具牆</span>
+            <span id="resultGadgetCount" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">0 / 20</span>
+          </h3>
+          <div id="resultGadgetWall" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- 錯題記憶吐司複習區 -->
+        <div class="text-left bg-amber-50/85 rounded-2xl p-4 sm:p-5 border-2 border-amber-200 mb-6">
+          <h3 class="font-black text-amber-900 text-base sm:text-lg mb-3">🍞 錯題記憶吐司複習區</h3>
+          <div id="wrongReviewList" class="space-y-3"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="resultRetestBtn" onclick="startRetest('session')" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 text-white font-black px-7 py-3.5 rounded-2xl text-base shadow-lg shadow-amber-500/30 animate-bounce transition active:scale-95">
+            🍞 記憶吐司特訓：立即重測本次錯題
+          </button>
+          <button onclick="resetToHome()" class="theme-btn-primary text-white font-black px-8 py-3.5 rounded-2xl text-base shadow-lg">
+            🔄 返回首頁 / 再玩一次
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 四次元口袋圖鑑 Modal ==================== -->
+  <div id="pocketModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="glass-card bg-white/95 rounded-3xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden animate-pop">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎒</span>
+          <h3 class="font-black text-lg sm:text-xl text-slate-800">四次元口袋秘密道具圖鑑</h3>
+        </div>
+        <button onclick="closePocketModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center transition">✕</button>
+      </div>
+      <div id="pocketGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 清空錯題本確認 Modal ==================== -->
+  <div id="clearConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white/95 rounded-3xl w-full max-w-sm p-6 text-center animate-pop border-2 border-amber-200">
+      <div class="text-4xl mb-2">🗑️</div>
+      <h3 class="font-black text-xl text-slate-800 mb-2">確定要清空錯題本嗎？</h3>
+      <p class="text-sm text-slate-600 font-medium mb-6 leading-relaxed">
+        清空後將移除此帳號所有已紀錄的歷史錯題，無法復原喔！
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeClearModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm transition">
+          先不要
+        </button>
+        <button onclick="confirmClearWrongBook()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-md shadow-rose-500/25 transition active:scale-95">
+          確定清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 放棄舊進度確認 Modal ==================== -->
+  <div id="abandonConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card bg-white/95 rounded-3xl w-full max-w-sm p-6 text-center animate-pop border-2 border-rose-200">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 class="font-black text-xl text-slate-800 mb-2">確定要放棄上次進度嗎？</h3>
+      <p class="text-sm text-slate-600 font-medium mb-6 leading-relaxed">
+        放棄後將會清除目前未完成的存檔紀錄，但你的永久錯題本與歷史最佳紀錄仍會保留喔！
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeAbandonModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm transition">
+          保留進度
+        </button>
+        <button onclick="confirmAbandonSave()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-md shadow-rose-500/25 transition active:scale-95">
+          確定放棄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 可愛提示訊息 Toast ==================== -->
+  <div id="toastNotice" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-800/90 text-white font-black text-sm shadow-xl border border-white/20 animate-pop">
+    💾 進度已自動儲存！
+  </div>
+
+  <!-- ==================== 任意門區域通關過場 Modal ==================== -->
+  <div id="anywhereDoorOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+    <div class="relative w-40 h-56 mb-6">
+      <!-- 門框內星光 -->
+      <div class="absolute inset-0 rounded-t-xl bg-gradient-to-b from-yellow-200 via-sky-200 to-pink-200 border-8 border-pink-500 shadow-2xl flex items-center justify-center">
+        <span class="text-5xl animate-pulse">✨</span>
+      </div>
+      <!-- 打開的門片 -->
+      <div class="anywhere-door-leaf absolute inset-0 rounded-t-xl bg-gradient-to-br from-pink-400 to-pink-500 border-4 border-pink-600 shadow-xl flex flex-col justify-between p-3">
+        <div class="h-16 border-2 border-pink-300/80 rounded-md"></div>
+        <div class="flex justify-end pr-1">
+          <div class="w-3.5 h-3.5 rounded-full bg-yellow-300 border border-amber-500 shadow"></div>
+        </div>
+        <div class="h-16 border-2 border-pink-300/80 rounded-md"></div>
+      </div>
+    </div>
+    <div class="bg-white/95 px-6 py-4 rounded-3xl shadow-2xl border-2 border-pink-300 max-w-md animate-pop">
+      <div class="text-xs font-black text-pink-500 tracking-widest mb-1">🚪 任意門時空跳躍！</div>
+      <h3 id="doorTitle" class="text-xl sm:text-2xl font-black text-slate-800 mb-1">前往下一個歷史時空</h3>
+      <p id="doorDesc" class="text-sm font-bold text-slate-600">太厲害了！繼續收集秘密道具吧！</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== Firebase 雲端存檔初始化 ====================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'doraemon-history-rpg';
+    let db = null;
+    let authUser = null;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            authUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            authUser = cred.user;
+          }
+          const badge = document.getElementById('cloudStatusBadge');
+          if (badge) badge.textContent = '☁️ 雲端同步已連線';
+        }
+      } catch (err) {
+        console.warn('Firebase 初始化失敗，將自動使用本機備援存檔：', err);
+        const badge = document.getElementById('cloudStatusBadge');
+        if (badge) badge.textContent = '💾 本機存檔模式';
+      }
+    }
+
+    // ==================== 20 題國一歷史第5、6課完整題庫 ====================
+    const QUESTIONS_BANK = [
+      {
+        id: 1, lesson: '第5課',
+        q: '清代康熙年間由施世榜興建，引用濁水溪水源，為清帝國時期臺灣灌溉面積最大的水圳是哪一條？',
+        answer: '八堡圳',
+        distractors: ['瑠公圳', '猫霧揀圳', '曹公圳'],
+        exp: '康熙年間（1719年）施世榜引濁水溪水興建八堡圳，灌溉彰化平原，是清代灌溉面積最大的水圳，當地至今仍有「跑水節」。'
+      },
+      {
+        id: 2, lesson: '第5課',
+        q: '雍正年間，張達京在臺中盆地興建哪一條水圳，成為「漢人與原住民合力開鑿並共享水源」的歷史典範？',
+        answer: '猫霧揀圳',
+        distractors: ['八堡圳', '瑠公圳', '曹公圳'],
+        exp: '雍正年間（1723年）張達京與當地原住民合作開鑿猫霧揀圳，引大甲溪水灌溉臺中盆地，雙方共享水源。'
+      },
+      {
+        id: 3, lesson: '第5課',
+        q: '比較清代 18 世紀與 19 世紀的水利建設，道光年間興建的「曹公圳」具有下列哪一項與眾不同的特色？',
+        answer: '由官方主導興建（鳳山知縣曹謹），灌溉高雄地區',
+        distractors: ['由民間合資興建，灌溉臺北盆地', '由漢人與原住民合鑿，灌溉彰化平原', '由外國洋行投資興建，灌溉蘭陽平原'],
+        exp: '18世紀的八堡圳、猫霧揀圳、瑠公圳皆由民間主導；19世紀道光年間（1837年）的曹公圳則是由鳳山知縣曹謹代表官方主導興建，引高屏溪水灌溉高雄地區。'
+      },
+      {
+        id: 4, lesson: '第5課',
+        q: '乾隆年間郭錫瑠父子引新店溪水修築「瑠公圳」，大幅促進臺北盆地的農業開發。當時瑠公圳的所在地隸屬於哪一個行政區？',
+        answer: '淡水廳',
+        distractors: ['諸羅縣', '彰化縣', '噶瑪蘭廳'],
+        exp: '雍正年間清廷已增設淡水廳管轄大甲溪以北地區，因此乾隆年間修築位於臺北盆地的瑠公圳隸屬淡水廳。'
+      },
+      {
+        id: 5, lesson: '第5課',
+        q: '清代開港通商以前，臺灣與中國大陸貿易往來密切。關於當時臺灣的進出口商品與「行郊」組織，下列敘述何者正確？',
+        answer: '以米、糖換取中國大陸的紡織品與藥材，商人成立行郊以維護利益',
+        distractors: ['以茶葉、樟腦換取中國大陸的鴉片與武器', '行郊是由外國商人組成的商業同業公會', '專門與泉州貿易的商人組成「糖郊」'],
+        exp: '開港前臺灣出口米、糖，進口紡織品、藥材等日用品；商人為維護利益、避免惡性競爭成立「行郊」，按貿易地分如泉郊、廈郊，按商品分如糖郊、布郊。'
+      },
+      {
+        id: 6, lesson: '第5課',
+        q: '俗諺「一府二鹿三艋舺」反映了清代臺灣的哪一種歷史現象？',
+        answer: '臺灣由南向北的開發歷程，以及對渡港口帶動的商業繁榮',
+        distractors: ['臺灣由北向南的農業拓墾順序', '開港通商後洋行進駐帶動的工業發展', '原住民族由東向西遷徙的路線'],
+        exp: '清廷陸續開放鹿耳門、鹿港、八里坌為對渡港口，帶動府城（臺南）、鹿港、艋舺（萬華）三大商港市鎮興起，反映由南往北的開發歷程。'
+      },
+      {
+        id: 7, lesson: '第5課',
+        q: '1860年代清帝國因英法聯軍戰敗簽約，被迫開放臺灣哪四個港口為通商口岸？',
+        answer: '淡水、雞籠、安平、打狗',
+        distractors: ['鹿耳門、鹿港、八里坌、艋舺', '淡水、鹿港、安平、花蓮', '雞籠、艋舺、打狗、臺東'],
+        exp: '英法聯軍後臺灣開港通商，開放北部的淡水、雞籠（今基隆）與南部的安平、打狗（今高雄）四個通商口岸。'
+      },
+      {
+        id: 8, lesson: '第5課',
+        q: '臺灣開港通商後，茶、糖、樟腦成為三大出口商品。關於這三種商品的配對，何者完全正確？',
+        answer: '茶葉為開港後最大宗輸出品，由淡水出口',
+        distractors: ['蔗糖產於北部丘陵，由淡水出口', '樟腦為出口歷史最悠久的商品，由安平出口', '三大商品主要由臺灣本地的「行郊」運銷歐美'],
+        exp: '開港後由外商「洋行」主導外銷：茶葉產於北部、淡水出口（最大宗）；糖產於南部、安平/打狗出口（出口歷史最悠久）；樟腦產於中北部山區、淡水出口（產量曾世界第一）。'
+      },
+      {
+        id: 9, lesson: '第5課',
+        q: '富商李春生協助英商陶德從福建安溪引進茶種，推動「福爾摩沙茶」外銷紐約。這項產業的興盛直接帶動了哪一地區的繁榮，並造成何種影響？',
+        answer: '大稻埕成為茶葉集散地，臺灣經濟重心逐漸由南轉移至北部',
+        distractors: ['鹿港成為茶葉加工重鎮，臺灣經濟重心留在中部', '安平成為茶葉最大出口港，南部商業更加繁榮', '艋舺成為樟腦提煉中心，東部地區開始大規模開發'],
+        exp: '北部茶葉與樟腦大量外銷，使淡水河岸的大稻埕成為茶葉加工與集散重鎮，臺灣的經濟重心隨之由南部轉移至北部。'
+      },
+      {
+        id: 10, lesson: '第5課',
+        q: '觀察西元 1868 至 1895 年臺灣進出口值統計，臺灣自西元 1878 年起開始出現「貿易出超」現象，這代表什麼意義？',
+        answer: '出口總值大於進口總值，顯示臺灣對外貿易大幅成長',
+        distractors: ['進口鴉片總值大於茶葉出口總值', '清廷禁止外國洋行在臺灣設立據點', '臺灣與中國大陸的對渡貿易完全中斷'],
+        exp: '出口值大於進口值稱為「出超」。1878年起因茶、糖、樟腦大量外銷，臺灣呈現長期出超，顯示開港後對外貿易蓬勃成長。'
+      },
+      {
+        id: 11, lesson: '第6課',
+        q: '彰化鹿港昔日曾建有數十座「隘門」，白天開啟、夜晚關閉，兼具境界與防禦功能。鹿港設置隘門主要是為了防範清代哪一種社會問題？',
+        answer: '移民因爭奪水源、田地或利益引發的「械鬥」',
+        distractors: ['原住民發起的大規模出草攻擊', '法國軍隊封鎖臺灣海峽的軍事入侵', '荷蘭聯合東印度公司的武力鎮壓'],
+        exp: '清代閩粵、漳泉移民常因爭地、爭水、爭商業利益爆發集體械鬥，地方商人與士紳因此設置「隘門」以維護安全。'
+      },
+      {
+        id: 12, lesson: '第6課',
+        q: '西元 1853 年發生在艋舺的「頂下郊拚」，是泉州同安人（下郊）與三邑人（頂郊）之間的激烈衝突，結果同安人敗走大稻埕。此事件爆發的主因為何？',
+        answer: '爭奪艋舺碼頭貨運的商業利益',
+        distractors: ['反抗清朝官員草率清丈土地', '閩南人與客家人爭奪水圳灌溉水源', '平埔族反抗漢人越界侵墾家園'],
+        exp: '「頂下郊拚」雙方皆為泉州人，主因是兩大行郊為了爭奪艋舺碼頭的貨運商業利益而發生械鬥。'
+      },
+      {
+        id: 13, lesson: '第6課',
+        q: '清帝國統治臺灣期間流傳「三年一小反，五年一大亂」的說法，形容反抗官府的民變頻傳。下列何者「不是」造成清代民變頻繁的原因？',
+        answer: '外國傳教士在各地煽動民眾起義',
+        distractors: ['治臺官員良莠不齊、貪汙腐敗', '男女比例失衡（羅漢腳多），社會浮動不安', '民間祕密結盟（會黨）風氣盛行'],
+        exp: '清代民變主因是吏治不良、移民男女比例失衡（羅漢腳多）與祕密結社盛行，與外國傳教士無關。'
+      },
+      {
+        id: 14, lesson: '第6課',
+        q: '關於清代臺灣「三大民變」的發生順序與特色，下列敘述何者正確？',
+        answer: '順序為朱一貴事件 → 林爽文事件 → 戴潮春事件，其中戴潮春事件歷時最久',
+        distractors: ['順序為林爽文事件 → 朱一貴事件 → 戴潮春事件，其中朱一貴事件規模最大', '戴潮春事件發生於乾隆年間，由福康安率軍平定', '三大民變皆發生於臺灣北部地區'],
+        exp: '1721年康熙朝朱一貴事件（鳳山）→ 1786年乾隆朝林爽文事件（彰化，規模最大，福康安平定）→ 1862年同治朝戴潮春事件（彰化，歷時三年多最久）。'
+      },
+      {
+        id: 15, lesson: '第6課',
+        q: '清代臺灣漢人移民帶來原鄉信仰，也發展出跨族群的共同信仰。請問下列哪一組神明與族群的配對是正確的？',
+        answer: '開漳聖王（漳州原鄉信仰）、三山國王（潮州／客家原鄉信仰）',
+        distractors: ['媽祖（專屬於泉州人的原鄉信仰）', '有應公（專為祭祀來臺第一代祖先的祠堂）', '土地公（專屬於彰化地區的守護神）'],
+        exp: '媽祖、王爺、土地公為跨族群的共同信仰；漳州人信奉開漳聖王，潮州人（客家人）信奉三山國王；有應公廟則是祭祀無主孤魂。'
+      },
+      {
+        id: 16, lesson: '第6課',
+        q: '清代某家族文獻記載：「祖先於乾隆末年從漳州遷來南投開墾，死後留下三甲公田作為祭祀公業，由六個兒子輪流耕作並負責每年祭祖費用。」這屬於哪一種宗族組織？',
+        answer: '開臺祖（成員皆有血緣關係，以祖產作為公費）',
+        distractors: ['唐山祖（成員皆有血緣關係，以入股籌資）', '唐山祖（成員不一定有血緣關係，祭祀中國原鄉祖先）', '開臺祖（成員不一定有血緣關係，以同鄉入股組成）'],
+        exp: '移民定居日久後，有相同血緣的族人會以部分祖產作為祭祀公業，共同祭祀來臺開墾的「開臺祖」，象徵漢人社會逐漸在地化。'
+      },
+      {
+        id: 17, lesson: '第6課',
+        q: '清代康熙、雍正年間臺灣考中舉人與進士的人數稀少，但到了咸豐至光緒年間人數大幅成長（如新竹「開臺進士」鄭用錫建有進士第）。造成此文風轉變的主要原因為何？',
+        answer: '臺灣社會經濟逐漸穩定富裕，加上官方與地方人士提倡',
+        distractors: ['荷蘭與西班牙傳教士在臺廣設科舉學堂', '開港通商後洋行要求員工必須考取進士', '清廷廢除渡臺禁令後改以考試決定移民資格'],
+        exp: '清初移民忙於拓墾，文風不盛；隨著農業與商業發展、經濟穩定富裕，加上官方與地方提倡，科舉功名人數大增。'
+      },
+      {
+        id: 18, lesson: '第6課',
+        q: '西元 1865 年，英國基督教長老教會的哪一位醫師兼傳教士來到南臺灣宣教，在臺南府城開辦全臺第一家西式醫院「看西街醫館」（今新樓醫院前身）？',
+        answer: '馬雅各',
+        distractors: ['馬偕', '陶德', '郭德剛'],
+        exp: '馬雅各於1865年在南臺灣（臺南、高雄）傳教，創立太平境教會與看西街醫館（今臺南新樓醫院前身）。'
+      },
+      {
+        id: 19, lesson: '第6課',
+        q: '西元 1872 年來到北臺灣淡水的加拿大傳教士馬偕，對臺灣醫療與新式教育貢獻卓著。下列哪一項「不是」馬偕在臺灣的事蹟？',
+        answer: '在臺南府城創立太平境教會與看西街醫館',
+        distractors: ['替民眾免費拔牙，被尊為「臺灣口腔外科先驅」', '在淡水創辦理學堂大書院（牛津學堂）', '創立淡水女學堂，開創臺灣女子新式教育先河'],
+        exp: '太平境教會與看西街醫館為馬雅各在南臺灣所創立；馬偕則是在北臺灣淡水行醫拔牙，並創辦牛津學堂與淡水女學堂。'
+      },
+      {
+        id: 20, lesson: '第6課',
+        q: '清帝國時期，在漢人不斷移墾與清廷政策的影響下，臺灣原住民面臨巨大的社會文化變遷。下列相關敘述何者正確？',
+        answer: '平埔族受漢人侵壓而由西向東遷徙，1877年清廷「開山撫番」更引發花蓮阿美族的「大港口事件」',
+        distractors: ['平埔族受漢人壓迫，被迫由東向西遷往西部沿海平原', '清廷諭令平埔族改漢姓（如潘、力），使平埔族社會地位完全高於漢人', '平埔族始終拒絕學習漢人的水田稻作技術與西方宗教'],
+        exp: '平埔族學習水田稻作、改漢姓學漢字（加速漢化）、部分改信西方宗教，並在19世紀後由西向東遷往埔里及東部；19世紀後期清廷「開山撫番」則引發1877年花蓮阿美族遭清軍殺害的大港口事件。'
+      }
+    ];
+
+    // ==================== 20 個不重複秘密道具 ====================
+    const GADGETS = [
+      { icon: '🚁', name: '竹蜻蜓', desc: '戴在頭上就能在清代臺灣天空自由翱翔！' },
+      { icon: '🚪', name: '任意門', desc: '一秒從臺南府城穿越到臺北淡水！' },
+      { icon: '🍞', name: '記憶吐司', desc: '印上歷史課本吃下去，段考重點全記住！' },
+      { icon: '🍡', name: '翻譯蒟蒻', desc: '閩南語、客語、原住民語、英語通通聽得懂！' },
+      { icon: '🔦', name: '縮小燈', desc: '把巨大的古蹟模型縮小帶回家收藏！' },
+      { icon: '💡', name: '放大燈', desc: '把微小的歷史線索放大看得清清楚楚！' },
+      { icon: '🧣', name: '時光布', desc: '蓋上去就能讓古蹟恢復百年前的新貌！' },
+      { icon: '💨', name: '空氣砲', desc: '「碰！」一砲擊碎所有段考陷阱題！' },
+      { icon: '⭕', name: '穿透環', desc: '輕鬆穿過鹿港隘門，直達歷史現場！' },
+      { icon: '🍙', name: '桃太郎飯糰', desc: '讓任何歷史難題都變得乖乖聽話！' },
+      { icon: '☎️', name: '如果電話亭', desc: '「如果我段考歷史拿滿分會怎樣？」' },
+      { icon: '🚇', name: '格列佛隧道', desc: '走過去就能體驗不同尺度的歷史世界！' },
+      { icon: '🧥', name: '隱形披風', desc: '悄悄觀察開港後的洋行交易不被發現！' },
+      { icon: '⭐', name: '許願星', desc: '許下願望：第三次段考歷史高分過關！' },
+      { icon: '🍘', name: '翻譯米糕', desc: '古文碑文與歷史文獻瞬間變成白話文！' },
+      { icon: '⌚', name: '時光腰帶', desc: '不用抽屜也能精準定位康熙到光緒年代！' },
+      { icon: '⚖️', name: '重力調節機', desc: '減輕考試壓力，答題腳步輕飄飄！' },
+      { icon: '🌱', name: '室內小農場', desc: '體驗清代水圳灌溉稻米與甘蔗的樂趣！' },
+      { icon: '🎫', name: '萬能通行證', desc: '鹿耳門、鹿港、八里坌各大港口暢行無阻！' },
+      { icon: '⚛️', name: '時光機核心', desc: '終極傳說零件！掌握完整清代臺灣歷史！' }
+    ];
+
+    const ZONES = [
+      { name: '🌾 區域1：水圳拓墾大草原', desc: '進入鹿港大稻埕商船港，探索兩岸與國際貿易！' },
+      { name: '⛵ 區域2：鹿港大稻埕商船港', desc: '進入府城古街與書院，見證移民社會的演變！' },
+      { name: '🏛️ 區域3：府城古街與書院', desc: '進入淡水學堂與後山秘境，迎接最終歷史挑戰！' },
+      { name: '⛰️ 區域4：淡水學堂與後山秘境', desc: '恭喜完成所有歷史時空大冒險！' }
+    ];
+
+    // ==================== 遊戲狀態 ====================
+    let state = {
+      accountId: '',
+      playerName: '時光探險家',
+      mode: 'story',
+      questions: [],
+      currentIndex: 0,
+      dorayaki: 0,
+      combo: 0,
+      maxCombo: 0,
+      exp: 0,
+      unlockedGadgets: [], // index array of GADGETS
+      wrongList: [],
+      answered: false,
+      soundEnabled: true
+    };
+
+    // 目前已登入帳號的完整資料快取
+    let currentAccountData = {
+      accountId: '',
+      displayName: '',
+      className: '',
+      seatNo: '',
+      wrongBook: [],
+      bestScore: 0,
+      savedSession: null,
+      updatedAt: 0
+    };
+
+    // ==================== 帳號獨立存檔與錯題本管理（Firebase + localStorage 雙重備援） ====================
+    const RECENT_ACCOUNTS_KEY = 'doraemon_history_recent_accounts_v2';
+    const ACCOUNT_PREFIX = 'doraemon_history_acc_v2_';
+
+    function sanitizeId(raw) {
+      return raw.trim().replace(/[\/\\.#$\[\]\s]+/g, '_');
+    }
+
+    function getRecentAccounts() {
+      try {
+        const raw = localStorage.getItem(RECENT_ACCOUNTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecentAccount(accObj) {
+      try {
+        let list = getRecentAccounts().filter(a => a.accountId !== accObj.accountId);
+        list.unshift({
+          accountId: accObj.accountId,
+          displayName: accObj.displayName,
+          className: accObj.className,
+          seatNo: accObj.seatNo
+        });
+        list = list.slice(0, 6);
+        localStorage.setItem(RECENT_ACCOUNTS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderRecentAccounts() {
+      const list = getRecentAccounts();
+      const section = document.getElementById('recentAccountsSection');
+      const container = document.getElementById('recentAccountsList');
+      if (list.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      container.innerHTML = '';
+      list.forEach(acc => {
+        const btn = document.createElement('button');
+        btn.className = 'px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-black shadow-sm transition active:scale-95 flex items-center gap-1';
+        btn.innerHTML = `<span>👤</span><span>${acc.displayName}</span>`;
+        btn.onclick = () => quickLogin(acc);
+        container.appendChild(btn);
+      });
+    }
+
+    function getLocalAccountData(accountId) {
+      try {
+        const raw = localStorage.getItem(ACCOUNT_PREFIX + accountId);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLocalAccountData(data) {
+      try {
+        localStorage.setItem(ACCOUNT_PREFIX + data.accountId, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    async function loadAccountDataFromCloudOrLocal(accountId, fallbackMeta) {
+      const localData = getLocalAccountData(accountId);
+      let cloudData = null;
+
+      if (db && authUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'adventurer_saves', accountId);
+          const snap = await getDoc(ref);
+          if (snap.exists()) {
+            cloudData = snap.data();
+          }
+        } catch (err) {
+          console.warn('讀取雲端存檔失敗，改用本機存檔：', err);
+        }
+      }
+
+      // 比較 updatedAt，取最新的一份
+      let chosen = null;
+      if (cloudData && localData) {
+        chosen = (cloudData.updatedAt || 0) >= (localData.updatedAt || 0) ? cloudData : localData;
+      } else {
+        chosen = cloudData || localData;
+      }
+
+      if (!chosen) {
+        chosen = {
+          accountId,
+          displayName: fallbackMeta.displayName,
+          className: fallbackMeta.className,
+          seatNo: fallbackMeta.seatNo,
+          wrongBook: [],
+          bestScore: 0,
+          savedSession: null,
+          updatedAt: Date.now()
+        };
+      } else {
+        // 更新最新的顯示名稱
+        chosen.displayName = fallbackMeta.displayName || chosen.displayName;
+        chosen.wrongBook = Array.isArray(chosen.wrongBook) ? chosen.wrongBook : [];
+        chosen.bestScore = typeof chosen.bestScore === 'number' ? chosen.bestScore : 0;
+      }
+
+      currentAccountData = chosen;
+      saveLocalAccountData(currentAccountData);
+      return currentAccountData;
+    }
+
+    async function persistAccountData() {
+      if (!currentAccountData.accountId) return;
+      currentAccountData.updatedAt = Date.now();
+      saveLocalAccountData(currentAccountData);
+
+      if (db && authUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'adventurer_saves', currentAccountData.accountId);
+          await setDoc(ref, currentAccountData);
+        } catch (err) {
+          console.warn('雲端寫入失敗，已保存於本機：', err);
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotice');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    async function handleAccountLogin() {
+      const cls = document.getElementById('loginClassInput').value.trim();
+      const seat = document.getElementById('loginSeatInput').value.trim();
+      const name = document.getElementById('loginNameInput').value.trim();
+      const errEl = document.getElementById('loginErrorMsg');
+
+      if (!cls && !seat && !name) {
+        errEl.classList.remove('hidden');
+        playSound('wrong');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      let rawId = '';
+      let displayName = '';
+      if (cls && seat) {
+        const paddedSeat = seat.length === 1 && /^\d$/.test(seat) ? '0' + seat : seat;
+        rawId = `${cls}-${paddedSeat}`;
+        displayName = name ? `${cls}班 ${paddedSeat}號 ${name}` : `${cls}班 ${paddedSeat}號`;
+      } else {
+        rawId = `${cls}${seat}${name}`;
+        displayName = [cls ? `${cls}班` : '', seat ? `${seat}號` : '', name].filter(Boolean).join(' ');
+      }
+
+      const accountId = sanitizeId(rawId);
+      await completeLogin({ accountId, displayName, className: cls, seatNo: seat });
+    }
+
+    async function quickLogin(acc) {
+      await completeLogin(acc);
+    }
+
+    async function completeLogin(meta) {
+      state.accountId = meta.accountId;
+      state.playerName = meta.displayName;
+
+      await loadAccountDataFromCloudOrLocal(meta.accountId, meta);
+      saveRecentAccount(meta);
+
+      // 更新頂部徽章與首頁介面
+      document.getElementById('headerAccountBadge').textContent = `👤 ${currentAccountData.displayName}`;
+      document.getElementById('headerAccountBox').classList.remove('hidden');
+      document.getElementById('dashboardAccountTitle').textContent = currentAccountData.displayName;
+
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('loggedInDashboard').classList.remove('hidden');
+
+      updateDashboardUI();
+      playTone(659.25, 0.12, 'triangle', 0, 0.12);
+      showToast(`👋 歡迎回來，${currentAccountData.displayName}！`);
+    }
+
+    function switchAccount() {
+      stopFireworks();
+      // 若正在遊戲中，先自動暫存再切換
+      if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+        autoSaveProgress();
+      }
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      document.getElementById('loggedInDashboard').classList.add('hidden');
+      document.getElementById('loginCard').classList.remove('hidden');
+      document.getElementById('headerAccountBox').classList.add('hidden');
+      renderRecentAccounts();
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return '剛剛';
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function getModeLabel(mode) {
+      if (mode === 'story') return '劇情闖關';
+      if (mode === 'random') return '隨機挑戰';
+      if (mode === 'retest') return '記憶吐司特訓';
+      return '歷史冒險';
+    }
+
+    function updateDashboardUI() {
+      // 更新最佳紀錄
+      const bestEl = document.getElementById('dashboardBestScore');
+      if (currentAccountData.bestScore > 0) {
+        bestEl.textContent = `🏆 最佳紀錄：答對 ${currentAccountData.bestScore} 題`;
+      } else {
+        bestEl.textContent = '🏆 最佳紀錄：尚未挑戰';
+      }
+
+      // 更新續航存檔卡
+      const resumeCard = document.getElementById('resumeSaveCard');
+      const saved = currentAccountData.savedSession;
+      if (saved && Array.isArray(saved.questionIds) && saved.questionIds.length > 0 && saved.currentIndex < saved.questionIds.length) {
+        resumeCard.classList.remove('hidden');
+        document.getElementById('resumeSavedTime').textContent = `上次存檔：${formatTimeAgo(saved.savedAt)}`;
+        document.getElementById('resumeModeText').textContent = getModeLabel(saved.mode);
+        document.getElementById('resumeStageText').textContent = `第 ${saved.currentIndex + 1} / ${saved.questionIds.length} 題`;
+        document.getElementById('resumeDorayakiText').textContent = `🥞 ${saved.dorayaki || 0}`;
+        document.getElementById('resumeGadgetText').textContent = `🎒 ${(saved.unlockedGadgets || []).length} 件`;
+      } else {
+        resumeCard.classList.add('hidden');
+      }
+
+      // 更新帳號專屬錯題本 UI
+      updateHomeWrongBookUI();
+    }
+
+    function getWrongBook() {
+      return Array.isArray(currentAccountData.wrongBook) ? currentAccountData.wrongBook : [];
+    }
+
+    function addToWrongBook(questionId) {
+      if (!currentAccountData.wrongBook.includes(questionId)) {
+        currentAccountData.wrongBook.push(questionId);
+      }
+    }
+
+    function removeFromWrongBook(questionId) {
+      currentAccountData.wrongBook = currentAccountData.wrongBook.filter(id => id !== questionId);
+    }
+
+    function updateHomeWrongBookUI() {
+      const ids = getWrongBook();
+      const count = ids.length;
+      const btn = document.getElementById('homeRetestBtn');
+      const title = document.getElementById('homeRetestTitle');
+      const desc = document.getElementById('homeRetestDesc');
+      const clearBtn = document.getElementById('clearWrongBookBtn');
+      const card = document.getElementById('homeWrongBookCard');
+
+      title.textContent = `記憶吐司錯題本重測 (共 ${count} 題)`;
+      if (count === 0) {
+        btn.disabled = true;
+        desc.textContent = '目前無錯題，繼續保持！';
+        clearBtn.classList.add('hidden');
+        card.className = 'rounded-2xl p-3.5 sm:p-4 bg-slate-100/75 border-2 border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 transition';
+      } else {
+        btn.disabled = false;
+        desc.textContent = '專屬記憶吐司特訓！答對即可消滅並移出錯題本！';
+        clearBtn.classList.remove('hidden');
+        card.className = 'rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 transition hover:shadow-md';
+      }
+    }
+
+    function openClearModal() {
+      document.getElementById('clearConfirmModal').classList.remove('hidden');
+    }
+
+    function closeClearModal() {
+      document.getElementById('clearConfirmModal').classList.add('hidden');
+    }
+
+    async function confirmClearWrongBook() {
+      currentAccountData.wrongBook = [];
+      await persistAccountData();
+      closeClearModal();
+      updateHomeWrongBookUI();
+      playTone(440, 0.12, 'sine', 0, 0.1);
+      showToast('🗑️ 已清空本帳號的錯題本！');
+    }
+
+    function openAbandonModal() {
+      document.getElementById('abandonConfirmModal').classList.remove('hidden');
+    }
+
+    function closeAbandonModal() {
+      document.getElementById('abandonConfirmModal').classList.add('hidden');
+    }
+
+    async function confirmAbandonSave() {
+      currentAccountData.savedSession = null;
+      await persistAccountData();
+      closeAbandonModal();
+      updateDashboardUI();
+      playTone(392, 0.12, 'sine', 0, 0.1);
+      showToast('🔄 已清除舊進度，可以重新開始冒險！');
+    }
+
+    function autoSaveProgress(overrideIndex = null) {
+      if (!currentAccountData.accountId || !state.questions.length) return;
+      // 若該題已作答，存檔時直接推進到下一題，避免重入時重複作答同一題
+      let nextIdx = overrideIndex !== null ? overrideIndex : (state.answered ? state.currentIndex + 1 : state.currentIndex);
+      if (nextIdx >= state.questions.length) {
+        currentAccountData.savedSession = null;
+      } else {
+        currentAccountData.savedSession = {
+          mode: state.mode,
+          questionIds: state.questions.map(q => q.id),
+          currentIndex: nextIdx,
+          dorayaki: state.dorayaki,
+          combo: state.combo,
+          maxCombo: state.maxCombo,
+          exp: state.exp,
+          unlockedGadgets: [...state.unlockedGadgets],
+          wrongList: [...state.wrongList],
+          savedAt: Date.now()
+        };
+      }
+      persistAccountData();
+    }
+
+    function saveAndReturnHome() {
+      autoSaveProgress();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      updateDashboardUI();
+      showToast('💾 已暫存目前進度，隨時可以接續挑戰！');
+    }
+
+    function resumeSavedGame() {
+      const saved = currentAccountData.savedSession;
+      if (!saved || !Array.isArray(saved.questionIds)) return;
+
+      const restoredQuestions = saved.questionIds
+        .map(id => QUESTIONS_BANK.find(q => q.id === id))
+        .filter(Boolean);
+
+      if (restoredQuestions.length === 0 || saved.currentIndex >= restoredQuestions.length) {
+        currentAccountData.savedSession = null;
+        persistAccountData();
+        updateDashboardUI();
+        return;
+      }
+
+      state.mode = saved.mode || 'story';
+      state.questions = restoredQuestions;
+      state.currentIndex = saved.currentIndex;
+      state.dorayaki = saved.dorayaki || 0;
+      state.combo = saved.combo || 0;
+      state.maxCombo = saved.maxCombo || 0;
+      state.exp = saved.exp || 0;
+      state.unlockedGadgets = Array.isArray(saved.unlockedGadgets) ? [...saved.unlockedGadgets] : [];
+      state.wrongList = Array.isArray(saved.wrongList) ? [...saved.wrongList] : [];
+      state.answered = false;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('playerBadge').textContent = `👤 ${state.playerName}`;
+
+      if (state.mode === 'retest') {
+        document.getElementById('zoneLabels').classList.add('hidden');
+        document.getElementById('retestTrackLabel').classList.remove('hidden');
+        document.getElementById('doraSpeech').textContent = `⏳ 歡迎回來！接續第 ${state.currentIndex + 1} 題記憶吐司特訓！`;
+      } else {
+        document.getElementById('zoneLabels').classList.remove('hidden');
+        document.getElementById('retestTrackLabel').classList.add('hidden');
+        document.getElementById('doraSpeech').textContent = `⏳ 時光機續航啟動！從第 ${state.currentIndex + 1} 題繼續前進！`;
+      }
+
+      buildNodes();
+      updateStatusUI();
+      renderQuestion();
+      playSound('fanfare');
+    }
+
+    // ==================== Web Audio API 音效引擎 ====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', startTime = 0, vol = 0.14) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSound(kind) {
+      if (!state.soundEnabled) return;
+      if (kind === 'correct') {
+        const boost = Math.min(state.combo, 8) * 28;
+        playTone(523.25 + boost, 0.12, 'triangle', 0, 0.16);
+        playTone(659.25 + boost, 0.14, 'triangle', 0.09, 0.16);
+        playTone(783.99 + boost, 0.24, 'sine', 0.18, 0.18);
+      } else if (kind === 'gadget') {
+        playTone(880, 0.08, 'sine', 0.25, 0.12);
+        playTone(1174.66, 0.12, 'sine', 0.33, 0.12);
+        playTone(1567.98, 0.26, 'triangle', 0.42, 0.14);
+      } else if (kind === 'wrong') {
+        // 逗趣彈簧聲
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(170, now + 0.32);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (kind === 'fanfare') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, i === 3 ? 0.45 : 0.14, 'triangle', i * 0.11, 0.18);
+        });
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = state.soundEnabled ? '音效開' : '靜音';
+      if (state.soundEnabled) playTone(660, 0.1, 'sine', 0, 0.1);
+    }
+
+    // ==================== 五色主題切換 ====================
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      playTone(587.33, 0.08, 'sine', 0, 0.08);
+    }
+
+    // ==================== 工具函式 ====================
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ==================== 開始遊戲 ====================
+    function startGame(mode, customQuestions = null) {
+      state.mode = mode;
+
+      if (mode === 'retest' && customQuestions && customQuestions.length > 0) {
+        state.questions = shuffle(customQuestions);
+      } else {
+        state.questions = mode === 'story' ? [...QUESTIONS_BANK] : shuffle(QUESTIONS_BANK);
+      }
+
+      state.currentIndex = 0;
+      state.dorayaki = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.exp = 0;
+      state.unlockedGadgets = [];
+      state.wrongList = [];
+      state.answered = false;
+
+      // 建立新進度存檔
+      autoSaveProgress(0);
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('playerBadge').textContent = `👤 ${state.playerName}`;
+
+      // 切換區域標籤或特訓提示
+      if (mode === 'retest') {
+        document.getElementById('zoneLabels').classList.add('hidden');
+        document.getElementById('retestTrackLabel').classList.remove('hidden');
+        document.getElementById('doraSpeech').textContent = '🍞 記憶吐司特訓開始！只要答對就能把錯題從錯題本消滅喔！';
+      } else {
+        document.getElementById('zoneLabels').classList.remove('hidden');
+        document.getElementById('retestTrackLabel').classList.add('hidden');
+        document.getElementById('doraSpeech').textContent = '🚀 準備好了嗎？一起出發探索清代臺灣的歷史吧！';
+      }
+
+      buildNodes();
+      updateStatusUI();
+      renderQuestion();
+      playSound('fanfare');
+    }
+
+    function startRetest(source) {
+      stopFireworks();
+      let targetQuestions = [];
+      if (source === 'session') {
+        const wrongIds = state.wrongList.map(w => w.id);
+        targetQuestions = QUESTIONS_BANK.filter(q => wrongIds.includes(q.id));
+      } else {
+        const bookIds = getWrongBook();
+        targetQuestions = QUESTIONS_BANK.filter(q => bookIds.includes(q.id));
+      }
+      if (targetQuestions.length === 0) return;
+      startGame('retest', targetQuestions);
+    }
+
+    function buildNodes() {
+      const container = document.getElementById('nodesContainer');
+      container.innerHTML = '';
+      const total = state.questions.length;
+      for (let i = 0; i < total; i++) {
+        const node = document.createElement('div');
+        node.id = `node-${i}`;
+        node.className = 'w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white border-2 border-slate-300 transition-all duration-300';
+        container.appendChild(node);
+      }
+    }
+
+    function updateStatusUI() {
+      const idx = state.currentIndex;
+      const total = state.questions.length;
+      const zoneBadge = document.getElementById('zoneBadge');
+
+      if (state.mode === 'retest') {
+        zoneBadge.textContent = '🍞 記憶吐司特訓模式';
+        zoneBadge.style.background = 'linear-gradient(135deg, #f59e0b, #ea580c)';
+      } else {
+        const zoneIdx = Math.min(Math.floor(idx / 5), 3);
+        zoneBadge.textContent = ZONES[zoneIdx].name;
+        zoneBadge.style.background = 'var(--primary)';
+      }
+
+      document.getElementById('stageText').textContent = `${Math.min(idx + 1, total)} / ${total}`;
+      document.getElementById('dorayakiCount').textContent = state.dorayaki;
+      document.getElementById('comboCount').textContent = `${state.combo} 連勝`;
+      document.getElementById('gadgetCount').textContent = state.unlockedGadgets.length;
+
+      const maxPossibleExp = Math.max(total * 150, 300);
+      const expPct = Math.min((state.exp / maxPossibleExp) * 100, 100);
+      document.getElementById('expBar').style.width = `${expPct}%`;
+      document.getElementById('expText').textContent = `${state.exp} EXP`;
+
+      // 更新軌道進度與哆啦A夢位置（支援 1 題或多題動態進度）
+      const pct = total > 1 ? (idx / (total - 1)) * 100 : (state.answered ? 100 : 50);
+      document.getElementById('trackFill').style.width = `${Math.min(pct, 100)}%`;
+      const avatarLeft = Math.max(2, Math.min(98, pct));
+      document.getElementById('doraAvatar').style.left = `${avatarLeft}%`;
+
+      // 更新節點發光
+      for (let i = 0; i < total; i++) {
+        const el = document.getElementById(`node-${i}`);
+        if (!el) continue;
+        if (i < idx) {
+          el.className = 'w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-amber-400 border-2 border-white shadow shadow-amber-400/60 transition-all duration-300';
+        } else if (i === idx) {
+          el.className = 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-sky-500 border-2 border-white ring-4 ring-sky-300/60 scale-110 transition-all duration-300';
+        } else {
+          el.className = 'w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white border-2 border-slate-300 transition-all duration-300';
+        }
+      }
+    }
+
+    function setDoraExpression(mood) {
+      const mouth = document.getElementById('doraMouth');
+      const sweat = document.getElementById('doraSweat');
+      if (mood === 'happy') {
+        mouth.setAttribute('d', 'M40 77 Q60 94 80 77');
+        sweat.classList.add('hidden');
+      } else if (mood === 'excited') {
+        mouth.setAttribute('d', 'M38 75 Q60 98 82 75');
+        sweat.classList.add('hidden');
+      } else if (mood === 'sad') {
+        mouth.setAttribute('d', 'M44 86 Q60 76 76 86');
+        sweat.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 渲染題目 ====================
+    function renderQuestion() {
+      state.answered = false;
+      const qObj = state.questions[state.currentIndex];
+      document.getElementById('lessonTag').textContent = `📖 ${qObj.lesson}｜第 ${state.currentIndex + 1} 題`;
+      document.getElementById('questionText').textContent = qObj.q;
+
+      document.getElementById('gadgetUnlockBanner').classList.add('hidden');
+      document.getElementById('explanationBox').classList.add('hidden');
+      setDoraExpression('happy');
+
+      const allOpts = shuffle([qObj.answer, ...qObj.distractors]);
+      const labels = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      allOpts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/85 border-2 border-slate-200/90 font-bold text-slate-700 text-sm sm:text-base flex items-center gap-3 min-h-[54px]';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0 text-sm">${labels[i]}</span>
+          <span class="flex-1 leading-snug">${optText}</span>
+        `;
+        btn.onclick = () => handleAnswer(btn, optText, qObj);
+        container.appendChild(btn);
+      });
+    }
+
+    // ==================== 處理作答 ====================
+    function handleAnswer(clickedBtn, chosenText, qObj) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const isCorrect = chosenText === qObj.answer;
+      const allBtns = document.querySelectorAll('#optionsContainer button');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        const textSpan = btn.querySelectorAll('span')[1].textContent;
+        if (textSpan === qObj.answer) {
+          btn.classList.remove('border-slate-200/90', 'bg-white/85');
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'ring-2', 'ring-emerald-200');
+          btn.querySelectorAll('span')[0].classList.add('bg-emerald-500', 'text-white');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('border-slate-200/90', 'bg-white/85');
+          btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-800');
+          btn.querySelectorAll('span')[0].classList.add('bg-rose-500', 'text-white');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      if (isCorrect) {
+        state.dorayaki += 1;
+        state.combo += 1;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        const gainedExp = 100 + (state.combo > 1 ? state.combo * 15 : 0);
+        state.exp += gainedExp;
+
+        // 解鎖一個專屬秘密道具
+        const gadgetIdx = state.unlockedGadgets.length;
+        const gadget = GADGETS[gadgetIdx % GADGETS.length];
+        state.unlockedGadgets.push(gadgetIdx % GADGETS.length);
+
+        playSound('correct');
+        playSound('gadget');
+        setDoraExpression('excited');
+
+        // 哆啦A夢前進加速動畫
+        // 顯示解鎖秘密道具橫幅（特訓模式顯示錯題消滅專屬獎勵）
+        if (state.mode === 'retest') {
+          removeFromWrongBook(qObj.id);
+          document.getElementById('unlockedGadgetIcon').textContent = '🍞';
+          document.getElementById('unlockedGadgetName').textContent = '記憶吐司吸收成功！已從錯題本移除！';
+          document.getElementById('unlockedGadgetDesc').textContent = `同時獲得秘密道具「${gadget.icon} ${gadget.name}」！太棒了！`;
+          spawnFloatingReward(`✨ 錯題消滅！ 🥞 +1 銅鑼燒`);
+          document.getElementById('doraSpeech').textContent = `🍞 太神啦！這題已經被記憶吐司完全吸收，成功移出錯題本！`;
+        } else {
+          document.getElementById('unlockedGadgetIcon').textContent = gadget.icon;
+          document.getElementById('unlockedGadgetName').textContent = gadget.name;
+          document.getElementById('unlockedGadgetDesc').textContent = gadget.desc;
+          spawnFloatingReward(`🥞 +1 銅鑼燒  ✨ +${gainedExp} EXP`);
+          const speech = getMoraleSpeech(state.combo);
+          document.getElementById('doraSpeech').textContent = speech;
+        }
+        document.getElementById('gadgetUnlockBanner').classList.remove('hidden');
+
+        // 彩紙星光粒子
+        burstParticles(window.innerWidth / 2, window.innerHeight * 0.42, 32);
+      } else {
+        state.combo = 0;
+        addToWrongBook(qObj.id);
+        state.wrongList.push({ id: qObj.id, q: qObj.q, answer: qObj.answer, chosen: chosenText, exp: qObj.exp, lesson: qObj.lesson });
+        playSound('wrong');
+        setDoraExpression('sad');
+
+        const card = document.getElementById('questionCard');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        document.getElementById('doraSpeech').textContent = state.mode === 'retest'
+          ? '💦 差一點點！這題先留在錯題本裡，看完記憶吐司解析再挑戰一次！'
+          : '💦 別灰心！已收入記憶吐司錯題本，快吃一口吐司記下重點！';
+      }
+
+      updateStatusUI();
+      // 每答完一題即自動存檔（若非最後一題則預存為下一題進度）
+      autoSaveProgress();
+
+      // 顯示記憶吐司詳解
+      document.getElementById('explanationText').textContent = qObj.exp;
+      document.getElementById('nextBtnText').textContent = state.currentIndex === state.questions.length - 1 ? '查看冒險結算 🏆' : '繼續前進';
+      document.getElementById('explanationBox').classList.remove('hidden');
+    }
+
+    function getMoraleSpeech(combo) {
+      if (combo >= 10) return `🌟 ${combo}連勝傳說誕生！你根本是時空歷史天才！`;
+      if (combo >= 5) return `🔥 ${combo}連勝無敵模式啟動！時光機全速前進！`;
+      if (combo >= 3) return `✨ ${combo}連勝！比大雄翻花繩還神，繼續保持！`;
+      if (combo === 2) return `🎉 2連勝！銅鑼燒能量正在飆升中！`;
+      return `👍 太棒了！答對一題，時光能源充滿中！`;
+    }
+
+    function spawnFloatingReward(text) {
+      const layer = document.getElementById('floatingRewardLayer');
+      const el = document.createElement('div');
+      el.className = 'absolute left-1/2 top-1/2 font-black text-base sm:text-xl text-amber-600 bg-white/95 px-4 py-1.5 rounded-full shadow-lg border-2 border-amber-300 animate-fly-reward whitespace-nowrap';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    }
+
+    // ==================== 下一題與任意門過場 ====================
+    function nextQuestion() {
+      const finishedCount = state.currentIndex + 1;
+      const total = state.questions.length;
+      if (finishedCount >= total) {
+        showResults();
+        return;
+      }
+
+      // 僅在 20 題完整冒險模式中，每 5 題觸發任意門區域通關動畫
+      if (state.mode !== 'retest' && (finishedCount === 5 || finishedCount === 10 || finishedCount === 15)) {
+        const nextZoneIdx = finishedCount / 5;
+        showAnywhereDoor(ZONES[nextZoneIdx].name, ZONES[nextZoneIdx - 1].desc, () => {
+          state.currentIndex++;
+          autoSaveProgress(state.currentIndex);
+          updateStatusUI();
+          renderQuestion();
+        });
+      } else {
+        state.currentIndex++;
+        autoSaveProgress(state.currentIndex);
+        updateStatusUI();
+        renderQuestion();
+      }
+    }
+
+    function showAnywhereDoor(title, desc, callback) {
+      const overlay = document.getElementById('anywhereDoorOverlay');
+      document.getElementById('doorTitle').textContent = `進入 ${title}`;
+      document.getElementById('doorDesc').textContent = desc;
+      overlay.classList.remove('hidden');
+      playSound('fanfare');
+      burstParticles(window.innerWidth / 2, window.innerHeight / 2, 55);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        callback();
+      }, 2100);
+    }
+
+    // ==================== 四次元口袋 Modal ====================
+    function openPocketModal() {
+      const grid = document.getElementById('pocketGrid');
+      grid.innerHTML = '';
+      GADGETS.forEach((g, idx) => {
+        const unlocked = state.unlockedGadgets.includes(idx);
+        const item = document.createElement('div');
+        item.className = unlocked
+          ? 'p-3 rounded-2xl bg-gradient-to-br from-sky-50 to-amber-50 border-2 border-sky-200 text-center shadow-sm'
+          : 'p-3 rounded-2xl bg-slate-100/80 border-2 border-dashed border-slate-300 text-center opacity-60';
+        item.innerHTML = unlocked
+          ? `<div class="text-3xl mb-1">${g.icon}</div><div class="font-black text-xs sm:text-sm text-slate-800">${g.name}</div><div class="text-[11px] text-slate-500 mt-0.5 leading-tight">${g.desc}</div>`
+          : `<div class="text-3xl mb-1">❓</div><div class="font-bold text-xs text-slate-400">尚未解鎖</div>`;
+        grid.appendChild(item);
+      });
+      document.getElementById('pocketModal').classList.remove('hidden');
+    }
+
+    function closePocketModal() {
+      document.getElementById('pocketModal').classList.add('hidden');
+    }
+
+    // ==================== 結算畫面 ====================
+    function showResults() {
+      // 完成全題目：清除未完成進度並更新歷史最佳紀錄
+      currentAccountData.savedSession = null;
+      if (state.mode !== 'retest' && state.dorayaki > (currentAccountData.bestScore || 0)) {
+        currentAccountData.bestScore = state.dorayaki;
+      }
+      persistAccountData();
+
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const total = state.questions.length;
+      const correctCount = state.dorayaki;
+      const pct = Math.round((correctCount / total) * 100);
+      const wrongCount = state.wrongList.length;
+
+      let title = '見習時光旅人';
+      let sub = '不錯的開始！多吃幾片記憶吐司複習錯題，下次一定更強！';
+
+      if (state.mode === 'retest') {
+        if (wrongCount === 0) {
+          title = '🏆 記憶吐司滿分特訓達成！錯題全數清零！';
+          sub = `本次成功攻克 ${correctCount} / ${total} 題錯題！所有弱點都已經變成你的強項囉！`;
+        } else {
+          title = `🍞 記憶吐司特訓完成！`;
+          sub = `本次成功攻克 ${correctCount} / ${total} 題錯題，還有 ${wrongCount} 題可以繼續加強喔！`;
+        }
+      } else {
+        if (correctCount === total) {
+          title = '傳說級時空歷史大博士';
+          sub = '全對制霸！清代臺灣歷史對你來說簡直易如反掌！';
+        } else if (correctCount >= 17) {
+          title = '哆啦A夢首席黃金搭檔';
+          sub = '太優秀了！你已經完全掌握第5、6課的核心重點！';
+        } else if (correctCount >= 13) {
+          title = '清代臺灣歷史探險家';
+          sub = '表現很棒！把幾題小失誤複習一下就能衝刺滿分囉！';
+        }
+      }
+
+      document.getElementById('resultPlayerName').textContent = `👤 ${state.playerName} 的冒險成果`;
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultSubtitle').textContent = sub;
+      document.getElementById('statAccuracy').textContent = `${correctCount}/${total} (${pct}%)`;
+      document.getElementById('statDorayaki').textContent = `🥞 ${state.dorayaki}`;
+      document.getElementById('statMaxCombo').textContent = `🔥 ${state.maxCombo}`;
+      document.getElementById('statExp').textContent = `${state.exp} EXP`;
+      document.getElementById('resultGadgetCount').textContent = `${state.unlockedGadgets.length} / ${total}`;
+
+      // 結算畫面重測錯題按鈕
+      const retestBtn = document.getElementById('resultRetestBtn');
+      if (wrongCount > 0) {
+        retestBtn.classList.remove('hidden');
+        retestBtn.textContent = state.mode === 'retest'
+          ? `🔥 繼續重測剩餘錯題 (${wrongCount} 題)`
+          : `🍞 記憶吐司特訓：立即重測本次錯題 (${wrongCount} 題)`;
+      } else {
+        retestBtn.classList.add('hidden');
+      }
+
+      // 道具牆
+      const wall = document.getElementById('resultGadgetWall');
+      wall.innerHTML = '';
+      if (state.unlockedGadgets.length === 0) {
+        wall.innerHTML = '<div class="col-span-full text-sm text-slate-500 font-bold">尚未收集到道具，再挑戰一次吧！</div>';
+      } else {
+        state.unlockedGadgets.forEach(idx => {
+          const g = GADGETS[idx];
+          const div = document.createElement('div');
+          div.className = 'p-2.5 rounded-xl bg-white border border-sky-200 text-center shadow-sm';
+          div.innerHTML = `<div class="text-2xl">${g.icon}</div><div class="text-xs font-black text-slate-700 mt-1">${g.name}</div>`;
+          wall.appendChild(div);
+        });
+      }
+
+      // 錯題複習區
+      const reviewList = document.getElementById('wrongReviewList');
+      reviewList.innerHTML = '';
+      if (state.wrongList.length === 0) {
+        reviewList.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300 text-emerald-800 font-black flex items-center gap-3">
+            <span class="text-3xl">🏅</span>
+            <div>完美全對榮譽徽章！你沒有任何錯題，段考必勝！</div>
+          </div>
+        `;
+      } else {
+        state.wrongList.forEach((item, i) => {
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-xl bg-white border border-amber-200 shadow-sm text-sm';
+          div.innerHTML = `
+            <div class="font-black text-slate-800 mb-1">${i + 1}. [${item.lesson}] ${item.q}</div>
+            <div class="text-rose-600 font-bold text-xs sm:text-sm">❌ 你的答案：${item.chosen}</div>
+            <div class="text-emerald-700 font-black text-xs sm:text-sm mb-1.5">✅ 正確答案：${item.answer}</div>
+            <div class="text-slate-600 text-xs sm:text-sm bg-amber-50 p-2 rounded-lg">🍞 解析：${item.exp}</div>
+          `;
+          reviewList.appendChild(div);
+        });
+      }
+
+      playSound('fanfare');
+      startFireworksCelebration();
+    }
+
+    function resetToHome() {
+      stopFireworks();
+      updateDashboardUI();
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+    }
+
+    // ==================== Canvas 粒子與煙火特效引擎 ====================
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let fireworkTimer = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const COLORS = ['#0096e6', '#facc15', '#ec4899', '#10b981', '#f97316', '#8b5cf6'];
+
+    function burstParticles(x, y, count = 35) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 2.5 + Math.random() * 6.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 4 + Math.random() * 5,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          gravity: 0.14
+        });
+      }
+    }
+
+    function startFireworksCelebration() {
+      stopFireworks();
+      let bursts = 0;
+      const fire = () => {
+        const x = window.innerWidth * (0.2 + Math.random() * 0.6);
+        const y = window.innerHeight * (0.15 + Math.random() * 0.35);
+        burstParticles(x, y, 48);
+        bursts++;
+        if (bursts >= 8) stopFireworks();
+      };
+      fire();
+      fireworkTimer = setInterval(fire, 550);
+    }
+
+    function stopFireworks() {
+      if (fireworkTimer) {
+        clearInterval(fireworkTimer);
+        fireworkTimer = null;
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    // 將 HTML inline onclick 需要呼叫的函式掛載至 window
+    window.setTheme = setTheme;
+    window.toggleSound = toggleSound;
+    window.handleAccountLogin = handleAccountLogin;
+    window.switchAccount = switchAccount;
+    window.resumeSavedGame = resumeSavedGame;
+    window.openAbandonModal = openAbandonModal;
+    window.closeAbandonModal = closeAbandonModal;
+    window.confirmAbandonSave = confirmAbandonSave;
+    window.startGame = startGame;
+    window.startRetest = startRetest;
+    window.openClearModal = openClearModal;
+    window.closeClearModal = closeClearModal;
+    window.confirmClearWrongBook = confirmClearWrongBook;
+    window.openPocketModal = openPocketModal;
+    window.closePocketModal = closePocketModal;
+    window.saveAndReturnHome = saveAndReturnHome;
+    window.nextQuestion = nextQuestion;
+    window.resetToHome = resetToHome;
+
+    window.onload = async function () {
+      renderRecentAccounts();
+      animateParticles();
+      await initFirebase();
+    };
+  </script>
+</body>
+</html>
