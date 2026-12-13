@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>時光動物王國 Chrono Safari Kingdom - 七上三段英語 3D RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
+      background-color: #7dd3fc;
+      overscroll-behavior: none;
+    }
+    #app-container {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #game-canvas:active {
+      cursor: grabbing;
+    }
+    input[type="text"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Responsive Typography Helpers */
+    .title-clamp {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+    }
+    .prompt-clamp {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.4s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 999px;
+    }
+
+    /* 3D Projected Floating Labels */
+    .projected-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      will-change: left, top;
+    }
+
+    /* Dynamic Floating Drag Joystick */
+    #floating-joystick {
+      position: fixed;
+      width: 112px;
+      height: 112px;
+      margin-left: -56px;
+      margin-top: -56px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 2.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #floating-joystick-knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transform: translate(0px, 0px);
+    }
+
+    /* Touch-friendly RPG buttons */
+    .rpg-btn {
+      min-height: 44px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn-sm {
+      min-height: 36px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn:active, .rpg-btn-sm:active {
+      transform: translateY(2px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-container">
+    <!-- 3D WebGL Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 3D Projected Labels Layer (Zone Banners + NPC Nameplates) -->
+    <div id="labels-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+    <!-- Dynamic Floating Drag Joystick -->
+    <div id="floating-joystick">
+      <div id="floating-joystick-knob"></div>
+    </div>
+
+    <!-- ==================== HUD OVERLAY ==================== -->
+    <div id="hud" class="fixed inset-0 pointer-events-none z-20 hidden">
+      <!-- TOP BAR: Responsive Flex Layout -->
+      <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-2">
+        <!-- Top Left: Player Stats -->
+        <div class="pointer-events-auto bg-slate-900/80 backdrop-blur-md text-white rounded-2xl p-2.5 sm:p-3 border border-white/20 shadow-xl w-[175px] sm:w-[230px] shrink-0">
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-lg">🧭</span>
+              <span class="font-bold text-xs sm:text-sm">冒險者</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span id="hud-combo" class="hidden bg-amber-400 text-slate-950 text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded-full">🔥0</span>
+              <span class="bg-indigo-500/40 border border-indigo-300/40 text-indigo-100 text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full">
+                <span id="hud-score">0</span>分
+              </span>
+            </div>
+          </div>
+          <!-- HP Bar -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-black text-rose-300">HP</span>
+            <div class="flex-1 h-2.5 sm:h-3 bg-slate-700 rounded-full overflow-hidden border border-white/10">
+              <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+            <span id="hud-hp-text" class="text-[11px] font-bold text-white w-11 text-right">100/100</span>
+          </div>
+        </div>
+
+        <!-- Top Center: Dynamic Current Unit Badge (Desktop/Tablet) -->
+        <div class="hidden md:flex flex-col items-center gap-1.5 pointer-events-auto">
+          <div id="hud-unit-badge-desktop" class="px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 bg-amber-500/90 border-amber-200 text-slate-950">
+            <span>🌾</span>
+            <span>Unit 5: What's the Date?（日期與節日）</span>
+          </div>
+          <!-- Quick Warp Buttons -->
+          <div class="flex items-center gap-1.5 bg-slate-900/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/15">
+            <span class="text-[11px] text-slate-300 font-bold">快速傳送：</span>
+            <button onclick="warpToZone('unit5')" class="rpg-btn-sm text-[11px] bg-amber-500/30 hover:bg-amber-500/50 border border-amber-300/50 text-amber-100 px-2 py-0.5 rounded-lg font-bold">Unit 5 農場</button>
+            <button onclick="warpToZone('unit6')" class="rpg-btn-sm text-[11px] bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-300/50 text-emerald-100 px-2 py-0.5 rounded-lg font-bold">Unit 6 草原</button>
+            <button onclick="warpToZone('boss')" class="rpg-btn-sm text-[11px] bg-purple-500/30 hover:bg-purple-500/50 border border-purple-300/50 text-purple-100 px-2 py-0.5 rounded-lg font-bold">綜合魔王關</button>
+          </div>
+        </div>
+
+        <!-- Top Right: Controls (Mistake Scroll, Quest Toggle, Sound) -->
+        <div class="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
+          <div class="flex items-center gap-1.5">
+            <!-- Quest Panel Toggle -->
+            <button onclick="toggleQuestPanel()" class="rpg-btn bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md text-white rounded-2xl px-3 py-1.5 border border-white/20 shadow-xl flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+              <span>📋</span>
+              <span class="hidden sm:inline">單元任務</span>
+              <span id="hud-total-progress" class="bg-emerald-500/30 text-emerald-300 px-1.5 py-0.5 rounded-lg text-xs font-black">0/7</span>
+            </button>
+            <!-- Sound Toggle -->
+            <button id="btn-sound" onclick="toggleSound()" title="音效開關" class="rpg-btn bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md text-white rounded-2xl w-11 h-11 border border-white/20 shadow-xl flex items-center justify-center text-base">
+              🔊
+            </button>
+          </div>
+          <!-- Mistake Scroll Button -->
+          <button onclick="openMistakeScroll()" class="rpg-btn bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm px-3 py-1.5 rounded-2xl shadow-lg border-2 border-amber-100 flex items-center gap-1.5">
+            <span>📜</span>
+            <span>錯題卷軸</span>
+            <span id="hud-mistake-count" class="bg-slate-900 text-amber-300 text-xs px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Compact Current Unit Badge (Shown below top bar on < md screens) -->
+      <div class="md:hidden absolute top-[88px] left-2.5 right-2.5 flex justify-center pointer-events-none">
+        <div id="hud-unit-badge-mobile" class="pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 bg-amber-500/90 border-amber-200 text-slate-950 max-w-full truncate">
+          <span>🌾</span>
+          <span class="truncate">Unit 5: What's the Date?（日期與節日）</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Unit Quest Panel (Right Side) -->
+      <div id="quest-panel" class="hidden pointer-events-auto absolute top-[128px] md:top-[116px] right-2.5 sm:right-4 w-[260px] sm:w-[290px] max-h-[55dvh] overflow-y-auto custom-scroll bg-slate-900/88 backdrop-blur-md text-white rounded-2xl p-3.5 border border-white/20 shadow-2xl space-y-3 animate-pop">
+        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+          <span class="font-black text-sm text-amber-300">🗺️ 各單元任務進度</span>
+          <button onclick="toggleQuestPanel()" class="text-slate-300 hover:text-white text-xs font-bold px-2 py-1 rounded-lg bg-white/10">收合 ✕</button>
+        </div>
+        <!-- Unit 5 Group -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-amber-300">Unit 5: What's the Date?</span>
+            <button onclick="warpToZone('unit5')" class="text-[10px] bg-amber-500/30 hover:bg-amber-500/50 text-amber-100 px-2 py-0.5 rounded-md font-bold">前往</button>
+          </div>
+          <div id="quest-list-unit5" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Unit 6 Group -->
+        <div class="space-y-1.5 pt-1 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-emerald-300">Unit 6: There Are Some...</span>
+            <button onclick="warpToZone('unit6')" class="text-[10px] bg-emerald-500/30 hover:bg-emerald-500/50 text-emerald-100 px-2 py-0.5 rounded-md font-bold">前往</button>
+          </div>
+          <div id="quest-list-unit6" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Boss Group -->
+        <div class="space-y-1.5 pt-1 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-purple-300">Unit 5 & 6 綜合魔王關</span>
+            <button onclick="warpToZone('boss')" class="text-[10px] bg-purple-500/30 hover:bg-purple-500/50 text-purple-100 px-2 py-0.5 rounded-md font-bold">前往</button>
+          </div>
+          <div id="quest-list-boss" class="space-y-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CENTER: Interact Button & Operation Hint -->
+      <div class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none w-full px-4">
+        <!-- Big Interact Button (Shown when near NPC) -->
+        <button id="btn-interact" onclick="tryInteract()" class="hidden pointer-events-auto rpg-btn px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white font-black text-sm sm:text-base shadow-2xl border-2 border-white flex items-center gap-2 animate-bounce">
+          <span class="text-lg">💬</span>
+          <span id="btn-interact-text">對話／挑戰</span>
+        </button>
+
+        <!-- Subtle Controls Hint -->
+        <div class="bg-slate-900/65 backdrop-blur-md text-slate-100 text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full border border-white/15 shadow-lg text-center">
+          <span class="hidden md:inline">🖱️ <b>按住滑鼠拖曳</b>移動（或 WASD）• <b>點擊角色</b>直接挑戰 • <b>滾輪</b>縮放視角</span>
+          <span class="md:hidden">👆 <b>單指按住拖曳</b>移動 • <b>輕點角色</b>直接挑戰 • <b>雙指</b>縮放視角</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== START TITLE OVERLAY ==================== -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/65 backdrop-blur-sm">
+      <div class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-xl w-full max-h-[92dvh] overflow-y-auto custom-scroll p-5 sm:p-7 shadow-2xl border-4 border-amber-300 text-center animate-pop">
+        <div class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1 rounded-full mb-2.5 border border-indigo-200">
+          <span>📚 佳音翰林版 七年級上學期第三次段考英語</span>
+        </div>
+        <h1 class="title-clamp font-black text-slate-900 tracking-tight mb-0.5">
+          時光動物王國
+        </h1>
+        <p class="text-sm font-bold text-indigo-600 mb-4" style="font-family: 'Fredoka', sans-serif;">
+          Chrono Safari Kingdom — 3D RPG Quiz (18 題段考精選)
+        </p>
+
+        <!-- 3 Units Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-left">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-amber-800">🌾 Unit 5</div>
+            <div class="text-xs font-bold text-slate-900">What's the Date?</div>
+            <div class="text-[11px] text-amber-700 mt-0.5">日期序數、節日、介系詞 (6題)</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-emerald-800">🦁 Unit 6</div>
+            <div class="text-xs font-bold text-slate-900">There Are Some...</div>
+            <div class="text-[11px] text-emerald-700 mt-0.5">3D實景、There is/are、圓餅圖 (7題)</div>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-purple-800">👑 Unit 5 & 6</div>
+            <div class="text-xs font-bold text-slate-900">綜合段考魔王關</div>
+            <div class="text-[11px] text-purple-700 mt-0.5">各國父親節、月曆、貓熊館 (5題)</div>
+          </div>
+        </div>
+
+        <!-- Controls Guide -->
+        <div class="bg-slate-100 rounded-2xl p-3 mb-5 text-left text-xs text-slate-700 space-y-1 border border-slate-200">
+          <div class="font-black text-slate-900 mb-1">🎮 操作方式（自動支援電腦／平板／手機）：</div>
+          <div>• <b>移動角色</b>：在畫面上<b>按住滑鼠拖曳</b>（電腦）或<b>單指按住拖曳</b>（手機平板），即出現動態搖桿！也可使用鍵盤 WASD。</div>
+          <div>• <b>開始測驗</b>：走近 NPC 點擊「💬 對話／挑戰」，或直接<b>輕點 3D 畫面中的 NPC</b>。</div>
+        </div>
+
+        <button onclick="startGame()" class="rpg-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 hover:brightness-110 text-white font-black text-lg shadow-xl border-2 border-white/30">
+          🚀 開始冒險！
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== BATTLE / QUIZ MODAL ==================== -->
+    <div id="battle-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/65 backdrop-blur-sm">
+      <div id="battle-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col shadow-2xl border-4 border-indigo-400 overflow-hidden animate-pop">
+        <!-- Battle Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="battle-npc-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">
+              🦃
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="battle-npc-name" class="font-black text-base sm:text-lg truncate">火雞 Ruby</h2>
+                <span id="battle-q-badge" class="bg-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full shrink-0">第 1 / 2 題</span>
+              </div>
+              <div id="battle-unit-tag" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-amber-300 mt-0.5">
+                Unit 5: What's the Date? | 文法選擇
+              </div>
+            </div>
+          </div>
+          <button onclick="closeBattleModal()" class="rpg-btn-sm bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold border border-white/15 shrink-0">
+            撤退 ✕
+          </button>
+        </div>
+
+        <!-- NPC HP Bar -->
+        <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center gap-2.5 shrink-0">
+          <span class="text-xs font-black text-slate-600 shrink-0">守護者 HP</span>
+          <div class="flex-1 h-3 bg-slate-300 rounded-full overflow-hidden p-0.5">
+            <div id="battle-npc-hp" class="h-full bg-gradient-to-r from-amber-500 to-rose-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+          </div>
+          <span id="battle-attack-type" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 shrink-0">⚔️ 文法選擇</span>
+        </div>
+
+        <!-- Scrollable Question Content -->
+        <div class="p-3.5 sm:p-5 overflow-y-auto custom-scroll flex-1 space-y-3.5">
+          <!-- Optional Visual Reading / SVG Chart Box -->
+          <div id="battle-visual-box" class="hidden rounded-2xl border-2 border-indigo-200 bg-indigo-50/60 p-3 text-sm text-slate-800 overflow-x-auto"></div>
+
+          <!-- Question Prompt -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4">
+            <p id="battle-question-text" class="prompt-clamp font-bold text-slate-900 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Interactive Answer Zone -->
+          <div id="battle-answer-zone"></div>
+
+          <!-- Fairy Grammar Rescue Feedback Box -->
+          <div id="battle-feedback-box" class="hidden rounded-2xl p-3.5 sm:p-4 border-2 animate-pop">
+            <div class="flex items-start gap-2.5">
+              <div id="feedback-icon" class="text-2xl shrink-0">🧚‍♀️</div>
+              <div class="flex-1 min-w-0">
+                <h3 id="feedback-title" class="font-black text-sm sm:text-base mb-1">精靈文法急救包</h3>
+                <p id="feedback-text" class="text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button id="feedback-next-btn" onclick="handleFeedbackNext()" class="rpg-btn px-5 py-2 rounded-xl font-black text-sm shadow-md text-white bg-indigo-600 hover:bg-indigo-500">
+                繼續 ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MISTAKE SCROLL MODAL ==================== -->
+    <div id="mistake-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/65 backdrop-blur-sm">
+      <div class="bg-amber-50 rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col shadow-2xl border-4 border-amber-400 overflow-hidden animate-pop">
+        <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white p-4 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📜</span>
+            <div>
+              <h2 class="font-black text-base sm:text-lg">錯題卷軸與單元戰績</h2>
+              <p class="text-[11px] sm:text-xs text-amber-100">答對錯題可回復 +10 HP 並移出卷軸！</p>
+            </div>
+          </div>
+          <button onclick="closeMistakeScroll()" class="rpg-btn-sm bg-white/20 hover:bg-white/30 text-white rounded-xl px-3 py-1.5 text-xs font-bold">
+            關閉 ✕
+          </button>
+        </div>
+        <!-- Per-Unit Accuracy Stats Bar -->
+        <div id="mistake-unit-stats" class="grid grid-cols-3 gap-2 p-3 bg-amber-100/80 border-b border-amber-200 shrink-0 text-center"></div>
+        <!-- Mistake List -->
+        <div id="mistake-list" class="p-3.5 sm:p-4 overflow-y-auto custom-scroll flex-1 space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VICTORY MODAL ==================== -->
+    <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-slate-950/75 backdrop-blur-md">
+      <div class="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto custom-scroll p-6 text-center shadow-2xl border-4 border-amber-400 animate-pop">
+        <div class="text-5xl mb-1 animate-float">👑</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">王國通關勝利！</h2>
+        <p class="text-xs sm:text-sm font-bold text-indigo-600 mb-4">恭喜完成七上第三次段考英語所有關卡！</p>
+
+        <div class="bg-gradient-to-br from-amber-50 to-indigo-50 rounded-2xl p-4 border-2 border-amber-200 mb-4">
+          <div class="text-xs font-bold text-slate-500">總評級</div>
+          <div id="victory-rank" class="text-5xl font-black text-amber-500 my-1" style="font-family: 'Fredoka', sans-serif;">S</div>
+          <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-amber-200/70">
+            <div>
+              <div class="text-[11px] text-slate-500 font-bold">總分數</div>
+              <div id="victory-score" class="text-lg font-black text-slate-900">0</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-bold">總正確率</div>
+              <div id="victory-accuracy" class="text-lg font-black text-emerald-600">100%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Unit Breakdown -->
+        <div class="text-left mb-5">
+          <div class="text-xs font-black text-slate-700 mb-2">📊 各測驗單元答對率統計：</div>
+          <div id="victory-unit-breakdown" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button onclick="closeVictoryAndOpenMistakes()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-sm border border-amber-300">
+            📜 檢視錯題卷軸
+          </button>
+          <button onclick="location.reload()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-lg">
+            🔄 再玩一次
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REVIVE MODAL ==================== -->
+    <div id="revive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-rose-400 animate-pop">
+        <div class="text-5xl mb-2">🧪</div>
+        <h2 class="text-2xl font-black text-slate-900 mb-2">體力耗盡了！</h2>
+        <p class="text-sm text-slate-600 mb-5">喝下「文法復活藥水」立刻補滿 HP，繼續挑戰段考守護者！</p>
+        <button onclick="revivePlayer()" class="rpg-btn w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black text-base shadow-lg">
+          ✨ 使用文法藥水復活 (HP 100%)
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/90 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-2xl shadow-xl border border-white/20 text-center max-w-[90vw]"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UNIT METADATA & 18-QUESTION AUTHENTIC EXAM BANK
+    // =========================================================================
+    const UNITS = {
+      unit5: {
+        id: 'unit5',
+        short: 'Unit 5',
+        full: "Unit 5: What's the Date?（日期與節日）",
+        icon: '🌾',
+        badgeClass: 'bg-amber-500/95 border-amber-200 text-slate-950',
+        tagColor: 'text-amber-300'
+      },
+      unit6: {
+        id: 'unit6',
+        short: 'Unit 6',
+        full: 'Unit 6: There Are Some Elephants Over There（動物世界與 There is/are）',
+        icon: '🦁',
+        badgeClass: 'bg-emerald-500/95 border-emerald-200 text-slate-950',
+        tagColor: 'text-emerald-300'
+      },
+      boss: {
+        id: 'boss',
+        short: 'Unit 5 & 6',
+        full: 'Unit 5 & Unit 6 綜合段考魔王關（素養閱讀與翻譯）',
+        icon: '👑',
+        badgeClass: 'bg-purple-600/95 border-purple-200 text-white',
+        tagColor: 'text-purple-300'
+      }
+    };
+
+    // Inline SVG Pie Chart for City Zoo (Q12 & Q13)
+    const ZOO_PIE_SVG = `
+      <div class="flex flex-col sm:flex-row items-center gap-3 bg-white p-3 rounded-xl border border-indigo-200">
+        <svg viewBox="0 0 220 220" class="w-40 h-40 shrink-0">
+          <!-- Monkeys 30% (0 to 108 deg) -->
+          <path d="M110,110 L110,15 A95,95 0 0,1 200.35,139.36 Z" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+          <!-- Pigs 15% (108 to 162 deg) -->
+          <path d="M110,110 L200.35,139.36 A95,95 0 0,1 139.36,200.35 Z" fill="#f472b6" stroke="#fff" stroke-width="2"/>
+          <!-- Elephants 15% (162 to 216 deg) -->
+          <path d="M110,110 L139.36,200.35 A95,95 0 0,1 54.16,186.86 Z" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+          <!-- Lions 10% (216 to 252 deg) -->
+          <path d="M110,110 L54.16,186.86 A95,95 0 0,1 19.65,139.36 Z" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+          <!-- Tigers 5% (252 to 270 deg) -->
+          <path d="M110,110 L19.65,139.36 A95,95 0 0,1 15,110 Z" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+          <!-- Horses X% (270 to 360 deg = 25%) -->
+          <path d="M110,110 L15,110 A95,95 0 0,1 110,15 Z" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+          <text x="152" y="80" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">30%</text>
+          <text x="155" y="158" fill="#fff" font-size="12" font-weight="900" text-anchor="middle">15%</text>
+          <text x="95" y="176" fill="#fff" font-size="12" font-weight="900" text-anchor="middle">15%</text>
+          <text x="53" y="150" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">10%</text>
+          <text x="38" y="124" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">5%</text>
+          <text x="68" y="72" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">X%</text>
+        </svg>
+        <div class="text-xs space-y-1 flex-1">
+          <div class="font-black text-indigo-900 text-sm mb-1">🦁 City Zoo (Total: 200 animals)</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></i>Monkeys: 30%</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm bg-pink-400 inline-block"></i>Pigs: 15%</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm bg-blue-400 inline-block"></i>Elephants: 15%</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm bg-orange-400 inline-block"></i>Lions: 10%</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded-sm bg-red-500 inline-block"></i>Tigers: 5%</span>
+            <span class="flex items-center gap-1 font-black text-purple-800"><i class="w-3 h-3 rounded-sm bg-purple-500 inline-block"></i>Horses: X%</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const NPCS_DATA = [
+      // ==================== UNIT 5 (6 Questions) ====================
+      {
+        id: 'calendar',
+        unitId: 'unit5',
+        name: '日曆石碑',
+        icon: '📅',
+        pos: { x: -18, y: 0, z: 7.5 },
+        questions: [
+          {
+            id: 'u5_q1',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '拼字填空',
+            type: 'input',
+            prompt: '請寫出「2月12日」的英文日期（月份＋序數）：',
+            hint: 'F_______ t______ (或 February 12th)',
+            accepted: ['february twelfth', 'february 12th'],
+            displayAnswer: 'February twelfth (或 February 12th)',
+            explanation: '二月是 February；第十二序數要將 twelve 的 ve 改成 f 再加 th → twelfth。'
+          },
+          {
+            id: 'u5_q2',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '拼字填空',
+            type: 'input',
+            prompt: '請寫出「1月31日」的英文日期（月份＋序數）：',
+            hint: 'J______ t_____-f____ (或 January 31st)',
+            accepted: ['january thirty-first', 'january 31st'],
+            displayAnswer: 'January thirty-first (或 January 31st)',
+            explanation: '一月是 January；第三十一為 thirty-first（縮寫 31st），十位與個位間須加連字號。'
+          }
+        ]
+      },
+      {
+        id: 'ruby',
+        unitId: 'unit5',
+        name: '火雞 Ruby',
+        icon: '🦃',
+        pos: { x: -20, y: 0, z: 0 },
+        questions: [
+          {
+            id: 'u5_q3',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '文法選擇',
+            type: 'choice',
+            prompt: 'Jill: What’s the date today?\nSara: It’s ____ September 13.',
+            options: ['(A) on', '(B) in', '(C) X (不填)', '(D) at'],
+            answer: 2,
+            displayAnswer: '(C) X (不填)',
+            explanation: '回答 What’s the date today? 時直接說 It’s + 月份日期，不可加 on；只有用 When 提問時才要加 on！'
+          },
+          {
+            id: 'u5_q4',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '文法選擇',
+            type: 'choice',
+            prompt: 'Thanksgiving is ____ the fourth Thursday of November.',
+            options: ['(A) in', '(B) on', '(C) at', '(D) to'],
+            answer: 1,
+            displayAnswer: '(B) on',
+            explanation: '特定節日或特定星期幾（十一月的第四個星期四）前面必須使用時間介系詞 on。'
+          }
+        ]
+      },
+      {
+        id: 'joe',
+        unitId: 'unit5',
+        name: '農夫 Joe',
+        icon: '👨‍🌾',
+        pos: { x: -13, y: 0, z: -5 },
+        questions: [
+          {
+            id: 'u5_q5',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '文意字彙拼字',
+            type: 'input',
+            prompt: 'Mother’s Day is an i_______t holiday in the world. (提示：重要的)',
+            hint: 'i _ _ _ _ _ _ _ t',
+            accepted: ['important'],
+            displayAnswer: 'important',
+            explanation: 'important（形容詞）表示「重要的」，字首母音發音故前面搭配冠詞 an。'
+          },
+          {
+            id: 'u5_q6',
+            unitId: 'unit5',
+            unitLabel: "Unit 5: What's the Date?",
+            typeLabel: '單字卡重組',
+            type: 'scramble',
+            prompt: '中翻英：母親節是每年五月的第二個星期日。',
+            tokens: ["Mother's Day", 'is', 'on', 'the second Sunday', 'of May', 'every year.'],
+            answer: "Mother's Day is on the second Sunday of May every year.",
+            displayAnswer: "Mother's Day is on the second Sunday of May every year.",
+            explanation: '「某月的第幾個星期幾」寫作 on the + 序數 + 星期 + of + 月份。'
+          }
+        ]
+      },
+
+      // ==================== UNIT 6 (7 Questions) ====================
+      {
+        id: 'zac',
+        unitId: 'unit6',
+        name: '解說員 Zac',
+        icon: '🤠',
+        pos: { x: 5, y: 0, z: 1 },
+        questions: [
+          {
+            id: 'u6_q7',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '3D 實景觀察選擇',
+            type: 'choice',
+            prompt: '【3D 實景觀察】看看旁邊草原大樹的後方！請問下列敘述何者正確？',
+            options: [
+              '(A) There is a lion behind the tree.',
+              '(B) There are two lions behind the tree.',
+              "(C) There aren't any lions behind the tree.",
+              '(D) Are there three lions behind the tree?'
+            ],
+            answer: 1,
+            displayAnswer: '(B) There are two lions behind the tree.',
+            explanation: '大樹後方站著兩隻獅子！複數名詞 two lions 須搭配 There are。'
+          },
+          {
+            id: 'u6_q8',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '文法選擇',
+            type: 'choice',
+            prompt: 'A: Are there ____ tigers in Africa?\nB: No, there aren’t ____.',
+            options: ['(A) some; some', '(B) any; some', '(C) any; any', '(D) some; any'],
+            answer: 2,
+            displayAnswer: '(C) any; any',
+            explanation: '在疑問句與否定句中，表示「任何的」一律使用 any，而非 some！'
+          },
+          {
+            id: 'u6_q9',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '文法選擇',
+            type: 'choice',
+            prompt: 'A: Is there a cat over there?\nB: Yes, ____ is.',
+            options: ['(A) it', '(B) that', '(C) there', '(D) they'],
+            answer: 2,
+            displayAnswer: '(C) there',
+            explanation: '以 Is there...? 提問，肯定簡答必須用 Yes, there is.（不可改成 it，也不可縮寫）。'
+          }
+        ]
+      },
+      {
+        id: 'zebra',
+        unitId: 'unit6',
+        name: '斑馬與牛椋鳥',
+        icon: '🦓',
+        pos: { x: 14.5, y: 0, z: -2.5 },
+        questions: [
+          {
+            id: 'u6_q10',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '文意字彙拼字',
+            type: 'input',
+            prompt: 'Thanks to each other’s help, the oxpeckers are full and happy, and the zebras are clean and h_______y. (提示：健康的)',
+            hint: 'h _ _ _ _ _ y',
+            accepted: ['healthy'],
+            displayAnswer: 'healthy',
+            explanation: 'healthy（形容詞）表示「健康的」，由名詞 health + -y 組成。'
+          },
+          {
+            id: 'u6_q11',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '單字卡重組',
+            type: 'scramble',
+            prompt: '中翻英：在斑馬的毛皮裡有許多蟲子。',
+            tokens: ['There are', 'many bugs', 'in', "the zebras' coat."],
+            answer: "There are many bugs in the zebras' coat.",
+            displayAnswer: "There are many bugs in the zebras' coat.",
+            explanation: 'There are + 複數名詞 (many bugs) + 地點介系詞片語 (in the zebras\' coat)。'
+          }
+        ]
+      },
+      {
+        id: 'zoosign',
+        unitId: 'unit6',
+        name: '動物園告示牌',
+        icon: '📊',
+        pos: { x: 12.5, y: 0, z: 6.5 },
+        questions: [
+          {
+            id: 'u6_q12',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '素養圖表閱讀',
+            type: 'choice',
+            visualHtml: ZOO_PIE_SVG,
+            prompt: 'Are there any horses in the City Zoo?',
+            options: [
+              "(A) No, there aren't any.",
+              '(B) Yes, there are twenty-five horses.',
+              '(C) Yes, there are fifty horses.',
+              '(D) Yes, there are forty horses.'
+            ],
+            answer: 2,
+            displayAnswer: '(C) Yes, there are fifty horses.',
+            explanation: 'X% = 100% - (30+15+15+10+5)% = 25%。動物園共有 200 隻動物，200 × 25% = 50 隻馬 (fifty horses)！'
+          },
+          {
+            id: 'u6_q13',
+            unitId: 'unit6',
+            unitLabel: 'Unit 6: There Are Some Elephants Over There',
+            typeLabel: '素養圖表閱讀',
+            type: 'choice',
+            visualHtml: ZOO_PIE_SVG,
+            prompt: 'Which is right about the animals in the City Zoo?',
+            options: [
+              '(A) There are thirty monkeys.',
+              '(B) There are twenty elephants.',
+              '(C) There are ten tigers.',
+              '(D) There are not any pigs.'
+            ],
+            answer: 2,
+            displayAnswer: '(C) There are ten tigers.',
+            explanation: '總數 200 隻 × 老虎 5% = 10 隻老虎！(猴子 60 隻、大象 30 隻、豬 30 隻)。'
+          }
+        ]
+      },
+
+      // ==================== BOSS: UNIT 5 & 6 (5 Questions) ====================
+      {
+        id: 'boss',
+        unitId: 'boss',
+        name: '考卷守護者 Boss',
+        icon: '👑',
+        pos: { x: 0, y: 1.2, z: -22 },
+        questions: [
+          {
+            id: 'boss_q14',
+            unitId: 'boss',
+            unitLabel: 'Unit 5 & 6 綜合魔王關 • Unit 5 素養',
+            typeLabel: '素養表格閱讀',
+            type: 'choice',
+            visualHtml: `
+              <div class="font-black text-purple-900 mb-1.5 text-xs sm:text-sm">🌍 Father’s Day Around the World</div>
+              <table class="w-full text-xs border-collapse bg-white rounded-xl overflow-hidden">
+                <thead><tr class="bg-purple-200/80 text-purple-950"><th class="p-2 text-left">Places</th><th class="p-2 text-left">Father’s Day</th></tr></thead>
+                <tbody class="divide-y divide-purple-100">
+                  <tr><td class="p-2 font-bold">Korea</td><td class="p-2">May 8th (Parents' Day)</td></tr>
+                  <tr><td class="p-2 font-bold">Taiwan</td><td class="p-2">August 8th</td></tr>
+                  <tr class="bg-purple-50"><td class="p-2 font-bold">Norway</td><td class="p-2">2nd Sunday of November</td></tr>
+                  <tr><td class="p-2 font-bold">Thailand</td><td class="p-2">December 5th</td></tr>
+                </tbody>
+              </table>
+            `,
+            prompt: 'In which place is the date of Father’s Day different every year?',
+            options: ['(A) Thailand', '(B) Taiwan', '(C) Norway', '(D) Korea'],
+            answer: 2,
+            displayAnswer: '(C) Norway',
+            explanation: '挪威的父親節是「11月的第二個星期日」，每年對應的日期不同；其餘三國皆為固定日期。'
+          },
+          {
+            id: 'boss_q15',
+            unitId: 'boss',
+            unitLabel: 'Unit 5 & 6 綜合魔王關 • Unit 5 素養',
+            typeLabel: '素養月曆閱讀',
+            type: 'choice',
+            visualHtml: `
+              <div class="space-y-2">
+                <div class="bg-white rounded-xl p-2.5 border border-purple-200 text-xs">
+                  <div class="font-black text-purple-900 mb-1">📅 Judy’s June Schedule</div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center">
+                    <div class="bg-slate-50 p-1.5 rounded-lg border"><div class="font-black text-indigo-700">6/25 (Sat.)</div><div>Concert with Nick</div></div>
+                    <div class="bg-amber-50 p-1.5 rounded-lg border border-amber-300"><div class="font-black text-amber-800">6/26 (Sun.)</div><div>Afternoon tea with Jenny (agnes b. Cafe)</div></div>
+                    <div class="bg-slate-50 p-1.5 rounded-lg border"><div class="font-black text-indigo-700">6/27 (Mon.)</div><div>Movie with Nick</div></div>
+                  </div>
+                </div>
+                <div class="bg-indigo-600 text-white rounded-2xl rounded-tl-none px-3 py-2 text-xs font-bold shadow">
+                  💬 Message: "Hey, Judy. Sorry, I am late for our afternoon date. I will be right there in 10 minutes."
+                </div>
+              </div>
+            `,
+            prompt: 'Judy just got the message above. What date is it today?',
+            options: ['(A) June 23', '(B) June 25', '(C) June 26', '(D) June 29'],
+            answer: 2,
+            displayAnswer: '(C) June 26',
+            explanation: '訊息提到「下午茶約會 (afternoon date)」，對照行事曆只有 6/26 (Sun.) 是 Afternoon tea with Jenny。'
+          },
+          {
+            id: 'boss_q16',
+            unitId: 'boss',
+            unitLabel: 'Unit 5 & 6 綜合魔王關 • Unit 6 素養',
+            typeLabel: '素養公告閱讀',
+            type: 'choice',
+            visualHtml: `
+              <div class="bg-white rounded-xl p-3 border border-purple-200 text-xs space-y-1">
+                <div class="font-black text-purple-900 text-sm mb-1">🐼 Rules in the Giant Panda House</div>
+                <div>• <b>Opening hours:</b> 9:10–17:10.</div>
+                <div>• <b>Visitors:</b> 400 people every 10 minutes (Daily limit: 19,200 people).</div>
+                <div>• <b>Online show:</b> 16:00–17:00 every day.</div>
+              </div>
+            `,
+            prompt: 'How many people are there in the Panda House every ten minutes?',
+            options: ['(A) 400 people', '(B) 19,200 people', '(C) 10 people', '(D) 910 people'],
+            answer: 0,
+            displayAnswer: '(A) 400 people',
+            explanation: '公告第二條明確寫著：400 people every 10 minutes（每 10 分鐘 400 人）。'
+          },
+          {
+            id: 'boss_q17',
+            unitId: 'boss',
+            unitLabel: 'Unit 5 & 6 綜合魔王關 • 綜合文法',
+            typeLabel: '綜合文法選擇',
+            type: 'choice',
+            prompt: "Today is ____ June 6, and Dad's birthday is ____ June 15.",
+            options: ['(A) on; on', '(B) on; X', '(C) X; X', '(D) X; on'],
+            answer: 3,
+            displayAnswer: '(D) X; on',
+            explanation: '「今天是幾月幾日 (Today is June 6)」不加介系詞；「某人生日在幾月幾日」則必須加 on！'
+          },
+          {
+            id: 'boss_q18',
+            unitId: 'boss',
+            unitLabel: 'Unit 5 & 6 綜合魔王關 • 綜合翻譯',
+            typeLabel: '單字卡重組',
+            type: 'scramble',
+            prompt: '中翻英：在動物世界裡，有些動物會互相幫助。',
+            tokens: ['In the animal world,', 'some animals', 'can help', 'each other.'],
+            answer: 'In the animal world, some animals can help each other.',
+            displayAnswer: 'In the animal world, some animals can help each other.',
+            explanation: 'each other 表示「互相；彼此」，助動詞 can 後面接原形動詞 help。'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. WEB AUDIO SYNTH SOUND EFFECTS
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type, dur, delay = 0, vol = 0.13) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playSound(name) {
+      initAudio();
+      if (!soundEnabled || !audioCtx) return;
+      if (name === 'correct') {
+        playTone(523.25, 'triangle', 0.13, 0, 0.15);
+        playTone(659.25, 'triangle', 0.13, 0.08, 0.15);
+        playTone(783.99, 'triangle', 0.22, 0.16, 0.17);
+      } else if (name === 'wrong') {
+        playTone(210, 'sawtooth', 0.16, 0, 0.11);
+        playTone(150, 'sawtooth', 0.24, 0.12, 0.11);
+      } else if (name === 'victory') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.25, i * 0.1, 0.16));
+      } else if (name === 'click') {
+        playTone(460, 'sine', 0.05, 0, 0.07);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    // =========================================================================
+    // 3. GAME STATE & PER-UNIT STATS
+    // =========================================================================
+    const gameState = {
+      started: false,
+      inBattle: false,
+      hp: 100,
+      maxHp: 100,
+      score: 0,
+      combo: 0,
+      unitStats: {
+        unit5: { attempts: 0, correct: 0 },
+        unit6: { attempts: 0, correct: 0 },
+        boss: { attempts: 0, correct: 0 }
+      },
+      defeatedNpcs: new Set(),
+      mistakes: [], // { npcName, unitId, question }
+      currentUnitId: 'unit5',
+      // Active battle
+      currentNpc: null,
+      currentQIndex: 0,
+      isRetryMistakeMode: false,
+      retryMistakeItem: null,
+      awaitingNext: false,
+      lastAnswerCorrect: false,
+      scrambleSelected: [],
+      scrambleBank: []
+    };
+
+    // =========================================================================
+    // 4. THREE.JS 3D WORLD & RESPONSIVE CAMERA
+    // =========================================================================
+    let scene, camera, renderer, raycaster;
+    let playerGroup, leftLeg, rightLeg, leftArm, rightArm;
+    let npcObjects = []; // { data, group, marker, ring, labelEl }
+    let zoneBanners = []; // { pos, labelEl }
+    let bossCrystalGroup = null;
+    let magicRingMesh = null;
+    const clock = new THREE.Clock();
+
+    // Camera zoom & responsive offset
+    let zoomFactor = 1.0;
+    const keys = {};
+    let dragVec = { x: 0, y: 0 }; // Normalized -1..1 from dynamic floating joystick
+    let nearestNpc = null;
+
+    function initThree() {
+      const canvas = document.getElementById('game-canvas');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x87ceeb);
+      scene.fog = new THREE.FogExp2(0x9bd7f0, 0.01);
+
+      camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 220);
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      raycaster = new THREE.Raycaster();
+
+      updateCameraResponsive();
+
+      // Lighting
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x557744, 0.78);
+      hemiLight.position.set(0, 50, 0);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfff7e6, 0.92);
+      dirLight.position.set(25, 45, 22);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 2048;
+      dirLight.shadow.mapSize.height = 2048;
+      const d = 42;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      buildWorld();
+      buildPlayer();
+      buildNPCs();
+      buildZoneBanners();
+      setupPointerAndInputEvents();
+    }
+
+    function updateCameraResponsive() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / h;
+      // Portrait phones get slightly wider FOV so player sees surrounding NPCs clearly
+      camera.fov = aspect < 0.85 ? 64 : aspect < 1.2 ? 58 : 52;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function makeMesh(geo, color, x = 0, y = 0, z = 0, cast = true, receive = true) {
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.8, metalness: 0.05, flatShading: true });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      return mesh;
+    }
+
+    function buildWorld() {
+      // Ocean
+      const ocean = makeMesh(new THREE.PlaneGeometry(260, 260), 0x38bdf8, 0, -1.2, 0, false, true);
+      ocean.rotation.x = -Math.PI / 2;
+      scene.add(ocean);
+
+      // Sand Island Base
+      scene.add(makeMesh(new THREE.CylinderGeometry(37, 40, 1.4, 16), 0xfde68a, 0, -0.7, -4, false, true));
+
+      // ---- ZONE 1: Unit 5 Farm (West) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(22, 0.4, 24), 0xf59e0b, -17, 0, 0, false, true));
+      // Red Barn
+      const barn = new THREE.Group();
+      barn.position.set(-23, 0.2, -7);
+      barn.add(makeMesh(new THREE.BoxGeometry(6, 4.2, 5), 0xdc2626, 0, 2.1, 0));
+      const roof = makeMesh(new THREE.ConeGeometry(4.6, 2.6, 4), 0x7f1d1d, 0, 5.4, 0);
+      roof.rotation.y = Math.PI / 4;
+      barn.add(roof);
+      barn.add(makeMesh(new THREE.BoxGeometry(2.0, 2.6, 0.2), 0xffffff, 0, 1.3, 2.55));
+      barn.add(makeMesh(new THREE.BoxGeometry(1.6, 2.2, 0.25), 0x991b1b, 0, 1.3, 2.58));
+      scene.add(barn);
+
+      // Fences & Hay
+      for (let i = 0; i < 4; i++) {
+        scene.add(makeMesh(new THREE.BoxGeometry(0.25, 1.1, 0.25), 0x78350f, -25 + i * 2.5, 0.75, 8));
+        if (i < 3) {
+          scene.add(makeMesh(new THREE.BoxGeometry(2.5, 0.16, 0.12), 0x92400e, -23.75 + i * 2.5, 0.95, 8));
+          scene.add(makeMesh(new THREE.BoxGeometry(2.5, 0.16, 0.12), 0x92400e, -23.75 + i * 2.5, 0.55, 8));
+        }
+      }
+      scene.add(makeMesh(new THREE.CylinderGeometry(0.85, 0.85, 1.2, 8), 0xfacc15, -10.5, 0.8, 7));
+      buildTree(-25, 0.2, 2.5, 0xea580c);
+      buildTree(-10, 0.2, -9, 0xd97706);
+
+      // ---- ZONE 2: Unit 6 Safari (Center/East) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(30, 0.4, 24), 0x4ade80, 9, 0, 0, false, true));
+
+      // Big Tree with TWO LIONS behind it (for Q7 3D observation!)
+      const bigTree = new THREE.Group();
+      bigTree.position.set(7.5, 0.2, -4.5);
+      bigTree.add(makeMesh(new THREE.CylinderGeometry(0.65, 0.95, 4.2, 7), 0x78350f, 0, 2.1, 0));
+      bigTree.add(makeMesh(new THREE.DodecahedronGeometry(2.7, 0), 0x16a34a, 0, 4.8, 0));
+      bigTree.add(makeMesh(new THREE.DodecahedronGeometry(1.9, 0), 0x15803d, 1.6, 4.2, 0.5));
+      bigTree.add(makeMesh(new THREE.DodecahedronGeometry(1.8, 0), 0x22c55e, -1.5, 4.3, -0.4));
+      scene.add(bigTree);
+
+      // Two Low-Poly Lions behind the tree
+      buildLion(6.2, 0.2, -8.2, 0.25);
+      buildLion(9.2, 0.2, -8.0, -0.3);
+
+      // Blue Pond + Three Elephants
+      scene.add(makeMesh(new THREE.CylinderGeometry(4.0, 4.0, 0.15, 14), 0x0ea5e9, 17.5, 0.22, 4.5, false, true));
+      buildElephant(16, 0.2, 8.8, 0.5);
+      buildElephant(21.2, 0.2, 6.2, -1.2);
+      buildElephant(21.4, 0.2, 1.6, -2.1);
+
+      buildTree(21, 0.2, -8, 0x16a34a);
+      buildTree(-2, 0.2, 8.5, 0x22c55e);
+
+      // ---- ZONE 3: Unit 5 & 6 Kingdom Temple (North) ----
+      scene.add(makeMesh(new THREE.BoxGeometry(20, 1.4, 18), 0x4c1d95, 0, 0.5, -21, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(18.5, 0.2, 16.5), 0x6d28d9, 0, 1.25, -21, false, true));
+      // Steps
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.4, 1.6), 0xc4b5fd, 0, 0.35, -11.4, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.8, 1.4), 0xa78bfa, 0, 0.65, -12.6, false, true));
+      // 4 Greek Pillars
+      [[-7.5, -15], [7.5, -15], [-7.5, -27], [7.5, -27]].forEach(([px, pz]) => {
+        scene.add(makeMesh(new THREE.CylinderGeometry(0.7, 0.8, 6, 8), 0xe2e8f0, px, 4.2, pz));
+        scene.add(makeMesh(new THREE.BoxGeometry(1.9, 0.5, 1.9), 0xf59e0b, px, 7.3, pz));
+        scene.add(makeMesh(new THREE.BoxGeometry(1.9, 0.5, 1.9), 0xf59e0b, px, 1.45, pz));
+      });
+      // Magic Glowing Circle under Boss
+      const mGeo = new THREE.RingGeometry(2.6, 3.2, 32);
+      const mMat = new THREE.MeshBasicMaterial({ color: 0xe879f9, side: THREE.DoubleSide, transparent: true, opacity: 0.75 });
+      magicRingMesh = new THREE.Mesh(mGeo, mMat);
+      magicRingMesh.rotation.x = -Math.PI / 2;
+      magicRingMesh.position.set(0, 1.38, -22);
+      scene.add(magicRingMesh);
+    }
+
+    function buildTree(x, y, z, color) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.add(makeMesh(new THREE.CylinderGeometry(0.3, 0.45, 2.4, 6), 0x78350f, 0, 1.2, 0));
+      g.add(makeMesh(new THREE.ConeGeometry(1.7, 3.0, 7), color, 0, 3.2, 0));
+      scene.add(g);
+    }
+
+    function buildLion(x, y, z, rotY) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+      g.add(makeMesh(new THREE.BoxGeometry(1.1, 0.85, 1.7), 0xf59e0b, 0, 0.85, 0));
+      g.add(makeMesh(new THREE.DodecahedronGeometry(0.75, 0), 0x92400e, 0, 1.15, 0.85));
+      g.add(makeMesh(new THREE.BoxGeometry(0.7, 0.65, 0.7), 0xfbbf24, 0, 1.15, 1.1));
+      [[-0.35, -0.55], [0.35, -0.55], [-0.35, 0.55], [0.35, 0.55]].forEach(([lx, lz]) => {
+        g.add(makeMesh(new THREE.BoxGeometry(0.28, 0.6, 0.28), 0xd97706, lx, 0.3, lz));
+      });
+      scene.add(g);
+    }
+
+    function buildElephant(x, y, z, rotY) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+      g.add(makeMesh(new THREE.BoxGeometry(1.5, 1.3, 2.1), 0x94a3b8, 0, 1.2, 0));
+      g.add(makeMesh(new THREE.BoxGeometry(1.1, 1.1, 1.0), 0x94a3b8, 0, 1.5, 1.2));
+      g.add(makeMesh(new THREE.BoxGeometry(0.2, 1.0, 0.8), 0x64748b, -0.7, 1.55, 1.0));
+      g.add(makeMesh(new THREE.BoxGeometry(0.2, 1.0, 0.8), 0x64748b, 0.7, 1.55, 1.0));
+      g.add(makeMesh(new THREE.CylinderGeometry(0.18, 0.12, 1.2, 6), 0x94a3b8, 0, 0.9, 1.8));
+      [[-0.45, -0.65], [0.45, -0.65], [-0.45, 0.65], [0.45, 0.65]].forEach(([lx, lz]) => {
+        g.add(makeMesh(new THREE.BoxGeometry(0.4, 0.8, 0.4), 0x64748b, lx, 0.4, lz));
+      });
+      scene.add(g);
+    }
+
+    function buildPlayer() {
+      playerGroup = new THREE.Group();
+      playerGroup.position.set(-10, 0.2, 4);
+      playerGroup.add(makeMesh(new THREE.BoxGeometry(0.85, 1.0, 0.5), 0x2563eb, 0, 1.2, 0));
+      playerGroup.add(makeMesh(new THREE.BoxGeometry(0.65, 0.75, 0.35), 0xd97706, 0, 1.25, -0.4));
+      playerGroup.add(makeMesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), 0xfde68a, 0, 2.05, 0));
+      playerGroup.add(makeMesh(new THREE.CylinderGeometry(0.65, 0.65, 0.12, 10), 0x92400e, 0, 2.45, 0));
+      playerGroup.add(makeMesh(new THREE.CylinderGeometry(0.38, 0.44, 0.38, 10), 0xb45309, 0, 2.65, 0));
+      leftLeg = makeMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), 0x1e3a8a, -0.22, 0.35, 0);
+      rightLeg = makeMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), 0x1e3a8a, 0.22, 0.35, 0);
+      leftArm = makeMesh(new THREE.BoxGeometry(0.24, 0.75, 0.24), 0x3b82f6, -0.58, 1.2, 0);
+      rightArm = makeMesh(new THREE.BoxGeometry(0.24, 0.75, 0.24), 0x3b82f6, 0.58, 1.2, 0);
+      playerGroup.add(leftLeg, rightLeg, leftArm, rightArm);
+      scene.add(playerGroup);
+    }
+
+    function buildNPCs() {
+      const labelsLayer = document.getElementById('labels-layer');
+      NPCS_DATA.forEach(npc => {
+        const group = new THREE.Group();
+        group.position.set(npc.pos.x, npc.pos.y + 0.2, npc.pos.z);
+        group.userData = { npcId: npc.id };
+
+        // Invisible Hitbox for easy tapping/clicking on mobile & desktop
+        const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+        const hitBox = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 4.2, 8), hitMat);
+        hitBox.position.y = 2.0;
+        hitBox.userData = { npcId: npc.id };
+        group.add(hitBox);
+
+        // Distinct Low-Poly Model
+        if (npc.id === 'calendar') {
+          group.add(makeMesh(new THREE.BoxGeometry(2.2, 3.2, 0.7), 0x94a3b8, 0, 1.6, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(1.7, 2.2, 0.8), 0xfef08a, 0, 1.7, 0));
+        } else if (npc.id === 'ruby') {
+          group.add(makeMesh(new THREE.SphereGeometry(0.65, 8, 8), 0x78350f, 0, 0.75, 0));
+          group.add(makeMesh(new THREE.SphereGeometry(0.32, 8, 8), 0xdc2626, 0, 1.35, 0.45));
+          group.add(makeMesh(new THREE.ConeGeometry(0.14, 0.35, 6), 0xfacc15, 0, 1.3, 0.8));
+          const fan = makeMesh(new THREE.CylinderGeometry(0.9, 0.3, 0.15, 7), 0xea580c, 0, 1.1, -0.6);
+          fan.rotation.x = Math.PI / 2;
+          group.add(fan);
+        } else if (npc.id === 'joe') {
+          group.add(makeMesh(new THREE.BoxGeometry(0.9, 1.1, 0.55), 0x1d4ed8, 0, 1.1, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), 0xfde68a, 0, 2.0, 0));
+          group.add(makeMesh(new THREE.CylinderGeometry(0.75, 0.75, 0.12, 10), 0xfacc15, 0, 2.4, 0));
+          group.add(makeMesh(new THREE.CylinderGeometry(0.4, 0.45, 0.35, 10), 0xeab308, 0, 2.6, 0));
+        } else if (npc.id === 'zac') {
+          group.add(makeMesh(new THREE.BoxGeometry(0.9, 1.1, 0.55), 0xd6d3d1, 0, 1.1, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), 0xfde68a, 0, 2.0, 0));
+          group.add(makeMesh(new THREE.CylinderGeometry(0.7, 0.7, 0.12, 10), 0xa8a29e, 0, 2.4, 0));
+          group.add(makeMesh(new THREE.SphereGeometry(0.42, 8, 6), 0xa8a29e, 0, 2.5, 0));
+        } else if (npc.id === 'zebra') {
+          group.add(makeMesh(new THREE.BoxGeometry(0.9, 0.85, 1.6), 0xf8fafc, 0, 0.95, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.94, 0.86, 0.2), 0x0f172a, 0, 0.95, -0.35));
+          group.add(makeMesh(new THREE.BoxGeometry(0.94, 0.86, 0.2), 0x0f172a, 0, 0.95, 0.2));
+          group.add(makeMesh(new THREE.BoxGeometry(0.6, 0.7, 0.65), 0xf8fafc, 0, 1.5, 0.85));
+          [[-0.3, -0.55], [0.3, -0.55], [-0.3, 0.55], [0.3, 0.55]].forEach(([lx, lz]) => {
+            group.add(makeMesh(new THREE.BoxGeometry(0.22, 0.6, 0.22), 0x1e293b, lx, 0.3, lz));
+          });
+          // Oxpecker bird on back
+          group.add(makeMesh(new THREE.SphereGeometry(0.22, 7, 7), 0xf59e0b, 0, 1.55, -0.1));
+          group.add(makeMesh(new THREE.ConeGeometry(0.08, 0.22, 5), 0xdc2626, 0, 1.55, 0.15));
+        } else if (npc.id === 'zoosign') {
+          group.add(makeMesh(new THREE.BoxGeometry(0.22, 2.4, 0.22), 0x78350f, -1.0, 1.2, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(0.22, 2.4, 0.22), 0x78350f, 1.0, 1.2, 0));
+          group.add(makeMesh(new THREE.BoxGeometry(2.5, 1.7, 0.24), 0xfef3c7, 0, 1.9, 0));
+          group.add(makeMesh(new THREE.CylinderGeometry(0.55, 0.55, 0.28, 12), 0x6366f1, 0, 1.9, 0));
+        } else if (npc.id === 'boss') {
+          bossCrystalGroup = new THREE.Group();
+          bossCrystalGroup.position.y = 2.0;
+          bossCrystalGroup.add(makeMesh(new THREE.OctahedronGeometry(1.3, 0), 0xa855f7, 0, 0, 0));
+          const ringGeo = new THREE.TorusGeometry(1.9, 0.12, 8, 24);
+          const ringMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xb45309, emissiveIntensity: 0.4 });
+          const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+          orbitRing.rotation.x = Math.PI / 3;
+          bossCrystalGroup.add(orbitRing);
+          group.add(bossCrystalGroup);
+        }
+
+        // Ground Ring
+        const ringColor = npc.unitId === 'unit5' ? 0xf59e0b : npc.unitId === 'unit6' ? 0x10b981 : 0xa855f7;
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.6, 2.0, 24),
+          new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.06;
+        group.add(ring);
+
+        // Bobbing Golden Marker
+        const marker = makeMesh(new THREE.OctahedronGeometry(0.32, 0), 0xfacc15, 0, npc.id === 'boss' ? 4.3 : 3.4, 0, false, false);
+        group.add(marker);
+        scene.add(group);
+
+        // HTML Floating Nameplate with Unit Tag
+        const u = UNITS[npc.unitId];
+        const tagBg = npc.unitId === 'unit5' ? 'bg-amber-400 text-slate-950' : npc.unitId === 'unit6' ? 'bg-emerald-400 text-slate-950' : 'bg-purple-500 text-white';
+        const labelEl = document.createElement('div');
+        labelEl.className = 'projected-label z-15';
+        labelEl.innerHTML = `
+          <div class="bg-slate-900/88 text-white text-[11px] sm:text-xs font-black px-2 py-1 rounded-xl border border-white/25 shadow-lg flex items-center gap-1 whitespace-nowrap">
+            <span class="${tagBg} text-[10px] px-1.5 py-0.5 rounded-md font-black">${u.short}</span>
+            <span>${npc.icon} ${npc.name}</span>
+            <span class="npc-status-badge text-amber-300 font-black ml-0.5">!</span>
+          </div>
+        `;
+        labelsLayer.appendChild(labelEl);
+        npcObjects.push({ data: npc, group, marker, ring, labelEl });
+      });
+    }
+
+    function buildZoneBanners() {
+      const labelsLayer = document.getElementById('labels-layer');
+      const banners = [
+        { pos: new THREE.Vector3(-17, 6.2, -10.5), html: '<div class="bg-amber-500/90 text-slate-950 text-xs font-black px-3 py-1 rounded-full border-2 border-amber-200 shadow-lg whitespace-nowrap">🌾 Unit 5: What\'s the Date? 農場</div>' },
+        { pos: new THREE.Vector3(10, 6.4, -10.5), html: '<div class="bg-emerald-500/90 text-slate-950 text-xs font-black px-3 py-1 rounded-full border-2 border-emerald-200 shadow-lg whitespace-nowrap">🦁 Unit 6: 動物世界與 There is/are 草原</div>' },
+        { pos: new THREE.Vector3(0, 8.6, -27), html: '<div class="bg-purple-600/90 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-purple-200 shadow-lg whitespace-nowrap">👑 Unit 5 & 6 綜合段考魔王神殿</div>' }
+      ];
+      banners.forEach(b => {
+        const el = document.createElement('div');
+        el.className = 'projected-label z-10';
+        el.innerHTML = b.html;
+        labelsLayer.appendChild(el);
+        zoneBanners.push({ pos: b.pos, labelEl: el });
+      });
+    }
+
+    // =========================================================================
+    // 5. UNIFIED POINTER EVENTS: FLOATING DRAG JOYSTICK + TAP NPC + ZOOM
+    // =========================================================================
+    function setupPointerAndInputEvents() {
+      window.addEventListener('resize', updateCameraResponsive);
+
+      window.addEventListener('keydown', e => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        keys[e.code] = true;
+        if ((e.code === 'Space' || e.code === 'KeyF') && gameState.started && !gameState.inBattle) {
+          tryInteract();
+        }
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      const canvas = document.getElementById('game-canvas');
+      const joyEl = document.getElementById('floating-joystick');
+      const knobEl = document.getElementById('floating-joystick-knob');
+      const maxRadius = 42;
+
+      const activePointers = new Map();
+      let primaryPointerId = null;
+      let startX = 0, startY = 0;
+      let hasDragged = false;
+      let lastPinchDist = null;
+
+      canvas.addEventListener('pointerdown', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          primaryPointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          hasDragged = false;
+          dragVec.x = 0;
+          dragVec.y = 0;
+        } else if (activePointers.size === 2) {
+          // Two-finger pinch zoom starts -> hide joystick
+          joyEl.style.display = 'none';
+          dragVec.x = 0;
+          dragVec.y = 0;
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist !== null) {
+            const delta = (lastPinchDist - dist) * 0.004;
+            zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + delta));
+          }
+          lastPinchDist = dist;
+          return;
+        }
+
+        if (e.pointerId === primaryPointerId && !gameState.inBattle) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist >= 10) {
+            hasDragged = true;
+            joyEl.style.display = 'flex';
+            joyEl.style.left = `${startX}px`;
+            joyEl.style.top = `${startY}px`;
+            const clamped = Math.min(dist, maxRadius);
+            const nx = (dx / dist) * clamped;
+            const ny = (dy / dist) * clamped;
+            knobEl.style.transform = `translate(${nx}px, ${ny}px)`;
+            dragVec.x = nx / maxRadius;
+            dragVec.y = ny / maxRadius;
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+
+        if (e.pointerId === primaryPointerId) {
+          if (!hasDragged && !gameState.inBattle && gameState.started) {
+            // Short tap/click -> Raycast to check if user tapped an NPC!
+            handleCanvasTap(e.clientX, e.clientY);
+          }
+          primaryPointerId = null;
+          joyEl.style.display = 'none';
+          knobEl.style.transform = 'translate(0px, 0px)';
+          dragVec.x = 0;
+          dragVec.y = 0;
+        }
+        if (activePointers.size < 2) {
+          lastPinchDist = null;
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      // Mouse wheel zoom
+      canvas.addEventListener('wheel', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + e.deltaY * 0.0008));
+      }, { passive: true });
+    }
+
+    function handleCanvasTap(clientX, clientY) {
+      const ndc = new THREE.Vector2(
+        (clientX / window.innerWidth) * 2 - 1,
+        -(clientY / window.innerHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const targets = npcObjects.map(o => o.group);
+      const hits = raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.npcId) obj = obj.parent;
+        if (obj && obj.userData.npcId) {
+          const found = npcObjects.find(n => n.data.id === obj.userData.npcId);
+          if (found) {
+            playSound('click');
+            openBattle(found.data);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. MAIN ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (gameState.started && !gameState.inBattle) {
+        updatePlayerMovement(dt, t);
+      }
+
+      npcObjects.forEach((obj, i) => {
+        const baseY = obj.data.id === 'boss' ? 4.3 : 3.4;
+        obj.marker.position.y = baseY + Math.sin(t * 3 + i) * 0.25;
+        obj.marker.rotation.y += dt * 1.8;
+      });
+      if (bossCrystalGroup) {
+        bossCrystalGroup.rotation.y += dt * 0.9;
+        bossCrystalGroup.position.y = 2.0 + Math.sin(t * 2.2) * 0.25;
+      }
+      if (magicRingMesh) {
+        magicRingMesh.rotation.z -= dt * 0.6;
+      }
+
+      // Responsive 3rd-Person Camera Follow
+      const isPortrait = window.innerWidth < window.innerHeight;
+      const baseDist = (isPortrait ? 15.5 : 12.2) * zoomFactor;
+      const baseHeight = (isPortrait ? 9.8 : 7.6) * zoomFactor;
+
+      const targetX = playerGroup.position.x;
+      const targetZ = playerGroup.position.z + baseDist;
+      const targetY = playerGroup.position.y + baseHeight;
+
+      camera.position.x += (targetX - camera.position.x) * 0.1;
+      camera.position.y += (targetY - camera.position.y) * 0.1;
+      camera.position.z += (targetZ - camera.position.z) * 0.1;
+      camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.2, playerGroup.position.z);
+
+      updateProjectedLabels();
+      renderer.render(scene, camera);
+    }
+
+    function updatePlayerMovement(dt, t) {
+      let mx = dragVec.x;
+      let mz = dragVec.y;
+      if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+
+      const len = Math.hypot(mx, mz);
+      if (len > 0.08) {
+        mx /= Math.max(len, 1);
+        mz /= Math.max(len, 1);
+        const speed = 9.8;
+        const nx = Math.max(-27, Math.min(23, playerGroup.position.x + mx * speed * dt));
+        const nz = Math.max(-28, Math.min(11, playerGroup.position.z + mz * speed * dt));
+        playerGroup.position.x = nx;
+        playerGroup.position.z = nz;
+
+        const onTemple = (nx > -10 && nx < 10 && nz < -12);
+        const targetY = onTemple ? 1.4 : 0.2;
+        playerGroup.position.y += (targetY - playerGroup.position.y) * 0.25 + Math.abs(Math.sin(t * 14)) * 0.04;
+
+        playerGroup.rotation.y = Math.atan2(mx, mz);
+        const swing = Math.sin(t * 14) * 0.58;
+        leftLeg.rotation.x = swing;
+        rightLeg.rotation.x = -swing;
+        leftArm.rotation.x = -swing * 0.8;
+        rightArm.rotation.x = swing * 0.8;
+      } else {
+        const onTemple = (playerGroup.position.x > -10 && playerGroup.position.x < 10 && playerGroup.position.z < -12);
+        const targetY = onTemple ? 1.4 : 0.2;
+        playerGroup.position.y += (targetY - playerGroup.position.y) * 0.25;
+        leftLeg.rotation.x *= 0.8;
+        rightLeg.rotation.x *= 0.8;
+        leftArm.rotation.x *= 0.8;
+        rightArm.rotation.x *= 0.8;
+      }
+
+      // Dynamic Unit Badge Update
+      const px = playerGroup.position.x;
+      const pz = playerGroup.position.z;
+      const detectedUnit = (pz < -12 && px > -11 && px < 11) ? 'boss' : (px < -6 ? 'unit5' : 'unit6');
+      if (detectedUnit !== gameState.currentUnitId) {
+        gameState.currentUnitId = detectedUnit;
+        updateCurrentUnitBadge(detectedUnit);
+      }
+
+      // Proximity Check
+      nearestNpc = null;
+      let minDist = 4.6;
+      npcObjects.forEach(obj => {
+        const d = Math.hypot(playerGroup.position.x - obj.data.pos.x, playerGroup.position.z - obj.data.pos.z);
+        if (d < minDist) {
+          minDist = d;
+          nearestNpc = obj;
+        }
+      });
+
+      const btn = document.getElementById('btn-interact');
+      const txt = document.getElementById('btn-interact-text');
+      if (nearestNpc) {
+        btn.classList.remove('hidden');
+        const u = UNITS[nearestNpc.data.unitId];
+        txt.textContent = `對話／挑戰 [${u.short}] ${nearestNpc.data.name}`;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function updateCurrentUnitBadge(unitId) {
+      const u = UNITS[unitId];
+      const dEl = document.getElementById('hud-unit-badge-desktop');
+      const mEl = document.getElementById('hud-unit-badge-mobile');
+      dEl.className = `px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 ${u.badgeClass}`;
+      dEl.innerHTML = `<span>${u.icon}</span><span>${u.full}</span>`;
+      mEl.className = `pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 max-w-full truncate ${u.badgeClass}`;
+      mEl.innerHTML = `<span>${u.icon}</span><span class="truncate">${u.full}</span>`;
+    }
+
+    function updateProjectedLabels() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const projectItem = (vec3, el) => {
+        const p = vec3.clone().project(camera);
+        if (p.z > 1 || !gameState.started) {
+          el.style.opacity = '0';
+          return;
+        }
+        el.style.left = `${(p.x * 0.5 + 0.5) * w}px`;
+        el.style.top = `${(-p.y * 0.5 + 0.5) * h}px`;
+        el.style.opacity = '1';
+      };
+
+      npcObjects.forEach(o => {
+        projectItem(new THREE.Vector3(o.data.pos.x, o.data.pos.y + (o.data.id === 'boss' ? 5.0 : 4.0), o.data.pos.z), o.labelEl);
+      });
+      zoneBanners.forEach(b => projectItem(b.pos, b.labelEl));
+    }
+
+    // =========================================================================
+    // 7. HUD, QUEST PANEL & WARP
+    // =========================================================================
+    function startGame() {
+      initAudio();
+      playSound('victory');
+      gameState.started = true;
+      document.getElementById('start-overlay').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      // Auto-expand quest panel on wide desktop screens, keep collapsed on mobile/tablet
+      if (window.innerWidth >= 1024) {
+        document.getElementById('quest-panel').classList.remove('hidden');
+      }
+      renderQuestPanel();
+      updateCurrentUnitBadge('unit5');
+      showToast('按住畫面任意處拖曳移動，或直接點擊 NPC 開始挑戰！');
+    }
+
+    function toggleQuestPanel() {
+      playSound('click');
+      document.getElementById('quest-panel').classList.toggle('hidden');
+    }
+
+    function renderQuestPanel() {
+      ['unit5', 'unit6', 'boss'].forEach(uId => {
+        const container = document.getElementById(`quest-list-${uId}`);
+        container.innerHTML = '';
+        NPCS_DATA.filter(n => n.unitId === uId).forEach(npc => {
+          const done = gameState.defeatedNpcs.has(npc.id);
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between px-2 py-1.5 rounded-lg ${done ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/5 text-slate-200'}`;
+          row.innerHTML = `
+            <span class="truncate">${npc.icon} ${npc.name} (${npc.questions.length}題)</span>
+            <span class="font-black ${done ? 'text-emerald-400' : 'text-amber-300'}">${done ? '✓ 完成' : '未挑戰'}</span>
+          `;
+          container.appendChild(row);
+        });
+      });
+      document.getElementById('hud-total-progress').textContent = `${gameState.defeatedNpcs.size}/${NPCS_DATA.length}`;
+    }
+
+    function warpToZone(unitId) {
+      playSound('click');
+      if (unitId === 'unit5') {
+        playerGroup.position.set(-16, 0.2, 4);
+      } else if (unitId === 'unit6') {
+        playerGroup.position.set(8, 0.2, 4);
+      } else {
+        playerGroup.position.set(0, 1.4, -15);
+      }
+      showToast(`已傳送至：${UNITS[unitId].full}`);
+      if (window.innerWidth < 1024) {
+        document.getElementById('quest-panel').classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = gameState.score;
+      const pct = Math.max(0, Math.min(100, (gameState.hp / gameState.maxHp) * 100));
+      document.getElementById('hud-hp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-hp-text').textContent = `${gameState.hp}/${gameState.maxHp}`;
+      document.getElementById('hud-mistake-count').textContent = gameState.mistakes.length;
+
+      const comboEl = document.getElementById('hud-combo');
+      if (gameState.combo >= 2) {
+        comboEl.textContent = `🔥${gameState.combo}`;
+        comboEl.classList.remove('hidden');
+      } else {
+        comboEl.classList.add('hidden');
+      }
+      renderQuestPanel();
+    }
+
+    // =========================================================================
+    // 8. BATTLE / QUIZ SYSTEM
+    // =========================================================================
+    function tryInteract() {
+      if (!nearestNpc) return;
+      playSound('click');
+      openBattle(nearestNpc.data);
+    }
+
+    function openBattle(npcData) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = false;
+      gameState.currentNpc = npcData;
+      gameState.currentQIndex = 0;
+
+      document.getElementById('battle-npc-icon').textContent = npcData.icon;
+      document.getElementById('battle-npc-name').textContent = npcData.name;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function closeBattleModal() {
+      gameState.inBattle = false;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCurrentQuestion() {
+      const q = gameState.isRetryMistakeMode
+        ? gameState.retryMistakeItem.question
+        : gameState.currentNpc.questions[gameState.currentQIndex];
+
+      gameState.awaitingNext = false;
+
+      // Unit + Type Tag
+      document.getElementById('battle-unit-tag').textContent = `${q.unitLabel} | ${q.typeLabel}`;
+      document.getElementById('battle-attack-type').textContent = q.typeLabel;
+
+      if (gameState.isRetryMistakeMode) {
+        document.getElementById('battle-q-badge').textContent = '錯題回血挑戰';
+        document.getElementById('battle-npc-hp').style.width = '100%';
+      } else {
+        const total = gameState.currentNpc.questions.length;
+        document.getElementById('battle-q-badge').textContent = `第 ${gameState.currentQIndex + 1} / ${total} 題`;
+        document.getElementById('battle-npc-hp').style.width = `${((total - gameState.currentQIndex) / total) * 100}%`;
+      }
+
+      const visualBox = document.getElementById('battle-visual-box');
+      if (q.visualHtml) {
+        visualBox.innerHTML = q.visualHtml;
+        visualBox.classList.remove('hidden');
+      } else {
+        visualBox.classList.add('hidden');
+      }
+
+      document.getElementById('battle-question-text').innerText = q.prompt;
+      document.getElementById('battle-feedback-box').classList.add('hidden');
+
+      const zone = document.getElementById('battle-answer-zone');
+      zone.innerHTML = '';
+
+      if (q.type === 'choice') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'rpg-btn w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 font-bold text-slate-800 text-sm sm:text-base transition-colors';
+          btn.textContent = opt;
+          btn.onclick = () => submitAnswer(idx === q.answer, q);
+          grid.appendChild(btn);
+        });
+        zone.appendChild(grid);
+      } else if (q.type === 'input') {
+        zone.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-900">
+              💡 拼字提示：<span class="font-mono tracking-wider ml-1">${q.hint}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="quiz-text-input" type="text" autocomplete="off" placeholder="請輸入英文答案..."
+                class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none font-bold text-base text-slate-900 min-h-[46px]" />
+              <button id="quiz-text-submit" class="rpg-btn px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm sm:text-base shadow-md">
+                送出答案 ⚡
+              </button>
+            </div>
+          </div>
+        `;
+        const inputEl = document.getElementById('quiz-text-input');
+        const submitFn = () => {
+          const val = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+          if (!val) return;
+          submitAnswer(q.accepted.includes(val), q);
+        };
+        document.getElementById('quiz-text-submit').onclick = submitFn;
+        inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') submitFn(); });
+        setTimeout(() => inputEl.focus(), 80);
+      } else if (q.type === 'scramble') {
+        gameState.scrambleSelected = [];
+        gameState.scrambleBank = [...q.tokens].sort(() => Math.random() - 0.5);
+        renderScrambleUI(q);
+      }
+    }
+
+    function renderScrambleUI(q) {
+      const zone = document.getElementById('battle-answer-zone');
+      zone.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold text-slate-500">點擊下方單字卡依序組成句子（點擊上方卡片可退回）：</div>
+          <div id="scramble-tray" class="min-h-[56px] p-3 rounded-2xl bg-indigo-50/70 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2 items-center"></div>
+          <div id="scramble-bank" class="p-3 rounded-2xl bg-slate-100 border border-slate-200 flex flex-wrap gap-2"></div>
+          <div class="flex justify-end gap-2">
+            <button id="scramble-clear" class="rpg-btn px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">重設</button>
+            <button id="scramble-submit" class="rpg-btn px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm shadow-md">確認送出 🛡️</button>
+          </div>
+        </div>
+      `;
+      const tray = document.getElementById('scramble-tray');
+      const bank = document.getElementById('scramble-bank');
+
+      if (gameState.scrambleSelected.length === 0) {
+        tray.innerHTML = '<span class="text-xs text-slate-400 font-medium">請依序點擊單字卡...</span>';
+      } else {
+        gameState.scrambleSelected.forEach((w, idx) => {
+          const chip = document.createElement('button');
+          chip.className = 'rpg-btn-sm px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow';
+          chip.textContent = w;
+          chip.onclick = () => {
+            if (gameState.awaitingNext) return;
+            playSound('click');
+            gameState.scrambleSelected.splice(idx, 1);
+            gameState.scrambleBank.push(w);
+            renderScrambleUI(q);
+          };
+          tray.appendChild(chip);
+        });
+      }
+
+      gameState.scrambleBank.forEach((w, idx) => {
+        const chip = document.createElement('button');
+        chip.className = 'rpg-btn-sm px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-slate-300 hover:border-amber-400 text-slate-800 font-bold text-sm shadow-sm';
+        chip.textContent = w;
+        chip.onclick = () => {
+          if (gameState.awaitingNext) return;
+          playSound('click');
+          gameState.scrambleBank.splice(idx, 1);
+          gameState.scrambleSelected.push(w);
+          renderScrambleUI(q);
+        };
+        bank.appendChild(chip);
+      });
+
+      document.getElementById('scramble-clear').onclick = () => {
+        if (gameState.awaitingNext) return;
+        gameState.scrambleBank = [...q.tokens].sort(() => Math.random() - 0.5);
+        gameState.scrambleSelected = [];
+        renderScrambleUI(q);
+      };
+      document.getElementById('scramble-submit').onclick = () => {
+        if (gameState.awaitingNext || gameState.scrambleSelected.length === 0) return;
+        submitAnswer(gameState.scrambleSelected.join(' ').trim() === q.answer, q);
+      };
+    }
+
+    function submitAnswer(isCorrect, q) {
+      if (gameState.awaitingNext) return;
+      gameState.awaitingNext = true;
+      gameState.lastAnswerCorrect = isCorrect;
+
+      // Record per-unit stats
+      const st = gameState.unitStats[q.unitId];
+      if (st) {
+        st.attempts++;
+        if (isCorrect) st.correct++;
+      }
+
+      document.querySelectorAll('#battle-answer-zone button, #battle-answer-zone input').forEach(el => { el.disabled = true; });
+
+      const fbBox = document.getElementById('battle-feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbText = document.getElementById('feedback-text');
+      const fbBtn = document.getElementById('feedback-next-btn');
+      const card = document.getElementById('battle-card');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+      if (isCorrect) {
+        playSound('correct');
+        gameState.combo++;
+        const bonus = (q.type === 'input' ? 150 : 100) + (gameState.combo - 1) * 20;
+        gameState.score += bonus;
+
+        if (gameState.isRetryMistakeMode) {
+          gameState.hp = Math.min(gameState.maxHp, gameState.hp + 10);
+          gameState.mistakes = gameState.mistakes.filter(m => m.question.id !== q.id);
+          document.getElementById('battle-npc-hp').style.width = '0%';
+          fbTitle.textContent = `✨ 錯題複習成功！回復 +10 HP (+${bonus} 分)`;
+          fbBtn.textContent = '返回冒險 ➔';
+        } else {
+          const total = gameState.currentNpc.questions.length;
+          document.getElementById('battle-npc-hp').style.width = `${((total - (gameState.currentQIndex + 1)) / total) * 100}%`;
+          fbTitle.textContent = `💥 答對了！+${bonus} 分`;
+          fbBtn.textContent = (gameState.currentQIndex + 1 >= total) ? '完成關卡！🏆' : '下一題 ➔';
+        }
+
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        fbIcon.textContent = '🎉';
+        fbText.innerHTML = `<b>正解：</b>${q.displayAnswer}<br/><span class="text-emerald-800">${q.explanation}</span>`;
+      } else {
+        playSound('wrong');
+        gameState.combo = 0;
+        gameState.hp = Math.max(0, gameState.hp - 10);
+
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        if (!gameState.mistakes.some(m => m.question.id === q.id)) {
+          gameState.mistakes.push({
+            npcName: gameState.isRetryMistakeMode ? gameState.retryMistakeItem.npcName : gameState.currentNpc.name,
+            unitId: q.unitId,
+            question: q
+          });
+        }
+
+        fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+        fbIcon.textContent = '🧚‍♀️';
+        fbTitle.textContent = '精靈文法急救包（HP -10，已加入錯題卷軸）';
+        fbText.innerHTML = `${q.explanation}<br/><span class="text-xs font-bold text-rose-700 mt-1 inline-block">💡 看懂考點後，再試一次吧！</span>`;
+        fbBtn.textContent = '重新作答 💪';
+      }
+
+      updateHUD();
+      if (gameState.hp <= 0) {
+        setTimeout(() => {
+          const rev = document.getElementById('revive-modal');
+          rev.classList.remove('hidden');
+          rev.classList.add('flex');
+        }, 400);
+      }
+    }
+
+    function handleFeedbackNext() {
+      playSound('click');
+      if (!gameState.lastAnswerCorrect) {
+        renderCurrentQuestion();
+        return;
+      }
+      if (gameState.isRetryMistakeMode) {
+        closeBattleModal();
+        showToast('💚 錯題複習成功，已回復 +10 HP！');
+        return;
+      }
+
+      gameState.currentQIndex++;
+      if (gameState.currentQIndex >= gameState.currentNpc.questions.length) {
+        const npcId = gameState.currentNpc.id;
+        gameState.defeatedNpcs.add(npcId);
+        markNpcDefeatedVisual(npcId);
+        updateHUD();
+        closeBattleModal();
+        playSound('victory');
+        showToast(`🏆 成功通過 [${UNITS[gameState.currentNpc.unitId].short}] ${gameState.currentNpc.name}！`);
+
+        if (gameState.defeatedNpcs.size === NPCS_DATA.length) {
+          setTimeout(openVictoryModal, 550);
+        }
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function markNpcDefeatedVisual(npcId) {
+      const obj = npcObjects.find(o => o.data.id === npcId);
+      if (!obj) return;
+      obj.marker.material.color.setHex(0x22c55e);
+      obj.ring.material.color.setHex(0x22c55e);
+      const badge = obj.labelEl.querySelector('.npc-status-badge');
+      if (badge) {
+        badge.textContent = '✓';
+        badge.className = 'npc-status-badge text-emerald-400 font-black ml-0.5';
+      }
+    }
+
+    // =========================================================================
+    // 9. MISTAKE SCROLL & VICTORY UNIT STATS
+    // =========================================================================
+    function getUnitAccuracyText(unitId) {
+      const st = gameState.unitStats[unitId];
+      if (!st || st.attempts === 0) return { pct: '--', detail: '尚未作答' };
+      const pct = Math.round((st.correct / st.attempts) * 100);
+      return { pct: `${pct}%`, detail: `${st.correct}/${st.attempts} 題` };
+    }
+
+    function openMistakeScroll() {
+      playSound('click');
+
+      // Render Per-Unit Accuracy Stats
+      const statsEl = document.getElementById('mistake-unit-stats');
+      statsEl.innerHTML = ['unit5', 'unit6', 'boss'].map(uId => {
+        const u = UNITS[uId];
+        const info = getUnitAccuracyText(uId);
+        return `
+          <div class="bg-white rounded-xl p-2 border border-amber-200 shadow-sm">
+            <div class="text-[11px] font-black text-slate-700">${u.icon} ${u.short}</div>
+            <div class="text-base font-black text-indigo-700">${info.pct}</div>
+            <div class="text-[10px] text-slate-500">${info.detail}</div>
+          </div>
+        `;
+      }).join('');
+
+      const list = document.getElementById('mistake-list');
+      list.innerHTML = '';
+      if (gameState.mistakes.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-amber-800">
+            <div class="text-4xl mb-2">✨</div>
+            <div class="font-black text-base">目前沒有錯題！</div>
+            <p class="text-xs text-amber-700 mt-1">繼續保持全對紀錄！</p>
+          </div>
+        `;
+      } else {
+        gameState.mistakes.forEach(item => {
+          const u = UNITS[item.unitId];
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl p-3.5 border-2 border-amber-200 shadow-sm space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-black bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">${u.short}</span>
+                <span class="text-xs font-bold text-slate-600">${item.npcName}</span>
+              </div>
+              <button class="retry-btn rpg-btn-sm text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-white px-3 py-1 rounded-xl shadow">
+                💚 重挑戰回血 (+10 HP)
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-900 whitespace-pre-line">${item.question.prompt}</p>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-emerald-900">
+              <b>正解：</b>${item.question.displayAnswer}<br/>
+              <span class="text-slate-700">${item.question.explanation}</span>
+            </div>
+          `;
+          card.querySelector('.retry-btn').onclick = () => {
+            closeMistakeScroll();
+            startMistakeRetry(item);
+          };
+          list.appendChild(card);
+        });
+      }
+
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMistakeScroll() {
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function startMistakeRetry(item) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = true;
+      gameState.retryMistakeItem = item;
+      document.getElementById('battle-npc-icon').textContent = '📜';
+      document.getElementById('battle-npc-name').textContent = `錯題複習 (${item.npcName})`;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function openVictoryModal() {
+      const totalAtt = gameState.unitStats.unit5.attempts + gameState.unitStats.unit6.attempts + gameState.unitStats.boss.attempts;
+      const totalCor = gameState.unitStats.unit5.correct + gameState.unitStats.unit6.correct + gameState.unitStats.boss.correct;
+      const acc = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) : 100;
+      const rank = acc >= 90 ? 'S' : acc >= 75 ? 'A' : 'B';
+
+      document.getElementById('victory-rank').textContent = rank;
+      document.getElementById('victory-score').textContent = gameState.score;
+      document.getElementById('victory-accuracy').textContent = `${acc}%`;
+
+      document.getElementById('victory-unit-breakdown').innerHTML = ['unit5', 'unit6', 'boss'].map(uId => {
+        const u = UNITS[uId];
+        const info = getUnitAccuracyText(uId);
+        return `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <span class="font-bold text-slate-800">${u.icon} ${u.short}</span>
+            <span class="font-black text-indigo-700">${info.pct} <span class="text-slate-500 font-normal">(${info.detail})</span></span>
+          </div>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVictoryAndOpenMistakes() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      openMistakeScroll();
+    }
+
+    function revivePlayer() {
+      playSound('victory');
+      gameState.hp = gameState.maxHp;
+      updateHUD();
+      const rev = document.getElementById('revive-modal');
+      rev.classList.add('hidden');
+      rev.classList.remove('flex');
+      showToast('✨ 文法藥水生效！HP 已完全恢復！');
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP
+    // =========================================================================
+    window.onload = function () {
+      initThree();
+      updateHUD();
+      animate();
+    };
+  </script>
+</body>
+</html>
