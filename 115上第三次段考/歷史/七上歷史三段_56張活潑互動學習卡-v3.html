@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上歷史三段｜56 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff5f6d 0%, #ff9966 48%, #ffc371 100%);
+      --blob-1: rgba(255, 255, 255, 0.32);
+      --blob-2: rgba(255, 107, 129, 0.35);
+      --blob-3: rgba(255, 234, 167, 0.4);
+      --accent: #ff4757;
+      --accent-2: #ffa502;
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.52);
+      --card-front-bg: rgba(255, 255, 255, 0.93);
+      --card-back-bg: rgba(255, 255, 255, 0.98);
+      --text-dark: #1e272e;
+      --text-muted: #485460;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.18);
+    }
+
+    body[data-theme="sunset"] {
+      --bg-gradient: linear-gradient(135deg, #ff5f6d 0%, #ff9966 48%, #ffc371 100%);
+      --accent: #ff4757;
+      --accent-2: #ffa502;
+    }
+    body[data-theme="island"] {
+      --bg-gradient: linear-gradient(135deg, #00b4db 0%, #00d2ff 45%, #1dd1a1 100%);
+      --accent: #0097e6;
+      --accent-2: #10ac84;
+    }
+    body[data-theme="aurora"] {
+      --bg-gradient: linear-gradient(135deg, #8e44ad 0%, #e84393 48%, #00cec9 100%);
+      --accent: #8e44ad;
+      --accent-2: #e84393;
+    }
+    body[data-theme="lemon"] {
+      --bg-gradient: linear-gradient(135deg, #f7b731 0%, #fa8231 50%, #eb3b5a 100%);
+      --accent: #eb3b5a;
+      --accent-2: #fa8231;
+    }
+    body[data-theme="neon"] {
+      --bg-gradient: linear-gradient(135deg, #5f27cd 0%, #ff6b81 52%, #ff9ff3 100%);
+      --accent: #5f27cd;
+      --accent-2: #ff4757;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.7;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 800px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      padding: 16px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .brand-title .logo-badge {
+      font-size: 1.8rem;
+      background: rgba(255, 255, 255, 0.3);
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.65);
+    }
+    .brand-title h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-sunset { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+    .dot-island { background: linear-gradient(135deg, #00b4db, #1dd1a1); }
+    .dot-aurora { background: linear-gradient(135deg, #8e44ad, #e84393, #00cec9); }
+    .dot-lemon  { background: linear-gradient(135deg, #f7b731, #eb3b5a); }
+    .dot-neon   { background: linear-gradient(135deg, #5f27cd, #ff6b81); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: rgba(0, 0, 0, 0.18);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.28);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 12px;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff200, #fffa65, #32ff7e);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff9f1a, #ff3838);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(255, 56, 56, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop {
+      transform: scale(1.18);
+    }
+
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 370px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 370px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 370px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #2f3542;
+    }
+    .unit-tag {
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .unit-5 { background: linear-gradient(135deg, #ff7f50, #ff4757); }
+    .unit-6 { background: linear-gradient(135deg, #7158e2, #c56cf0); }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 8px;
+      gap: 16px;
+    }
+
+    .card-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.8s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      max-width: 640px;
+    }
+
+    .answer-label {
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      background: rgba(255, 71, 87, 0.1);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .answer-text {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      background: linear-gradient(transparent 64%, rgba(254, 202, 87, 0.52) 64%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 660px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 620px;
+      background: linear-gradient(135deg, #f8f9ff, #eef7ff);
+      border-left: 5px solid var(--accent-2);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.94);
+      color: #2f3542;
+    }
+    .btn-review {
+      background: linear-gradient(135deg, #ffa502, #ff7f50);
+      color: #ffffff;
+    }
+    .btn-master {
+      background: linear-gradient(135deg, #2ed573, #1e90ff);
+      color: #ffffff;
+    }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    /* Custom Modal & Card List Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.58);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 680px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.2rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #fff5f6;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.25rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 620px) {
+      .question-text { font-size: 1.18rem; }
+      .answer-text   { font-size: 1.12rem; }
+      .card-face     { padding: 20px 18px; min-height: 350px; }
+      .stage, .card-3d { min-height: 350px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="sunset">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="logo-badge">🍵</div>
+          <div>
+            <h1>七上歷史三段・56 張活潑學習卡</h1>
+            <p>第 5 課農商發展 (28) × 第 6 課社會文化 (28)</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換鮮豔漸層背景">
+          <button class="theme-dot dot-sunset active" data-set-theme="sunset" aria-label="熱帶夕陽"></button>
+          <button class="theme-dot dot-island" data-set-theme="island" aria-label="清新海島"></button>
+          <button class="theme-dot dot-aurora" data-set-theme="aurora" aria-label="夢幻極光"></button>
+          <button class="theme-dot dot-lemon"  data-set-theme="lemon"  aria-label="檸檬派對"></button>
+          <button class="theme-dot dot-neon"   data-set-theme="neon"   aria-label="霓虹糖果"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部 (56)</button>
+          <button class="pill-btn" data-filter="5">第 5 課 (28)</button>
+          <button class="pill-btn" data-filter="6">第 6 課 (28)</button>
+          <button class="pill-btn" data-filter="review">待複習 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">📋 題目總覽</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-panel">
+      <div class="stats-bar">
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已掌握 0 / 56 題</span>
+            <span id="indexText">第 1 / 56 張</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="combo-badge" id="comboBadge">
+          <span>🔥</span>
+          <span>連擊 <span id="comboCount">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="frontUnit">第 5 課 農商發展</span>
+              <span class="card-num-badge" id="frontNum">#01</span>
+            </div>
+            <span class="status-pill" id="frontStatus">尚未標記</span>
+          </div>
+          <div class="card-body">
+            <div class="card-emoji" id="frontEmoji">🌱</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+          <div class="flip-hint">✨ 點擊卡片或按空白鍵翻面看解答</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="backUnit">第 5 課 農商發展</span>
+              <span class="card-num-badge" id="backNum">#01</span>
+            </div>
+            <span class="status-pill" id="backStatus">尚未標記</span>
+          </div>
+          <div class="card-body">
+            <span class="answer-label">💡 核心解答</span>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+          <div class="flip-hint">🔄 再點一次回到題目</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">🌟</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">目前沒有「待複習」的卡片！</h2>
+      <p style="color: #57606f; font-weight: 500;">太棒了！可以切回「全部 (56)」繼續挑戰或重新洗牌複習。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部題目</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一張</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待複習</button>
+      <button class="action-btn btn-master" id="masterBtn">✅ 我學會了</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一張 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待複習｜2 我學會了</div>
+  </main>
+
+  <!-- Alert / Confirm Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- 56 Cards Overview Modal -->
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">📋 全部 56 張學習卡快速跳轉</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🌱",
+    "q": "18 世紀以後，福建、廣東居民大量渡海來臺從事土地開墾的主因為何？",
+    "a": "中國大陸人口增加、糧食短缺，居民為謀生而來臺拓墾",
+    "tip": "記憶小撇步：人口爆增吃不飽，渡海來臺找農地！"
+  },
+  {
+    "id": 2,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "📜",
+    "q": "清代臺灣的土地開發主要仰賴哪一方的力量？移民取得土地的兩種主要方式為何？",
+    "a": "主要仰賴民間力量；可向原住民承租土地，或向政府申請「墾照」進行開發",
+    "tip": "記憶小撇步：官府消極治臺，民間自己租地或請墾照開墾。"
+  },
+  {
+    "id": 3,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "💰",
+    "q": "清代漢人開墾土地為何大多採用「合資」方式共同拓墾？",
+    "a": "因為開墾荒地、招募佃農與修築水利需要龐大資金，個人難以獨力負擔",
+    "tip": "記憶小撇步：開墾像創業，大家集資分攤風險最穩當。"
+  },
+  {
+    "id": 4,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🧭",
+    "q": "清帝國時期漢人在臺灣的土地拓墾順序，呈現什麼樣的空間方向？",
+    "a": "由南往北，再由西至東（從西部平原擴展到東部宜蘭等地）",
+    "tip": "記憶小撇步：先南後北、先西後東，一路開到後山！"
+  },
+  {
+    "id": 5,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🤝",
+    "q": "新竹北埔「金廣福」公館是清代哪兩種族群合資合作拓墾的典範？",
+    "a": "閩、粵（福建與廣東）合資合作拓墾",
+    "tip": "記憶小撇步：「金」代表吉利多金，「廣」是廣東，「福」是福建。"
+  },
+  {
+    "id": 6,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🌾",
+    "q": "清代早期臺灣農業以哪一種作物種植最重要？為了穩定產量必須興建什麼設施？",
+    "a": "水稻種植最重要；必須興建「水利設施（水圳、埤塘）」提供灌溉水源",
+    "tip": "記憶小撇步：種水稻最怕缺水，水圳就是農民的命脈。"
+  },
+  {
+    "id": 7,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "💧",
+    "q": "清代臺灣「灌溉面積最大」的水圳是哪一座？修築時間、興建者與灌溉地區為何？",
+    "a": "八堡圳；康熙年間由施世榜興建，引濁水溪水灌溉彰化平原",
+    "tip": "記憶小撇步：彰化「八」堡圳，灌溉面積稱「霸」清代！每年還有跑水節。"
+  },
+  {
+    "id": 8,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🌊",
+    "q": "乾隆年間由郭錫瑠父子興建、引新店溪水灌溉臺北盆地的水利設施為何？",
+    "a": "瑠公圳（當時隸屬淡水廳，是臺北地區最重要的灌溉渠道）",
+    "tip": "記憶小撇步：郭錫「瑠」→ 瑠公圳，滋養臺北盆地水田。"
+  },
+  {
+    "id": 9,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🤲",
+    "q": "清代哪一座水圳是「漢人與原住民合力開鑿並共享水源」的代表？興建者與地點為何？",
+    "a": "猫霧捒圳；雍正年間由張達京與平埔族群合作興建，灌溉臺中盆地",
+    "tip": "記憶小撇步：原漢合作找「猫霧捒圳」（張達京、割地換水）。"
+  },
+  {
+    "id": 10,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🏛️",
+    "q": "清代重要水圳中，唯一由「官方主導」興建的是哪一座？興建者與灌溉地區為何？",
+    "a": "曹公圳；道光年間由鳳山知縣曹謹興建，引高屏溪水灌溉高雄地區",
+    "tip": "記憶小撇步：曹謹是鳳山「知縣」，所以曹公圳是官方代表。"
+  },
+  {
+    "id": 11,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🍚",
+    "q": "清代臺灣水利設施紛紛完工後，最直接帶來的農業成果是什麼？",
+    "a": "擴大農地拓墾範圍，並大幅提高稻米、蔗糖等農作物的產量，足以外銷中國大陸",
+    "tip": "記憶小撇步：有水就有糧，米糖豐收到可以賣去對岸！"
+  },
+  {
+    "id": 12,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "⚖️",
+    "q": "清帝國統治初期，臺灣與中國大陸之間的「區域分工」貿易內容為何？",
+    "a": "臺灣輸出稻米、蔗糖等農產品；換取中國大陸的紡織品、藥材等手工業日用品",
+    "tip": "記憶小撇步：臺灣缺手工業，拿「米、糖」換對岸的「布、藥材」。"
+  },
+  {
+    "id": 13,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🏪",
+    "q": "清代臺灣商人為維護共同利益、避免惡性競爭，成立了哪一種同業公會組織？",
+    "a": "行郊（簡稱「郊」），反映當時臺灣與中國大陸的貿易相當熱絡",
+    "tip": "記憶小撇步：行郊＝清代版的貿易公會或商業同業公會。"
+  },
+  {
+    "id": 14,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "📦",
+    "q": "清代「行郊」的命名方式有哪兩種？請各舉出代表例子。",
+    "a": "1. 依貿易地區命名：泉郊（泉州）、廈郊（廈門）\n2. 依經營商品命名：糖郊、布郊、米郊",
+    "tip": "記憶小撇步：看地名（泉、廈）或看商品（糖、布），一眼就能分！"
+  },
+  {
+    "id": 15,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "⚓",
+    "q": "清廷最初僅開放臺灣哪一個港口與福建廈門「對渡通航」？",
+    "a": "鹿耳門（今臺南市安南區），並設官管理",
+    "tip": "記憶小撇步：清初唯一正口：臺南鹿耳門 ⇄ 福建廈門。"
+  },
+  {
+    "id": 16,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🚢",
+    "q": "隨著貿易量與移民增多，清廷陸續增開哪兩個中、北部港口與中國大陸對渡？",
+    "a": "鹿港（今彰化縣鹿港鎮，對渡泉州蚶江）與八里坌（今新北市八里區，對渡福州五虎門）",
+    "tip": "記憶小撇步：由南到北依序開放：鹿耳門 → 鹿港 → 八里坌。"
+  },
+  {
+    "id": 17,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "⛵",
+    "q": "諺語「一府二鹿三艋舺」分別指哪三個地方？反映了什麼歷史現象？",
+    "a": "臺灣府城（臺南）、鹿港（彰化）、艋舺（臺北萬華）；反映臺灣由南向北的開拓與繁榮歷程",
+    "tip": "記憶小撇步：順序由南往北排：一府（南）→ 二鹿（中）→ 三艋舺（北）。"
+  },
+  {
+    "id": 18,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🏮",
+    "q": "清代府城、鹿港與艋舺各自留下哪條代表性的歷史商業老街？",
+    "a": "府城：臺南神農街；鹿港：五福街（今中山路）；艋舺：臺北萬華剝皮寮老街",
+    "tip": "記憶小撇步：神農街（南）、五福街（中）、剝皮寮（北）。"
+  },
+  {
+    "id": 19,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "📜",
+    "q": "19 世紀中期，清帝國因哪一場戰役戰敗簽約，被迫開放臺灣港口通商？",
+    "a": "英法聯軍戰敗，簽訂《天津條約》與《北京條約》被迫開港通商",
+    "tip": "記憶小撇步：英法聯軍 → 開港通商，臺灣正式接軌國際市場！"
+  },
+  {
+    "id": 20,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🗺️",
+    "q": "清帝國時期臺灣開港通商後，共開放了哪四個通商口岸？",
+    "a": "北部：淡水、雞籠（今基隆）；南部：安平（臺南）、打狗（今高雄）",
+    "tip": "記憶小撇步：北兩港（淡、雞）＋南兩港（安、打）。"
+  },
+  {
+    "id": 21,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🏢",
+    "q": "臺灣開港通商後，西方商人在港口設立的貿易據點稱為什麼？試舉安平一例。",
+    "a": "洋行；例如英國商人在安平設立的「德記洋行」",
+    "tip": "記憶小撇步：行郊是對中國大陸貿易；洋行是歐美外商據點。"
+  },
+  {
+    "id": 22,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "📥",
+    "q": "開港通商後，臺灣最主要的兩項「進口」商品為何？",
+    "a": "鴉片與紡織品（其中鴉片進口值常居首位）",
+    "tip": "記憶小撇步：進口「鴉片、紡織品」；出口「茶、糖、樟腦」。"
+  },
+  {
+    "id": 23,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🍵",
+    "q": "開港通商後，臺灣出口「最大宗」的商品為何？主要產地與出口港在哪裡？",
+    "a": "茶葉；主要產地在臺灣北部丘陵，由淡水出口至歐美",
+    "tip": "記憶小撇步：臺灣烏龍茶風靡歐美，出口總值第一名！"
+  },
+  {
+    "id": 24,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🍬",
+    "q": "開港通商三大出口商品中，「歷史最悠久」的是哪一項？產地與出口港為何？",
+    "a": "蔗糖；主要產地在臺灣南部平原，由安平或打狗出口，銷往中國大陸、日本與歐美",
+    "tip": "記憶小撇步：荷治、鄭氏時代就開始外銷糖，南部是糖業老字號。"
+  },
+  {
+    "id": 25,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🌲",
+    "q": "開港通商後，哪一項臺灣出口商品的產量曾躍居「世界第一」？",
+    "a": "樟腦；主要產地在臺灣中、北部近山地區，由淡水出口到歐美各國",
+    "tip": "記憶小撇步：樟腦用於製作賽璐珞與無煙火藥，中北部山林盛產。"
+  },
+  {
+    "id": 26,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "📈",
+    "q": "開港通商後，茶葉與樟腦的大量外銷，對臺灣的經濟地理造成什麼重大影響？",
+    "a": "帶動中、北部近山城鎮興起，臺灣的「經濟重心」逐漸由南部轉移到北部",
+    "tip": "記憶小撇步：原本南部靠米糖領先，開港後北部靠茶與樟腦反超！"
+  },
+  {
+    "id": 27,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "🏘️",
+    "q": "原本只是淡水河岸不起眼的港口，因開港後成為茶葉加工與集散中心而崛起的商業區為何？",
+    "a": "大稻埕（今臺北市大同區），成為北臺灣最重要的商業區",
+    "tip": "記憶小撇步：大稻埕因「茶葉」崛起，逐漸取代淤積的艋舺！"
+  },
+  {
+    "id": 28,
+    "unit": "5",
+    "unitLabel": "第 5 課 農商發展",
+    "emoji": "💹",
+    "q": "開港通商後，由於茶、糖、樟腦大量外銷，臺灣整體的國際貿易呈現出超還是入超？",
+    "a": "大多呈現「出超」（出口總值大於進口總值），累積了可觀的財富",
+    "tip": "記憶小撇步：茶糖樟腦太好賣，賺進大把白銀！"
+  },
+  {
+    "id": 29,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🚷",
+    "q": "清帝國統治初期實施「渡臺禁令」禁止攜眷來臺，導致臺灣社會出現什麼特殊人口結構？",
+    "a": "男女比例嚴重失衡，產生大批無家室、無恆產、無固定工作的男性遊民「羅漢腳」",
+    "tip": "記憶小撇步：有唐山公、無唐山媽，孤身遊民就叫羅漢腳。"
+  },
+  {
+    "id": 30,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "⚠️",
+    "q": "為什麼清代文獻認為「羅漢腳」過多會導致臺灣社會動盪不安？",
+    "a": "因為他們沒有親屬與家族牽絆，缺乏穩定工作，容易參與盜賊、械鬥或民變",
+    "tip": "記憶小撇步：無家室牽掛，一言不合就容易加入聚眾衝突。"
+  },
+  {
+    "id": 31,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🚧",
+    "q": "清代臺灣聚落中常設置「隘門」，主要反映當時社會的哪一種現象？",
+    "a": "「分類械鬥」頻繁，聚落修建隘門作為防禦設施以求自保",
+    "tip": "記憶小撇步：隘門就像社區防禦城門，發生械鬥時關起來守衛家園。"
+  },
+  {
+    "id": 32,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "⚔️",
+    "q": "清代臺灣「分類械鬥」主要有哪些類型？衝突的常見原因為何？",
+    "a": "類型：祖籍（泉漳械鬥、閩粵械鬥）、姓氏、職業等；原因：爭奪土地、水源、商業利益或官府治理不力",
+    "tip": "記憶小撇步：同省的泉州與漳州也會打，重點多是搶田、搶水、搶生意！"
+  },
+  {
+    "id": 33,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🏞️",
+    "q": "清代閩粵械鬥等衝突，對臺灣族群的居住分布造成什麼影響？",
+    "a": "弱勢族群常被迫遷離原居地，族群聚落界線更明顯（如部分客家人移往丘陵近山地區）",
+    "tip": "記憶小撇步：械鬥後同鄉更傾向集中聚居，彼此照應。"
+  },
+  {
+    "id": 34,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🪵",
+    "q": "清廷為避免漢人與原住民衝突而劃設「番界（劃界封山）」，實際執行結果如何？",
+    "a": "成效有限，漢人拓墾者仍不斷越界侵入原住民族生活區域，導致原漢土地衝突與原住民土地流失",
+    "tip": "記憶小撇步：番界擋不住開墾潮，漢人越界使番界一再往東推移。"
+  },
+  {
+    "id": 35,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🔥",
+    "q": "清代臺灣「三大民變」依發生時間先後，分別是哪三起事件？",
+    "a": "朱一貴事件（康熙）→ 林爽文事件（乾隆）→ 戴潮春事件（同治）",
+    "tip": "記憶小撇步：口訣「朱、林、戴」（豬林帶），從康熙到乾隆再到同治。"
+  },
+  {
+    "id": 36,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "👑",
+    "q": "康熙末年因官吏貪汙腐敗引發、以「反清復明」為號召的民變是哪一起？",
+    "a": "朱一貴事件（旗幟寫有「大元帥朱」、「大明重興」，人稱鴨母王）",
+    "tip": "記憶小撇步：朱姓假託明朝皇室後裔，喊出反清復明。"
+  },
+  {
+    "id": 37,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🐉",
+    "q": "乾隆年間規模龐大、與民間祕密會社「天地會」有關的民變是哪一起？",
+    "a": "林爽文事件（因官府取締天地會而號召數十萬民眾抗清）",
+    "tip": "記憶小撇步：天地會領袖林爽文，是清代規模最大的民變！"
+  },
+  {
+    "id": 38,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "⏳",
+    "q": "清代三大民變中「最晚發生」且「歷時最久」（1862–1865 年，三年多）的是哪一起？",
+    "a": "戴潮春事件（同治年間，以八卦會為核心，遍及臺灣中部）",
+    "tip": "記憶小撇步：戴潮春＝八卦會＋歷時三年多最久（霧峰林家主力剛好調去大陸平亂）。"
+  },
+  {
+    "id": 39,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🗣️",
+    "q": "清代臺灣流傳「三年一小反，五年一大亂」的俗諺，反映當時什麼樣的政治與社會背景？",
+    "a": "清廷派駐臺灣的官吏貪汙腐敗、吏治不良，加上羅漢腳與祕密會黨勢力龐大，導致民變頻傳",
+    "tip": "記憶小撇步：官逼民反＋遊民會黨多，動亂一觸即發。"
+  },
+  {
+    "id": 40,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🛕",
+    "q": "清代移民初到臺灣時，為何常在村莊建廟供奉「原鄉神明」？",
+    "a": "因為渡海與拓墾過程充滿不安與危機，需要原鄉守護神作為精神寄託並凝聚同鄉向心力",
+    "tip": "記憶小撇步：廟宇不只是拜拜的地方，也是同鄉聚落的精神中心！"
+  },
+  {
+    "id": 41,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "⛩️",
+    "q": "請配對清代臺灣三大原鄉信仰：泉州人、漳州人、客家人分別主要信奉哪位守護神？",
+    "a": "泉州人：保生大帝（清水祖師）；漳州人：開漳聖王；客家人：三山國王",
+    "tip": "記憶小撇步：名字有「漳」找漳州；「三山國王」是廣東潮州客家守護神。"
+  },
+  {
+    "id": 42,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🌊",
+    "q": "清代臺灣逐漸跨越祖籍隔閡，成為漢人社會「共同信仰」的主要神明有哪些？",
+    "a": "媽祖（保佑航海平安）、王爺（驅除瘟疫）、土地公（守護農作與鄉里）",
+    "tip": "記憶小撇步：媽祖、王爺、土地公，不分泉漳客大家都一起拜！"
+  },
+  {
+    "id": 43,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🙏",
+    "q": "清代臺灣本土出現的「有應公廟」（百姓公、萬善爺），主要祭祀什麼對象？",
+    "a": "無主孤魂與枯骨（反映早期移墾社會許多羅漢腳孤身客死異鄉或死於械鬥、瘟疫的背景）",
+    "tip": "記憶小撇步：有求必應的「有應公」，見證早期移墾的艱辛。"
+  },
+  {
+    "id": 44,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🎖️",
+    "q": "雲林北港、新竹新埔等地的「義民廟」，主要祭祀哪一群人？",
+    "a": "在民變（如林爽文事件、戴潮春事件）或動亂中，協助官方或保衛鄉里而犧牲的地方人士",
+    "tip": "記憶小撇步：保家衛鄉犧牲的「義民」，成為臺灣獨特的在地信仰。"
+  },
+  {
+    "id": 45,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🏮",
+    "q": "清代初期臺灣的宗族組織以祭祀「唐山祖」為主，其組成特色與祭祀對象為何？",
+    "a": "由同姓（同鄉）移民以入股籌資方式組成，成員不一定有血緣關係，共同祭祀中國大陸原鄉的同姓祖先",
+    "tip": "記憶小撇步：初期人少湊「同姓」團結，拜的是對岸「唐山」的共同祖先。"
+  },
+  {
+    "id": 46,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🌳",
+    "q": "清代中後期移民定居日久，宗族組織轉變為祭祀「開臺祖」，其特色為何？",
+    "a": "成員具有真實血緣關係，修族譜、建祠堂，並留下部分祖產作為「祭祀公業」，祭拜來臺拓墾的第一代祖先",
+    "tip": "記憶小撇步：落地生根後，改拜有血緣的「開臺第一代祖先」！"
+  },
+  {
+    "id": 47,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "📚",
+    "q": "清代臺灣的文教風氣從初期到中後期有什麼明顯變化？原因為何？",
+    "a": "從文風不盛轉變為逐漸興盛（舉人、進士人數大幅增加）；因為社會經濟日漸穩定富裕，加上官方與地方士紳提倡教育",
+    "tip": "記憶小撇步：吃飽穿暖有餘力，就開始蓋書院、拚科舉！"
+  },
+  {
+    "id": 48,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🎓",
+    "q": "從清代臺灣科舉統計（康熙至光緒年間）可以看出哪一項重要趨勢？",
+    "a": "舉人與進士人數隨時代推移顯著成長（咸豐至光緒年間達高峰），顯示臺灣本土讀書人與士紳階層崛起",
+    "tip": "記憶小撇步：文教發展讓臺灣從武力移墾社會，逐步走向重視禮教的文治社會。"
+  },
+  {
+    "id": 49,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "⛪",
+    "q": "19 世紀中期，西方傳教士得以「再度」大批進入臺灣傳教的歷史契機為何？",
+    "a": "臺灣開港通商（英法聯軍戰後簽訂條約允許外國人來臺傳教）",
+    "tip": "記憶小撇步：第一次是荷西時期，第二次就是清末「開港通商」後！"
+  },
+  {
+    "id": 50,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🩺",
+    "q": "開港通商後，西方傳教士來臺時主要透過哪兩種方式突破排外阻力、贏得民眾信任？",
+    "a": "「治療疾病（推廣西醫）」與「推廣教育（興辦新式學校）」",
+    "tip": "記憶小撇步：行醫＋辦學，最直接改善民生，成功化解民眾敵意！"
+  },
+  {
+    "id": 51,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🦷",
+    "q": "來自加拿大、在「北臺灣」以免費拔牙、治療瘧疾並用閩南語傳教聞名的牧師是誰？",
+    "a": "馬偕（加拿大長老教會牧師，娶臺灣女子張聰明，在北部開設五十餘間教會）",
+    "tip": "記憶小撇步：北馬偕（淡水、拔牙、娶張聰明），「寧願燒盡，不願鏽壞」。"
+  },
+  {
+    "id": 52,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🏥",
+    "q": "馬偕在淡水籌建、成為北臺灣最早的西醫醫院，並在清法戰爭中救治許多傷兵的醫館稱為什麼？",
+    "a": "滬尾偕醫館",
+    "tip": "記憶小撇步：滬尾就是淡水舊稱，清法戰爭炮轟淡水時救了無數清軍傷兵！"
+  },
+  {
+    "id": 53,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🏫",
+    "q": "馬偕在北臺灣創辦哪兩所重要學校，開啟臺灣新式教育與女子教育的先河？",
+    "a": "牛津學堂（培養宣教與醫療人才，教授生理衛生、解剖學）與淡水女學堂（臺灣最早的女子學校之一）",
+    "tip": "記憶小撇步：牛津學堂＋淡水女學堂，都是馬偕在淡水的教育代表作。"
+  },
+  {
+    "id": 54,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🚑",
+    "q": "開港後在「南臺灣」臺南地區行醫傳教、設立臺灣最早西醫醫館（今新樓醫院前身）的是誰？",
+    "a": "馬雅各（英國長老教會醫療傳教士）",
+    "tip": "記憶小撇步：口訣「北馬偕、南馬雅各」，兩位都是長老教會醫療先驅！"
+  },
+  {
+    "id": 55,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "📰",
+    "q": "在臺南創辦臺灣第一份報紙《臺灣府城教會報》、推廣羅馬拼音白話字的傳教士是誰？",
+    "a": "巴克禮（並創辦臺南神學院，讓一般民眾也能透過白話字閱讀知識）",
+    "tip": "記憶小撇步：巴克禮＝《臺灣府城教會報》＋白話字印刷機！"
+  },
+  {
+    "id": 56,
+    "unit": "6",
+    "unitLabel": "第 6 課 社會文化",
+    "emoji": "🌍",
+    "q": "清末開港通商後，西方傳教士的醫療、辦學與出版事業，對臺灣社會文化帶來什麼深遠影響？",
+    "a": "引進西方現代醫學、新式科學教育、女子教育與近代印刷報紙，開啟臺灣社會走向現代化的重要契機",
+    "tip": "記憶小撇步：不只是傳教，更把西醫、女學、報紙帶進臺灣！"
+  }
+];
+
+    const STORAGE_KEY = "history_7a_exam3_56cards_v3";
+
+    let state = {
+      theme: "sunset",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const reviewCount = document.getElementById("reviewCount");
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "5") return ordered.filter(c => c.unit === "5");
+      if (state.filter === "6") return ordered.filter(c => c.unit === "6");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已掌握 ${masteredTotal} / ${CARDS_DATA.length} 題`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 張";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 張`;
+
+      const unitClass = card.unit === "5" ? "unit-tag unit-5" : "unit-tag unit-6";
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `#${String(card.id).padStart(2, "0")}`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "✅ 已掌握" : st === "review" ? "🔁 待複習" : "📌 尚未標記";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["⭐", "✨", "🎉", "🌟", "💫", "🔥"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 85;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 40;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 750 + Math.random() * 250, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "✅ 已掌握" : st === "review" ? "🔁 待複習" : "📌 未標記";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "🏆",
+          title: "段考必勝！56 題全數通關 🎉",
+          desc: "太強了！你已經把七上歷史三段 56 張學習卡全部掌握，考前可以按洗牌再快速複習一遍喔！",
+          buttons: [{ label: "太棒了！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🔄",
+        title: "要重置學習進度嗎？",
+        desc: "這會清除目前的「已掌握」、「待複習」紀錄與連擊數，讓你重新挑戰 56 題！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "確定重置",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
