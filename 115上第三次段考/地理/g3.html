@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>白雪公主的地理奇境 Snow White's Geo Wonderland - 國中七上地理三段 3D RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
+      background-color: #0f172a;
+      overscroll-behavior: none;
+    }
+    #app-container {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #game-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Storybook Gilded Panel Style */
+    .storybook-card {
+      background: linear-gradient(160deg, #fffdf5 0%, #fef9e7 100%);
+      border: 3px solid #d97706;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.55), inset 0 0 0 2px rgba(251, 191, 36, 0.35);
+    }
+    .midnight-hud {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 2.4s ease-in-out infinite; }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.08); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(180, 83, 9, 0.45); border-radius: 999px; }
+
+    /* 3D Projected Floating Labels */
+    .projected-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      will-change: left, top;
+    }
+
+    /* Dynamic Floating Drag Joystick */
+    #floating-joystick {
+      position: fixed;
+      width: 114px;
+      height: 114px;
+      margin-left: -57px;
+      margin-top: -57px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.32);
+      border: 2.5px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.4);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #floating-joystick-knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transform: translate(0px, 0px);
+    }
+
+    /* Touch-friendly buttons */
+    .rpg-btn {
+      min-height: 44px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn-sm {
+      min-height: 36px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .rpg-btn:active, .rpg-btn-sm:active {
+      transform: translateY(2px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-container">
+    <!-- 3D WebGL Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 3D Projected Labels Layer (Zone Archways + NPC Nameplates) -->
+    <div id="labels-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+    <!-- Dynamic Floating Drag Joystick -->
+    <div id="floating-joystick">
+      <div id="floating-joystick-knob"></div>
+    </div>
+
+    <!-- ==================== HUD OVERLAY ==================== -->
+    <div id="hud" class="fixed inset-0 pointer-events-none z-20 hidden">
+      <!-- TOP BAR -->
+      <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-2">
+        <!-- Top Left: Snow White Stats -->
+        <div class="pointer-events-auto midnight-hud text-white rounded-2xl p-2.5 sm:p-3 w-[185px] sm:w-[235px] shrink-0">
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-lg">🍎</span>
+              <span class="font-black text-xs sm:text-sm text-amber-200">白雪公主</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="bg-emerald-500/30 border border-emerald-300/50 text-emerald-200 text-[11px] font-black px-1.5 py-0.5 rounded-full">
+                💎<span id="hud-gems">0</span>/6
+              </span>
+              <span class="bg-amber-500/30 border border-amber-300/50 text-amber-100 text-[11px] font-black px-2 py-0.5 rounded-full">
+                <span id="hud-score">0</span>分
+              </span>
+            </div>
+          </div>
+          <!-- Heart HP Bar -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black text-rose-400">❤️</span>
+            <div class="flex-1 h-2.5 sm:h-3 bg-slate-800 rounded-full overflow-hidden border border-white/15">
+              <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 transition-all duration-300" style="width: 100%;"></div>
+            </div>
+            <span id="hud-hp-text" class="text-[11px] font-bold text-white w-11 text-right">100/100</span>
+          </div>
+        </div>
+
+        <!-- Top Center: Dynamic Current Unit Badge (Desktop/Tablet) -->
+        <div class="hidden md:flex flex-col items-center gap-1.5 pointer-events-auto">
+          <div id="hud-unit-badge-desktop" class="px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 bg-sky-600/95 border-sky-200 text-white">
+            <span>🌤️</span>
+            <span>第5章 天氣與氣候 — 風雲木屋森林</span>
+          </div>
+          <!-- Quick Warp Bar -->
+          <div class="flex items-center gap-1.5 bg-slate-900/75 backdrop-blur-md px-2.5 py-1 rounded-xl border border-amber-400/35">
+            <span class="text-[11px] text-amber-200 font-bold">快速傳送：</span>
+            <button onclick="warpToZone('ch5')" class="rpg-btn-sm text-[11px] bg-sky-500/35 hover:bg-sky-500/55 border border-sky-300/50 text-sky-100 px-2 py-0.5 rounded-lg font-bold">第5章 風雲森林</button>
+            <button onclick="warpToZone('ch6')" class="rpg-btn-sm text-[11px] bg-emerald-500/35 hover:bg-emerald-500/55 border border-emerald-300/50 text-emerald-100 px-2 py-0.5 rounded-lg font-bold">第6章 翡翠溪谷</button>
+            <button onclick="warpToZone('boss')" class="rpg-btn-sm text-[11px] bg-purple-500/35 hover:bg-purple-500/55 border border-purple-300/50 text-purple-100 px-2 py-0.5 rounded-lg font-bold">魔鏡城堡</button>
+          </div>
+        </div>
+
+        <!-- Top Right: Quest Toggle, Sound, Mistake Scroll -->
+        <div class="flex flex-col items-end gap-1.5 pointer-events-auto shrink-0">
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleQuestPanel()" class="rpg-btn midnight-hud hover:bg-slate-800 text-amber-100 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-black">
+              <span>📜</span>
+              <span>任務</span>
+              <span id="hud-total-progress" class="bg-amber-400/25 text-amber-300 px-1.5 py-0.5 rounded-lg text-xs font-black">0/7</span>
+            </button>
+            <button id="btn-sound" onclick="toggleSound()" title="音效開關" class="rpg-btn midnight-hud hover:bg-slate-800 text-white rounded-2xl w-11 h-11 flex items-center justify-center text-base">
+              🔊
+            </button>
+          </div>
+          <button onclick="openMistakeScroll()" class="rpg-btn bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm px-3 py-1.5 rounded-2xl shadow-lg border-2 border-amber-100 flex items-center gap-1.5">
+            <span>📖</span>
+            <span>錯題魔鏡卷軸</span>
+            <span id="hud-mistake-count" class="bg-slate-900 text-amber-300 text-xs px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Compact Current Unit Badge (< md) -->
+      <div class="md:hidden absolute top-[90px] left-2.5 right-2.5 flex justify-center pointer-events-none">
+        <div id="hud-unit-badge-mobile" class="pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 bg-sky-600/95 border-sky-200 text-white max-w-full truncate">
+          <span>🌤️</span>
+          <span class="truncate">第5章 天氣與氣候 — 風雲木屋森林</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Unit Quest Panel (Right Side) -->
+      <div id="quest-panel" class="hidden pointer-events-auto absolute top-[130px] md:top-[116px] right-2.5 sm:right-4 w-[275px] sm:w-[305px] max-h-[58dvh] overflow-y-auto custom-scroll midnight-hud text-white rounded-2xl p-3.5 space-y-3 animate-pop">
+        <div class="flex items-center justify-between border-b border-amber-400/30 pb-2">
+          <span class="font-black text-sm text-amber-300">🗺️ 地理單元任務清單</span>
+          <button onclick="toggleQuestPanel()" class="text-slate-300 hover:text-white text-xs font-bold px-2 py-1 rounded-lg bg-white/10">收合 ✕</button>
+        </div>
+        <!-- Ch 5 Group -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-sky-300">🌤️ 第5章 天氣與氣候</span>
+            <button onclick="warpToZone('ch5')" class="text-[10px] bg-sky-500/35 hover:bg-sky-500/55 text-sky-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-ch5" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Ch 6 Group -->
+        <div class="space-y-1.5 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-emerald-300">💧 第6章 水文</span>
+            <button onclick="warpToZone('ch6')" class="text-[10px] bg-emerald-500/35 hover:bg-emerald-500/55 text-emerald-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-ch6" class="space-y-1 text-xs"></div>
+        </div>
+        <!-- Boss Group -->
+        <div class="space-y-1.5 pt-1.5 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-purple-300">🪞 第5～6章 綜合魔王關</span>
+            <button onclick="warpToZone('boss')" class="text-[10px] bg-purple-500/35 hover:bg-purple-500/55 text-purple-100 px-2 py-0.5 rounded-md font-bold">傳送</button>
+          </div>
+          <div id="quest-list-boss" class="space-y-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CENTER: Interact Button & Controls Hint -->
+      <div class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none w-full px-4">
+        <button id="btn-interact" onclick="tryInteract()" class="hidden pointer-events-auto rpg-btn px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white font-black text-sm sm:text-base shadow-2xl border-2 border-amber-200 flex items-center gap-2 animate-bounce">
+          <span class="text-lg">💬</span>
+          <span id="btn-interact-text">對話／挑戰</span>
+        </button>
+
+        <div class="bg-slate-900/70 backdrop-blur-md text-amber-100 text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full border border-amber-400/30 shadow-lg text-center">
+          <span class="hidden md:inline">🖱️ <b>滑鼠按住拖曳</b>移動（或 WASD）• <b>輕點角色</b>直接測驗 • <b>滾輪</b>縮放視角</span>
+          <span class="md:hidden">👆 <b>單指按住拖曳</b>移動 • <b>輕點角色</b>直接測驗 • <b>雙指</b>縮放視角</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== START TITLE OVERLAY ==================== -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+      <div class="storybook-card rounded-3xl max-w-xl w-full max-h-[92dvh] overflow-y-auto custom-scroll p-5 sm:p-7 text-center animate-pop">
+        <div class="inline-flex items-center gap-1.5 bg-slate-900 text-amber-300 text-xs font-black px-3.5 py-1 rounded-full mb-2.5 border border-amber-400/60">
+          <span>📚 國中七年級上學期 地理科第三次段考（第5～6章）</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-0.5">
+          🍎 白雪公主的地理奇境
+        </h1>
+        <p class="text-sm font-bold text-amber-700 mb-3" style="font-family: 'Fredoka', sans-serif;">
+          Snow White's Geo Wonderland — 3D RPG 互動段考測驗 (22題)
+        </p>
+
+        <!-- Story Background -->
+        <div class="bg-amber-100/70 border border-amber-300 rounded-2xl p-3 mb-4 text-left text-xs sm:text-sm text-slate-800 leading-relaxed">
+          🪞 <b>任務背景：</b>魔鏡封鎖了七年級地理王國的氣候與水文能量，並用紫色水晶困住了<b>糊塗蛋</b>！請操作<b>白雪公主</b>拜訪六位小矮人收集地理寶石，最後前往北側魔鏡城堡擊敗壞皇后，解救糊塗蛋吧！
+        </div>
+
+        <!-- 3 Units Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-left">
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-sky-800">🌤️ 第5章 天氣與氣候</div>
+            <div class="text-[11px] font-bold text-slate-800">風雲木屋森林 (9題)</div>
+            <div class="text-[11px] text-sky-700 mt-0.5">萬事通、愛生氣、噴嚏精</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-emerald-800">💧 第6章 水文</div>
+            <div class="text-[11px] font-bold text-slate-800">翡翠溪谷礦坑 (9題)</div>
+            <div class="text-[11px] text-emerald-700 mt-0.5">開心果、瞌睡蟲、害羞鬼</div>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-2.5">
+            <div class="text-xs font-black text-purple-800">🪞 第5～6章 魔王關</div>
+            <div class="text-[11px] font-bold text-slate-800">魔鏡水晶城堡 (4題)</div>
+            <div class="text-[11px] text-purple-700 mt-0.5">壞皇后與魔鏡（解救糊塗蛋）</div>
+          </div>
+        </div>
+
+        <!-- Controls Guide -->
+        <div class="bg-slate-900/90 text-amber-50 rounded-2xl p-3 mb-5 text-left text-xs space-y-1 border border-amber-400/40">
+          <div class="font-black text-amber-300 mb-1">🎮 全裝置操作說明（自動適配電腦／平板／手機）：</div>
+          <div>• <b>移動公主</b>：按住滑鼠左鍵拖曳（電腦）或單指按住拖曳（平板/手機），浮現搖桿自由移動；也支援鍵盤 WASD。</div>
+          <div>• <b>開啟測驗</b>：走近小矮人或壞皇后點擊「💬 對話／挑戰」，或直接<b>輕點 3D 畫面中的角色</b>！</div>
+        </div>
+
+        <button onclick="startGame()" class="rpg-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:brightness-110 text-white font-black text-lg shadow-xl border-2 border-amber-200">
+          ✨ 進入地理奇境！
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== QUIZ / BATTLE MODAL ==================== -->
+    <div id="battle-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
+      <div id="battle-card" class="storybook-card rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden animate-pop">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 shrink-0 border-b-2 border-amber-400">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="battle-npc-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-2xl shrink-0">
+              🧙‍♂️
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="battle-npc-name" class="font-black text-base sm:text-lg text-amber-200 truncate">萬事通 Doc</h2>
+                <span id="battle-q-badge" class="bg-amber-400 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full shrink-0">第 1 / 3 題</span>
+              </div>
+              <div id="battle-unit-tag" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black text-sky-300 mt-0.5">
+                第5章 5-1 天氣要素與降水類型
+              </div>
+            </div>
+          </div>
+          <button onclick="closeBattleModal()" class="rpg-btn-sm bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold border border-white/20 shrink-0">
+            離開 ✕
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-amber-100/80 px-4 py-2 border-b border-amber-300/60 flex items-center gap-2.5 shrink-0">
+          <span class="text-xs font-black text-amber-900 shrink-0">關卡進度</span>
+          <div class="flex-1 h-3 bg-amber-200 rounded-full overflow-hidden p-0.5">
+            <div id="battle-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 rounded-full transition-all duration-300" style="width: 33%;"></div>
+          </div>
+          <span id="battle-unit-chip" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 shrink-0">第5章</span>
+        </div>
+
+        <!-- Scrollable Question Area -->
+        <div class="p-3.5 sm:p-5 overflow-y-auto custom-scroll flex-1 space-y-3.5">
+          <!-- Optional SVG / Table Visual Box -->
+          <div id="battle-visual-box" class="hidden rounded-2xl border-2 border-amber-300 bg-white p-3 text-sm text-slate-800 overflow-x-auto shadow-sm"></div>
+
+          <!-- Question Prompt -->
+          <div class="bg-white border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <p id="battle-question-text" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Options -->
+          <div id="battle-answer-zone" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Bluebird Fairy Rescue Box -->
+          <div id="battle-feedback-box" class="hidden rounded-2xl p-3.5 sm:p-4 border-2 animate-pop">
+            <div class="flex items-start gap-2.5">
+              <div id="feedback-icon" class="text-2xl shrink-0">🐦</div>
+              <div class="flex-1 min-w-0">
+                <h3 id="feedback-title" class="font-black text-sm sm:text-base mb-1">森林藍鳥精靈（地理急救包）</h3>
+                <p id="feedback-text" class="text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button id="feedback-next-btn" onclick="handleFeedbackNext()" class="rpg-btn px-5 py-2 rounded-xl font-black text-sm shadow-md text-white bg-indigo-600 hover:bg-indigo-500">
+                繼續 ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MISTAKE SCROLL MODAL ==================== -->
+    <div id="mistake-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
+      <div class="storybook-card rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden animate-pop">
+        <div class="bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white p-4 flex items-center justify-between shrink-0 border-b-2 border-amber-400">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📖</span>
+            <div>
+              <h2 class="font-black text-base sm:text-lg text-amber-200">錯題魔鏡卷軸與各單元答對率</h2>
+              <p class="text-[11px] sm:text-xs text-purple-200">重挑戰答對可回復白雪公主 +15 ❤️ HP 並移出卷軸！</p>
+            </div>
+          </div>
+          <button onclick="closeMistakeScroll()" class="rpg-btn-sm bg-white/15 hover:bg-white/25 text-white rounded-xl px-3 py-1.5 text-xs font-bold">
+            關閉 ✕
+          </button>
+        </div>
+        <!-- Per-Unit Accuracy Progress Bars -->
+        <div id="mistake-unit-stats" class="p-3.5 bg-amber-50 border-b border-amber-200 shrink-0 space-y-2"></div>
+        <!-- Mistake Cards -->
+        <div id="mistake-list" class="p-3.5 sm:p-4 overflow-y-auto custom-scroll flex-1 space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VICTORY MODAL ==================== -->
+    <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-slate-950/80 backdrop-blur-md">
+      <div class="storybook-card rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto custom-scroll p-6 text-center animate-pop">
+        <div class="text-5xl mb-1 animate-float">👑🍎</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">魔鏡封印解除！</h2>
+        <p class="text-xs sm:text-sm font-bold text-purple-700 mb-4">糊塗蛋已成功獲救！恭喜完成七上地理三段大冒險！</p>
+
+        <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 mb-4 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">地理冒險總評級</div>
+          <div id="victory-rank" class="text-5xl font-black text-amber-500 my-1" style="font-family: 'Fredoka', sans-serif;">S</div>
+          <div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-amber-200">
+            <div>
+              <div class="text-[11px] text-slate-500 font-bold">總分數</div>
+              <div id="victory-score" class="text-lg font-black text-slate-900">0</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-bold">總正確率</div>
+              <div id="victory-accuracy" class="text-lg font-black text-emerald-600">100%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-left mb-5">
+          <div class="text-xs font-black text-slate-800 mb-2">📊 各測驗單元答對率統計：</div>
+          <div id="victory-unit-breakdown" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button onclick="closeVictoryAndOpenMistakes()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-sm border border-amber-300">
+            📖 錯題魔鏡卷軸
+          </button>
+          <button onclick="location.reload()" class="rpg-btn flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black text-sm shadow-lg">
+            🔄 重新冒險
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REVIVE MODAL ==================== -->
+    <div id="revive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+      <div class="storybook-card rounded-3xl max-w-sm w-full p-6 text-center animate-pop">
+        <div class="text-5xl mb-2">🍎✨</div>
+        <h2 class="text-2xl font-black text-slate-900 mb-2">白雪公主累壞了！</h2>
+        <p class="text-sm text-slate-700 mb-5">森林藍鳥送來「活力蘋果汁」，立刻補滿紅心 HP 繼續冒險！</p>
+        <button onclick="revivePlayer()" class="rpg-btn w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-black text-base shadow-lg">
+          ❤️ 恢復 100% 紅心體力
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/92 text-amber-200 text-xs sm:text-sm font-black px-4 py-2 rounded-2xl shadow-xl border border-amber-400/50 text-center max-w-[90vw]"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UNIT METADATA & INLINE SVG GEOGRAPHY DIAGRAMS
+    // =========================================================================
+    const UNITS = {
+      ch5: {
+        id: 'ch5',
+        short: '第5章 天氣與氣候',
+        full: '第5章 天氣與氣候 — 風雲木屋森林',
+        icon: '🌤️',
+        badgeClass: 'bg-sky-600/95 border-sky-200 text-white',
+        barColor: 'from-sky-500 to-blue-500'
+      },
+      ch6: {
+        id: 'ch6',
+        short: '第6章 水文',
+        full: '第6章 水文 — 翡翠溪谷與水庫礦坑',
+        icon: '💧',
+        badgeClass: 'bg-emerald-600/95 border-emerald-200 text-white',
+        barColor: 'from-emerald-500 to-teal-500'
+      },
+      boss: {
+        id: 'boss',
+        short: '第5～6章 綜合魔王關',
+        full: '第5～6章 綜合魔王關 — 魔鏡水晶城堡',
+        icon: '🪞',
+        badgeClass: 'bg-purple-700/95 border-amber-300 text-amber-100',
+        barColor: 'from-purple-500 to-fuchsia-500'
+      }
+    };
+
+    // SVG 1: Orographic Rainfall (Q3)
+    const SVG_OROGRAPHIC = `
+      <svg viewBox="0 0 360 155" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="155" rx="12" fill="#f0f9ff"/>
+        <!-- Mountain -->
+        <polygon points="40,135 180,32 320,135" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <polygon points="180,32 320,135 235,135" fill="#d97706" opacity="0.35"/>
+        <!-- Cloud & Rain on West (Windward) -->
+        <g fill="#94a3b8">
+          <circle cx="108" cy="46" r="14"/><circle cx="126" cy="42" r="17"/><circle cx="145" cy="47" r="13"/>
+        </g>
+        <g stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3">
+          <line x1="108" y1="62" x2="103" y2="92"/><line x1="124" y1="60" x2="119" y2="85"/><line x1="140" y1="62" x2="135" y2="78"/>
+        </g>
+        <!-- Wind Arrow -->
+        <path d="M 30 120 L 92 75" stroke="#0369a1" stroke-width="3.5" fill="none" marker-end="url(#arrBlue)"/>
+        <defs><marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0369a1"/></marker></defs>
+        <text x="26" y="102" font-size="11" font-weight="900" fill="#0369a1">潮溼氣流</text>
+        <text x="72" y="128" font-size="11" font-weight="900" fill="#166534">迎風坡(多雨)</text>
+        <text x="215" y="128" font-size="11" font-weight="900" fill="#9a3412">背風坡(乾燥)</text>
+        <text x="16" y="148" font-size="12" font-weight="900" fill="#334155">西</text>
+        <text x="332" y="148" font-size="12" font-weight="900" fill="#334155">東</text>
+      </svg>
+    `;
+
+    // SVG 2: Water Cycle (Q12)
+    const SVG_WATER_CYCLE = `
+      <svg viewBox="0 0 360 155" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="155" rx="12" fill="#ecfeff"/>
+        <circle cx="38" cy="30" r="16" fill="#facc15"/>
+        <!-- Sea & Land -->
+        <rect x="0" y="112" width="135" height="43" fill="#0ea5e9"/>
+        <polygon points="120,155 150,105 255,65 360,35 360,155" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
+        <!-- River -->
+        <path d="M 310 75 Q 230 98 135 122" stroke="#0284c7" stroke-width="6" fill="none"/>
+        <!-- Clouds -->
+        <g fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5">
+          <ellipse cx="95" cy="42" rx="34" ry="14"/><ellipse cx="265" cy="34" rx="38" ry="15"/>
+        </g>
+        <!-- Arrows -->
+        <text x="48" y="96" font-size="11" font-weight="900" fill="#0369a1">↑ 蒸發</text>
+        <text x="162" y="94" font-size="11" font-weight="900" fill="#15803d">↑ 蒸散</text>
+        <text x="155" y="42" font-size="11" font-weight="900" fill="#0369a1">凝結成雲 ➔</text>
+        <text x="250" y="62" font-size="11" font-weight="900" fill="#1d4ed8">↓ 降水</text>
+        <text x="188" y="128" font-size="11" font-weight="900" fill="#0369a1">⬅ 地表逕流入海</text>
+        <text x="38" y="138" font-size="12" font-weight="900" fill="#ffffff">海洋</text>
+      </svg>
+    `;
+
+    // SVG 3: Watershed Divide (Q13)
+    const SVG_DIVIDE = `
+      <svg viewBox="0 0 360 145" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="145" rx="12" fill="#fefce8"/>
+        <!-- Left River System -->
+        <path d="M 145 72 Q 95 68 25 45" stroke="#0ea5e9" stroke-width="3.5" fill="none"/>
+        <path d="M 120 98 Q 85 80 65 58" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+        <path d="M 110 38 Q 90 50 75 56" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+        <!-- Right River System -->
+        <path d="M 215 72 Q 275 80 338 105" stroke="#0ea5e9" stroke-width="3.5" fill="none"/>
+        <path d="M 235 45 Q 260 65 280 82" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+        <path d="M 245 112 Q 270 98 295 90" stroke="#0ea5e9" stroke-width="2" fill="none"/>
+        <!-- Mountain Ridge (戊) -->
+        <g fill="#78350f" stroke="#451a03" stroke-width="1">
+          <polygon points="165,30 176,12 187,30"/>
+          <polygon points="168,58 180,38 192,58"/>
+          <polygon points="168,88 180,68 192,88"/>
+          <polygon points="166,118 178,98 190,118"/>
+        </g>
+        <circle cx="180" cy="72" r="13" fill="#ef4444"/>
+        <text x="180" y="77" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">戊</text>
+        <text x="24" y="28" font-size="11" font-weight="900" fill="#0369a1">甲流域</text>
+        <text x="295" y="28" font-size="11" font-weight="900" fill="#0369a1">乙流域</text>
+      </svg>
+    `;
+
+    // SVG 4: Surface Weather Map (Q19)
+    const SVG_WEATHER_MAP = `
+      <svg viewBox="0 0 360 155" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="155" rx="12" fill="#eff6ff"/>
+        <!-- Isobars -->
+        <ellipse cx="75" cy="40" rx="52" ry="30" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <ellipse cx="75" cy="40" rx="88" ry="52" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <ellipse cx="75" cy="40" rx="128" ry="78" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <text x="75" y="47" font-size="22" font-weight="900" fill="#1d4ed8" text-anchor="middle">H</text>
+        <text x="128" y="25" font-size="10" font-weight="700" fill="#475569">1028</text>
+        <text x="166" y="34" font-size="10" font-weight="700" fill="#475569">1024</text>
+        <text x="206" y="45" font-size="10" font-weight="700" fill="#475569">1020</text>
+        <!-- Taiwan Island -->
+        <ellipse cx="200" cy="118" rx="11" ry="22" transform="rotate(15 200 118)" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
+        <text x="220" y="135" font-size="11" font-weight="900" fill="#166534">臺灣</text>
+        <!-- Blue Cold Front -->
+        <path d="M 110 132 Q 210 112 310 52" stroke="#2563eb" stroke-width="3" fill="none"/>
+        <polygon points="145,125 157,122 153,134" fill="#2563eb"/>
+        <polygon points="195,112 207,108 204,120" fill="#2563eb"/>
+        <polygon points="248,90 259,84 257,96" fill="#2563eb"/>
+        <polygon points="290,64 300,57 299,69" fill="#2563eb"/>
+      </svg>
+    `;
+
+    // SVG 5: Southern Taiwan Monthly Rainfall Bar Chart (Q20)
+    const SVG_RAINFALL_SOUTH = `
+      <svg viewBox="0 0 360 150" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="150" rx="12" fill="#f8fafc"/>
+        <text x="14" y="18" font-size="11" font-weight="900" fill="#334155">降水量 (mm) — 5~10月占全年 90%</text>
+        <!-- Axes -->
+        <line x1="40" y1="26" x2="40" y2="122" stroke="#475569" stroke-width="1.5"/>
+        <line x1="40" y1="122" x2="342" y2="122" stroke="#475569" stroke-width="1.5"/>
+        <text x="12" y="34" font-size="9" fill="#64748b">600</text>
+        <text x="12" y="66" font-size="9" fill="#64748b">400</text>
+        <text x="12" y="96" font-size="9" fill="#64748b">200</text>
+        <text x="24" y="124" font-size="9" fill="#64748b">0</text>
+        <!-- 12 Months Bars -->
+        <g fill="#38bdf8" stroke="#0284c7" stroke-width="1">
+          <rect x="48" y="118" width="18" height="4"/>
+          <rect x="72" y="117" width="18" height="5"/>
+          <rect x="96" y="115" width="18" height="7"/>
+          <rect x="120" y="110" width="18" height="12"/>
+          <rect x="144" y="78" width="18" height="44" fill="#0284c7"/>
+          <rect x="168" y="42" width="18" height="80" fill="#0284c7"/>
+          <rect x="192" y="46" width="18" height="76" fill="#0284c7"/>
+          <rect x="216" y="30" width="18" height="92" fill="#0369a1"/>
+          <rect x="240" y="72" width="18" height="50" fill="#0284c7"/>
+          <rect x="264" y="106" width="18" height="16" fill="#0284c7"/>
+          <rect x="288" y="117" width="18" height="5"/>
+          <rect x="312" y="118" width="18" height="4"/>
+        </g>
+        <g font-size="9" font-weight="700" fill="#334155" text-anchor="middle">
+          <text x="57" y="136">1</text><text x="81" y="136">2</text><text x="105" y="136">3</text>
+          <text x="129" y="136">4</text><text x="153" y="136">5</text><text x="177" y="136">6</text>
+          <text x="201" y="136">7</text><text x="225" y="136">8</text><text x="249" y="136">9</text>
+          <text x="273" y="136">10</text><text x="297" y="136">11</text><text x="321" y="136">12月</text>
+        </g>
+      </svg>
+    `;
+
+    // SVG 6: Water Resources Usage Structure (Q21)
+    const SVG_WATER_USAGE = `
+      <svg viewBox="0 0 360 155" class="w-full max-w-[360px] mx-auto block">
+        <rect width="360" height="155" rx="12" fill="#f0fdf4"/>
+        <!-- Top Box -->
+        <rect x="110" y="8" width="140" height="28" rx="8" fill="#0284c7"/>
+        <text x="180" y="26" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">年降水量 836 億噸</text>
+        <!-- Middle Split -->
+        <rect x="12" y="54" width="96" height="30" rx="8" fill="#bae6fd" stroke="#0284c7"/>
+        <text x="60" y="73" font-size="10" font-weight="900" fill="#0369a1" text-anchor="middle">蒸發損失 17%</text>
+        <rect x="120" y="54" width="130" height="30" rx="8" fill="#38bdf8" stroke="#0369a1"/>
+        <text x="185" y="68" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">河道逕流 77%</text>
+        <text x="185" y="80" font-size="9" font-weight="700" fill="#e0f2fe" text-anchor="middle">(其中 83% 流入海中)</text>
+        <rect x="262" y="54" width="86" height="30" rx="8" fill="#bbf7d0" stroke="#16a34a"/>
+        <text x="305" y="73" font-size="10" font-weight="900" fill="#166534" text-anchor="middle">地下入滲 6%</text>
+        <!-- Bottom Usage Bar -->
+        <text x="14" y="108" font-size="11" font-weight="900" fill="#1e293b">實際總用水量 159 億噸分配比例：</text>
+        <rect x="14" y="116" width="228" height="26" rx="4" fill="#16a34a"/>
+        <text x="128" y="133" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">農業用水 69%</text>
+        <rect x="244" y="116" width="66" height="26" rx="4" fill="#0284c7"/>
+        <text x="277" y="133" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">生活 20%</text>
+        <rect x="312" y="116" width="36" height="26" rx="4" fill="#f59e0b"/>
+        <text x="330" y="133" font-size="9" font-weight="900" fill="#fff" text-anchor="middle">工11%</text>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 2. COMPLETE 22-QUESTION GEOGRAPHY BANK (7 NPCs)
+    // =========================================================================
+    const NPCS_DATA = [
+      // ---- WEST: CHAPTER 5 ----
+      {
+        id: 'doc',
+        unitId: 'ch5',
+        name: '萬事通 Doc',
+        sectionTag: '第5章 5-1 天氣與降水',
+        icon: '👓',
+        pos: { x: -20, y: 0, z: 6 },
+        colors: { shirt: 0xdc2626, hat: 0x2563eb, beard: 0xf8fafc, glasses: true },
+        questions: [
+          {
+            id: 'q1',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-1 天氣要素與降水類型',
+            prompt: '氣象主播播報今日的大氣現象，下列哪項敘述屬於「天氣」的變化？',
+            options: [
+              '(A) 北部的降水季節最平均',
+              '(B) 今天早晚氣溫變化較大',
+              '(C) 冬季西南地區乾燥少雨',
+              '(D) 12月分冷高氣壓影響臺灣全島'
+            ],
+            answer: 1,
+            displayAnswer: '(B) 今天早晚氣溫變化較大',
+            explanation: '天氣是指「短時間內」的大氣狀態（如今天早晚氣溫變化）；氣候則是長時間的平均狀態。'
+          },
+          {
+            id: 'q2',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-1 天氣要素與降水類型',
+            prompt: '氣象預報指出：「輕度颱風目前中心氣壓 985 【 】。」請問括號中最適合填入哪個氣壓單位？',
+            options: ['(A) 攝氏（℃）', '(B) 毫米（mm）', '(C) 百帕（hPa）', '(D) 公里（km）'],
+            answer: 2,
+            displayAnswer: '(C) 百帕（hPa）',
+            explanation: '氣壓是指地表單位面積承載的空氣重量，常用單位為百帕（hPa）；氣溫用℃，降水量用mm。'
+          },
+          {
+            id: 'q3',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-1 天氣要素與降水類型',
+            visualHtml: SVG_OROGRAPHIC,
+            prompt: '每年夏季時，臺灣西南部地區的降水量相當豐沛，相對於背風坡則降水明顯較少；此外「東山飄雨，西山晴」也是相同原理。這是哪一種降水類型？',
+            options: ['(A) 地形雨', '(B) 對流雨', '(C) 鋒面雨', '(D) 颱風雨'],
+            answer: 0,
+            displayAnswer: '(A) 地形雨',
+            explanation: '潮溼空氣遇到山地阻擋順勢爬升、冷卻凝結成雨，造成迎風坡多雨、背風坡少雨，稱為「地形雨」。'
+          }
+        ]
+      },
+      {
+        id: 'grumpy',
+        unitId: 'ch5',
+        name: '愛生氣 Grumpy',
+        sectionTag: '第5章 5-2～5-3 臺灣氣候',
+        icon: '😠',
+        pos: { x: -19, y: 0, z: -3.5 },
+        colors: { shirt: 0xea580c, hat: 0x78350f, beard: 0xe2e8f0 },
+        questions: [
+          {
+            id: 'q4',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-2 氣候與 5-3 臺灣氣候特徵',
+            prompt: '臺灣冬季具有「山地氣溫較低，平地較溫暖」的特性（例如玉山冬天有機會下雪，同緯度的嘉義卻極少低於 0℃），此種特性主要受到哪個因素的影響？',
+            options: ['(A) 季風', '(B) 緯度', '(C) 地形', '(D) 風向'],
+            answer: 2,
+            displayAnswer: '(C) 地形',
+            explanation: '地勢愈高、氣溫愈低（氣溫垂直變化），因此山地與平地的溫差主要受「地形」高度影響。'
+          },
+          {
+            id: 'q5',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-2 氣候與 5-3 臺灣氣候特徵',
+            visualHtml: `
+              <table class="w-full text-xs text-center border-collapse">
+                <thead><tr class="bg-sky-100 text-sky-950"><th class="p-2 border border-sky-200">都市</th><th class="p-2 border border-sky-200">甲都市</th><th class="p-2 border border-sky-200">乙都市</th><th class="p-2 border border-sky-200">丙都市</th><th class="p-2 border border-sky-200">丁都市</th></tr></thead>
+                <tbody>
+                  <tr><td class="p-2 border border-sky-200 font-bold">1月均溫</td><td class="p-2 border border-sky-200">-2℃</td><td class="p-2 border border-sky-200">16℃</td><td class="p-2 border border-sky-200 font-bold text-rose-600">-10℃</td><td class="p-2 border border-sky-200">20℃</td></tr>
+                  <tr><td class="p-2 border border-sky-200 font-bold">7月均溫</td><td class="p-2 border border-sky-200">18℃</td><td class="p-2 border border-sky-200">28℃</td><td class="p-2 border border-sky-200 font-bold text-rose-600">28℃</td><td class="p-2 border border-sky-200">22℃</td></tr>
+                </tbody>
+              </table>
+            `,
+            prompt: '請根據四個都市的最暖月與最冷月均溫表，請問哪個都市的「年溫差」最大？',
+            options: ['(A) 甲都市（20℃）', '(B) 乙都市（12℃）', '(C) 丙都市（38℃）', '(D) 丁都市（2℃）'],
+            answer: 2,
+            displayAnswer: '(C) 丙都市（38℃）',
+            explanation: '年溫差＝最暖月均溫－最冷月均溫。丙都市為 28 - (-10) = 38℃，年溫差最大！'
+          },
+          {
+            id: 'q6',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-2 氣候與 5-3 臺灣氣候特徵',
+            prompt: '下列關於臺灣季風與氣候特徵的敘述，何者正確？',
+            options: [
+              '(A) 降水的空間分布不均，東北部多於西南部',
+              '(B) 夏季吹暖溼的東南季風，帶來豐沛降水',
+              '(C) 臺灣大致呈現「夏乾冬雨」的特徵',
+              '(D) 冬季盛行西北季風，使宜蘭、基隆多雨'
+            ],
+            answer: 0,
+            displayAnswer: '(A) 降水的空間分布不均，東北部多於西南部',
+            explanation: '臺灣夏季吹西南季風、冬季吹東北季風，大致呈「夏雨冬乾」；東北部因冬季迎東北季風，全年有雨，降水量多於西南部。'
+          }
+        ]
+      },
+      {
+        id: 'sneezy',
+        unitId: 'ch5',
+        name: '噴嚏精 Sneezy',
+        sectionTag: '第5章 5-4 氣象災害與天氣圖',
+        icon: '🤧',
+        pos: { x: -11, y: 0, z: 2 },
+        colors: { shirt: 0xeab308, hat: 0x16a34a, beard: 0xf8fafc },
+        questions: [
+          {
+            id: 'q7',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-4 臺灣氣象災害與天氣圖',
+            prompt: '臺灣南部的虱目魚養殖場，每逢冬季常出現魚群大量凍死造成漁民損失。此災害為「寒害」，帶來寒流的冷氣團主要發源於何處？',
+            options: ['(A) 日本海域', '(B) 蒙古、西伯利亞', '(C) 菲律賓東部海面', '(D) 越南內陸'],
+            answer: 1,
+            displayAnswer: '(B) 蒙古、西伯利亞',
+            explanation: '冬季形成於蒙古或西伯利亞高氣壓區的冷氣團南下，導致氣溫驟降形成寒流，容易造成農漁業寒害。'
+          },
+          {
+            id: 'q8',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-4 臺灣氣象災害與天氣圖',
+            prompt: '俗諺說「西北雨，落袂過田岸」，形容臺灣夏季午後常突然下起傾盆大雨，持續時間短、雨區小，有時隔條馬路就沒下雨。這是指哪種降水類型？',
+            options: ['(A) 地形雨', '(B) 鋒面雨', '(C) 對流雨', '(D) 氣旋雨'],
+            answer: 2,
+            displayAnswer: '(C) 對流雨',
+            explanation: '夏季午後高溫使空氣對流旺盛，形成雨勢強、雨時短、雨區小的「對流雨」（西北雨／午後雷陣雨）。'
+          },
+          {
+            id: 'q9',
+            unitId: 'ch5',
+            unitLabel: '第5章 5-4 臺灣氣象災害與天氣圖',
+            prompt: '國中教育會考多安排在 5 月中旬，此時臺灣上空冷暖氣團勢力相當、移動緩慢，常造成連續數週陰雨綿綿。這種天氣現象稱為？',
+            options: [
+              '(A) 梅雨（滯留鋒造成的鋒面雨）',
+              '(B) 寒流（高氣壓下沉氣流）',
+              '(C) 焚風（背風坡下沉增溫）',
+              '(D) 乾旱（副熱帶高壓籠罩）'
+            ],
+            answer: 0,
+            displayAnswer: '(A) 梅雨（滯留鋒造成的鋒面雨）',
+            explanation: '每年 5、6 月冷暖空氣交會形成「滯留鋒」，帶來雨時長、雨區大的鋒面雨，稱為「梅雨」。'
+          }
+        ]
+      },
+
+      // ---- EAST: CHAPTER 6 ----
+      {
+        id: 'happy',
+        unitId: 'ch6',
+        name: '開心果 Happy',
+        sectionTag: '第6章 6-1 水循環',
+        icon: '😄',
+        pos: { x: 10, y: 0, z: 5 },
+        colors: { shirt: 0x92400e, hat: 0xfacc15, beard: 0xf8fafc },
+        questions: [
+          {
+            id: 'q10',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-1 水循環',
+            prompt: '地球上的水透過不斷循環得以反覆再利用，提供整個「水循環」過程最主要的動力來源為何？',
+            options: ['(A) 火山爆發', '(B) 地殼板塊運動', '(C) 太陽（太陽輻射熱能）', '(D) 月球潮汐引力'],
+            answer: 2,
+            displayAnswer: '(C) 太陽（太陽輻射熱能）',
+            explanation: '太陽提供的熱能促使地表水分蒸發與植物蒸散，是推動全球水循環最主要的動力來源。'
+          },
+          {
+            id: 'q11',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-1 水循環',
+            prompt: '小白雪與小矮人開車上太平山遊玩，行經山路時飄起濃霧，發現車窗上附著許多小水滴。這屬於水循環中的哪一種現象？',
+            options: ['(A) 蒸發', '(B) 凝結', '(C) 入滲', '(D) 地表逕流'],
+            answer: 1,
+            displayAnswer: '(B) 凝結',
+            explanation: '空氣中的水氣遇冷由氣態轉變為液態小水滴，稱為「凝結」。'
+          },
+          {
+            id: 'q12',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-1 水循環',
+            visualHtml: SVG_WATER_CYCLE,
+            prompt: '請觀察水循環示意圖，選出正確的水循環過程順序：',
+            options: [
+              '(A) 蒸發 → 凝結 → 降水 → 逕流',
+              '(B) 蒸發 → 凝結 → 逕流 → 降水',
+              '(C) 蒸發 → 降水 → 逕流 → 凝結',
+              '(D) 凝結 → 降水 → 蒸發 → 逕流'
+            ],
+            answer: 0,
+            displayAnswer: '(A) 蒸發 → 凝結 → 降水 → 逕流',
+            explanation: '地表水吸收熱能「蒸發」上升至高空遇冷「凝結」成雲，接著「降水」落至地面，再沿地表形成「逕流」匯流入海。'
+          }
+        ]
+      },
+      {
+        id: 'sleepy',
+        unitId: 'ch6',
+        name: '瞌睡蟲 Sleepy',
+        sectionTag: '第6章 6-2～6-3 流域與河川',
+        icon: '😴',
+        pos: { x: 18, y: 0, z: -2.5 },
+        colors: { shirt: 0x0d9488, hat: 0x3b82f6, beard: 0xf8fafc },
+        questions: [
+          {
+            id: 'q13',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-2 水系流域與 6-3 臺灣河川特色',
+            visualHtml: SVG_DIVIDE,
+            prompt: '爬山時告示牌寫著：「當雨下在山頭，只要落下位置稍微不同，水流就會流向完全不同的河川。」請問分隔兩個相鄰流域的山嶺（圖中戊處）稱為什麼？',
+            options: ['(A) 水系', '(B) 集水區', '(C) 分水嶺', '(D) 河口'],
+            answer: 2,
+            displayAnswer: '(C) 分水嶺',
+            explanation: '兩個相鄰流域或集水區之間的高地分界線稱為「分水嶺」（臺灣最主要的分水嶺是中央山脈）。'
+          },
+          {
+            id: 'q14',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-2 水系流域與 6-3 臺灣河川特色',
+            prompt: '臺灣大部分主要河川皆由東向西注入臺灣海峽，且西部河川普遍較東部河川長，這與臺灣哪項地形事實有關？',
+            options: [
+              '(A) 臺灣海峽深度較淺',
+              '(B) 西半部降水量較多',
+              '(C) 分水嶺（中央山脈）分布偏東',
+              '(D) 東半部沒有高山'
+            ],
+            answer: 2,
+            displayAnswer: '(C) 分水嶺（中央山脈）分布偏東',
+            explanation: '臺灣主要分水嶺中央山脈位於本島中央偏東，導致東西分流且西部河川長度較長、東部河川短而急。'
+          },
+          {
+            id: 'q15',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-2 水系流域與 6-3 臺灣河川特色',
+            prompt: '臺灣三大河川各有特色，下列哪一組配對「完全正確」？',
+            options: [
+              '(A) 淡水河：北部全年有雨、流量最穩定，昔日具航運之利',
+              '(B) 濁水溪：流域面積全臺最廣大',
+              '(C) 高屏溪：全臺長度最長的河川',
+              '(D) 高屏溪：因北部全年有雨，屬於流量穩定的河川'
+            ],
+            answer: 0,
+            displayAnswer: '(A) 淡水河：北部全年有雨、流量最穩定，昔日具航運之利',
+            explanation: '臺灣最長河川是「濁水溪」（187km，輸沙量高），流域面積最廣是「高屏溪」（3,257km²，屬荒溪型），流量最穩定且昔日可通航的是「淡水河」。'
+          }
+        ]
+      },
+      {
+        id: 'bashful',
+        unitId: 'ch6',
+        name: '害羞鬼 Bashful',
+        sectionTag: '第6章 6-4 水資源保育',
+        icon: '😊',
+        pos: { x: 17.5, y: 0, z: 6.5 },
+        colors: { shirt: 0x16a34a, hat: 0x9333ea, beard: 0xf8fafc },
+        questions: [
+          {
+            id: 'q16',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-4 臺灣水資源利用與保育',
+            prompt: '臺灣平均年降水量高達約 2,500 毫米（遠高於世界平均），但每人每年可分配到的用水量卻低於世界平均，宛如「坐擁金山的窮人」。最主要的人文原因是什麼？',
+            options: [
+              '(A) 工業完全不需要用水',
+              '(B) 臺灣人口多且密集',
+              '(C) 臺灣完全沒有興建水庫',
+              '(D) 全臺皆屬於沙漠氣候'
+            ],
+            answer: 1,
+            displayAnswer: '(B) 臺灣人口多且密集',
+            explanation: '除了降水時空分布不均、坡陡流急不易蓄留外，臺灣「人口多而密集」也是每人平均分配水量偏低的主因。'
+          },
+          {
+            id: 'q17',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-4 臺灣水資源利用與保育',
+            prompt: '近年來臺灣石門水庫、曾文水庫、霧社水庫都面臨蓄水容量減少的問題，主要是因為河川哪項水文特性造成水庫淤積嚴重？',
+            options: ['(A) 河川輸沙量高', '(B) 河川流量穩定', '(C) 河川航運發達', '(D) 地下水溫太高'],
+            answer: 0,
+            displayAnswer: '(A) 河川輸沙量高',
+            explanation: '臺灣地質脆弱加上坡陡流急、沖刷力強，大雨時河川挾帶大量泥沙（輸沙量高），容易淤積於水庫中，因此上游水土保持極為重要。'
+          },
+          {
+            id: 'q18',
+            unitId: 'ch6',
+            unitLabel: '第6章 6-4 臺灣水資源利用與保育',
+            prompt: '臺灣西南沿海養殖漁業興盛，長期大量抽取地下水，當地下水抽用量大於入滲補注量時，最容易引發哪些環境災害？',
+            options: [
+              '(A) 寒害與霜害',
+              '(B) 地層下陷、海水倒灌與土壤鹽化',
+              '(C) 火山爆發與溫泉乾涸',
+              '(D) 梅雨季節提早結束'
+            ],
+            answer: 1,
+            displayAnswer: '(B) 地層下陷、海水倒灌與土壤鹽化',
+            explanation: '超抽地下水會導致地下水位下降、土層壓縮造成「地層下陷」，沿海地區更會發生海水倒灌與土壤鹽化。'
+          }
+        ]
+      },
+
+      // ---- NORTH: BOSS ----
+      {
+        id: 'queen',
+        unitId: 'boss',
+        name: '壞皇后與魔鏡',
+        sectionTag: '第5～6章 綜合魔王關',
+        icon: '👑',
+        pos: { x: 0, y: 1.4, z: -22 },
+        isBoss: true,
+        questions: [
+          {
+            id: 'q19',
+            unitId: 'boss',
+            unitLabel: '第5～6章 綜合魔王關 • 地面天氣圖',
+            visualHtml: SVG_WEATHER_MAP,
+            prompt: '魔鏡顯現了臺灣某日的地面天氣圖！請問圖中圓滑的封閉曲線稱為「等壓線」，而標示「H」與通過臺灣上空的藍色三角鋸齒線分別代表什麼？',
+            options: ['(A) 低氣壓、暖鋒', '(B) 高氣壓、冷鋒', '(C) 颱風、滯留鋒', '(D) 高氣壓、暖鋒'],
+            answer: 1,
+            displayAnswer: '(B) 高氣壓、冷鋒',
+            explanation: '地面天氣圖中「H」代表高氣壓（氣流下沉、天氣晴朗穩定），藍色三角形鋸齒線代表「冷鋒」（紅色半圓為暖鋒，紅藍交替為滯留鋒）。'
+          },
+          {
+            id: 'q20',
+            unitId: 'boss',
+            unitLabel: '第5～6章 綜合魔王關 • 荒溪型河川',
+            visualHtml: SVG_RAINFALL_SOUTH,
+            prompt: '魔鏡考驗！臺灣西南部河川多為「荒溪型河川」（雨季滾滾流水、乾季河床乾涸），請問哪條河川流域最符合這張「降水90%集中夏季、冬季極乾燥」的氣候特徵？',
+            options: ['(A) 淡水河', '(B) 蘭陽溪', '(C) 高屏溪', '(D) 冬山河'],
+            answer: 2,
+            displayAnswer: '(C) 高屏溪',
+            explanation: '臺灣南部（高屏溪流域）夏季迎西南季風與颱風多雨，冬季背東北季風乾燥少雨，乾溼季最分明，形成荒溪型河川。'
+          },
+          {
+            id: 'q21',
+            unitId: 'boss',
+            unitLabel: '第5～6章 綜合魔王關 • 水資源利用',
+            visualHtml: SVG_WATER_USAGE,
+            prompt: '根據臺灣水資源利用結構圖，臺灣大部分降水流向何處而無法使用？且在總用水量中，哪一項用水占比最高？',
+            options: [
+              '(A) 全部蒸發；工業用水最高',
+              '(B) 大部分流入海中；農業用水最高（約69%）',
+              '(C) 全部滲入地下；生活用水最高',
+              '(D) 全部存入水庫；農業用水最高'
+            ],
+            answer: 1,
+            displayAnswer: '(B) 大部分流入海中；農業用水最高（約69%）',
+            explanation: '臺灣因河川坡陡流急，大部分河道逕流直接「流入海中」；在實際總用水量中以「農業用水」（約 69%）占比最高。'
+          },
+          {
+            id: 'q22',
+            unitId: 'boss',
+            unitLabel: '第5～6章 綜合魔王關 • 環境保育素養',
+            prompt: '政府推動山坡地造林（「一人一樹活動」用樹根牢牢抓住臺灣土地），並在西南沿海推動「漁電共生」（魚塭結合太陽能光電）。請問：山坡地造林可讓河川出現何種正面變化？西南沿海發展太陽能又有何氣候優勢？',
+            options: [
+              '(A) 河水乾枯期縮短；西南沿海冬季降水量較少、日照充足',
+              '(B) 雨季河水流速加快；西南沿海冬季迎東北季風多雨',
+              '(C) 強降水時水位變高；西南沿海全年都在下雨',
+              '(D) 河川輸沙量大幅增加；西南沿海地勢最高'
+            ],
+            answer: 0,
+            displayAnswer: '(A) 河水乾枯期縮短；西南沿海冬季降水量較少、日照充足',
+            explanation: '山坡地造林可涵養水源、減緩地表逕流，讓「河水乾枯期縮短」；西南沿海冬季背東北季風、少雨晴朗日多，非常適合發展太陽能！'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. WEB AUDIO FAIRY-TALE SYNTH SOUNDS
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type, dur, delay = 0, vol = 0.13) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playSound(name) {
+      initAudio();
+      if (!soundEnabled || !audioCtx) return;
+      if (name === 'correct') {
+        playTone(587.33, 'triangle', 0.14, 0, 0.14);
+        playTone(739.99, 'triangle', 0.14, 0.08, 0.14);
+        playTone(880.0, 'triangle', 0.24, 0.16, 0.16);
+      } else if (name === 'wrong') {
+        playTone(220, 'sawtooth', 0.16, 0, 0.1);
+        playTone(165, 'sawtooth', 0.24, 0.12, 0.1);
+      } else if (name === 'victory') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 'triangle', 0.24, i * 0.09, 0.15));
+      } else if (name === 'click') {
+        playTone(520, 'sine', 0.05, 0, 0.07);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    // =========================================================================
+    // 4. GAME STATE
+    // =========================================================================
+    const gameState = {
+      started: false,
+      inBattle: false,
+      hp: 100,
+      maxHp: 100,
+      score: 0,
+      dopeyRescued: false,
+      unitStats: {
+        ch5: { attempts: 0, correct: 0 },
+        ch6: { attempts: 0, correct: 0 },
+        boss: { attempts: 0, correct: 0 }
+      },
+      defeatedNpcs: new Set(),
+      mistakes: [], // { npcName, unitId, question }
+      currentUnitId: 'ch5',
+      currentNpc: null,
+      currentQIndex: 0,
+      isRetryMistakeMode: false,
+      retryMistakeItem: null,
+      awaitingNext: false,
+      lastAnswerCorrect: false
+    };
+
+    // =========================================================================
+    // 5. THREE.JS 3D FAIRY-TALE WORLD & CHARACTERS
+    // =========================================================================
+    let scene, camera, renderer, raycaster;
+    let snowWhiteGroup, leftArm, rightArm;
+    let npcObjects = [];
+    let zoneBanners = [];
+    let weatherVaneGroup, waterWheelGroup, magicMirrorGroup, dopeyGroup, dopeyCrystal;
+    const clouds = [];
+    const clock = new THREE.Clock();
+
+    let zoomFactor = 1.0;
+    const keys = {};
+    let dragVec = { x: 0, y: 0 };
+    let nearestNpc = null;
+
+    function initThree() {
+      const canvas = document.getElementById('game-canvas');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x93c5fd);
+      scene.fog = new THREE.FogExp2(0xbae6fd, 0.009);
+
+      camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 220);
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      raycaster = new THREE.Raycaster();
+
+      updateCameraResponsive();
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3f6212, 0.82);
+      hemiLight.position.set(0, 50, 0);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.95);
+      dirLight.position.set(24, 42, 22);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 2048;
+      dirLight.shadow.mapSize.height = 2048;
+      const d = 42;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      buildWorld();
+      buildSnowWhite();
+      buildNPCs();
+      buildZoneBanners();
+      setupPointerAndInputEvents();
+    }
+
+    function updateCameraResponsive() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / h;
+      camera.fov = aspect < 0.85 ? 58 : aspect < 1.2 ? 52 : 46;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function makeMesh(geo, color, x = 0, y = 0, z = 0, cast = true, receive = true) {
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.78, metalness: 0.08, flatShading: true });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = cast;
+      mesh.receiveShadow = receive;
+      return mesh;
+    }
+
+    function buildWorld() {
+      // Magical Lake around Island
+      const water = makeMesh(new THREE.PlaneGeometry(260, 260), 0x38bdf8, 0, -1.2, 0, false, true);
+      water.rotation.x = -Math.PI / 2;
+      scene.add(water);
+
+      // Island Base
+      scene.add(makeMesh(new THREE.CylinderGeometry(38, 41, 1.4, 18), 0xfef3c7, 0, -0.7, -4, false, true));
+
+      // ---- WEST ZONE: Ch 5 風雲木屋森林 ----
+      scene.add(makeMesh(new THREE.BoxGeometry(24, 0.4, 24), 0x84cc16, -16, 0, 0, false, true));
+
+      // Cozy Dwarf Cottage
+      const cottage = new THREE.Group();
+      cottage.position.set(-23.5, 0.2, -5.5);
+      cottage.add(makeMesh(new THREE.BoxGeometry(5.8, 3.6, 4.8), 0xfef3c7, 0, 1.8, 0));
+      const roof = makeMesh(new THREE.ConeGeometry(4.5, 2.8, 4), 0xdc2626, 0, 4.9, 0);
+      roof.rotation.y = Math.PI / 4;
+      cottage.add(roof);
+      cottage.add(makeMesh(new THREE.BoxGeometry(0.9, 2.2, 0.9), 0x78350f, 1.5, 4.5, -0.8)); // Chimney
+      cottage.add(makeMesh(new THREE.BoxGeometry(1.3, 2.0, 0.2), 0x92400e, 0, 1.0, 2.45)); // Door
+      scene.add(cottage);
+
+      // Rotating 3D Weathervane
+      const vaneBase = new THREE.Group();
+      vaneBase.position.set(-14.5, 0.2, -7.5);
+      vaneBase.add(makeMesh(new THREE.CylinderGeometry(0.14, 0.2, 4.2, 6), 0x475569, 0, 2.1, 0));
+      weatherVaneGroup = new THREE.Group();
+      weatherVaneGroup.position.set(0, 4.2, 0);
+      weatherVaneGroup.add(makeMesh(new THREE.BoxGeometry(2.2, 0.14, 0.14), 0xfacc15, 0, 0, 0));
+      const arrowHead = makeMesh(new THREE.ConeGeometry(0.32, 0.7, 4), 0xef4444, 1.2, 0, 0);
+      arrowHead.rotation.z = -Math.PI / 2;
+      weatherVaneGroup.add(arrowHead);
+      vaneBase.add(weatherVaneGroup);
+      scene.add(vaneBase);
+
+      // Golden Sun & Floating Clouds
+      scene.add(makeMesh(new THREE.IcosahedronGeometry(2.2, 0), 0xfacc15, -26, 15, -14, false, false));
+      [[-20, 11, -2], [-10, 12.5, -8], [14, 11.5, -6]].forEach(([cx, cy, cz]) => {
+        const c = new THREE.Group();
+        c.position.set(cx, cy, cz);
+        c.add(makeMesh(new THREE.DodecahedronGeometry(1.3, 0), 0xffffff, 0, 0, 0, false, false));
+        c.add(makeMesh(new THREE.DodecahedronGeometry(1.0, 0), 0xf8fafc, 1.1, -0.2, 0, false, false));
+        c.add(makeMesh(new THREE.DodecahedronGeometry(0.95, 0), 0xf8fafc, -1.0, -0.2, 0.2, false, false));
+        scene.add(c);
+        clouds.push(c);
+      });
+
+      // Pine Trees
+      [[-25, 4], [-24, 9], [-9, -8], [-8, 8.5], [22, -7], [22, 8]].forEach(([tx, tz]) => buildPineTree(tx, 0.2, tz));
+
+      // ---- EAST ZONE: Ch 6 翡翠溪谷與水庫礦坑 ----
+      scene.add(makeMesh(new THREE.BoxGeometry(26, 0.4, 24), 0x34d399, 13, 0, 0, false, true));
+
+      // Central Mountain Range (Divide / 分水嶺)
+      const mountain = new THREE.Group();
+      mountain.position.set(4.5, 0.2, -5);
+      mountain.add(makeMesh(new THREE.ConeGeometry(4.2, 7.2, 6), 0x15803d, 0, 3.6, 0));
+      mountain.add(makeMesh(new THREE.ConeGeometry(1.6, 2.6, 6), 0xf8fafc, 0, 6.0, 0)); // Snow peak
+      mountain.add(makeMesh(new THREE.ConeGeometry(3.0, 5.2, 6), 0x166534, 2.8, 2.6, 1.5));
+      scene.add(mountain);
+
+      // Winding Stream + Mini Reservoir Dam
+      scene.add(makeMesh(new THREE.BoxGeometry(2.6, 0.16, 16), 0x0ea5e9, 13.5, 0.22, 1.5, false, true));
+      scene.add(makeMesh(new THREE.CylinderGeometry(3.4, 3.4, 0.18, 12), 0x0284c7, 13.5, 0.22, -5.5, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(4.6, 1.2, 0.9), 0x94a3b8, 13.5, 0.7, -2.5)); // Dam wall
+
+      // Rotating Wooden Waterwheel
+      waterWheelGroup = new THREE.Group();
+      waterWheelGroup.position.set(15.2, 1.4, 1.8);
+      const wheelRing = makeMesh(new THREE.TorusGeometry(1.1, 0.14, 6, 12), 0x78350f, 0, 0, 0);
+      wheelRing.rotation.y = Math.PI / 2;
+      waterWheelGroup.add(wheelRing);
+      for (let i = 0; i < 4; i++) {
+        const spoke = makeMesh(new THREE.BoxGeometry(0.18, 2.2, 0.14), 0x92400e, 0, 0, 0);
+        spoke.rotation.x = (i * Math.PI) / 4;
+        waterWheelGroup.add(spoke);
+      }
+      scene.add(waterWheelGroup);
+
+      // Glowing Gems
+      [[20, 1.5, 0x38bdf8], [21.5, 2.4, 0xf43f5e], [19.5, 3.2, 0xa855f7]].forEach(([gx, gz, col]) => {
+        scene.add(makeMesh(new THREE.OctahedronGeometry(0.55, 0), col, gx, 0.7, gz));
+      });
+
+      // ---- NORTH ZONE: Ch 5~6 魔鏡水晶城堡 ----
+      scene.add(makeMesh(new THREE.BoxGeometry(20, 1.4, 18), 0x3b0764, 0, 0.5, -21, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(18.5, 0.2, 16.5), 0x581c87, 0, 1.25, -21, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.4, 1.6), 0xc4b5fd, 0, 0.35, -11.4, false, true));
+      scene.add(makeMesh(new THREE.BoxGeometry(6, 0.8, 1.4), 0xa78bfa, 0, 0.65, -12.6, false, true));
+
+      // Castle Towers
+      [[-8, -26], [8, -26], [-8, -15], [8, -15]].forEach(([px, pz]) => {
+        scene.add(makeMesh(new THREE.CylinderGeometry(1.0, 1.1, 6.5, 8), 0x475569, px, 4.4, pz));
+        scene.add(makeMesh(new THREE.ConeGeometry(1.5, 2.8, 8), 0x6b21a8, px, 8.8, pz));
+      });
+
+      // Glowing Floating Magic Mirror
+      magicMirrorGroup = new THREE.Group();
+      magicMirrorGroup.position.set(0, 4.6, -26.5);
+      magicMirrorGroup.add(makeMesh(new THREE.BoxGeometry(3.4, 4.8, 0.4), 0xfacc15, 0, 0, 0));
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x7c3aed, emissiveIntensity: 0.7, roughness: 0.1 });
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(2.7, 4.1, 0.46), glassMat);
+      magicMirrorGroup.add(glass);
+      scene.add(magicMirrorGroup);
+
+      // Trapped Dopey (糊塗蛋) in Translucent Purple Crystal!
+      dopeyGroup = buildDwarfMesh({ shirt: 0x9333ea, hat: 0x22c55e, beard: null });
+      dopeyGroup.position.set(4.5, 1.4, -22);
+      scene.add(dopeyGroup);
+
+      const crysMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, transparent: true, opacity: 0.55, roughness: 0.15, flatShading: true });
+      dopeyCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.85, 0), crysMat);
+      dopeyCrystal.position.set(4.5, 2.8, -22);
+      scene.add(dopeyCrystal);
+    }
+
+    function buildPineTree(x, y, z) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.add(makeMesh(new THREE.CylinderGeometry(0.28, 0.42, 2.2, 6), 0x78350f, 0, 1.1, 0));
+      g.add(makeMesh(new THREE.ConeGeometry(1.6, 2.6, 7), 0x15803d, 0, 2.8, 0));
+      g.add(makeMesh(new THREE.ConeGeometry(1.2, 2.0, 7), 0x16a34a, 0, 4.1, 0));
+      scene.add(g);
+    }
+
+    // Player: Snow White
+    function buildSnowWhite() {
+      snowWhiteGroup = new THREE.Group();
+      snowWhiteGroup.position.set(-10, 0.2, 6);
+
+      // Bright Yellow Flared Skirt
+      snowWhiteGroup.add(makeMesh(new THREE.ConeGeometry(0.95, 1.35, 10), 0xfacc15, 0, 0.7, 0));
+      // Blue Puff-Sleeve Bodice
+      snowWhiteGroup.add(makeMesh(new THREE.BoxGeometry(0.72, 0.75, 0.45), 0x1d4ed8, 0, 1.55, 0));
+      // White Standing Collar
+      snowWhiteGroup.add(makeMesh(new THREE.CylinderGeometry(0.46, 0.35, 0.22, 8), 0xffffff, 0, 1.95, -0.05));
+      // Red Flowing Cape
+      snowWhiteGroup.add(makeMesh(new THREE.BoxGeometry(0.75, 1.25, 0.12), 0xdc2626, 0, 1.35, -0.35));
+      // Fair Head
+      snowWhiteGroup.add(makeMesh(new THREE.SphereGeometry(0.42, 10, 10), 0xfef3c7, 0, 2.32, 0));
+      // Black Bob Hair
+      snowWhiteGroup.add(makeMesh(new THREE.SphereGeometry(0.45, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.62), 0x0f172a, 0, 2.38, -0.04));
+      // Bright Red Bow Headband
+      snowWhiteGroup.add(makeMesh(new THREE.BoxGeometry(0.48, 0.18, 0.16), 0xef4444, 0, 2.78, 0.08));
+
+      // Arms
+      leftArm = makeMesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), 0x3b82f6, -0.5, 1.55, 0);
+      rightArm = makeMesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), 0x3b82f6, 0.5, 1.55, 0);
+      snowWhiteGroup.add(leftArm, rightArm);
+      scene.add(snowWhiteGroup);
+    }
+
+    function buildDwarfMesh(colors) {
+      const g = new THREE.Group();
+      // Short sturdy dwarf body
+      g.add(makeMesh(new THREE.CylinderGeometry(0.45, 0.55, 0.95, 8), colors.shirt, 0, 0.65, 0));
+      g.add(makeMesh(new THREE.SphereGeometry(0.36, 8, 8), 0xfde68a, 0, 1.35, 0));
+      // Pointy Dwarf Hat
+      const hat = makeMesh(new THREE.ConeGeometry(0.42, 0.85, 8), colors.hat, 0, 1.9, -0.05);
+      hat.rotation.x = -0.18;
+      g.add(hat);
+      // Beard
+      if (colors.beard) {
+        g.add(makeMesh(new THREE.ConeGeometry(0.32, 0.55, 6), colors.beard, 0, 1.05, 0.28));
+      }
+      if (colors.glasses) {
+        g.add(makeMesh(new THREE.BoxGeometry(0.48, 0.12, 0.1), 0x1e293b, 0, 1.38, 0.34));
+      }
+      return g;
+    }
+
+    function buildEvilQueenMesh() {
+      const g = new THREE.Group();
+      g.add(makeMesh(new THREE.ConeGeometry(0.95, 2.1, 10), 0x3b0764, 0, 1.05, 0));
+      g.add(makeMesh(new THREE.BoxGeometry(0.75, 0.9, 0.5), 0x1e1b4b, 0, 2.0, 0));
+      g.add(makeMesh(new THREE.CylinderGeometry(0.55, 0.35, 0.45, 8), 0xf8fafc, 0, 2.55, -0.15)); // High collar
+      g.add(makeMesh(new THREE.SphereGeometry(0.42, 10, 10), 0xfef3c7, 0, 2.7, 0));
+      g.add(makeMesh(new THREE.CylinderGeometry(0.38, 0.32, 0.4, 6), 0xfacc15, 0, 3.2, 0)); // Gold Crown
+      return g;
+    }
+
+    function buildNPCs() {
+      const labelsLayer = document.getElementById('labels-layer');
+      NPCS_DATA.forEach(npc => {
+        const group = new THREE.Group();
+        group.position.set(npc.pos.x, npc.pos.y + 0.2, npc.pos.z);
+        group.userData = { npcId: npc.id };
+
+        // Hitbox for easy tapping/clicking
+        const hitBox = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 4.2, 8), new THREE.MeshBasicMaterial({ visible: false }));
+        hitBox.position.y = 2.0;
+        hitBox.userData = { npcId: npc.id };
+        group.add(hitBox);
+
+        const model = npc.isBoss ? buildEvilQueenMesh() : buildDwarfMesh(npc.colors);
+        group.add(model);
+
+        const ringColor = npc.unitId === 'ch5' ? 0x38bdf8 : npc.unitId === 'ch6' ? 0x10b981 : 0xc084fc;
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.4, 1.8, 24),
+          new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.06;
+        group.add(ring);
+
+        const marker = makeMesh(new THREE.OctahedronGeometry(0.3, 0), 0xfacc15, 0, npc.isBoss ? 4.2 : 3.0, 0, false, false);
+        group.add(marker);
+        scene.add(group);
+
+        const tagBg = npc.unitId === 'ch5' ? 'bg-sky-500 text-white' : npc.unitId === 'ch6' ? 'bg-emerald-500 text-white' : 'bg-purple-600 text-amber-200';
+        const labelEl = document.createElement('div');
+        labelEl.className = 'projected-label z-15';
+        labelEl.innerHTML = `
+          <div class="bg-slate-900/90 text-white text-[11px] font-black px-2.5 py-1 rounded-xl border border-amber-400/50 shadow-lg flex flex-col items-center whitespace-nowrap">
+            <div class="flex items-center gap-1">
+              <span>${npc.icon} ${npc.name}</span>
+              <span class="npc-status-badge text-amber-300 font-black">!</span>
+            </div>
+            <span class="${tagBg} text-[9px] px-1.5 py-0.5 rounded-md mt-0.5">${npc.sectionTag}</span>
+          </div>
+        `;
+        labelsLayer.appendChild(labelEl);
+        npcObjects.push({ data: npc, group, marker, ring, labelEl });
+      });
+    }
+
+    function buildZoneBanners() {
+      const labelsLayer = document.getElementById('labels-layer');
+      const banners = [
+        { pos: new THREE.Vector3(-16, 6.5, -10), html: '<div class="bg-sky-600/95 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-sky-200 shadow-lg whitespace-nowrap">🌤️ 第5章 天氣與氣候 — 風雲木屋森林</div>' },
+        { pos: new THREE.Vector3(14, 6.5, -10), html: '<div class="bg-emerald-600/95 text-white text-xs font-black px-3 py-1 rounded-full border-2 border-emerald-200 shadow-lg whitespace-nowrap">💧 第6章 水文 — 翡翠溪谷與水庫礦坑</div>' },
+        { pos: new THREE.Vector3(0, 9.2, -26.5), html: '<div class="bg-purple-700/95 text-amber-100 text-xs font-black px-3 py-1 rounded-full border-2 border-amber-300 shadow-lg whitespace-nowrap">🪞 第5～6章 綜合魔王關 — 魔鏡水晶城堡</div>' }
+      ];
+      banners.forEach(b => {
+        const el = document.createElement('div');
+        el.className = 'projected-label z-10';
+        el.innerHTML = b.html;
+        labelsLayer.appendChild(el);
+        zoneBanners.push({ pos: b.pos, labelEl: el });
+      });
+    }
+
+    // =========================================================================
+    // 6. UNIFIED POINTER EVENTS (FLOATING JOYSTICK + TAP NPC + PINCH ZOOM)
+    // =========================================================================
+    function setupPointerAndInputEvents() {
+      window.addEventListener('resize', updateCameraResponsive);
+      window.addEventListener('orientationchange', () => setTimeout(updateCameraResponsive, 120));
+
+      window.addEventListener('keydown', e => {
+        keys[e.code] = true;
+        if ((e.code === 'Space' || e.code === 'Enter') && gameState.started && !gameState.inBattle) {
+          tryInteract();
+        }
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      const canvas = document.getElementById('game-canvas');
+      const joyEl = document.getElementById('floating-joystick');
+      const knobEl = document.getElementById('floating-joystick-knob');
+      const maxRadius = 42;
+
+      const activePointers = new Map();
+      let primaryPointerId = null;
+      let startX = 0, startY = 0;
+      let hasDragged = false;
+      let lastPinchDist = null;
+
+      canvas.addEventListener('pointerdown', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          primaryPointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          hasDragged = false;
+          dragVec.x = 0;
+          dragVec.y = 0;
+        } else if (activePointers.size === 2) {
+          joyEl.style.display = 'none';
+          dragVec.x = 0;
+          dragVec.y = 0;
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist !== null) {
+            zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + (lastPinchDist - dist) * 0.004));
+          }
+          lastPinchDist = dist;
+          return;
+        }
+
+        if (e.pointerId === primaryPointerId && !gameState.inBattle) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist >= 8) {
+            hasDragged = true;
+            joyEl.style.display = 'flex';
+            joyEl.style.left = `${startX}px`;
+            joyEl.style.top = `${startY}px`;
+            const clamped = Math.min(dist, maxRadius);
+            const nx = (dx / dist) * clamped;
+            const ny = (dy / dist) * clamped;
+            knobEl.style.transform = `translate(${nx}px, ${ny}px)`;
+            dragVec.x = nx / maxRadius;
+            dragVec.y = ny / maxRadius;
+          }
+        }
+      });
+
+      function endPointer(e) {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+
+        if (e.pointerId === primaryPointerId) {
+          if (!hasDragged && !gameState.inBattle && gameState.started) {
+            handleCanvasTap(e.clientX, e.clientY);
+          }
+          primaryPointerId = null;
+          joyEl.style.display = 'none';
+          knobEl.style.transform = 'translate(0px, 0px)';
+          dragVec.x = 0;
+          dragVec.y = 0;
+        }
+        if (activePointers.size < 2) lastPinchDist = null;
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      canvas.addEventListener('wheel', e => {
+        if (!gameState.started || gameState.inBattle) return;
+        zoomFactor = Math.max(0.65, Math.min(1.55, zoomFactor + e.deltaY * 0.0008));
+      }, { passive: true });
+    }
+
+    function handleCanvasTap(clientX, clientY) {
+      const ndc = new THREE.Vector2(
+        (clientX / window.innerWidth) * 2 - 1,
+        -(clientY / window.innerHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const hits = raycaster.intersectObjects(npcObjects.map(o => o.group), true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData.npcId) obj = obj.parent;
+        if (obj && obj.userData.npcId) {
+          const found = npcObjects.find(n => n.data.id === obj.userData.npcId);
+          if (found) {
+            playSound('click');
+            openBattle(found.data);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. ANIMATION LOOP & MOVEMENT
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (gameState.started && !gameState.inBattle) {
+        updatePlayerMovement(dt, t);
+      }
+
+      // World animations
+      if (weatherVaneGroup) weatherVaneGroup.rotation.y += dt * 0.9;
+      if (waterWheelGroup) waterWheelGroup.rotation.x += dt * 1.4;
+      if (magicMirrorGroup) magicMirrorGroup.position.y = 4.6 + Math.sin(t * 2) * 0.22;
+      clouds.forEach((c, idx) => { c.position.x += Math.sin(t * 0.4 + idx) * 0.006; });
+
+      // Dopey celebration jump if rescued
+      if (dopeyGroup && gameState.dopeyRescued) {
+        dopeyGroup.position.y = 1.4 + Math.abs(Math.sin(t * 7)) * 0.9;
+        dopeyGroup.rotation.y += dt * 3;
+      }
+
+      npcObjects.forEach((obj, i) => {
+        const baseY = obj.data.isBoss ? 4.2 : 3.0;
+        obj.marker.position.y = baseY + Math.sin(t * 3 + i) * 0.22;
+        obj.marker.rotation.y += dt * 1.8;
+      });
+
+      // Responsive 3rd-person camera follow
+      const isPortrait = window.innerWidth < window.innerHeight;
+      const baseDist = (isPortrait ? 15.2 : 12.2) * zoomFactor;
+      const baseHeight = (isPortrait ? 9.6 : 7.5) * zoomFactor;
+
+      camera.position.x += (snowWhiteGroup.position.x - camera.position.x) * 0.1;
+      camera.position.y += (snowWhiteGroup.position.y + baseHeight - camera.position.y) * 0.1;
+      camera.position.z += (snowWhiteGroup.position.z + baseDist - camera.position.z) * 0.1;
+      camera.lookAt(snowWhiteGroup.position.x, snowWhiteGroup.position.y + 1.3, snowWhiteGroup.position.z);
+
+      updateProjectedLabels();
+      renderer.render(scene, camera);
+    }
+
+    function updatePlayerMovement(dt, t) {
+      let mx = dragVec.x;
+      let mz = dragVec.y;
+      if (keys['KeyW'] || keys['ArrowUp']) mz -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) mz += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+
+      const len = Math.hypot(mx, mz);
+      if (len > 0.08) {
+        mx /= Math.max(len, 1);
+        mz /= Math.max(len, 1);
+        const speed = 9.8;
+        const nx = Math.max(-27, Math.min(24, snowWhiteGroup.position.x + mx * speed * dt));
+        const nz = Math.max(-28, Math.min(11, snowWhiteGroup.position.z + mz * speed * dt));
+        snowWhiteGroup.position.x = nx;
+        snowWhiteGroup.position.z = nz;
+
+        const onCastle = (nx > -10 && nx < 10 && nz < -12);
+        const targetY = onCastle ? 1.4 : 0.2;
+        snowWhiteGroup.position.y += (targetY - snowWhiteGroup.position.y) * 0.25 + Math.abs(Math.sin(t * 14)) * 0.05;
+
+        snowWhiteGroup.rotation.y = Math.atan2(mx, mz);
+        const swing = Math.sin(t * 14) * 0.6;
+        leftArm.rotation.x = -swing;
+        rightArm.rotation.x = swing;
+      } else {
+        const onCastle = (snowWhiteGroup.position.x > -10 && snowWhiteGroup.position.x < 10 && snowWhiteGroup.position.z < -12);
+        const targetY = onCastle ? 1.4 : 0.2;
+        snowWhiteGroup.position.y += (targetY - snowWhiteGroup.position.y) * 0.25;
+        leftArm.rotation.x *= 0.8;
+        rightArm.rotation.x *= 0.8;
+      }
+
+      // Dynamic Current Unit Badge
+      const px = snowWhiteGroup.position.x;
+      const pz = snowWhiteGroup.position.z;
+      const detectedUnit = (pz < -12 && px > -11 && px < 11) ? 'boss' : (px < 0 ? 'ch5' : 'ch6');
+      if (detectedUnit !== gameState.currentUnitId) {
+        gameState.currentUnitId = detectedUnit;
+        updateCurrentUnitBadge(detectedUnit);
+      }
+
+      // Proximity check
+      nearestNpc = null;
+      let minDist = 4.6;
+      npcObjects.forEach(obj => {
+        const d = Math.hypot(snowWhiteGroup.position.x - obj.data.pos.x, snowWhiteGroup.position.z - obj.data.pos.z);
+        if (d < minDist) {
+          minDist = d;
+          nearestNpc = obj;
+        }
+      });
+
+      const btn = document.getElementById('btn-interact');
+      const txt = document.getElementById('btn-interact-text');
+      if (nearestNpc) {
+        btn.classList.remove('hidden');
+        txt.textContent = `與 ${nearestNpc.data.name} 對話`;
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function updateCurrentUnitBadge(unitId) {
+      const u = UNITS[unitId];
+      const dEl = document.getElementById('hud-unit-badge-desktop');
+      const mEl = document.getElementById('hud-unit-badge-mobile');
+      dEl.className = `px-4 py-2 rounded-2xl border-2 shadow-xl backdrop-blur-md font-black text-sm flex items-center gap-2 transition-colors duration-300 ${u.badgeClass}`;
+      dEl.innerHTML = `<span>${u.icon}</span><span>${u.full}</span>`;
+      mEl.className = `pointer-events-auto px-3 py-1.5 rounded-xl border-2 shadow-lg backdrop-blur-md font-black text-xs flex items-center gap-1.5 transition-colors duration-300 max-w-full truncate ${u.badgeClass}`;
+      mEl.innerHTML = `<span>${u.icon}</span><span class="truncate">${u.full}</span>`;
+    }
+
+    function updateProjectedLabels() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const projectItem = (vec3, el) => {
+        const p = vec3.clone().project(camera);
+        if (p.z > 1 || !gameState.started) {
+          el.style.opacity = '0';
+          return;
+        }
+        el.style.left = `${(p.x * 0.5 + 0.5) * w}px`;
+        el.style.top = `${(-p.y * 0.5 + 0.5) * h}px`;
+        el.style.opacity = '1';
+      };
+
+      npcObjects.forEach(o => {
+        projectItem(new THREE.Vector3(o.data.pos.x, o.data.pos.y + (o.data.isBoss ? 4.8 : 3.6), o.data.pos.z), o.labelEl);
+      });
+      zoneBanners.forEach(b => projectItem(b.pos, b.labelEl));
+    }
+
+    // =========================================================================
+    // 8. HUD, QUEST PANEL & WARP
+    // =========================================================================
+    function startGame() {
+      initAudio();
+      playSound('victory');
+      gameState.started = true;
+      document.getElementById('start-overlay').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      if (window.innerWidth >= 768) {
+        document.getElementById('quest-panel').classList.remove('hidden');
+      }
+      renderQuestPanel();
+      updateCurrentUnitBadge('ch5');
+      showToast('按住畫面拖曳移動白雪公主，或直接點擊小矮人開始測驗！');
+    }
+
+    function toggleQuestPanel() {
+      playSound('click');
+      document.getElementById('quest-panel').classList.toggle('hidden');
+    }
+
+    function renderQuestPanel() {
+      ['ch5', 'ch6', 'boss'].forEach(uId => {
+        const container = document.getElementById(`quest-list-${uId}`);
+        container.innerHTML = '';
+        NPCS_DATA.filter(n => n.unitId === uId).forEach(npc => {
+          const done = gameState.defeatedNpcs.has(npc.id);
+          const row = document.createElement('button');
+          row.className = `w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-xl transition-colors ${done ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/5 hover:bg-white/15 text-slate-200'}`;
+          row.onclick = () => {
+            warpToZone(uId);
+            showToast(`🧭 指引：${npc.name} 位於 ${UNITS[uId].short}！`);
+          };
+          row.innerHTML = `
+            <span class="truncate">${npc.icon} ${npc.name} <span class="text-[10px] opacity-75">(${npc.questions.length}題)</span></span>
+            <span class="font-black shrink-0 ${done ? 'text-emerald-400' : 'text-amber-300'}">${done ? '✓' : '前往'}</span>
+          `;
+          container.appendChild(row);
+        });
+      });
+
+      const dwarfCount = NPCS_DATA.filter(n => !n.isBoss && gameState.defeatedNpcs.has(n.id)).length;
+      document.getElementById('hud-gems').textContent = dwarfCount;
+      document.getElementById('hud-total-progress').textContent = `${gameState.defeatedNpcs.size}/${NPCS_DATA.length}`;
+    }
+
+    function warpToZone(unitId) {
+      playSound('click');
+      if (unitId === 'ch5') snowWhiteGroup.position.set(-15, 0.2, 4);
+      else if (unitId === 'ch6') snowWhiteGroup.position.set(13, 0.2, 4);
+      else snowWhiteGroup.position.set(0, 1.4, -15);
+      showToast(`✨ 已抵達：${UNITS[unitId].full}`);
+      if (window.innerWidth < 768) document.getElementById('quest-panel').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = gameState.score;
+      const pct = Math.max(0, Math.min(100, (gameState.hp / gameState.maxHp) * 100));
+      document.getElementById('hud-hp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-hp-text').textContent = `${gameState.hp}/${gameState.maxHp}`;
+      document.getElementById('hud-mistake-count').textContent = gameState.mistakes.length;
+      renderQuestPanel();
+    }
+
+    // =========================================================================
+    // 9. QUIZ / BATTLE SYSTEM
+    // =========================================================================
+    function tryInteract() {
+      if (!nearestNpc) return;
+      playSound('click');
+      openBattle(nearestNpc.data);
+    }
+
+    function openBattle(npcData) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = false;
+      gameState.currentNpc = npcData;
+      gameState.currentQIndex = 0;
+
+      document.getElementById('battle-npc-icon').textContent = npcData.icon;
+      document.getElementById('battle-npc-name').textContent = npcData.name;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function closeBattleModal() {
+      gameState.inBattle = false;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCurrentQuestion() {
+      const q = gameState.isRetryMistakeMode
+        ? gameState.retryMistakeItem.question
+        : gameState.currentNpc.questions[gameState.currentQIndex];
+
+      gameState.awaitingNext = false;
+
+      document.getElementById('battle-unit-tag').textContent = q.unitLabel;
+      const chip = document.getElementById('battle-unit-chip');
+      chip.textContent = UNITS[q.unitId].short;
+
+      if (gameState.isRetryMistakeMode) {
+        document.getElementById('battle-q-badge').textContent = '錯題回血挑戰';
+        document.getElementById('battle-progress-bar').style.width = '100%';
+      } else {
+        const total = gameState.currentNpc.questions.length;
+        document.getElementById('battle-q-badge').textContent = `第 ${gameState.currentQIndex + 1} / ${total} 題`;
+        document.getElementById('battle-progress-bar').style.width = `${((gameState.currentQIndex + 1) / total) * 100}%`;
+      }
+
+      const visualBox = document.getElementById('battle-visual-box');
+      if (q.visualHtml) {
+        visualBox.innerHTML = q.visualHtml;
+        visualBox.classList.remove('hidden');
+      } else {
+        visualBox.classList.add('hidden');
+      }
+
+      document.getElementById('battle-question-text').innerText = q.prompt;
+      document.getElementById('battle-feedback-box').classList.add('hidden');
+
+      const zone = document.getElementById('battle-answer-zone');
+      zone.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'rpg-btn w-full text-left p-3.5 rounded-2xl bg-white border-2 border-amber-200 hover:border-amber-500 hover:bg-amber-50 font-bold text-slate-900 text-sm sm:text-base transition-colors shadow-sm';
+        btn.textContent = opt;
+        btn.onclick = () => submitAnswer(idx === q.answer, q);
+        zone.appendChild(btn);
+      });
+    }
+
+    function submitAnswer(isCorrect, q) {
+      if (gameState.awaitingNext) return;
+      gameState.awaitingNext = true;
+      gameState.lastAnswerCorrect = isCorrect;
+
+      const st = gameState.unitStats[q.unitId];
+      if (st) {
+        st.attempts++;
+        if (isCorrect) st.correct++;
+      }
+
+      document.querySelectorAll('#battle-answer-zone button').forEach(b => { b.disabled = true; });
+
+      const fbBox = document.getElementById('battle-feedback-box');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbText = document.getElementById('feedback-text');
+      const fbBtn = document.getElementById('feedback-next-btn');
+      const card = document.getElementById('battle-card');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (isCorrect) {
+        playSound('correct');
+        gameState.score += 100;
+
+        if (gameState.isRetryMistakeMode) {
+          gameState.hp = Math.min(gameState.maxHp, gameState.hp + 15);
+          gameState.mistakes = gameState.mistakes.filter(m => m.question.id !== q.id);
+          fbTitle.textContent = '✨ 錯題複習成功！回復 +15 ❤️ HP (+100 分)';
+          fbBtn.textContent = '返回奇境 ➔';
+        } else {
+          const total = gameState.currentNpc.questions.length;
+          fbTitle.textContent = '🎉 答對了！+100 分';
+          fbBtn.textContent = (gameState.currentQIndex + 1 >= total) ? '完成關卡！💎' : '下一題 ➔';
+        }
+
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        fbIcon.textContent = '🐦';
+        fbText.innerHTML = `<b>正解：</b>${q.displayAnswer}<br/><span class="text-emerald-800">${q.explanation}</span>`;
+      } else {
+        playSound('wrong');
+        gameState.hp = Math.max(0, gameState.hp - 15);
+
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        if (!gameState.mistakes.some(m => m.question.id === q.id)) {
+          gameState.mistakes.push({
+            npcName: gameState.isRetryMistakeMode ? gameState.retryMistakeItem.npcName : gameState.currentNpc.name,
+            unitId: q.unitId,
+            question: q
+          });
+        }
+
+        fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        fbIcon.textContent = '🐦';
+        fbTitle.textContent = '森林藍鳥精靈（地理急救包 • HP -15）';
+        fbText.innerHTML = `${q.explanation}<br/><span class="text-xs font-bold text-rose-700 mt-1 inline-block">📖 已收錄至錯題魔鏡卷軸，看懂重點後再試一次！</span>`;
+        fbBtn.textContent = '重新作答 💪';
+      }
+
+      updateHUD();
+      if (gameState.hp <= 0) {
+        setTimeout(() => {
+          const rev = document.getElementById('revive-modal');
+          rev.classList.remove('hidden');
+          rev.classList.add('flex');
+        }, 400);
+      }
+    }
+
+    function handleFeedbackNext() {
+      playSound('click');
+      if (!gameState.lastAnswerCorrect) {
+        renderCurrentQuestion();
+        return;
+      }
+      if (gameState.isRetryMistakeMode) {
+        closeBattleModal();
+        showToast('❤️ 錯題複習成功，已回復 +15 HP！');
+        return;
+      }
+
+      gameState.currentQIndex++;
+      if (gameState.currentQIndex >= gameState.currentNpc.questions.length) {
+        const npcId = gameState.currentNpc.id;
+        gameState.defeatedNpcs.add(npcId);
+        markNpcDefeatedVisual(npcId);
+        updateHUD();
+        closeBattleModal();
+        playSound('victory');
+
+        if (npcId === 'queen') {
+          // Rescue Dopey!
+          gameState.dopeyRescued = true;
+          if (dopeyCrystal) dopeyCrystal.visible = false;
+          showToast('👑 壞皇后魔鏡碎裂！糊塗蛋已成功獲救！');
+          setTimeout(openVictoryModal, 700);
+        } else {
+          showToast(`💎 獲得 ${gameState.currentNpc.name} 的地理寶石！`);
+        }
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function markNpcDefeatedVisual(npcId) {
+      const obj = npcObjects.find(o => o.data.id === npcId);
+      if (!obj) return;
+      obj.marker.material.color.setHex(0x22c55e);
+      obj.ring.material.color.setHex(0x22c55e);
+      const badge = obj.labelEl.querySelector('.npc-status-badge');
+      if (badge) {
+        badge.textContent = '✓';
+        badge.className = 'npc-status-badge text-emerald-400 font-black';
+      }
+    }
+
+    // =========================================================================
+    // 10. MISTAKE SCROLL & VICTORY UNIT ACCURACY BARS
+    // =========================================================================
+    function renderUnitBarsHTML() {
+      return ['ch5', 'ch6', 'boss'].map(uId => {
+        const u = UNITS[uId];
+        const st = gameState.unitStats[uId];
+        const pct = st.attempts > 0 ? Math.round((st.correct / st.attempts) * 100) : 0;
+        const label = st.attempts > 0 ? `${pct}% (${st.correct}/${st.attempts})` : '尚未作答';
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-black text-slate-800">
+              <span>${u.icon} ${u.short}</span>
+              <span class="text-indigo-700">${label}</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${u.barColor} transition-all duration-300" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMistakeScroll() {
+      playSound('click');
+      document.getElementById('mistake-unit-stats').innerHTML = renderUnitBarsHTML();
+
+      const list = document.getElementById('mistake-list');
+      list.innerHTML = '';
+      if (gameState.mistakes.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-amber-900">
+            <div class="text-4xl mb-2">✨</div>
+            <div class="font-black text-base">魔鏡卷軸乾乾淨淨，目前沒有錯題！</div>
+          </div>
+        `;
+      } else {
+        gameState.mistakes.forEach(item => {
+          const u = UNITS[item.unitId];
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl p-3.5 border-2 border-amber-200 shadow-sm space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-black bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">${u.short}</span>
+                <span class="text-xs font-bold text-slate-600">${item.npcName}</span>
+              </div>
+              <button class="retry-btn rpg-btn-sm text-xs font-black bg-rose-500 hover:bg-rose-400 text-white px-3 py-1 rounded-xl shadow">
+                ❤️ 重挑戰回血 (+15 HP)
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-900">${item.question.prompt}</p>
+            <div class="text-xs bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-emerald-950">
+              <b>正解：</b>${item.question.displayAnswer}<br/>
+              <span class="text-slate-700">${item.question.explanation}</span>
+            </div>
+          `;
+          card.querySelector('.retry-btn').onclick = () => {
+            closeMistakeScroll();
+            startMistakeRetry(item);
+          };
+          list.appendChild(card);
+        });
+      }
+
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMistakeScroll() {
+      const modal = document.getElementById('mistake-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function startMistakeRetry(item) {
+      gameState.inBattle = true;
+      gameState.isRetryMistakeMode = true;
+      gameState.retryMistakeItem = item;
+      document.getElementById('battle-npc-icon').textContent = '📖';
+      document.getElementById('battle-npc-name').textContent = `錯題複習 (${item.npcName})`;
+      const modal = document.getElementById('battle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCurrentQuestion();
+    }
+
+    function openVictoryModal() {
+      const totalAtt = gameState.unitStats.ch5.attempts + gameState.unitStats.ch6.attempts + gameState.unitStats.boss.attempts;
+      const totalCor = gameState.unitStats.ch5.correct + gameState.unitStats.ch6.correct + gameState.unitStats.boss.correct;
+      const acc = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) : 100;
+      const rank = acc >= 90 ? 'S' : acc >= 75 ? 'A' : 'B';
+
+      document.getElementById('victory-rank').textContent = rank;
+      document.getElementById('victory-score').textContent = gameState.score;
+      document.getElementById('victory-accuracy').textContent = `${acc}%`;
+      document.getElementById('victory-unit-breakdown').innerHTML = renderUnitBarsHTML();
+
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVictoryAndOpenMistakes() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      openMistakeScroll();
+    }
+
+    function revivePlayer() {
+      playSound('victory');
+      gameState.hp = gameState.maxHp;
+      updateHUD();
+      const rev = document.getElementById('revive-modal');
+      rev.classList.add('hidden');
+      rev.classList.remove('flex');
+      showToast('❤️ 活力蘋果汁生效！紅心體力已完全恢復！');
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    window.onload = function () {
+      initThree();
+      updateHUD();
+      animate();
+    };
+  </script>
+</body>
+</html>
