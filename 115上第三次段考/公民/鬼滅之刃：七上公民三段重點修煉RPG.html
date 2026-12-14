@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>公民呼吸法・段考討伐錄｜七上公民第三次段考 RPG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln style tokens: unbleached washi linen & sumi ink */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.06em;
+
+      /* Shared semantic & derived tokens */
+      --positive: #3b5e3f;
+      --warning: #8a6220;
+      --focus: var(--tertiary);
+      --tint-moss: color-mix(in srgb, var(--secondary) 12%, transparent);
+      --tint-cinnabar: color-mix(in srgb, var(--tertiary) 10%, transparent);
+      --tint-ochre: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --tint-error: color-mix(in srgb, var(--error) 10%, transparent);
+
+      /* Tool type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Traditional Ichimatsu (checkerboard) top border motif */
+    .ichimatsu-bar {
+      height: 6px;
+      width: 100%;
+      background-image:
+        linear-gradient(90deg, var(--secondary) 50%, var(--on-surface) 50%),
+        linear-gradient(90deg, var(--on-surface) 50%, var(--secondary) 50%);
+      background-size: 16px 3px, 16px 3px;
+      background-position: 0 0, 0 3px;
+      background-repeat: repeat-x;
+      opacity: 0.88;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      background: var(--tint-cinnabar);
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Slayer Status HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card.is-cinnabar {
+      border-left-color: var(--tertiary);
+    }
+
+    .washi-card.is-moss {
+      border-left-color: var(--secondary);
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .meter-track {
+      height: 6px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.is-cinnabar { background: var(--tertiary); }
+    .meter-fill.is-ochre { background: var(--data-4); }
+
+    /* Mode Navigation */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .btn-cinnabar {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-cinnabar:hover:not(:disabled) {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-primary);
+    }
+
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      border-color: var(--outline-variant);
+      background: transparent;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-ghost.is-armed {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--tint-cinnabar);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .inline-status {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Mode 1: Study Scrolls */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .scroll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .scroll-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .scroll-card.is-ch6 {
+      border-left-color: var(--tertiary);
+    }
+
+    .scroll-card.is-mastered {
+      background: var(--surface-container);
+    }
+
+    .scroll-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    .tag.is-ch6 { color: var(--tertiary); border-color: color-mix(in srgb, var(--tertiary) 35%, transparent); }
+    .tag.is-done { background: var(--tint-moss); color: var(--positive); border-color: var(--positive); }
+
+    .scroll-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .scroll-points {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .scroll-points li {
+      line-height: 1.6;
+    }
+
+    .trap-box {
+      background: var(--background);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .trap-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .scroll-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Mini Classification Drill */
+    .drill-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .drill-prompt {
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-md);
+      font-size: 1.0625rem;
+      font-weight: 500;
+    }
+
+    .drill-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .drill-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+
+    .drill-feedback.is-visible { display: block; }
+    .drill-feedback.is-ok { background: var(--tint-moss); color: var(--positive); border-left: 2px solid var(--positive); }
+    .drill-feedback.is-bad { background: var(--tint-error); color: var(--error); border-left: 2px solid var(--error); }
+
+    /* Mode 2: Battle Stages & Arena */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stage-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-card:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .stage-card.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .stage-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .stage-boss {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .stage-status {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    .stage-status.is-cleared {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Battle Arena */
+    .arena-shell {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .arena-combatants {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+    }
+
+    .combatant-box {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .combatant-svg {
+      width: 64px;
+      height: 64px;
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      padding: 6px;
+      border-radius: var(--rounded);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .combatant-svg.is-hit {
+      animation: hitShake 280ms var(--ease-out);
+    }
+
+    .combatant-svg.is-strike {
+      animation: strikeLunge 280ms var(--ease-out);
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes strikeLunge {
+      0%, 100% { transform: translateX(0); }
+      40% { transform: translateX(8px); }
+    }
+
+    .vs-badge {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--tertiary);
+      padding: 0 var(--space-xs);
+    }
+
+    .question-box {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .demon-taunt {
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      border-left: 2px solid var(--tertiary);
+      padding-left: var(--space-md);
+      font-style: normal;
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      text-align: left;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-eliminated {
+      opacity: 0.28;
+      text-decoration: line-through;
+    }
+
+    .option-btn.is-correct {
+      background: var(--tint-moss);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--tint-error);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .option-form {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 0.15rem 0.4rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    .battle-feedback {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-sm);
+    }
+
+    .battle-feedback.is-visible { display: grid; }
+    .battle-feedback.is-win { border-left-color: var(--positive); }
+    .battle-feedback.is-lose { border-left-color: var(--error); }
+
+    .combat-verdict {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+
+    .battle-result-card {
+      background: var(--background);
+      border: var(--rule-sumi);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      text-align: left;
+    }
+
+    /* Mode 3: Mistake Notebook */
+    .mistake-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .mistake-card {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    /* Footer */
+    .sources-note {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .masthead { grid-template-columns: 1fr; }
+      .seal-stamp { writing-mode: horizontal-tb; justify-self: start; padding: var(--space-xs) var(--space-sm); }
+      .arena-combatants { grid-template-columns: 1fr; }
+      .vs-badge { display: none; }
+      .scroll-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ichimatsu-bar" aria-hidden="true"></div>
+
+  <div class="page-grid">
+    <header class="masthead">
+      <div>
+        <div class="kicker">大正公民戰紀｜七年級上學期第三次段考</div>
+        <h1 class="display-title">公民呼吸法・段考討伐錄</h1>
+        <p class="subhead-moss">
+          研讀第 5 章《學生權利與校園生活》與第 6 章《部落與公民參與》呼吸卷軸，以全集中知識討伐五大段考惡鬼，晉升「公民柱」。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="鬼殺隊三段試煉印記">鬼殺隊三段試煉</div>
+    </header>
+
+    <!-- Slayer Status HUD -->
+    <section aria-label="隊士戰力狀態">
+      <div class="hud-grid">
+        <div class="washi-card is-moss">
+          <div class="hud-label">
+            <span>鬼殺隊階級</span>
+            <span id="hud-xp-text">0 XP</span>
+          </div>
+          <div class="hud-value" id="hud-rank">癸級隊士</div>
+          <div class="hud-note" id="hud-rank-next">距離下一階級還需 40 XP</div>
+          <div class="meter-track"><div class="meter-fill" id="hud-xp-bar" style="width: 0%"></div></div>
+        </div>
+
+        <div class="washi-card is-cinnabar">
+          <div class="hud-label">
+            <span>隊士體力 (HP)</span>
+            <span id="hud-hp-text">100 / 100</span>
+          </div>
+          <div class="hud-value" id="hud-hp-status">全盛狀態</div>
+          <div class="hud-note">答錯會遭惡鬼反擊扣血，歸零須撤退重整</div>
+          <div class="meter-track"><div class="meter-fill is-cinnabar" id="hud-hp-bar" style="width: 100%"></div></div>
+        </div>
+
+        <div class="washi-card">
+          <div class="hud-label">
+            <span>全集中・呼吸連擊</span>
+            <span id="hud-combo-text">0 連擊</span>
+          </div>
+          <div class="hud-value" id="hud-breath-state">蓄氣中</div>
+          <div class="hud-note" id="hud-breath-note">連續答對 2 題可發動「火之神神樂」雙倍暴擊</div>
+          <div class="meter-track"><div class="meter-fill is-ochre" id="hud-combo-bar" style="width: 0%"></div></div>
+        </div>
+
+        <div class="washi-card">
+          <div class="hud-label">
+            <span>討伐與卷軸進度</span>
+            <span id="hud-mistakes-badge">錯題 0 題</span>
+          </div>
+          <div class="hud-value" id="hud-clear-count">0 / 5 據點</div>
+          <div class="hud-note" id="hud-scroll-count">已修煉 0 / 10 卷軸</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode Bar -->
+    <nav class="mode-bar" aria-label="遊戲模式切換">
+      <div class="mode-tabs">
+        <button type="button" class="btn btn-tab is-active" id="tab-scrolls" onclick="switchMode('scrolls')">
+          一、呼吸法修煉卷軸（重點整理）
+        </button>
+        <button type="button" class="btn btn-tab" id="tab-battle" onclick="switchMode('battle')">
+          二、惡鬼討伐戰（RPG實戰）
+        </button>
+        <button type="button" class="btn btn-tab" id="tab-mistakes" onclick="switchMode('mistakes')">
+          三、蝶屋敷錯題冊（<span id="tab-mistake-num">0</span>）
+        </button>
+      </div>
+      <div class="utility-actions">
+        <span class="inline-status" id="global-status" role="status" aria-live="polite"></span>
+        <button type="button" class="btn" onclick="exportNotes()">匯出修行筆記</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset" onclick="handleReset(this)">重設冒險紀錄</button>
+      </div>
+    </nav>
+
+    <!-- VIEW 1: STUDY SCROLLS -->
+    <main id="view-scrolls" class="view-panel is-active">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">全集中・公民重點修煉卷軸</h2>
+          <p class="section-subtitle">先研讀水之呼吸（第 5 章）與火之神神樂（第 6 章）核心考點，標記掌握可獲得隊士經驗值。</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="篩選章節卷軸">
+          <button type="button" class="btn btn-primary" id="filter-all" onclick="filterScrolls('all')">全部卷軸（10）</button>
+          <button type="button" class="btn" id="filter-ch5" onclick="filterScrolls('ch5')">第 5 章・校園生活（5）</button>
+          <button type="button" class="btn" id="filter-ch6" onclick="filterScrolls('ch6')">第 6 章・部落參與（5）</button>
+        </div>
+      </div>
+
+      <div class="scroll-grid" id="scroll-container"></div>
+
+      <!-- Embedded Interactive Classification Trainer -->
+      <section class="drill-panel" aria-label="段考易混淆情境辨析道場">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">柱合訓練・高頻易混淆情境辨析</h3>
+            <p class="section-subtitle">針對段考最易失分的「三大校園權利」與「權宜問題 vs 秩序問題」，直接判斷正確歸類。</p>
+          </div>
+          <button type="button" class="btn" onclick="nextDrill()">換下一道情境試煉</button>
+        </div>
+        <div class="drill-prompt" id="drill-prompt">載入情境中…</div>
+        <div class="drill-choices" id="drill-choices"></div>
+        <div class="drill-feedback" id="drill-feedback" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: RPG BATTLE -->
+    <section id="view-battle" class="view-panel" aria-label="惡鬼討伐戰">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">鬼殺隊討伐任務・五大惡鬼據點</h2>
+          <p class="section-subtitle">可依推薦順序討伐，或直接挑選想重點加強的章節據點展開對決。</p>
+        </div>
+        <button type="button" class="btn btn-cinnabar" id="btn-mistake-blitz" onclick="startMistakeBlitz()" style="display: none;">
+          發動錯題特訓戰
+        </button>
+      </div>
+
+      <div class="stage-grid" id="stage-selector"></div>
+
+      <div class="arena-shell" id="battle-arena"></div>
+    </section>
+
+    <!-- VIEW 3: MISTAKE NOTEBOOK -->
+    <section id="view-mistakes" class="view-panel" aria-label="蝶屋敷錯題修行冊">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">蝶屋敷・錯題修行冊</h2>
+          <p class="section-subtitle">每次在討伐戰中受創的題目都會記錄於此，可在此逐題反覆練習直到完全破除破綻。</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-blitz-from-notes" onclick="startMistakeBlitzFromNotes()">
+          將錯題打包進入實戰特訓
+        </button>
+      </div>
+
+      <div id="mistake-container"></div>
+    </section>
+
+    <footer class="sources-note">
+      內容依據：國中社會七年級上學期公民科第 5 章《學生權利與校園生活》、第 6 章《部落與公民參與》課本、習作、平時測驗卷及第三次段考模擬試卷重點彙整。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: CHAPTER 5 & 6 STUDY SCROLLS (ALL KEY CONCEPTS + EXAM TRAPS)
+    // =========================================================================
+    const SCROLLS_DATA = [
+      {
+        id: `s1`,
+        chapter: `ch5`,
+        form: `水之呼吸 壹之型`,
+        title: `受教育的目的與校園民主基礎`,
+        points: [
+          `《世界人權宣言》明訂「人人都有受教育的權利」；我國《憲法》規定人民有受國民教育的權利與義務。`,
+          `對國家：培育健全人格、民主素養、法治觀念與國際視野，使國家永續發展。對個人：學習知識技能、發掘自我潛能（如藝術課程發現繪畫專長）、學習團隊合作與適應社會生活。`,
+          `校園民主不是「只要我喜歡有什麼不可以」，而是建立在「同理心」與「平等」之上，養成「自尊尊人」、相互「講理」與「尊重」的態度。`
+        ],
+        trap: `考題常考「雙向建立校規」：服裝儀容規定應以「健康與安全」為優先考量，並尊重學生個別需求與彈性處理，而非單向強制威權。`
+      },
+      {
+        id: `s2`,
+        chapter: `ch5`,
+        form: `水之呼吸 貳之型`,
+        title: `學生在校園中的三大權利`,
+        points: [
+          `【受教育權與學習權】受教育權是憲法保障接受教育的權利；學習權強調「學生是學習的主體」，包含自主學習與知識獲取（如學校設圖書館、偏鄉均一平台實驗學校、多元適性探索課程）。`,
+          `【身體自主權】個人對身心管理的權利與能力。未經本人同意，任何人不得任意碰觸、侵犯（如暴力毆打、推擠過肩摔、不喜歡肢體接觸應立即停止、碰觸私密部位）。`,
+          `【人格發展權】關於人的價值與尊嚴，包含健康、名譽與隱私（如未經同意翻閱聯絡簿、私人訊息、信件並大聲朗讀；當眾言語羞辱、取笑家庭背景或家境貧窮）。`
+        ],
+        trap: `必分清！「強迫不能參加戶外教學」侵害【受教育權】；「課堂合理罰寫」屬於教師可採之管教措施（未侵權）；「翻看聯絡簿或當眾羞辱」侵害【人格發展權】；「毆打或亂摸」侵害【身體自主權】。`
+      },
+      {
+        id: `s3`,
+        chapter: `ch5`,
+        form: `水之呼吸 參之型`,
+        title: `校園霸凌防制與權益申訴救濟`,
+        points: [
+          `【霸凌定義】同儕之間「故意且具傷害性」的行為，「持續或重複」出現在固定受害者身上（暴力、言語辱罵、排擠弱勢、網路霸凌）。`,
+          `《教育基本法》規定學生不受任何形式霸凌；不能因身體特徵、性別特質、成績、家庭或族群背景嘲笑霸凌。加害者除依校規處置外，更須負法律責任。`,
+          `【目睹霸凌三步驟】①採取積極作為 → ②主動關懷遭霸凌同學 → ③向父母或師長報告請求協助，或撥打教育部防制校園霸凌專線「1953」。`
+        ],
+        trap: `學生權益遭學校或師長不當侵害時（例如被不當剝奪戶外教學），在遵守法律與校規前提下，應向「學生申訴評議委員會」提出申訴！（不是打1953申訴不當管教，也不是找性平會或叫校長立刻解職導師）。`
+      },
+      {
+        id: `s4`,
+        chapter: `ch5`,
+        form: `水之呼吸 肆之型`,
+        title: `學生自治與班會流程六步驟`,
+        points: [
+          `學生自治可學習：理性表達意見、參與和管理團體、尊重不同意見者；先決條件是「必須符合校規和社會規範」（不能決議要求老師穿班服，也不能剝奪英文不及格者開班會權利）。`,
+          `班會角色：主席（主持與維持秩序）、司儀（宣讀程序）、紀錄（記錄報告、表決方法票數及決議要點）。老師「不參與任何意見，也不加入表決」，僅在會中提示規則或散會後講評。`,
+          `提案 vs 動議：會前以「書面」提出並經一人以上「附署」為提案；開會時「口頭」提出並經一人以上「附議」為動議。`
+        ],
+        trap: `表決三大鐵則：①「先提議（名），先表決」（第4個提議的地點最後表決！）；②採「多數決」原則；③同票處理：「對事」的表決由主席決定是否加入投票；「對人」的選舉則以「抽籤」決定。`
+      },
+      {
+        id: `s5`,
+        chapter: `ch5`,
+        form: `水之呼吸 伍之型`,
+        title: `權宜問題 vs 秩序問題＆兩個兒童節`,
+        points: [
+          `【權宜問題】開會時發生「突發狀況或環境干擾」，影響會議進行（例如：同學大聲聊天、校狗闖入教室、教室突然停電）。`,
+          `【秩序問題】針對「議事程序錯誤或發言偏離討論主題」（例如：討論跨年表演卻有人提議班遊地點；主席未依「先提議先表決」而改用「先提名後表決」）。`,
+          `【兩個兒童節】4月4日兒童節源自1924年《世界兒童福利憲章》與1925年日內瓦大會；11月20日「國際兒童日」紀念1989年聯合國教科文組織通過《兒童權利公約》（193國簽署）。`
+        ],
+        trap: `同學大聲聊天是干擾現場秩序環境，在議事規則上屬於「權宜問題」；主席搞錯表決程序或有人離題亂提案，才是「秩序問題」！`
+      },
+      {
+        id: `s6`,
+        chapter: `ch6`,
+        form: `火之神神樂 圓舞`,
+        title: `部落的意義與法定核定`,
+        points: [
+          `【部落定義】原住民於「原住民族地區」一定區域內，依其「傳統規範」、共同生活結合而成的團體，並經由「政府核定」者。`,
+          `部落的中央主管機關為「原住民族委員會」，負責尊重並協助原住民族文化傳承與凝聚向心力。`,
+          `部落內部成員彼此權利義務依「傳統規範」維繫，由部落領袖帶領管理事務，並非由中央政府直接指派領袖。`
+        ],
+        trap: `常考選項陷阱：「部落是自然形成不須核定」（錯！須經政府核定）；「一個部落通常由多個原住民族共同組成」（錯！通常為單一族群依傳統規範形成）；「主管機關是部落會議」（錯！主管機關是原住民族委員會）。`
+      },
+      {
+        id: `s7`,
+        chapter: `ch6`,
+        form: `火之神神樂 烈日紅鏡`,
+        title: `部落重要性（一）：文化與認同的根源`,
+        points: [
+          `部落是傳統生活空間與信仰重心，連結原住民族獨特文化並建立族群自我認同。`,
+          `案例：莫拉克風災後，高雄杉林日光小林社區的大武壠族人透過「大武壠族歌舞文化節」及《種回小林村的記憶》專書，找回自己是大武壠族的根源。`,
+          `權利保障：過去法律曾規定原住民僅能登記漢人姓名（侵害命名權），現已修法可回復傳統姓名（如 Ali‧Istanda），並制定《原住民族基本法》保障權益。`
+        ],
+        trap: `原住民青年到都會區生活，若禁止孩子說族語或隱藏身分都是文化斷層；「主動參與祭典節慶以傳承部落精神」才是展現高度文化認同的作法！`
+      },
+      {
+        id: `s8`,
+        chapter: `ch6`,
+        form: `火之神神樂 炎舞`,
+        title: `部落重要性（二）：生產分配與自治基礎`,
+        points: [
+          `【生產與分配的單位】與大自然和諧共存，以部落為單位農耕、採集、漁獵，強調「互助互惠、共享」。如老屋重建全族幫忙、泰雅族共工、「樹不老共享店鋪」、泰雅族「種魚（muya qolih）」生態永續。`,
+          `【司馬庫斯案例】族人共同討論觀光利益分配衝突，建立「土地部落共有共管」，工作者薪資相同、收益平均分配並設完善福利制度，同時體現「部落自治」與「共享互助」。`,
+          `【自治的基礎】由部落領袖帶領召開「部落會議」討論與決議共同事務。如阿里山山美部落五大氏族凝聚共識展開「達娜伊谷護魚運動」。`
+        ],
+        trap: `部落舉辦歲時祭儀的主要目的是「文化傳承與信仰凝聚」，不是「改善部落經濟、賺取觀光財」！但如延平鄉培育祭典導覽員則能兼顧文化尊重與就業經濟。`
+      },
+      {
+        id: `s9`,
+        chapter: `ch6`,
+        form: `火之神神樂 飛輪陽炎`,
+        title: `當代部落的四大挑戰（上）：文化與經濟`,
+        points: [
+          `【挑戰一：傳統文化的斷層】青壯年外移都會區與文化脫節。因應：2017年通過《原住民族語言發展法》（列原住民族語為國家語言）、依規定原住民本人／父母／配偶「歲時祭儀」可擇 3 日放假、編寫阿美族語辭典與記錄歌謠。`,
+          `【挑戰二：部落經濟的停滯】缺乏在地就業機會。因應：發展具傳統文化與高識別度的特色產業與深度觀光，如排灣族琉璃珠工藝體驗、指導傳統編織技藝課程、臺東延平鄉布農族培育祭典導覽人員。`
+        ],
+        trap: `《原住民族語言發展法》是為了「珍視原住民族部落特有文化資產」，並非讓族語地位高於其他族群！另外「出售部落土地」與「開放遊客自由持獵槍打獵」皆不利部落永續發展。`
+      },
+      {
+        id: `s10`,
+        chapter: `ch6`,
+        form: `火之神神樂 碧羅之天`,
+        title: `當代部落的四大挑戰（下）：領域、法律與公民參與`,
+        points: [
+          `【挑戰三：傳統領域的爭議】傳統領域因歷史變成公有或私有地，牽涉自治權與生態（例：卑南族「卡大地布部落」抗議政府開發案、部落爭取取回溪流自主權）。`,
+          `【挑戰四：文化與法律的衝突】傳統狩獵文化與現代法規衝突（如原住民持獵槍遭法辦）。解方參考：嘉義縣「鄒族獵人協會」頒發獵人證，農忙休養、不濫殺、分享獵物並巡視山林，兼顧文化與動物保育。`,
+          `【三方公民參與】部落透過「原住民族運動」發聲；政府推動政策凝聚力量；一般大眾應破除「都會唱歌跳舞」刻板印象、遵守禁忌禮儀（如不隨意拍蘭嶼拼板舟），關心與溝通。`
+        ],
+        trap: `參與原住民族祭典儀式時，最重要是「遵守原住民族的禁忌或禮儀」，理解其神聖性與文化內涵，切勿因無知貿然觸犯禁忌。`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: CLASSIFICATION DRILL (CH5 & CH6 HIGH-CONFUSION CONCEPTS)
+    // =========================================================================
+    const DRILL_ITEMS = [
+      {
+        prompt: `小智的聯絡簿被阿本未經許可拿去大聲朗讀，讓小智成為全班笑柄。這侵犯了哪一項權益？`,
+        choices: [`受教育權與學習權`, `身體自主權`, `人格發展權`],
+        answer: `人格發展權`,
+        explain: `未經同意窺探並公開他人聯絡簿、私人訊息，同時侵犯「隱私」與「名譽」，屬於人格發展權的侵害。`
+      },
+      {
+        prompt: `老師在班上規定：「未交作業的同學，通通不准參加下週的校外教學活動！」這侵害了哪一項權益？`,
+        choices: [`受教育權與學習權`, `身體自主權`, `人格發展權`],
+        answer: `受教育權與學習權`,
+        explain: `戶外教學屬於正式課程學習活動，強迫學生不得參加校外教學，直接剝奪其受教育權。`
+      },
+      {
+        prompt: `亨利爵士在玩搔癢遊戲時，多次無視艾德要求住手，仍碰觸艾德的私密部位。這嚴重侵犯了？`,
+        choices: [`受教育權與學習權`, `身體自主權`, `人格發展權`],
+        answer: `身體自主權`,
+        explain: `每個人都是自己身心的主人，未經本人同意不得任意碰觸或侵犯身體，更包含私密部位保護。`
+      },
+      {
+        prompt: `開班會討論園遊會攤位時，台下許多同學三兩成群大聲聊天、玩手機，影響會議進行。此時應提出？`,
+        choices: [`權宜問題`, `秩序問題`, `臨時動議`],
+        answer: `權宜問題`,
+        explain: `現場大聲聊天、校狗闖入或突然停電等「突發狀況或環境干擾」影響會議進行時，應提出「權宜問題」。`
+      },
+      {
+        prompt: `班會正依序討論跨年節目，突然有人站起來提議班遊地點；且主席打算採「先提名後表決」方式表決。此時應提出？`,
+        choices: [`權宜問題`, `秩序問題`, `提案附署`],
+        answer: `秩序問題`,
+        explain: `發言偏離當前討論主題，或主席違反「先提議先表決」的議事程序時，應提出「秩序問題」。`
+      },
+      {
+        prompt: `泰雅族司馬庫斯族人面對觀光利益衝突，經多次討論後採「土地共有共管、收益均分與福利制度」。這同時展現了？`,
+        choices: [`部落自治與共享互助`, `出售土地與政府主導`, `文化斷層與法律衝突`],
+        answer: `部落自治與共享互助`,
+        explain: `族人自行召開會議解決衝突是「部落自治」，利益均分與完善福利則是「共享互助」精神。`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 5 RPG DEMON BOSS STAGES + 22 SOURCE-GROUNDED QUESTIONS
+    // =========================================================================
+    const STAGES = [
+      {
+        id: `stage1`,
+        order: 1,
+        name: `第一幕｜狹霧山`,
+        scope: `5-1 學生三大權利與教育目的`,
+        bossName: `隱私竊視鬼`,
+        bossMaxHp: 100,
+        bossType: `eye`,
+        desc: `專門偷看聯絡簿與嘲笑他人尊嚴的惡鬼，必須分清三大校園權利才能斬殺！`,
+        questions: [
+          {
+            taunt: `「哼哼，我只是翻開他的聯絡簿念給全班聽而已，又沒打他，哪有什麼權利受損？」`,
+            q: `阿本在未經小智許可下，擅自翻閱小智的聯絡簿並大聲朗讀其內容給全班聽，使小智淪為笑柄。阿本侵犯了小智的哪項權利？`,
+            options: [`生存權`, `學習權`, `人格發展權`, `身體自主權`],
+            ans: 2,
+            explain: `人格發展權（人格權）保障人的價值與尊嚴，包含健康、名譽與隱私。擅自翻閱並朗讀他人聯絡簿，侵犯了隱私與名譽，故屬人格發展權。`
+          },
+          {
+            taunt: `「這只是同學間的打鬧罷了，推倒過肩摔也是很常見的吧？」`,
+            q: `小明在學校長期遭到同學毆打（或校園暴力事件中遭背後重推、過肩摔與踢打），這些施暴同學主要嚴重侵害受害者的哪項權益？`,
+            options: [`隱私權`, `身體自主權`, `投票權`, `受教育權與學習權`],
+            ans: 1,
+            explain: `身體自主權是指個人對自己身心管理的權利與能力，未經本人同意任何人都不能任意碰觸、暴力毆打或侵犯。`
+          },
+          {
+            taunt: `「偏鄉小校資源這麼少，學生能自己上網學什麼？升學考試才是一切！」`,
+            q: `均一教育平台以實驗學校幫助偏鄉弱勢孩子，且許多學校也以學生興趣性向規畫多元手作探索課程。這些作為主要落實學生的哪項權利？`,
+            options: [`性別平權`, `身體自主權`, `人格發展權`, `受教育權與學習權`],
+            ans: 3,
+            explain: `受教育權保障接受教育的權利，學習權則強調學生是學習的主體，協助偏鄉弱勢學習與提供適性多元探索課程，皆在落實受教育權與學習權。`
+          },
+          {
+            taunt: `「校規就是要我說了算！學生講什麼權利，根本是只要我喜歡有什麼不可以！」`,
+            q: `關於校園民主與尊重學生權利的觀念，下列哪一項說法最符合課本與習作的理念？`,
+            options: [
+              `重視學生權利意味著學生可以不受任何校規限制`,
+              `講求權利建立在「同理心」與「平等」上，校規應雙向溝通並兼顧健康安全與彈性需求`,
+              `為了維護傳統倫理，服裝儀容應一律禁止任何個別彈性調整`,
+              `傑米被新朋友當眾取笑家境貧窮，只要對方說是開玩笑就不算傷害尊嚴`
+            ],
+            ans: 1,
+            explain: `權利並非無限上綱，而是建立在「同理心」與「平等」之上，透過「講理」與「尊重」雙向建立友善校園規範；惡意玩笑嘲笑他人家境仍會傷害人格尊嚴。`
+          }
+        ]
+      },
+      {
+        id: `stage2`,
+        order: 2,
+        name: `第二幕｜藤襲山`,
+        scope: `5-1 校園霸凌防制與申訴救濟`,
+        bossName: `排擠冷眼鬼`,
+        bossMaxHp: 100,
+        bossType: `shadow`,
+        desc: `散布冷漠與校園霸凌的惡鬼，善用《教育基本法》與正確救濟管道給予致命一擊！`,
+        questions: [
+          {
+            taunt: `「旁邊的人被排擠最好別管，假裝沒看見才不會惹禍上身！」`,
+            q: `在學校團體生活中，下列哪位同學的行為最有助於學生權利的維護？`,
+            options: [
+              `阿泰只願意主動關懷家境富裕的同學`,
+              `咪咪因為同學來自單親家庭而公開取笑對方`,
+              `小貞目睹同學疑似遭遇霸凌，主動給予關懷並向師長求援`,
+              `小華看到霸凌事件時假裝沒看見，以免惹禍上身`
+            ],
+            ans: 2,
+            explain: `依課本「目睹霸凌事件的處理」三步驟：要採取積極作為、對遭霸凌同學主動關懷、勇於向老師或家長報告請求協助。`
+          },
+          {
+            taunt: `「只發生一次不小心推撞也算霸凌？而且就算遇到霸凌也不知道能打哪支專線！」`,
+            q: `關於我國《教育基本法》與校園霸凌防制的說明，下列何者正確？`,
+            options: [
+              `霸凌是指同儕間偶發、無意間的一次性衝突`,
+              `霸凌事件只需由校規處理，加害者不需負任何法律責任`,
+              `若遇到或目睹校園霸凌，可撥打教育部防制校園霸凌專線 1953 尋求協助`,
+              `成績較差的學生若被老師當眾指責不用功，即可直接定義為同儕霸凌`
+            ],
+            ans: 2,
+            explain: `霸凌須具備「同儕間、故意傷害性、持續或重複出現在固定受害者」等特徵；加害者除校規處置外更須負法律責任；防制校園霸凌專線為 1953。`
+          },
+          {
+            taunt: `「導師處罰學生本來就是天經地義，叫他罰寫或禁止去戶外教學又怎樣？」`,
+            q: `若某位導師對未交作業的學生採取以下措施，哪一項判斷最正確？`,
+            options: [
+              `以合理範圍的罰寫作業作為處罰措施，已違法侵害人格發展權`,
+              `該名導師在課堂上當眾羞辱學生，主要侵害學生的身體自主權`,
+              `強迫未寫完作業的學生不能參加戶外教學，已侵害學生的受教育權`,
+              `在課堂上提醒學生未繳交作業，已嚴重侵害其生命生存權`
+            ],
+            ans: 2,
+            explain: `合理範圍罰寫屬教師可採取之管教措施；當眾羞辱侵害的是「人格發展權」；剝奪參加正式戶外教學課程的機會，則侵害了學生的「受教育權」。`
+          },
+          {
+            taunt: `「就算學校真的不當侵害你的權益，你又能去哪裡申訴？直接找校長撤換導師嗎？」`,
+            q: `承上題，當學生的權益遭到學校或教師不當侵害時，依法可採取下列哪種理性管道保障自身權益？`,
+            options: [
+              `向學校的「性別平等教育委員會」提出申訴`,
+              `直接打 1953 專線要求立刻撤換導師職位`,
+              `透過「學生申訴評議委員會」理性解決問題、保障自身權益`,
+              `在校務會議上由全班表決解除校長職務`
+            ],
+            ans: 2,
+            explain: `當學生權益遭到學校不當侵害時，在遵守法律與校規的前提下，可向學校的「學生申訴評議委員會」提出申訴，理性保障權益。`
+          }
+        ]
+      },
+      {
+        id: `stage3`,
+        order: 3,
+        name: `第三幕｜淺草街`,
+        scope: `5-2 學生自治、班會與議事規則`,
+        bossName: `議事混亂鬼`,
+        bossMaxHp: 125,
+        bossType: `chaos`,
+        desc: `最擅長扭曲班會程序與混淆「權宜／秩序問題」的狡猾惡鬼，小心看清每一道規則！`,
+        questions: [
+          {
+            taunt: `「開班會當然是為了讓班長學會掌控權力、操縱多數同學聽話啊！」`,
+            q: `透過學生自治（如召開班會），我們可以學習到哪些正確的公民素養？(甲)掌控統治學校的權力；(乙)理性表達自己的意見；(丙)參與和管理團體；(丁)尊重意見不同的他人；(戊)操縱多數人意見`,
+            options: [`甲乙丙`, `甲丙戊`, `乙丙丁`, `乙丁戊`],
+            ans: 2,
+            explain: `學生自治旨在培養理性表達（乙）、參與及管理團體（丙）以及尊重多元不同意見（丁）的民主素養，而非掌控權力或操縱他人。`
+          },
+          {
+            taunt: `「只要全班多數決通過，我們就能表決叫老師穿班服，或不准考不及格的人開班會！」`,
+            q: `關於「學生自治的先決條件」與班會討論範圍，下列何者完全正確？`,
+            options: [
+              `學生自治的先決條件是必須符合校規和社會規範`,
+              `只要班上有自治經費，即可表決要求老師必須穿本班班服`,
+              `同學進行討論與表決時，老師應一起加入投票表決以示公平`,
+              `班會可多數決規定英文不及格的人不得參加班會`
+            ],
+            ans: 0,
+            explain: `學生自治必須在「符合校規和社會規範」的前提下進行；不得侵害老師權限或剝奪同學平等參與權；且老師在班會中「不參與任何意見，也不加入表決」。`
+          },
+          {
+            taunt: `「這四個班遊地點的順序，你確定記得誰第一個表決、誰最後表決嗎？」`,
+            q: `7 年 5 班開班會討論班遊地點，同學先後依序提議了：①南科考古館、②曾文水庫、③四草綠色隧道、④國立中興大學新化林場。若依議事規則，主席應該「最後表決」哪個地點？`,
+            options: [
+              `南科考古館`,
+              `國立中興大學新化林場`,
+              `曾文水庫`,
+              `四草綠色隧道`
+            ],
+            ans: 1,
+            explain: `班會討論事項的表決順序原則為「先提議（名），先表決」。題目問「最後表決」的地點，故為第四個被提議的「國立中興大學新化林場」。`
+          },
+          {
+            taunt: `「台下吵翻天，我就是不讓你們好好開會！這時候該喊什麼問題？」`,
+            q: `會議進行中發生下列哪個情形，與會者可以提出「權宜問題」？`,
+            options: [
+              `同學剛提議班遊地點完畢，主席就立即宣布表決`,
+              `開班會時，許多同學在台下大聲聊天，嚴重影響會議進行`,
+              `魯夫在同學發言時，未經主席同意就站起來逕行插話`,
+              `討論校慶園遊會活動時，有人突然提議撤換班長`
+            ],
+            ans: 1,
+            explain: `「權宜問題」是指會場中出現突發狀況或環境干擾（如同學大聲喧嘩聊天、校狗闖入、教室停電等）影響會議進行時提出；程序違規或偏離議題則屬秩序問題。`
+          },
+          {
+            taunt: `「哈哈！把權宜問題跟秩序問題混在一起，再加上同票情況，你一定會答錯！」`,
+            q: `開班會時發生下列哪些事件可提出「秩序問題」？(甲)校狗闖入教室；(乙)同學聊天玩手機；(丙)討論跨年節目時有人提議班遊地點；(丁)教室突然停電；(戊)主席採「先提名後表決」方式進行表決`,
+            options: [`甲乙`, `甲丁`, `乙丁`, `丙戊`],
+            ans: 3,
+            explain: `甲（校狗）、乙（聊天）、丁（停電）皆為現場環境或突發干擾，屬於「權宜問題」；丙（發言離題）與戊（主席違反先提議先表決程序）才屬於「秩序問題」！`
+          }
+        ]
+      },
+      {
+        id: `stage4`,
+        order: 4,
+        name: `第四幕｜那田蜘蛛山`,
+        scope: `6-1 部落的意義、三大重要性與共有共管`,
+        bossName: `文化失根鬼`,
+        bossMaxHp: 100,
+        bossType: `web`,
+        desc: `企圖切斷部落與土地連結、讓人忘記互助與自治精神的鬼魅，以第 6 章真諦斬斷絲線！`,
+        questions: [
+          {
+            taunt: `「部落不就是幾個族群隨便聚在一起？領袖應該也是中央政府直接派來的吧！」`,
+            q: `關於原住民族「部落」的法定意義與組織運作，下列哪一位同學的認知最正確？`,
+            options: [
+              `小珮：成員彼此間的權利義務完全由國家法律統一強制規定`,
+              `小旭：一個部落通常是由多個不同原住民族共同混合組成`,
+              `小純：部落是依其傳統規範、共同生活結合而成的團體，並須經政府（原住民族委員會）核定`,
+              `小奈：部落的領導組織與領袖是由中央政府直接指派任命`
+            ],
+            ans: 2,
+            explain: `部落是原住民於原住民族地區一定區域內，依其傳統規範、共同生活結合而成的團體，並須經政府（主管機關為原住民族委員會）核定。`
+          },
+          {
+            taunt: `「老屋重建干其他族人什麼事？大家各過各的就好了，幹嘛分享？」`,
+            q: `阿潔在社群分享：「這星期部落要老屋重建，族人都會回去幫忙。部落就像大家庭，大家都願意共同分擔、互助合作。」且如「樹不老共享店鋪」協助族人採買送餐。這展現了部落的何種精神？`,
+            options: [
+              `發展大型觀光商業`,
+              `重視互助互惠與生產分配共享`,
+              `推動單一主流文化融合`,
+              `徹底廢除傳統規範`
+            ],
+            ans: 1,
+            explain: `部落作為「生產與分配的單位」，族人共同分擔勞動、彼此照顧與共享資源，充分展現互助互惠的傳統價值觀。`
+          },
+          {
+            taunt: `「抓魚打獵當然要趁機全部抓光賺大錢啊，誰還會把小魚背回深山放生！」`,
+            q: `泰雅族長老每年春天將小苦花魚背到深山放入溪中「種魚」，且鄒族獵人只獵捕背負得了的量、農忙讓動物休養並分享獵物。這凸顯了部落的何種觀念？`,
+            options: [
+              `重視與大自然和諧共存、永續管理的文化`,
+              `強調征服自然、人定勝天的開發思想`,
+              `以創造短期最大經濟收入為唯一目標`,
+              `完全禁止族人進行任何漁獵或農耕活動`
+            ],
+            ans: 0,
+            explain: `「山給你什麼，你就只能拿什麼」與泰雅族「種魚」，皆展現原住民族尊重生態平衡、與自然和諧共存及永續利用資源的文化智慧。`
+          },
+          {
+            taunt: `「觀光利益吵起來根本無解，政府也不會管你們，部落哪有能力自己決定？」`,
+            q: `阿里山山美部落五大氏族凝聚共識展開「達娜伊谷護魚運動」，以及新竹司馬庫斯族人多次討論後採「土地共有共管、利益平均分配」。這體現了部落對原住民族的哪項重要性？`,
+            options: [
+              `完全放棄傳統領域`,
+              `以部落會議凝聚共識，落實「部落自治的基礎」`,
+              `由中央政府代為管理所有觀光財產`,
+              `將部落土地全數出售給外部財團開發`
+            ],
+            ans: 1,
+            explain: `由部落領袖帶領族人召開「部落會議」討論並決議共同事務，凝聚全族共識，正是原住民族實現自治的重要基礎。`
+          }
+        ]
+      },
+      {
+        id: `stage5`,
+        order: 5,
+        name: `最終幕｜無限城`,
+        scope: `6-2 部落四大挑戰、法規與公民參與`,
+        bossName: `上弦・偏見與衝突之鬼`,
+        bossMaxHp: 135,
+        bossType: `oni`,
+        desc: `集結刻板印象、文化斷層、經濟停滯、傳統領域爭議與法律衝突的最終魔王！全力施展火之神神樂吧！`,
+        questions: [
+          {
+            taunt: `「族語學了又沒用，而且誰放假還讓你們挑三天的？這法條一定是要給特權吧！」`,
+            q: `我國於 2017 年通過《原住民族語言發展法》將原住民族語列為國家語言，並規定原住民在本人、父母或配偶之歲時祭儀可擇 3 日放假。這些政策共同彰顯了何種意義？`,
+            options: [
+              `讓原住民族語言地位高於國內其他族群`,
+              `將原住民族劃定為國家法定特權階級`,
+              `珍視原住民族部落特有文化資產，尊重多元文化與促進傳承`,
+              `以觀光收入為首要目標，鼓勵族人離開部落`
+            ],
+            ans: 2,
+            explain: `將族語列為國家語言與保障歲時祭儀放假 3 日，都是國家尊重多元文化、珍視原住民族文化資產並協助文化傳承的重要措施。`
+          },
+          {
+            taunt: `「年輕人都搬去都市了，在家禁止講族語、隱藏原住民身分才不會被排擠啦！」`,
+            q: `因應社會變遷，許多原住民青年離開部落到都會區工作生活。下列哪一位青年的作法最能展現對自身文化的認同感與傳承行動？`,
+            options: [
+              `小姵：為了讓孩子盡快融入都會，家裡完全禁止說族語`,
+              `小斌：在都市為了避免誤解衝突，一律隱藏自己的原住民身分`,
+              `小筱：主動參與部落歲時祭典或文化節慶，以傳承部落精神`,
+              `小戚：認為傳統文化太過繁瑣，主張廢除所有部落祭儀`
+            ],
+            ans: 2,
+            explain: `積極參與部落祭典節慶、學習母語歌謠（如大武壠族青年返鄉辦文化節、著書記錄傳統植物），能克服文化斷層並強化自我認同。`
+          },
+          {
+            taunt: `「部落經濟停滯喔？把祖傳土地賣給財團開發，或讓遊客隨便拿獵槍打獵不就賺翻了！」`,
+            q: `關於如何有效解決「部落經濟的停滯」、同時促進部落就業機會與文化保存，下列哪一項建議最有幫助？`,
+            options: [
+              `出售部落傳統土地給外部建商進行大規模開發`,
+              `開放觀光遊客自由持有獵槍捕獵野生動物`,
+              `指導族人開設傳統編織工藝課程、培育祭典深度導覽人員`,
+              `強制要求所有年輕族人永久遷移至都會區工作`
+            ],
+            ans: 2,
+            explain: `結合部落傳統文化特色發展工藝體驗（如排灣族琉璃珠、傳統編織）與深度生態文化導覽（如延平鄉布農族培育導覽員），既能促進就業又能推廣文化。`
+          },
+          {
+            taunt: `「政府要蓋開發案就蓋啊，卡大地布部落憑什麼出來抗議？這算什麼挑戰？」`,
+            q: `政府計畫在卑南族「卡大地布部落」進行開發引發族人抗議，以及部分部落期望取回傳統領域的溪流自主權。這些事件反映當代部落面臨的哪項挑戰？`,
+            options: [
+              `傳統文化的斷層`,
+              `部落經濟的停滯`,
+              `傳統領域的爭議`,
+              `飲食習慣的西化`
+            ],
+            ans: 2,
+            explain: `原住民族傳統領域因歷史發展大多成為公有或私人土地，當面臨不當開發案或自主管理訴求時，即涉及「傳統領域的爭議」，攸關部落自治權與生態維護。`
+          },
+          {
+            taunt: `「最後一擊！原住民不是都很會唱歌跳舞嗎？去部落觀光看到拼板舟直接拍照就好啦！」`,
+            q: `當原住民持獵槍狩獵與現行法律衝突，或一般民眾前往部落旅遊時，身為現代公民應具備下列哪種正確態度與認知？`,
+            options: [
+              `「原住民都很會唱歌跳舞」是合理的讚美，並非刻板印象`,
+              `遊客前往蘭嶼或部落祭典時，可隨意拍攝拼板舟與祭儀無須顧忌`,
+              `破除刻板印象、遵守部落禁忌與禮儀，並關心「文化與法律衝突」等議題，溝通協調形成共識`,
+              `原住民族的傳統文化只要與現行法律不同，就應無條件立刻廢除傳統`
+            ],
+            ans: 2,
+            explain: `現代公民應破除刻板印象，在參與祭典與觀光時尊重部落禁忌與禮儀（如不可隨意拍攝拼板舟），並關注狩獵文化與法律衝突等議題，透過溝通尋求公平正義。`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // RANK SYSTEM & STATE
+    // =========================================================================
+    const RANKS = [
+      { minXp: 0,   name: `癸級隊士` },
+      { minXp: 40,  name: `壬級隊士` },
+      { minXp: 90,  name: `辛級隊士` },
+      { minXp: 150, name: `庚級隊士` },
+      { minXp: 220, name: `己級隊士` },
+      { minXp: 300, name: `戊級隊士` },
+      { minXp: 390, name: `丁級隊士` },
+      { minXp: 480, name: `丙級隊士` },
+      { minXp: 580, name: `乙級隊士` },
+      { minXp: 680, name: `甲級隊士` },
+      { minXp: 780, name: `公民柱` }
+    ];
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      hp: 100,
+      combo: 0,
+      masteredScrolls: [],
+      clearedStages: [],
+      stageBestScores: {},
+      mistakes: [], // { stageId, qIdx, q, options, ans, chosenIdx, explain }
+      activeMode: `scrolls`,
+      scrollFilter: `all`,
+      activeStageId: `stage1`
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+
+    // Ephemeral battle session state (current ongoing fight)
+    let battleSession = {
+      isBlitz: false,
+      questions: [],
+      qIndex: 0,
+      bossHp: 100,
+      bossMaxHp: 100,
+      correctCount: 0,
+      insightUsed: false,
+      hinokamiArmed: false,
+      answered: false,
+      eliminatedIndices: [],
+      finished: false,
+      defeatedByPlayerZeroHp: false
+    };
+
+    let drillIndex = 0;
+    let drillAnswered = false;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    function setGlobalStatus(msg) {
+      const el = document.getElementById(`global-status`);
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // SVG PORTRAITS (DEMON SLAYER + 5 DEMON BOSSES)
+    // =========================================================================
+    function getPlayerSvg() {
+      return `
+        <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+          <rect x="6" y="42" width="52" height="16" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="19" y="42" width="13" height="8" fill="var(--outline)"/>
+          <rect x="32" y="50" width="13" height="8" fill="var(--outline)"/>
+          <circle cx="32" cy="24" r="13" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M19 22 C19 11, 45 11, 45 22 L42 17 L36 20 L31 15 L25 20 Z" fill="var(--outline)"/>
+          <path d="M23 18 L27 21 L24 23" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="27" cy="26" r="1.8" fill="var(--outline)"/>
+          <circle cx="37" cy="26" r="1.8" fill="var(--outline)"/>
+          <path d="M49 48 L59 10" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M46 39 L53 41" stroke="var(--tertiary)" stroke-width="2.5"/>
+        </svg>
+      `;
+    }
+
+    function getDemonSvg(type) {
+      if (type === `eye`) {
+        return `
+          <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+            <path d="M12 46 Q32 8 52 46 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <ellipse cx="32" cy="30" rx="14" ry="9" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+            <circle cx="32" cy="30" r="4.5" fill="var(--tertiary)"/>
+            <circle cx="32" cy="30" r="2" fill="var(--outline)"/>
+            <path d="M22 46 L26 54 L32 46 L38 54 L42 46" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          </svg>
+        `;
+      }
+      if (type === `shadow`) {
+        return `
+          <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+            <path d="M16 54 L16 24 C16 12, 48 12, 48 24 L48 54 L40 48 L32 54 L24 48 Z" fill="var(--outline)"/>
+            <circle cx="25" cy="28" r="3" fill="var(--tertiary)"/>
+            <circle cx="39" cy="28" r="3" fill="var(--tertiary)"/>
+            <path d="M24 38 Q32 34 40 38" fill="none" stroke="var(--background)" stroke-width="2"/>
+          </svg>
+        `;
+      }
+      if (type === `chaos`) {
+        return `
+          <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+            <polygon points="32,8 54,26 46,52 18,52 10,26" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M20 24 L29 29 M44 24 L35 29" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <circle cx="25" cy="31" r="2.2" fill="var(--outline)"/>
+            <circle cx="39" cy="31" r="2.2" fill="var(--outline)"/>
+            <polyline points="21,42 26,38 32,44 38,38 43,42" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          </svg>
+        `;
+      }
+      if (type === `web`) {
+        return `
+          <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <path d="M32 10 L32 54 M10 32 L54 32 M16 16 L48 48 M48 16 L16 48" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="10" fill="var(--outline)"/>
+            <circle cx="28" cy="30" r="2" fill="var(--tertiary)"/>
+            <circle cx="36" cy="30" r="2" fill="var(--tertiary)"/>
+            <circle cx="32" cy="35" r="2" fill="var(--tertiary)"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+          <path d="M16 20 L10 6 L24 14 M48 20 L54 6 L40 14" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="32" cy="34" r="18" fill="var(--outline)"/>
+          <circle cx="25" cy="31" r="3" fill="var(--tertiary)"/>
+          <circle cx="39" cy="31" r="3" fill="var(--tertiary)"/>
+          <path d="M22 43 L27 39 L32 44 L37 39 L42 43" fill="none" stroke="var(--background)" stroke-width="2"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // HUD RENDERING
+    // =========================================================================
+    function getRankInfo(xp) {
+      let currentIdx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) currentIdx = i;
+      }
+      const curr = RANKS[currentIdx];
+      const next = RANKS[currentIdx + 1] || null;
+      return { curr, next };
+    }
+
+    function renderHud() {
+      const { curr, next } = getRankInfo(appState.xp);
+      const rankEl = document.getElementById(`hud-rank`);
+      const xpTextEl = document.getElementById(`hud-xp-text`);
+      const nextEl = document.getElementById(`hud-rank-next`);
+      const xpBarEl = document.getElementById(`hud-xp-bar`);
+
+      if (rankEl) rankEl.textContent = curr.name;
+      if (xpTextEl) xpTextEl.textContent = `${appState.xp} XP`;
+      if (next && nextEl && xpBarEl) {
+        const span = next.minXp - curr.minXp;
+        const pct = Math.min(100, Math.round(((appState.xp - curr.minXp) / span) * 100));
+        nextEl.textContent = `距離「${next.name}」還需 ${next.minXp - appState.xp} XP`;
+        xpBarEl.style.width = `${pct}%`;
+      } else if (nextEl && xpBarEl) {
+        nextEl.textContent = `已達鬼殺隊最高境界・全面制霸段考`;
+        xpBarEl.style.width = `100%`;
+      }
+
+      const hpText = document.getElementById(`hud-hp-text`);
+      const hpStatus = document.getElementById(`hud-hp-status`);
+      const hpBar = document.getElementById(`hud-hp-bar`);
+      if (hpText) hpText.textContent = `${appState.hp} / 100`;
+      if (hpBar) hpBar.style.width = `${appState.hp}%`;
+      if (hpStatus) {
+        if (appState.hp >= 80) hpStatus.textContent = `全盛狀態`;
+        else if (appState.hp >= 40) hpStatus.textContent = `輕微負傷`;
+        else if (appState.hp > 0) hpStatus.textContent = `瀕危警告`;
+        else hpStatus.textContent = `體力耗盡`;
+      }
+
+      const comboText = document.getElementById(`hud-combo-text`);
+      const breathState = document.getElementById(`hud-breath-state`);
+      const breathNote = document.getElementById(`hud-breath-note`);
+      const comboBar = document.getElementById(`hud-combo-bar`);
+      if (comboText) comboText.textContent = `${appState.combo} 連擊`;
+      if (comboBar) comboBar.style.width = `${Math.min(100, appState.combo * 50)}%`;
+      if (breathState && breathNote) {
+        if (appState.combo >= 2) {
+          breathState.textContent = `火之神神樂就緒`;
+          breathNote.textContent = `可在戰鬥中點擊發動雙倍暴擊＋回血 15 HP`;
+        } else {
+          breathState.textContent = appState.combo === 1 ? `氣息凝聚中` : `蓄氣中`;
+          breathNote.textContent = `連續答對 2 題可發動「火之神神樂」雙倍暴擊`;
+        }
+      }
+
+      const clearEl = document.getElementById(`hud-clear-count`);
+      const scrollEl = document.getElementById(`hud-scroll-count`);
+      const mBadge = document.getElementById(`hud-mistakes-badge`);
+      const tabNum = document.getElementById(`tab-mistake-num`);
+      if (clearEl) clearEl.textContent = `${appState.clearedStages.length} / ${STAGES.length} 據點`;
+      if (scrollEl) scrollEl.textContent = `已修煉 ${appState.masteredScrolls.length} / ${SCROLLS_DATA.length} 卷軸`;
+      if (mBadge) mBadge.textContent = `錯題 ${appState.mistakes.length} 題`;
+      if (tabNum) tabNum.textContent = `${appState.mistakes.length}`;
+    }
+
+    // =========================================================================
+    // MODE SWITCHING & RESET
+    // =========================================================================
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      const modes = [`scrolls`, `battle`, `mistakes`];
+      modes.forEach(function (m) {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (view) view.classList.toggle(`is-active`, m === mode);
+        if (tab) tab.classList.toggle(`is-active`, m === mode);
+      });
+
+      if (mode === `scrolls`) {
+        renderScrolls();
+        renderDrill();
+      } else if (mode === `battle`) {
+        renderStageSelector();
+        if (battleSession.questions.length === 0) {
+          startStage(appState.activeStageId || `stage1`);
+        } else {
+          renderBattleArena();
+        }
+      } else if (mode === `mistakes`) {
+        renderMistakes();
+      }
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `確定要重設嗎？（再按一次）`;
+        setGlobalStatus(`請再點擊一次以清空所有冒險紀錄`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `重設冒險紀錄`;
+      appState = cloneState(DEFAULT_STATE);
+      battleSession.questions = [];
+      startStage(`stage1`);
+      renderHud();
+      switchMode(`scrolls`);
+      setGlobalStatus(`已重設鬼殺隊冒險紀錄`);
+      persistState();
+    }
+
+    function exportNotes() {
+      const { curr } = getRankInfo(appState.xp);
+      const lines = [
+        `【公民呼吸法・段考討伐錄】七上第三次段考修行筆記`,
+        `目前階級：${curr.name} (${appState.xp} XP)`,
+        `已修煉卷軸：${appState.masteredScrolls.length} / ${SCROLLS_DATA.length}`,
+        `已討伐據點：${appState.clearedStages.length} / ${STAGES.length}`,
+        ``,
+        `--- 重點卷軸總覽 ---`
+      ];
+      SCROLLS_DATA.forEach(function (s) {
+        const done = appState.masteredScrolls.includes(s.id) ? `[已掌握]` : `[待修煉]`;
+        lines.push(`${done} ${s.form}｜${s.title}`);
+        s.points.forEach(function (p) { lines.push(`  • ${p}`); });
+        lines.push(`  ★ 段考陷阱：${s.trap}`);
+        lines.push(``);
+      });
+      lines.push(`--- 蝶屋敷錯題紀錄 (${appState.mistakes.length} 題) ---`);
+      if (appState.mistakes.length === 0) {
+        lines.push(`目前無錯題紀錄，繼續保持！`);
+      } else {
+        appState.mistakes.forEach(function (m, idx) {
+          lines.push(`${idx + 1}. ${m.q}`);
+          lines.push(`   誤選：${m.options[m.chosenIdx]} ｜ 正解：${m.options[m.ans]}`);
+          lines.push(`   解析：${m.explain}`);
+          lines.push(``);
+        });
+      }
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `七上公民三段_鬼殺隊修行筆記.txt`
+        });
+        setGlobalStatus(`已匯出「七上公民三段_鬼殺隊修行筆記.txt」`);
+      } else {
+        setGlobalStatus(`筆記已整理完成（僅於宿主環境支援下載）`);
+      }
+    }
+
+    // =========================================================================
+    // MODE 1: STUDY SCROLLS + DRILL
+    // =========================================================================
+    function filterScrolls(chapter) {
+      appState.scrollFilter = chapter;
+      [`all`, `ch5`, `ch6`].forEach(function (key) {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle(`btn-primary`, key === chapter);
+      });
+      renderScrolls();
+      persistState();
+    }
+
+    function toggleScrollMastery(scrollId) {
+      const idx = appState.masteredScrolls.indexOf(scrollId);
+      if (idx === -1) {
+        appState.masteredScrolls.push(scrollId);
+        appState.xp += 15;
+        setGlobalStatus(`修煉完成！獲得 +15 XP`);
+      } else {
+        appState.masteredScrolls.splice(idx, 1);
+        appState.xp = Math.max(0, appState.xp - 15);
+        setGlobalStatus(`已取消該卷軸掌握標記`);
+      }
+      renderHud();
+      renderScrolls();
+      persistState();
+    }
+
+    function renderScrolls() {
+      const container = document.getElementById(`scroll-container`);
+      if (!container) return;
+      const filter = appState.scrollFilter || `all`;
+      const items = SCROLLS_DATA.filter(function (s) {
+        return filter === `all` || s.chapter === filter;
+      });
+
+      container.innerHTML = items.map(function (s) {
+        const mastered = appState.masteredScrolls.includes(s.id);
+        const chTag = s.chapter === `ch5` ? `第 5 章・校園生活` : `第 6 章・部落參與`;
+        const chClass = s.chapter === `ch6` ? `is-ch6` : ``;
+        const pointsHtml = s.points.map(function (pt) {
+          return `<li>${pt}</li>`;
+        }).join(``);
+
+        return `
+          <article class="scroll-card ${chClass} ${mastered ? `is-mastered` : ``}">
+            <div class="scroll-meta">
+              <span class="tag ${chClass}">${chTag}｜${s.form}</span>
+              ${mastered ? `<span class="tag is-done">已掌握</span>` : `<span class="tag">待修煉</span>`}
+            </div>
+            <h3 class="scroll-title">${s.title}</h3>
+            <ul class="scroll-points">${pointsHtml}</ul>
+            <div class="trap-box">
+              <span class="trap-label">段考高頻陷阱與比較</span>
+              ${s.trap}
+            </div>
+            <div class="scroll-footer">
+              <span class="hud-label">${mastered ? `已納入呼吸法記憶 (+15 XP)` : `讀完重點與陷阱後點擊標記`}</span>
+              <button type="button" class="btn ${mastered ? `` : `btn-primary`}" onclick="toggleScrollMastery('${s.id}')">
+                ${mastered ? `取消掌握` : `標記已掌握 (+15 XP)`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderDrill() {
+      const item = DRILL_ITEMS[drillIndex % DRILL_ITEMS.length];
+      const promptEl = document.getElementById(`drill-prompt`);
+      const choicesEl = document.getElementById(`drill-choices`);
+      const fbEl = document.getElementById(`drill-feedback`);
+      if (!promptEl || !choicesEl || !fbEl) return;
+
+      drillAnswered = false;
+      promptEl.textContent = `情境 ${drillIndex + 1} / ${DRILL_ITEMS.length}：${item.prompt}`;
+      fbEl.className = `drill-feedback`;
+      fbEl.textContent = ``;
+
+      choicesEl.innerHTML = item.choices.map(function (choice, i) {
+        return `<button type="button" class="btn" onclick="answerDrill(${i})">${choice}</button>`;
+      }).join(``);
+    }
+
+    function answerDrill(choiceIdx) {
+      if (drillAnswered) return;
+      drillAnswered = true;
+      const item = DRILL_ITEMS[drillIndex % DRILL_ITEMS.length];
+      const picked = item.choices[choiceIdx];
+      const isCorrect = picked === item.answer;
+      const fbEl = document.getElementById(`drill-feedback`);
+      if (!fbEl) return;
+
+      if (isCorrect) {
+        appState.xp += 5;
+        fbEl.className = `drill-feedback is-visible is-ok`;
+        fbEl.textContent = `判斷正確（+5 XP）！${item.explain}`;
+        renderHud();
+        persistState();
+      } else {
+        fbEl.className = `drill-feedback is-visible is-bad`;
+        fbEl.textContent = `誤判為「${picked}」，正解應為「${item.answer}」。${item.explain}`;
+      }
+    }
+
+    function nextDrill() {
+      drillIndex = (drillIndex + 1) % DRILL_ITEMS.length;
+      renderDrill();
+    }
+
+    // =========================================================================
+    // MODE 2: RPG BATTLE SYSTEM
+    // =========================================================================
+    function renderStageSelector() {
+      const container = document.getElementById(`stage-selector`);
+      if (!container) return;
+
+      const blitzBtn = document.getElementById(`btn-mistake-blitz`);
+      if (blitzBtn) {
+        blitzBtn.style.display = appState.mistakes.length > 0 ? `inline-flex` : `none`;
+        blitzBtn.textContent = `錯題特訓戰（${appState.mistakes.length} 題）`;
+      }
+
+      container.innerHTML = STAGES.map(function (st) {
+        const isSelected = !battleSession.isBlitz && appState.activeStageId === st.id;
+        const isCleared = appState.clearedStages.includes(st.id);
+        const best = appState.stageBestScores[st.id];
+        const statusText = isCleared
+          ? `討伐成功（最高 ${best !== undefined ? best : st.questions.length}/${st.questions.length} 題）`
+          : `共 ${st.questions.length} 題・尚未討伐`;
+
+        return `
+          <button type="button" class="stage-card ${isSelected ? `is-selected` : ``}" onclick="startStage('${st.id}')">
+            <span class="tag">${st.scope}</span>
+            <div class="stage-name">${st.name}</div>
+            <div class="stage-boss">頭目：${st.bossName}</div>
+            <div class="stage-status ${isCleared ? `is-cleared` : ``}">${statusText}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function startStage(stageId) {
+      const stage = STAGES.find(function (s) { return s.id === stageId; }) || STAGES[0];
+      appState.activeStageId = stage.id;
+      if (appState.hp <= 0) appState.hp = 100;
+
+      battleSession = {
+        isBlitz: false,
+        stage: stage,
+        questions: stage.questions.map(function (q, i) {
+          return Object.assign({ stageId: stage.id, qIdx: i }, q);
+        }),
+        qIndex: 0,
+        bossHp: stage.bossMaxHp,
+        bossMaxHp: stage.bossMaxHp,
+        correctCount: 0,
+        insightUsed: false,
+        hinokamiArmed: false,
+        answered: false,
+        eliminatedIndices: [],
+        finished: false,
+        defeatedByPlayerZeroHp: false
+      };
+
+      renderHud();
+      renderStageSelector();
+      renderBattleArena();
+      persistState();
+    }
+
+    function startMistakeBlitzFromNotes() {
+      switchMode(`battle`);
+      startMistakeBlitz();
+    }
+
+    function startMistakeBlitz() {
+      if (appState.mistakes.length === 0) return;
+      if (appState.hp <= 0) appState.hp = 100;
+
+      const blitzStage = {
+        id: `blitz`,
+        name: `特別修行｜蝶屋敷錯題特訓`,
+        scope: `個人弱點集訓`,
+        bossName: `過往破綻之幻影`,
+        bossMaxHp: appState.mistakes.length * 25,
+        bossType: `shadow`,
+        desc: `克服過去失誤的實戰模擬，答對即可將錯題從名冊中消除！`
+      };
+
+      battleSession = {
+        isBlitz: true,
+        stage: blitzStage,
+        questions: appState.mistakes.map(function (m) {
+          return {
+            stageId: m.stageId,
+            qIdx: m.qIdx,
+            taunt: `「之前你曾經在這道觀念破綻受過傷，這次能斬斷它嗎？」`,
+            q: m.q,
+            options: m.options,
+            ans: m.ans,
+            explain: m.explain
+          };
+        }),
+        qIndex: 0,
+        bossHp: blitzStage.bossMaxHp,
+        bossMaxHp: blitzStage.bossMaxHp,
+        correctCount: 0,
+        insightUsed: false,
+        hinokamiArmed: false,
+        answered: false,
+        eliminatedIndices: [],
+        finished: false,
+        defeatedByPlayerZeroHp: false
+      };
+
+      renderHud();
+      renderStageSelector();
+      renderBattleArena();
+    }
+
+    function useInsightSkill() {
+      if (battleSession.insightUsed || battleSession.answered || battleSession.finished) return;
+      const qObj = battleSession.questions[battleSession.qIndex];
+      const wrongIndices = [];
+      for (let i = 0; i < qObj.options.length; i++) {
+        if (i !== qObj.ans) wrongIndices.push(i);
+      }
+      // Deterministically pick 2 wrong indices to eliminate
+      battleSession.eliminatedIndices = wrongIndices.slice(0, 2);
+      battleSession.insightUsed = true;
+      setGlobalStatus(`水之呼吸・洞察之眼！已排除兩個干擾選項`);
+      renderBattleArena();
+    }
+
+    function armHinokami() {
+      if (appState.combo < 2 || battleSession.hinokamiArmed || battleSession.answered || battleSession.finished) return;
+      battleSession.hinokamiArmed = true;
+      setGlobalStatus(`火之神神樂・圓舞蓄勢待發！本題答對將造成雙倍暴擊並回復 15 HP`);
+      renderBattleArena();
+    }
+
+    function answerBattle(choiceIdx) {
+      if (battleSession.answered || battleSession.finished) return;
+      battleSession.answered = true;
+
+      const qObj = battleSession.questions[battleSession.qIndex];
+      const isCorrect = choiceIdx === qObj.ans;
+      const totalQ = battleSession.questions.length;
+      const baseDmg = Math.ceil(battleSession.bossMaxHp / totalQ);
+
+      let combatLog = ``;
+
+      if (isCorrect) {
+        battleSession.correctCount += 1;
+        appState.combo += 1;
+        let dmg = baseDmg;
+        let xpGain = 20;
+
+        if (battleSession.hinokamiArmed) {
+          dmg = baseDmg * 2;
+          xpGain = 35;
+          appState.hp = Math.min(100, appState.hp + 15);
+          appState.combo = Math.max(0, appState.combo - 2);
+          combatLog = `火之神神樂・日暈之龍命中要害！造成 ${dmg} 點暴擊傷害，回復 15 體力，獲得 +${xpGain} XP！`;
+        } else {
+          combatLog = `水之呼吸・水面斬命中！對「${battleSession.stage.bossName}」造成 ${dmg} 點傷害，獲得 +${xpGain} XP！`;
+        }
+
+        battleSession.bossHp = Math.max(0, battleSession.bossHp - dmg);
+        appState.xp += xpGain;
+
+        // If this question was previously in mistakes, remove it upon mastery
+        const mIdx = appState.mistakes.findIndex(function (m) {
+          return m.stageId === qObj.stageId && m.qIdx === qObj.qIdx;
+        });
+        if (mIdx !== -1) {
+          appState.mistakes.splice(mIdx, 1);
+          combatLog += `（已破除錯題破綻並移出蝶屋敷名冊）`;
+        }
+      } else {
+        appState.combo = 0;
+        const hpLoss = 25;
+        appState.hp = Math.max(0, appState.hp - hpLoss);
+        combatLog = `招式落空！遭「${battleSession.stage.bossName}」反擊，損失 ${hpLoss} 點體力。正解為「${qObj.options[qObj.ans]}」。`;
+
+        // Record mistake (update chosenIdx if already exists)
+        const existingIdx = appState.mistakes.findIndex(function (m) {
+          return m.stageId === qObj.stageId && m.qIdx === qObj.qIdx;
+        });
+        const mistakeEntry = {
+          stageId: qObj.stageId,
+          qIdx: qObj.qIdx,
+          q: qObj.q,
+          options: qObj.options,
+          ans: qObj.ans,
+          chosenIdx: choiceIdx,
+          explain: qObj.explain
+        };
+        if (existingIdx !== -1) {
+          appState.mistakes[existingIdx] = mistakeEntry;
+        } else {
+          appState.mistakes.push(mistakeEntry);
+        }
+
+        if (appState.hp <= 0) {
+          battleSession.defeatedByPlayerZeroHp = true;
+          battleSession.finished = true;
+        }
+      }
+
+      battleSession.lastChoiceIdx = choiceIdx;
+      battleSession.lastCorrect = isCorrect;
+      battleSession.lastLog = combatLog;
+
+      renderHud();
+      renderBattleArena();
+      persistState();
+    }
+
+    function advanceBattle() {
+      if (battleSession.defeatedByPlayerZeroHp) {
+        if (battleSession.isBlitz) startMistakeBlitz();
+        else startStage(battleSession.stage.id);
+        return;
+      }
+
+      if (battleSession.qIndex + 1 >= battleSession.questions.length || battleSession.bossHp <= 0) {
+        battleSession.finished = true;
+        if (!battleSession.isBlitz) {
+          const stId = battleSession.stage.id;
+          if (!appState.clearedStages.includes(stId)) {
+            appState.clearedStages.push(stId);
+            appState.xp += 30;
+          }
+          const prevBest = appState.stageBestScores[stId] || 0;
+          appState.stageBestScores[stId] = Math.max(prevBest, battleSession.correctCount);
+        } else {
+          appState.xp += 20;
+        }
+        renderHud();
+        renderStageSelector();
+        renderBattleArena();
+        persistState();
+        return;
+      }
+
+      battleSession.qIndex += 1;
+      battleSession.answered = false;
+      battleSession.hinokamiArmed = false;
+      battleSession.eliminatedIndices = [];
+      renderBattleArena();
+    }
+
+    function renderBattleArena() {
+      const arena = document.getElementById(`battle-arena`);
+      if (!arena) return;
+
+      const stage = battleSession.stage;
+      if (!stage) return;
+
+      // Finished / Victory / Defeat View
+      if (battleSession.finished) {
+        if (battleSession.defeatedByPlayerZeroHp) {
+          arena.innerHTML = `
+            <div class="battle-result-card">
+              <span class="tag is-ch6">蝶屋敷緊急撤退</span>
+              <h3 class="section-title">體力歸零・暫時撤離戰場</h3>
+              <p>面對「${stage.bossName}」受創過重，蝶屋敷的隊員已將你護送回來療傷。你剛才答錯的題目已收錄至「蝶屋敷錯題冊」，可隨時檢視解析。</p>
+              <div class="skills-row">
+                <button type="button" class="btn btn-primary" onclick="recoverAndRetry()">恢復滿血體力・再次挑戰</button>
+                <button type="button" class="btn" onclick="switchMode('mistakes')">前往蝶屋敷看錯題解析</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const total = battleSession.questions.length;
+        const nextStage = STAGES.find(function (s) { return s.order === (stage.order || 0) + 1; });
+
+        arena.innerHTML = `
+          <div class="battle-result-card">
+            <span class="tag is-done">惡鬼討伐成功・獲得印章</span>
+            <h3 class="section-title">斬殺「${stage.bossName}」！</h3>
+            <p>
+              戰果結算：在本關 ${total} 道試煉中答對 <strong>${battleSession.correctCount} 題</strong>，
+              目前總經驗值為 <strong>${appState.xp} XP</strong>（階級：${getRankInfo(appState.xp).curr.name}）。
+            </p>
+            <div class="skills-row">
+              ${nextStage ? `<button type="button" class="btn btn-primary" onclick="startStage('${nextStage.id}')">前往下一據點：${nextStage.name}</button>` : ``}
+              <button type="button" class="btn" onclick="startStage('${stage.id}')">重新挑戰本關</button>
+              <button type="button" class="btn" onclick="switchMode('scrolls')">返回呼吸法卷軸</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const qObj = battleSession.questions[battleSession.qIndex];
+      const bossPct = Math.round((battleSession.bossHp / battleSession.bossMaxHp) * 100);
+      const swordForms = [`壹之型`, `貳之型`, `參之型`, `肆之型`];
+
+      const playerAnim = battleSession.answered && !battleSession.lastCorrect ? `is-hit` : (battleSession.answered && battleSession.lastCorrect ? `is-strike` : ``);
+      const bossAnim = battleSession.answered && battleSession.lastCorrect ? `is-hit` : (battleSession.answered && !battleSession.lastCorrect ? `is-strike` : ``);
+
+      const optionsHtml = qObj.options.map(function (opt, i) {
+        const isElim = battleSession.eliminatedIndices.includes(i);
+        let stateCls = ``;
+        if (battleSession.answered) {
+          if (i === qObj.ans) stateCls = `is-correct`;
+          else if (i === battleSession.lastChoiceIdx) stateCls = `is-wrong`;
+        } else if (isElim) {
+          stateCls = `is-eliminated`;
+        }
+        const disabledAttr = (battleSession.answered || isElim) ? `disabled` : ``;
+        return `
+          <button type="button" class="option-btn ${stateCls}" ${disabledAttr} onclick="answerBattle(${i})">
+            <span class="option-form">${swordForms[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const isFinalTurn = (battleSession.qIndex + 1 >= battleSession.questions.length) || battleSession.bossHp <= 0;
+
+      arena.innerHTML = `
+        <div class="scroll-meta">
+          <span class="tag">${stage.name}｜${stage.scope}</span>
+          <span class="tag">第 ${battleSession.qIndex + 1} / ${battleSession.questions.length} 回合</span>
+        </div>
+
+        <div class="arena-combatants">
+          <div class="combatant-box">
+            <div class="combatant-svg ${playerAnim}">${getPlayerSvg()}</div>
+            <div>
+              <div class="hud-label"><span>鬼殺隊士（你）</span><span>${appState.hp} / 100 HP</span></div>
+              <div class="hud-note">${getRankInfo(appState.xp).curr.name}・${battleSession.hinokamiArmed ? `火之神神樂蓄力中` : `全集中狀態`}</div>
+              <div class="meter-track"><div class="meter-fill" style="width: ${appState.hp}%"></div></div>
+            </div>
+          </div>
+
+          <div class="vs-badge" aria-hidden="true">VS</div>
+
+          <div class="combatant-box">
+            <div class="combatant-svg ${bossAnim}">${getDemonSvg(stage.bossType)}</div>
+            <div>
+              <div class="hud-label"><span>${stage.bossName}</span><span>${battleSession.bossHp} / ${battleSession.bossMaxHp} HP</span></div>
+              <div class="hud-note">${stage.desc}</div>
+              <div class="meter-track"><div class="meter-fill is-cinnabar" style="width: ${bossPct}%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <div class="demon-taunt">${qObj.taunt}</div>
+          <h3 class="question-text">${qObj.q}</h3>
+
+          <div class="skills-row">
+            <button type="button" class="btn" onclick="useInsightSkill()" ${(battleSession.insightUsed || battleSession.answered) ? `disabled` : ``}>
+              水之呼吸・洞察之眼（${battleSession.insightUsed ? `本關已使用` : `排除 2 錯項`}）
+            </button>
+            <button type="button" class="btn btn-cinnabar" onclick="armHinokami()" ${(appState.combo < 2 || battleSession.hinokamiArmed || battleSession.answered) ? `disabled` : ``}>
+              火之神神樂・圓舞（${battleSession.hinokamiArmed ? `已蓄滿發動中` : appState.combo >= 2 ? `可發動雙倍暴擊＋補血` : `需 2 連擊解鎖`}）
+            </button>
+          </div>
+
+          <div class="options-grid">${optionsHtml}</div>
+        </div>
+
+        <div class="battle-feedback ${battleSession.answered ? `is-visible ${battleSession.lastCorrect ? `is-win` : `is-lose`}` : ``}" aria-live="polite">
+          <div class="combat-verdict">${battleSession.answered ? battleSession.lastLog : ``}</div>
+          <div><strong>公民解析：</strong>${battleSession.answered ? qObj.explain : ``}</div>
+          ${battleSession.answered ? `
+            <div>
+              <button type="button" class="btn btn-primary" onclick="advanceBattle()">
+                ${battleSession.defeatedByPlayerZeroHp ? `撤退療傷結算` : isFinalTurn ? `完成斬殺・查看戰果` : `繼續下一回合`}
+              </button>
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function recoverAndRetry() {
+      appState.hp = 100;
+      if (battleSession.isBlitz) startMistakeBlitz();
+      else startStage(battleSession.stage.id);
+    }
+
+    // =========================================================================
+    // MODE 3: MISTAKE NOTEBOOK
+    // =========================================================================
+    function renderMistakes() {
+      const container = document.getElementById(`mistake-container`);
+      const blitzBtn = document.getElementById(`btn-blitz-from-notes`);
+      if (!container) return;
+
+      if (appState.mistakes.length === 0) {
+        if (blitzBtn) blitzBtn.style.display = `none`;
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="tag is-done">蝶屋敷病歷清空</span>
+            <h3 class="scroll-title">目前沒有任何錯題紀錄</h3>
+            <p>當你在「惡鬼討伐戰」中答錯任何題目，系統會自動把該題、你的誤判與完整公民解析收錄於此。現在先去挑戰五大據點，檢驗段考戰力吧！</p>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="switchMode('battle')">前往惡鬼討伐戰</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (blitzBtn) blitzBtn.style.display = `inline-flex`;
+
+      container.innerHTML = `<div class="mistake-list">` + appState.mistakes.map(function (m, idx) {
+        return `
+          <article class="mistake-card">
+            <div class="scroll-meta">
+              <span class="tag is-ch6">錯題 ${idx + 1}</span>
+              <button type="button" class="btn" onclick="clearSingleMistake(${idx})">我已訂正理解・移出名冊 (+5 XP)</button>
+            </div>
+            <h3 class="scroll-title">${m.q}</h3>
+            <div>
+              <span class="tag">上次誤選：${m.options[m.chosenIdx]}</span>
+              <span class="tag is-done">正確答案：${m.options[m.ans]}</span>
+            </div>
+            <div class="trap-box">
+              <span class="trap-label">公民觀念解析</span>
+              ${m.explain}
+            </div>
+          </article>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function clearSingleMistake(idx) {
+      if (idx < 0 || idx >= appState.mistakes.length) return;
+      appState.mistakes.splice(idx, 1);
+      appState.xp += 5;
+      setGlobalStatus(`已訂正並移出錯題，獲得 +5 XP`);
+      renderHud();
+      renderMistakes();
+      persistState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION (ASYNC SHIM STATE LOAD + READY SIGNAL)
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+          }
+        } catch (err) {
+          // Use defaults if state unavailable
+        }
+      }
+
+      renderHud();
+      filterScrolls(appState.scrollFilter || `all`);
+      renderDrill();
+      switchMode(appState.activeMode || `scrolls`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
