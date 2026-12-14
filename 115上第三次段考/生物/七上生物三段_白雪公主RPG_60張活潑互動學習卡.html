@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上生物三段｜白雪公主童話 RPG 60 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff3f6c 0%, #ff758c 48%, #ffd166 100%);
+      --blob-1: rgba(255, 255, 255, 0.36);
+      --blob-2: rgba(255, 215, 0, 0.34);
+      --blob-3: rgba(255, 107, 157, 0.36);
+      --accent: #e63956;
+      --accent-2: #f4a261;
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.56);
+      --card-front-bg: rgba(255, 255, 255, 0.95);
+      --card-back-bg: rgba(255, 255, 255, 0.99);
+      --text-dark: #1e272e;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 5 款白雪公主童話鮮豔漸層背景 */
+    body[data-theme="apple"] {
+      --bg-gradient: linear-gradient(135deg, #ff3366 0%, #ff6b81 48%, #ffd166 100%);
+      --accent: #e63956;
+      --accent-2: #f77f00;
+    }
+    body[data-theme="forest"] {
+      --bg-gradient: linear-gradient(135deg, #00b894 0%, #2ed573 48%, #ffeaa7 100%);
+      --accent: #009432;
+      --accent-2: #f39c12;
+    }
+    body[data-theme="royal"] {
+      --bg-gradient: linear-gradient(135deg, #1e90ff 0%, #00d2ff 48%, #a29bfe 100%);
+      --accent: #1e60e5;
+      --accent-2: #8e44ad;
+    }
+    body[data-theme="gem"] {
+      --bg-gradient: linear-gradient(135deg, #7158e2 0%, #ff6b81 50%, #18dcff 100%);
+      --accent: #7158e2;
+      --accent-2: #ff4d6d;
+    }
+    body[data-theme="castle"] {
+      --bg-gradient: linear-gradient(135deg, #ff5e57 0%, #ff9f43 48%, #ffe066 100%);
+      --accent: #ff4757;
+      --accent-2: #ffa502;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 840px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      padding: 15px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Inline SVG Fairy Tale Apple + Crown Badge */
+    .snow-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff3366, #ff9f43);
+      border: 2.5px solid #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-apple  { background: linear-gradient(135deg, #ff3366, #ffd166); }
+    .dot-forest { background: linear-gradient(135deg, #00b894, #ffeaa7); }
+    .dot-royal  { background: linear-gradient(135deg, #1e90ff, #a29bfe); }
+    .dot-gem    { background: linear-gradient(135deg, #7158e2, #ff6b81, #18dcff); }
+    .dot-castle { background: linear-gradient(135deg, #ff5e57, #ffe066); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .filter-group, .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.34);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    /* RPG Status HUD (Snow White Level + EXP + Golden Apples + Combo) */
+    .rpg-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 16px;
+      padding: 7px 12px;
+      color: #ffffff;
+    }
+    .hero-avatar {
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #ffe066, #ff9ff3);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .hero-level {
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .hero-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 13px;
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe066, #ff7eb3, #2ed573);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .apple-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ffa502, #ff6348);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(255, 99, 72, 0.32);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop { transform: scale(1.18); }
+
+    /* Magic Mirror Toast Banner */
+    .magic-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #8e44ad, #ff4d94);
+      color: #ffffff;
+      border: 2.5px solid #ffd166;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+      z-index: 120;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .magic-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 3D Flashcard Stage */
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 400px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 400px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 400px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .unit-tag {
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .unit-5 { background: linear-gradient(135deg, #ff3366, #ff758c); }
+    .unit-6 { background: linear-gradient(135deg, #00b894, #00cec9); }
+
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #2f3542;
+    }
+    .helper-chip {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff4d6;
+      color: #b85d00;
+      border: 1.5px solid #ffd166;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 8px;
+      gap: 14px;
+    }
+
+    .rpg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .speaker-snow {
+      background: #ffe3ec;
+      color: #c2185b;
+      border: 1.5px solid #ff85a2;
+    }
+    .speaker-mirror {
+      background: #f3e8ff;
+      color: #6c2bd9;
+      border: 1.5px solid #c084fc;
+    }
+
+    .card-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      max-width: 680px;
+    }
+
+    .answer-text {
+      font-size: 1.22rem;
+      font-weight: 900;
+      line-height: 1.58;
+      color: #1e272e;
+      background: linear-gradient(transparent 64%, rgba(255, 214, 102, 0.56) 64%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 700px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 660px;
+      background: linear-gradient(135deg, #fff5f8, #fffbe6);
+      border-left: 5px solid #ff3366;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav    { background: rgba(255, 255, 255, 0.96); color: #2f3542; }
+    .btn-review { background: linear-gradient(135deg, #ffa502, #ff6348); color: #ffffff; }
+    .btn-master { background: linear-gradient(135deg, #ff3366, #ff9f43); color: #ffffff; }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.3rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #ff3366, #ff9f43);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #fff2f6;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.3rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 640px) {
+      .question-text { font-size: 1.15rem; }
+      .answer-text   { font-size: 1.08rem; }
+      .card-face     { padding: 18px 16px; min-height: 380px; }
+      .stage, .card-3d { min-height: 380px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="apple">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="magic-toast" id="magicToast">🪞 魔鏡發出魔法光芒！</div>
+
+  <main class="app-container">
+    <!-- Header & Theme Switcher -->
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="snow-badge" aria-hidden="true">
+            <!-- Custom Cute Fairy Tale Apple + Crown SVG -->
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+              <path d="M18 18L24 8L32 15L40 8L46 18H18Z" fill="#ffd43b" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M32 24C21 20 12 29 14 42C16 53 25 58 32 56C39 58 48 53 50 42C52 29 43 20 32 24Z" fill="#ff2e55" stroke="#ffffff" stroke-width="2.8"/>
+              <path d="M22 33C20 37 21 42 23 45" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+              <path d="M34 22C38 17 44 17 46 21C42 24 37 24 34 22Z" fill="#2ed573" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h1>白雪公主童話 RPG｜七上生物三段學習卡</h1>
+            <p>CH5 生物的協調作用 (30) × CH6 生物體內的恆定性 (30)</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換 5 款童話鮮豔背景">
+          <button class="theme-dot dot-apple active" data-set-theme="apple" aria-label="魔鏡紅寶石"></button>
+          <button class="theme-dot dot-forest" data-set-theme="forest" aria-label="精靈魔法森林"></button>
+          <button class="theme-dot dot-royal" data-set-theme="royal" aria-label="皇冠星空藍"></button>
+          <button class="theme-dot dot-gem" data-set-theme="gem" aria-label="七矮人寶石礦"></button>
+          <button class="theme-dot dot-castle" data-set-theme="castle" aria-label="童話城堡夕陽"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部冒險 (60)</button>
+          <button class="pill-btn" data-filter="5">CH5 協調作用 (30)</button>
+          <button class="pill-btn" data-filter="6">CH6 恆定性 (30)</button>
+          <button class="pill-btn" data-filter="review">待複習 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">🗺️ 森林地圖</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RPG Hero HUD -->
+    <section class="glass-panel">
+      <div class="rpg-hud">
+        <div class="hero-box">
+          <div class="hero-avatar" id="heroAvatar">🍎</div>
+          <div>
+            <div class="hero-level" id="heroTitle">Lv.1 森林見習白雪</div>
+            <div class="hero-sub" id="heroExp">EXP 0 / 600</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已破關 0 / 60 題</span>
+            <span id="indexText">第 1 / 60 張</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-badges">
+          <div class="apple-badge" title="學會題目收集金蘋果">
+            <span>🍎</span>
+            <span id="appleCount">0</span>
+          </div>
+          <div class="combo-badge" id="comboBadge" title="連續學會觸發七矮人與魔鏡祝福">
+            <span>✨</span>
+            <span>連擊 <span id="comboCount">0</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flashcard -->
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="frontUnit">CH5 生物的協調作用</span>
+              <span class="card-num-badge" id="frontNum">#01</span>
+            </div>
+            <span class="status-pill" id="frontStatus">📌 尚未挑戰</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-snow">👑 白雪公主提問：魔鏡魔鏡～這題生物怎麼解？</div>
+            <div class="card-emoji" id="frontEmoji">🧠</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+
+          <div class="flip-hint">🪞 點擊卡片或按空白鍵，召喚魔鏡與七矮人揭曉解答！</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="backUnit">CH5 生物的協調作用</span>
+              <span class="card-num-badge" id="backNum">#01</span>
+              <span class="helper-chip" id="backHelper">夥伴：萬事通博士 🤓</span>
+            </div>
+            <span class="status-pill" id="backStatus">📌 尚未挑戰</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-mirror">🪞 魔鏡與七矮人解答：真相浮現囉！</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+
+          <div class="flip-hint">🔄 再點一次回到白雪公主的提問</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">👑🍎</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">白雪公主把「待複習」的難題都解決啦！</h2>
+      <p style="color: #57606f; font-weight: 500;">七矮人開心地為你歡呼！可以切回「全部冒險 (60)」繼續尋寶。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部冒險</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一張</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待複習</button>
+      <button class="action-btn btn-master" id="masterBtn">🍎 學會了 (+10 EXP)</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一張 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待複習｜2 學會了收金蘋果</div>
+  </main>
+
+  <!-- Custom Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">👑</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- 60 Cards Forest Map Modal -->
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">🗺️ 童話森林地圖（全部 60 題快速跳轉）</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🧠",
+    "helper": "萬事通博士 🤓",
+    "q": "人體的「神經系統」主要分成哪兩大部分？各自包含哪些構造？",
+    "a": "1. 中樞神經：腦（大腦、小腦、腦幹）與脊髓\n2. 周圍神經：腦神經（12 對）與脊神經（31 對）",
+    "tip": "白雪筆記：中樞神經就像城堡指揮部（腦＋脊髓），周圍神經是傳遞情報的森林信使！"
+  },
+  {
+    "id": 2,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "⚡",
+    "helper": "開心果 😄",
+    "q": "構成神經系統的基本單位是什麼？由哪兩個主要構造組成？",
+    "a": "神經元（神經細胞）；由「細胞本體」（含細胞核，負責代謝與生長）與「神經纖維」（突起，負責傳遞訊息）組成",
+    "tip": "白雪筆記：細胞本體管生存，神經纖維像電線一樣負責高速傳訊！"
+  },
+  {
+    "id": 3,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "📡",
+    "helper": "萬事通博士 🤓",
+    "q": "「感覺神經元」與「運動神經元」的訊息傳遞方向有何不同？",
+    "a": "感覺神經元：受器 → 中樞神經\n運動神經元：中樞神經 → 動器（肌肉或腺體）",
+    "tip": "白雪筆記：受器接收刺激交給「感覺」，中樞下令交給「運動」去執行！"
+  },
+  {
+    "id": 4,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "👑",
+    "helper": "萬事通博士 🤓",
+    "q": "「大腦」在人體中主要負責哪些重要功能？左右半球的控制有何特色？",
+    "a": "負責感覺、運動、語言、思考、記憶、情感等「意識行為」；左半球控制右半身，右半球控制左半身（交叉控制）",
+    "tip": "白雪筆記：大腦是最高指揮官，左腦管右邊、右腦管左邊！"
+  },
+  {
+    "id": 5,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🤸",
+    "helper": "開心果 😄",
+    "q": "「小腦」的主要功能是什麼？哪些動物的小腦通常特別發達？",
+    "a": "協調全身肌肉活動、維持身體平衡與姿勢；鳥類、猿猴或走鋼索特技人員的小腦特別發達",
+    "tip": "白雪筆記：小腦＝平衡大師！白雪公主在森林裡輕盈跳舞就靠小腦！"
+  },
+  {
+    "id": 6,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "❤️",
+    "helper": "害羞鬼 😊",
+    "q": "為什麼「腦幹」被稱為人體的「生命中樞」？它還控制哪些反射動作？",
+    "a": "因為腦幹控制心搏、呼吸、體溫、吞嚥等維持生命的基本功能；同時也是眨眼、唾液分泌、打噴嚏、咳嗽、嘔吐等頭部反射中樞",
+    "tip": "白雪筆記：植物人是大腦受損，但「腦幹」仍完好，所以還能自主呼吸心跳！"
+  },
+  {
+    "id": 7,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🦴",
+    "helper": "打噴嚏 🤧",
+    "q": "「脊髓」具有哪兩大主要功能？",
+    "a": "1. 訊息傳導通道（連接腦與軀幹、四肢）\n2. 負責四肢與軀幹的「反射中樞」（如手遇燙縮回、腳踩尖物立刻縮回、膝跳反射）",
+    "tip": "白雪筆記：脖子以下緊急縮回反應，不用等大腦思考，脊髓直接秒處理！"
+  },
+  {
+    "id": 8,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🔥",
+    "helper": "愛生氣 😠",
+    "q": "手不小心碰到滾燙的毒蘋果鍋「立刻縮回」並「感到疼痛」，這兩個反應的中樞分別是誰？哪一個先發生？",
+    "a": "立刻縮回：脊髓（反射動作，先發生，爭取保護時間）\n感到疼痛：大腦（感覺區，後發生）",
+    "tip": "白雪筆記：永遠是「先縮手、後喊痛」！因為脊髓反射路徑短，速度最快！"
+  },
+  {
+    "id": 9,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "📏",
+    "helper": "糊塗蛋 🤪",
+    "q": "自然課「接尺實驗」中，眼睛看到尺掉落再用手接住，屬於意識行為還是反射？其神經傳導路徑為何？",
+    "a": "屬於「意識行為」（由大腦發布命令）；路徑：眼（受器）→ 感覺神經元 → 大腦 → 脊髓 → 運動神經元 → 手部肌肉（動器）",
+    "tip": "白雪筆記：接尺要經過「大腦」判斷再傳到「脊髓」控制手部，多多練習可以縮短反應時間！"
+  },
+  {
+    "id": 10,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🎬",
+    "helper": "開心果 😄",
+    "q": "什麼是「視覺暫留」？生活中有哪些常見的應用例子？",
+    "a": "影像從眼前消失後，視覺在大腦中仍會短暫停留約 0.1 秒的現象；應用如卡通動畫、電影、煙火軌跡、雨絲看起來像線條",
+    "tip": "白雪筆記：白雪公主卡通之所以會動，就是利用「視覺暫留」把靜止畫面連起來！"
+  },
+  {
+    "id": 11,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "👀",
+    "helper": "愛睡覺 😴",
+    "q": "什麼是「視覺疲勞（負片後像）」？若長時間盯著紅色蘋果看，再轉看白紙會看到什麼顏色的蘋果？",
+    "a": "視網膜受器長時間受同一顏色刺激而疲勞，轉看白紙時會出現形狀相同、顏色互補的殘像；看紅蘋果會看到「綠色」蘋果",
+    "tip": "白雪筆記：負片後像＝「形狀一樣、顏色相反」（紅↔綠、黑↔白、黃↔藍）！"
+  },
+  {
+    "id": 12,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "✋",
+    "helper": "糊塗蛋 🤪",
+    "q": "將左手放入熱水、右手放入冰水一段時間後，同時放入同一盆溫水中，兩手感覺會相同嗎？這是什麼現象？",
+    "a": "不同！左手（原泡熱水）會覺得溫水變冷，右手（原泡冰水）會覺得溫水變熱；這是「感覺疲勞」造成的相對感覺誤差",
+    "tip": "白雪筆記：皮膚只能感覺溫度的「相對變化」，無法像溫度計一樣精準測出度數喔！"
+  },
+  {
+    "id": 13,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🧪",
+    "helper": "萬事通博士 🤓",
+    "q": "「內分泌系統」分泌的化學物質稱為什麼？它是透過什麼途徑運送到目標器官？",
+    "a": "稱為「激素（荷爾蒙）」；內分泌腺沒有導管，直接將激素分泌進入「血液」，經由循環系統運送到特定目標器官作用",
+    "tip": "白雪筆記：神經系統像打電話（快、短暫、局部）；內分泌系統像寄掛號信（慢、持久、廣泛）！"
+  },
+  {
+    "id": 14,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "👑",
+    "helper": "萬事通博士 🤓",
+    "q": "人體內分泌系統中，被稱為「內分泌腺之王」、可分泌激素調控其他內分泌腺的是哪一個腺體？",
+    "a": "腦垂腺（位於大腦下方，同時也會分泌生長激素，影響身高發育）",
+    "tip": "白雪筆記：腦垂腺＝內分泌總司令！幼年分泌過多會成巨人症、過少會成侏儒症。"
+  },
+  {
+    "id": 15,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🦋",
+    "helper": "打噴嚏 🤧",
+    "q": "位於喉部氣管兩側、形狀像蝴蝶的「甲狀腺」，分泌的甲狀腺素有何功能？分泌過多會有什麼症狀？",
+    "a": "功能：促進細胞代謝與生長發育；分泌過多會導致代謝過度旺盛、心跳加快、神經緊張興奮、體重減輕、眼球突出（甲狀腺亢進）",
+    "tip": "白雪筆記：幼年甲狀腺素分泌不足，會影響智力與生長發育（呆小症）！"
+  },
+  {
+    "id": 16,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🦴",
+    "helper": "害羞鬼 😊",
+    "q": "包埋在甲狀腺背面的「副甲狀腺」主要調節血液中哪一種礦物質的濃度？分泌不足會怎樣？",
+    "a": "調節血液中的「鈣」濃度（血鈣）；分泌不足會造成血鈣過低，導致肌肉抽搐、痙攣，嚴重甚至危及生命",
+    "tip": "白雪筆記：看到「血鈣、抽搐」立刻聯想「副甲狀腺」！"
+  },
+  {
+    "id": 17,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🔥",
+    "helper": "愛生氣 😠",
+    "q": "遇到火災或森林大野狼時，瘦小的人突然力大無窮、心跳加速、血壓升高，是哪一個腺體發揮作用？",
+    "a": "腎上腺（分泌腎上腺素，使心跳加快、血壓上升、肌肉收縮有力、肝糖分解使血糖升高，以應付緊急狀況）",
+    "tip": "白雪筆記：危急關頭爆發超人力量，就是「腎上腺素」啟動戰鬥或逃跑模式！"
+  },
+  {
+    "id": 18,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🍬",
+    "helper": "開心果 😄",
+    "q": "胰臟中的「胰島」會分泌哪兩種激素來共同調節血糖濃度？",
+    "a": "1. 胰島素：降低血糖（促進細胞利用葡萄糖，並使肝臟將多餘葡萄糖轉為肝糖儲存）\n2. 升糖素：升高血糖（促使肝糖分解為葡萄糖釋放至血液）",
+    "tip": "白雪筆記：胰臟既是消化腺（分泌胰液到小腸），也是內分泌腺（胰島分泌激素入血液）！"
+  },
+  {
+    "id": 19,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🌸",
+    "helper": "害羞鬼 😊",
+    "q": "人類進入青春期後，內分泌系統中的哪一個腺體開始活躍，促使男女表現出不同的第二性徵？",
+    "a": "性腺（男性為睪丸，分泌雄性激素；女性為卵巢，分泌雌性激素）",
+    "tip": "白雪筆記：男生變聲長鬍子、女生乳房發育與月經來潮，都是性腺激素的功勞！"
+  },
+  {
+    "id": 20,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "⚖️",
+    "helper": "萬事通博士 🤓",
+    "q": "比較「神經系統」與「內分泌系統」在作用速度、作用時間與作用範圍上的差異。",
+    "a": "神經系統：速度快、時間短暫、範圍局部\n內分泌系統：速度較慢、時間持久、範圍廣泛",
+    "tip": "白雪筆記：神經＝快、短、小；內分泌＝慢、長、大！"
+  },
+  {
+    "id": 21,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🕸️",
+    "helper": "開心果 😄",
+    "q": "動物行為分為「本能行為」與「學習行為」，請各舉出兩個例子。",
+    "a": "本能行為（與生俱來，不須學習）：蜘蛛結網、候鳥遷徙、嬰兒吸吮、蜜蜂跳搖擺舞、腳踩尖物縮回\n學習行為（後天經驗累積，與大腦發達程度有關）：導盲犬領路、老鼠走迷宮、黑猩猩用樹枝釣白蟻",
+    "tip": "白雪筆記：天生就會＝本能；訓練才會＝學習（大腦越發達，學習能力越強）！"
+  },
+  {
+    "id": 22,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🦋",
+    "helper": "糊塗蛋 🤪",
+    "q": "什麼是動物的「趨性」？飛蛾撲火與蚯蚓鑽入陰暗泥土分別屬於哪種趨性？",
+    "a": "動物對光、溫度或化學物質產生「朝向或背離」刺激源移動的本能行為；飛蛾撲火＝正趨光性，蚯蚓避光＝負趨光性",
+    "tip": "白雪筆記：趨性是動物的「本能行為」喔！靠近叫「正趨性」，遠離叫「負趨性」。"
+  },
+  {
+    "id": 23,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🌻",
+    "helper": "萬事通博士 🤓",
+    "q": "植物沒有神經系統，但能對環境刺激產生「向性」。向性的作用原理與速度有何特徵？",
+    "a": "因植物體內「生長素」分布不均，導致兩側細胞生長速率不同而彎曲；反應速度「較慢」且通常是不可逆的生長現象",
+    "tip": "白雪筆記：凡是「向光性、向地性、向觸性」，都是跟「生長素」有關的慢動作生長！"
+  },
+  {
+    "id": 24,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "☀️",
+    "helper": "開心果 😄",
+    "q": "植物莖表現出「正向光性」（朝向光源彎曲生長），其背光面與向光面的生長素分布與生長速度有何差異？",
+    "a": "背光面生長素較多 → 細胞生長較快；向光面生長素較少 → 細胞生長較慢，因此莖會朝向光源彎曲",
+    "tip": "白雪筆記：背光面長太快，就把整根莖「推」向有陽光的那一邊！"
+  },
+  {
+    "id": 25,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🪴",
+    "helper": "愛生氣 😠",
+    "q": "若將盆栽橫放在黑暗紙箱中一段時間，植物的「莖」與「根」會各自朝哪個方向生長？",
+    "a": "莖：背地生長（負向地性／背地性）\n根：向地生長（正向地性／向地性）",
+    "tip": "白雪筆記：即使沒有光，地球引力還是會讓根乖乖往下鑽、莖努力往上長！"
+  },
+  {
+    "id": 26,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🌿",
+    "helper": "害羞鬼 😊",
+    "q": "絲瓜、葡萄、牽牛花的捲鬚碰到竹竿會沿著竹竿攀爬纏繞，這屬於哪一種植物感應？",
+    "a": "向觸性（接觸側生長較慢、外側生長較快，使捲鬚纏繞支架以爭取陽光與生存空間）",
+    "tip": "白雪筆記：絲瓜捲鬚慢慢纏繞＝「向觸性」（與生長素有關）；含羞草瞬間閉合＝「觸發運動」（與水分膨壓有關），別搞混！"
+  },
+  {
+    "id": 27,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🍃",
+    "helper": "打噴嚏 🤧",
+    "q": "含羞草的小葉一被碰觸就會立刻閉合下垂，這稱為什麼運動？其原理與生態意義為何？",
+    "a": "「觸發運動」；原理是細胞內水分進出造成的「膨壓改變」（反應快、與生長素無關）；意義為躲避草食動物啃食的自我保護機制",
+    "tip": "白雪筆記：快動作（含羞草、捕蠅草、酢漿草睡眠運動、氣孔開閉）通通都是「水分膨壓改變」！"
+  },
+  {
+    "id": 28,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🪲",
+    "helper": "愛生氣 😠",
+    "q": "捕蠅草的葉片感應到昆蟲碰觸感應毛時，會迅速閉合捕捉昆蟲，這屬於哪種感應？",
+    "a": "「捕蟲運動」，屬於與「膨壓改變（水分進出）」有關的快速感應",
+    "tip": "白雪筆記：捕蠅草抓蟲超快，靠的是膨壓瞬間變化，不是慢慢生長喔！"
+  },
+  {
+    "id": 29,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🌙",
+    "helper": "愛睡覺 😴",
+    "q": "酢漿草或合歡的葉片白天張開、夜晚閉合下垂，這稱為什麼現象？是由什麼原理引起？",
+    "a": "「睡眠運動」，由葉柄基部細胞的「水分進出（膨壓改變）」所引起，可減少夜間散熱或水分散失",
+    "tip": "白雪筆記：連小草晚上都會睡覺！記得睡眠運動也是「膨壓改變」！"
+  },
+  {
+    "id": 30,
+    "unit": "5",
+    "unitLabel": "CH5 生物的協調作用",
+    "emoji": "🧪",
+    "helper": "萬事通博士 🤓",
+    "q": "快速總整理：請區分植物「與生長素有關（慢）」vs「與膨壓改變有關（快）」的感應現象！",
+    "a": "與生長素有關（慢）：向光性、向地性（背地性）、向觸性、向溼性\n與膨壓改變有關（快）：觸發運動（含羞草）、捕蟲運動（捕蠅草）、睡眠運動（酢漿草）、氣孔開閉",
+    "tip": "白雪筆記：有「向」字找生長素，有「運動」或「氣孔」找水分膨壓！"
+  },
+  {
+    "id": 31,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "⚖️",
+    "helper": "萬事通博士 🤓",
+    "q": "什麼是生物體內的「恆定性」？主要靠哪兩大系統共同協調維持？",
+    "a": "生物體在面對外界環境變化時，能自動調節使體內溫度、水分、血糖、氣體與廢物等維持在穩定範圍內的特性；主要靠「神經系統」與「內分泌系統」共同調節",
+    "tip": "白雪筆記：就像魔法城堡的自動恆溫恆溼系統，維持恆定身體才會健康！"
+  },
+  {
+    "id": 32,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🫁",
+    "helper": "開心果 😄",
+    "q": "細胞進行「呼吸作用」的目的是什麼？其反應式為何？",
+    "a": "目的是分解養分以「釋放能量」供生命活動使用\n反應式：葡萄糖 ＋ 氧氣 → 二氧化碳 ＋ 水 ＋ 能量",
+    "tip": "白雪筆記：所有活細胞（包含動物與植物）白天晚上「24 小時」都在行呼吸作用喔！"
+  },
+  {
+    "id": 33,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🌬️",
+    "helper": "打噴嚏 🤧",
+    "q": "生物的「呼吸器官」必須具備哪些共同特徵，才能順利透過擴散作用進行氣體交換？",
+    "a": "表面積大、表面溼潤、分布大量微血管（陸生動物如肺、氣管；水生動物如鰓；蚯蚓與青蛙可用溼潤皮膚）",
+    "tip": "白雪筆記：口訣「大、溼、微血管」，單細胞生物（變形蟲）與水螅直接用細胞膜擴散交換！"
+  },
+  {
+    "id": 34,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🌿",
+    "helper": "害羞鬼 😊",
+    "q": "植物沒有專門的呼吸器官，請問植物主要透過哪些構造與外界進行氣體交換？",
+    "a": "葉片的「氣孔」、莖部的「皮孔」以及根部的「表皮細胞」",
+    "tip": "白雪筆記：葉靠氣孔、莖靠皮孔、根靠表皮，植物全身都能透氣呼吸！"
+  },
+  {
+    "id": 35,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "⬆️",
+    "helper": "萬事通博士 🤓",
+    "q": "人體「吸氣」時，肋骨、橫膈、胸腔體積與胸腔內壓力會如何變化？",
+    "a": "肋骨「上舉」、橫膈「下降」（收縮）→ 胸腔體積「變大」→ 胸腔內壓力「變小」（小於外界大氣壓）→ 空氣進入肺部",
+    "tip": "白雪筆記：吸氣口訣：「肋上、膈下、體大、壓小、氣進」！肺本身沒有肌肉，是被胸腔拉大的喔！"
+  },
+  {
+    "id": 36,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "⬇️",
+    "helper": "愛睡覺 😴",
+    "q": "人體「呼氣」時，肋骨、橫膈、胸腔體積與胸腔內壓力會如何變化？",
+    "a": "肋骨「下降」、橫膈「上升」（舒張）→ 胸腔體積「變小」→ 胸腔內壓力「變大」（大於外界大氣壓）→ 空氣排出肺部",
+    "tip": "白雪筆記：呼氣跟吸氣完全相反：「肋下、膈上、體小、壓大、氣出」！"
+  },
+  {
+    "id": 37,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🏃",
+    "helper": "愛生氣 😠",
+    "q": "劇烈運動時呼吸會變快變深，主要是血液中哪一種氣體濃度升高，刺激了哪一個控制中樞？",
+    "a": "血液中「二氧化碳（CO₂）」濃度升高，刺激「腦幹」的呼吸控制中樞，加快呼吸運動以排出過多 CO₂",
+    "tip": "白雪筆記：大陷阱！刺激腦幹加快呼吸的主角是「二氧化碳增加」，不是氧氣減少喔！"
+  },
+  {
+    "id": 38,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🧪",
+    "helper": "萬事通博士 🤓",
+    "q": "檢驗人體呼出氣體的實驗中，用「澄清石灰水」與「乾燥氯化亞鈷試紙」分別可檢驗出什麼物質？顏色變化為何？",
+    "a": "1. 澄清石灰水：檢驗「二氧化碳」，會變成「白色混濁」\n2. 乾燥氯化亞鈷試紙：檢驗「水（水氣）」，會由「藍色變成粉紅色」",
+    "tip": "白雪筆記：藍變粉紅＝遇到水；澄清變混濁＝遇到二氧化碳！"
+  },
+  {
+    "id": 39,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🌱",
+    "helper": "開心果 😄",
+    "q": "將萌芽的綠豆放入錐形瓶密封一段時間後，倒入清水將瓶內氣體趕入澄清石灰水中，結果為何？證明了什麼？",
+    "a": "澄清石灰水變「白色混濁」；證明萌芽的種子行「呼吸作用」會產生大量二氧化碳",
+    "tip": "白雪筆記：萌芽綠豆還沒長葉子不能行光合作用，只會狂行呼吸作用釋放 CO₂！"
+  },
+  {
+    "id": 40,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🌡️",
+    "helper": "害羞鬼 😊",
+    "q": "依體熱來源不同，動物分為「內溫動物」與「外溫動物」，請說明兩者差異並各舉出代表動物。",
+    "a": "內溫動物（恆溫）：靠體內代謝產熱，體溫維持一定範圍（如鳥類、哺乳類：狐狸、人類）\n外溫動物（變溫）：靠外界環境調節體溫，體溫隨環境變化（如魚類、兩生類、爬蟲類：蛇、蜥蜴、青蛙）",
+    "tip": "白雪筆記：在體溫 vs 環境溫度關係圖中，水平線是內溫動物，斜向上的直線是外溫動物！"
+  },
+  {
+    "id": 41,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🦎",
+    "helper": "糊塗蛋 🤪",
+    "q": "外溫動物（如蜥蜴、蛇、蟾蜍）無法像哺乳類一樣靠排汗或發抖調溫，牠們平時如何調節體溫？",
+    "a": "體溫偏低時到陽光下「晒太陽」吸收外界熱能；體溫過高時則躲到「陰涼處」或洞穴中降溫",
+    "tip": "白雪筆記：冬天太陽出來時常看到蜥蜴趴在石頭上做日光浴，就是在幫身體充電升溫！"
+  },
+  {
+    "id": 42,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🥵",
+    "helper": "打噴嚏 🤧",
+    "q": "炎熱夏天或運動後，人體（內溫動物）會啟動哪些生理機制來「增加散熱、減少產熱」？",
+    "a": "1. 皮膚微血管「擴張」（血流量增加，臉變紅幫助散熱）\n2. 汗腺分泌「排汗」（汗液蒸發帶走熱量）\n3. 食慾減退、活動力降低（減少產熱）",
+    "tip": "白雪筆記：熱的時候血管張開＋流汗散熱，吃不下飯也是身體為了減少產熱！"
+  },
+  {
+    "id": 43,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🥶",
+    "helper": "愛睡覺 😴",
+    "q": "寒冷冬天時，人體會啟動哪些生理機制來「減少散熱、增加產熱」？",
+    "a": "1. 皮膚微血管「收縮」（血流量減少，減少散熱）\n2. 肌肉不由自主收縮「顫抖（發抖）」產生熱能\n3. 食慾增加（多吃產熱）、排汗減少",
+    "tip": "白雪筆記：冷到發抖其實是肌肉在幫你摩擦生熱，冬天特別容易嘴饞也是為了產熱！"
+  },
+  {
+    "id": 44,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🏦",
+    "helper": "萬事通博士 🤓",
+    "q": "人體體內的「肝臟」常被比喻成「血糖銀行」，請說明進食後與飢餓時肝臟如何調節血糖？",
+    "a": "進食後（血糖升高）：胰島素促使血糖進入細胞利用，並把多餘葡萄糖轉變成「肝糖」存進肝臟與肌肉\n飢餓時（血糖降低）：升糖素促使肝臟將「肝糖」分解回葡萄糖釋放至血液中",
+    "tip": "白雪筆記：存錢（葡萄糖→肝糖）找「胰島素」；領錢（肝糖→葡萄糖）找「升糖素」或「腎上腺素」！"
+  },
+  {
+    "id": 45,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "😋",
+    "helper": "開心果 😄",
+    "q": "為什麼肚子很餓時，如果忍耐一段時間不吃東西，反而就比較不覺得餓了？",
+    "a": "因為血糖過低會刺激胰島分泌「升糖素」，促使肝臟將儲存的「肝糖」分解成葡萄糖釋放到血液中，使血糖回升",
+    "tip": "白雪筆記：這就是血糖銀行自動提款救急的神奇機制！"
+  },
+  {
+    "id": 46,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "📈",
+    "helper": "萬事通博士 🤓",
+    "q": "下列哪些情況會使人體「血糖濃度升高」？(1)吃飯 (2)注射葡萄糖 (3)胰島素分泌 (4)升糖素分泌 (5)緊張分泌腎上腺素",
+    "a": "(1) 吃飯（小腸吸收養分）、(2) 注射葡萄糖、(4) 升糖素分泌、(5) 腎上腺素分泌皆會使血糖升高；只有 (3) 胰島素會使血糖降低",
+    "tip": "白雪筆記：全人體唯一能「降血糖」的激素就是「胰島素」！"
+  },
+  {
+    "id": 47,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🩺",
+    "helper": "害羞鬼 😊",
+    "q": "若人體「胰島素」分泌不足或作用失常，可能導致什麼疾病？血糖過低又會有什麼危險？",
+    "a": "胰島素不足 → 血糖過高，過多葡萄糖隨尿液排出，稱為「糖尿病」\n血糖過低 → 細胞能量不足，可能引發頭暈、昏迷甚至危及生命",
+    "tip": "白雪筆記：血糖太高得糖尿病，太低會昏迷，維持恆定超級重要！"
+  },
+  {
+    "id": 48,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "♻️",
+    "helper": "愛生氣 😠",
+    "q": "什麼是「排泄作用」？「排便（排遺）」屬於排泄作用嗎？為什麼？",
+    "a": "排泄作用是指排出「細胞代謝產生的廢物」（如 CO₂、尿素、多餘水分與鹽類）；「排便」排出的是未消化的食物殘渣，並非細胞代謝廢物，因此不屬於排泄作用！",
+    "tip": "白雪筆記：段考超級大陷阱！流汗、呼氣、排尿都是排泄，但「大便」不是排泄喔！"
+  },
+  {
+    "id": 49,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🧬",
+    "helper": "萬事通博士 🤓",
+    "q": "細胞分解「蛋白質」會產生毒性很強的含氮廢物「氨」，不同類型的動物如何排除含氮廢物？",
+    "a": "1. 水中單細胞生物、水螅、魚類：直接擴散排出「氨」（毒性最強、需大量水）\n2. 哺乳類（人類）、兩生類成體：肝臟將氨轉為「尿素」，由腎臟排出（毒性次之）\n3. 昆蟲、鳥類、爬蟲類：轉變為「尿酸」，混於糞便排出（毒性最弱、最省水）",
+    "tip": "白雪筆記：毒性排序：氨 ＞ 尿素 ＞ 尿酸；鳥大便白白的那層就是省水的「尿酸」！"
+  },
+  {
+    "id": 50,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🫘",
+    "helper": "開心果 😄",
+    "q": "人體的「泌尿系統」由哪四個器官依序組成？各自的功能為何？",
+    "a": "1. 腎臟：過濾血液中的尿素、多餘水分與鹽類，形成尿液\n2. 輸尿管：將尿液輸送至膀胱\n3. 膀胱：暫時儲存尿液\n4. 尿道：將尿液排出體外",
+    "tip": "白雪筆記：注意區分！「肝臟」把氨變尿素，「腎臟」過濾血液形成尿液！"
+  },
+  {
+    "id": 51,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🩸",
+    "helper": "萬事通博士 🤓",
+    "q": "血液流經「腎臟」前後，血液中的「尿素」濃度與「氧氣」濃度會如何改變？",
+    "a": "尿素濃度「大幅減少」（被過濾形成尿液排出）；氧氣濃度「減少」（腎臟細胞行呼吸作用消耗氧氣）",
+    "tip": "白雪筆記：離開腎臟的靜脈血，是全身「尿素最少」的血管！"
+  },
+  {
+    "id": 52,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "💧",
+    "helper": "打噴嚏 🤧",
+    "q": "人體排出水分與代謝廢物的器官，除了「腎臟（排尿）」之外，還有哪兩個重要器官？",
+    "a": "1. 肺臟：呼氣時排出二氧化碳與水氣\n2. 皮膚（汗腺）：排汗時排出水分、少量鹽類與少量尿素",
+    "tip": "白雪筆記：三大排泄器官＝肺（CO₂、水）、腎（尿素、水、鹽）、皮膚（水、鹽、少量尿素）！"
+  },
+  {
+    "id": 53,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🥤",
+    "helper": "糊塗蛋 🤪",
+    "q": "當人體攝取水分過少（或大量流汗）導致血液水分不足時，身體會產生什麼調節反應？",
+    "a": "血液濃度升高刺激「腦幹（口渴中樞）」，經大腦產生口渴感覺促使喝水；同時減少腎臟排尿量（尿液變少、顏色變深）",
+    "tip": "白雪筆記：喝水太少 → 腦幹提醒喝水＋腎臟減少排尿；喝水太多 → 腎臟增加排尿！"
+  },
+  {
+    "id": 54,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🐞",
+    "helper": "開心果 😄",
+    "q": "陸生動物為了防止體內水分散失，演化出哪些特殊構造？請舉出三種生物的例子。",
+    "a": "1. 昆蟲（如瓢蟲）：外骨骼\n2. 爬蟲類（如蛇、烏龜）：鱗片或骨板\n3. 哺乳類（如人類）：皮膚的角質層",
+    "tip": "白雪筆記：青蛙等兩生類皮膚沒有防止水分散失的構造，所以必須住在潮溼環境裡！"
+  },
+  {
+    "id": 55,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🌵",
+    "helper": "害羞鬼 😊",
+    "q": "陸生植物如何防止體內水分散失？仙人掌又有什麼特別的適應構造？",
+    "a": "一般陸生植物：葉表有「角質層」、樹幹有「樹皮」、乾燥時關閉「氣孔」\n仙人掌：葉特化成「針狀葉」減少蒸散，莖肥厚含葉綠素可儲水並代行光合作用",
+    "tip": "白雪筆記：植物缺水時保衛細胞失水軟掉，氣孔就會自動關閉鎖住水分！"
+  },
+  {
+    "id": 56,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "💦",
+    "helper": "愛睡覺 😴",
+    "q": "清晨常看到植物葉片邊緣掛著一顆顆水珠（不是露水），這是什麼現象？發生的原因為何？",
+    "a": "「泌液作用」；當土壤水分充足、空氣溼度高（蒸散作用微弱，氣孔關閉）時，根部仍持續吸水，多餘水分便從葉緣水孔排出",
+    "tip": "白雪筆記：蒸散排不出去，植物只好從葉子邊緣把多餘水分「擠」出來！"
+  },
+  {
+    "id": 57,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🚰",
+    "helper": "萬事通博士 🤓",
+    "q": "植物體內水分最主要的「獲得」與「散失」途徑分別是什麼？",
+    "a": "獲得：由「根部（根毛）」吸收土壤中的水分\n散失：主要由葉片氣孔進行「蒸散作用」散失（約占 90% 以上）",
+    "tip": "白雪筆記：根部吸水、氣孔蒸散，這也是水分能一路被拉到樹頂的主要拉力！"
+  },
+  {
+    "id": 58,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "☀️",
+    "helper": "開心果 😄",
+    "q": "在白天陽光充足與夜晚黑暗時，植物葉片同時進行或單獨進行哪些氣體代謝作用？淨排出氣體為何？",
+    "a": "白天：同時進行「光合作用」與「呼吸作用」，因光合速率＞呼吸速率，淨吸收 CO₂、淨釋出 O₂\n夜晚：只進行「呼吸作用」，吸收 O₂、釋出 CO₂",
+    "tip": "白雪筆記：植物晚上不會行光合作用，只會行呼吸作用排出二氧化碳喔！"
+  },
+  {
+    "id": 59,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "🏥",
+    "helper": "愛生氣 😠",
+    "q": "如果一個人的腎臟嚴重衰竭無法正常運作，體內會累積什麼有毒物質？醫學上通常如何救治？",
+    "a": "體內會累積過多「尿素」等含氮廢物與水分導致尿毒症；須透過「血液透析（洗腎）」或「腎臟移植」來維持生命",
+    "tip": "白雪筆記：洗腎機就是代替腎臟幫血液過濾尿素的人工機器，平常一定要少鹽多喝水保護腎臟！"
+  },
+  {
+    "id": 60,
+    "unit": "6",
+    "unitLabel": "CH6 生物體內的恆定性",
+    "emoji": "👑",
+    "helper": "七矮人全體 ⛏️",
+    "q": "終極大統整：人體「體溫」、「呼吸」、「血糖」與「水分」四大恆定，分別主要由哪個中樞或器官主導調節？",
+    "a": "1. 體溫與呼吸頻率：腦幹（受血溫、CO₂ 刺激）\n2. 血糖恆定：胰島（胰島素/升糖素）、腎上腺與肝臟\n3. 水分與尿素恆定：腦幹（口渴）與腎臟（排尿）",
+    "tip": "白雪筆記：恭喜白雪公主破關！60 題生物核心考點全部拿下，段考一定閃耀滿分！"
+  }
+];
+
+    const STORAGE_KEY = "bio_7a_exam3_snowwhite_rpg_60cards_v1";
+
+    const RANKS = [
+      { min: 0,  lv: "Lv.1", title: "森林見習白雪", avatar: "🍎" },
+      { min: 12, lv: "Lv.2", title: "小鳥合唱夥伴", avatar: "🐦" },
+      { min: 25, lv: "Lv.3", title: "七矮人尋寶隊員", avatar: "⛏️" },
+      { min: 40, lv: "Lv.4", title: "魔鏡智慧守護者", avatar: "🪞" },
+      { min: 55, lv: "Lv.5", title: "童話生物滿分公主", avatar: "👑" }
+    ];
+
+    const COMBO_MESSAGES = [
+      "🪞 魔鏡說：世界上生物最厲害的就是你！",
+      "⛏️ 萬事通博士敲出【知識紅寶石】！記憶力大爆發！",
+      "🐦 森林小鳥飛來合唱慶祝！連擊太帥啦！",
+      "🍎 獲得閃亮【智慧金蘋果】！段考高分穩穩拿！",
+      "😄 開心果與七矮人手舞足蹈為你歡呼！"
+    ];
+
+    let state = {
+      theme: "apple",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const backHelper = document.getElementById("backHelper");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const appleCount = document.getElementById("appleCount");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroAvatar = document.getElementById("heroAvatar");
+    const heroExp = document.getElementById("heroExp");
+    const reviewCount = document.getElementById("reviewCount");
+    const magicToast = document.getElementById("magicToast");
+
+    let toastTimer = null;
+    function showMagicToast(msg) {
+      magicToast.textContent = msg;
+      magicToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => magicToast.classList.remove("show"), 2300);
+    }
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "5") return ordered.filter(c => c.unit === "5");
+      if (state.filter === "6") return ordered.filter(c => c.unit === "6");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function updateRpgHud(masteredTotal) {
+      let rank = RANKS[0];
+      for (const r of RANKS) {
+        if (masteredTotal >= r.min) rank = r;
+      }
+      heroAvatar.textContent = rank.avatar;
+      heroTitle.textContent = `${rank.lv} ${rank.title}`;
+      heroExp.textContent = `EXP ${masteredTotal * 10} / ${CARDS_DATA.length * 10}`;
+      appleCount.textContent = masteredTotal;
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      updateRpgHud(masteredTotal);
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已破關 ${masteredTotal} / ${CARDS_DATA.length} 題`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 張";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 張`;
+
+      const unitClass = card.unit === "5" ? "unit-tag unit-5" : "unit-tag unit-6";
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `#${String(card.id).padStart(2, "0")}`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+      backHelper.textContent = `夥伴：${card.helper}`;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "🍎 已破關" : st === "review" ? "🔁 待複習" : "📌 尚未挑戰";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["🍎", "👑", "✨", "💎", "🌸", "⭐"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 90;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 42;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 760 + Math.random() * 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "🍎 已破關" : st === "review" ? "🔁 待複習" : "📌 未挑戰";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          const msg = COMBO_MESSAGES[Math.floor(Math.random() * COMBO_MESSAGES.length)];
+          showMagicToast(`${state.combo} 連擊！${msg}`);
+        }
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "👑🍎",
+          title: "童話奇蹟！60 題生物全數征服 🎉",
+          desc: "太厲害了！你已經收集滿 60 顆智慧金蘋果並晉升「Lv.5 童話生物滿分公主」，魔鏡與七矮人為你歡呼，段考一定閃耀滿分！",
+          buttons: [{ label: "耶！開童話慶功宴！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+      showMagicToast("🔀 七矮人把 60 張魔法卡片重新洗牌囉！");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🪞",
+        title: "要施展魔鏡重置進度嗎？",
+        desc: "這會清除目前的等級、金蘋果數與已破關紀錄，讓白雪公主從 Lv.1 重新展開 60 題生物冒險！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "確定重置",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
