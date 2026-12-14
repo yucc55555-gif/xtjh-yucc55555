@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上英語三段｜名偵探柯南 RPG 60 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0066ff 0%, #00c6ff 50%, #ff4757 100%);
+      --blob-1: rgba(255, 255, 255, 0.36);
+      --blob-2: rgba(255, 71, 87, 0.36);
+      --blob-3: rgba(255, 224, 102, 0.38);
+      --accent: #005ce6;
+      --accent-2: #ff3838;
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.56);
+      --card-front-bg: rgba(255, 255, 255, 0.95);
+      --card-back-bg: rgba(255, 255, 255, 0.99);
+      --text-dark: #1e272e;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 5 款名偵探柯南鮮豔漸層背景主題 */
+    body[data-theme="conan"] {
+      --bg-gradient: linear-gradient(135deg, #0066ff 0%, #00c6ff 52%, #ff4757 100%);
+      --accent: #005ce6;
+      --accent-2: #ff3838;
+    }
+    body[data-theme="bowtie"] {
+      --bg-gradient: linear-gradient(135deg, #ff2e63 0%, #ff6b6b 48%, #ffd166 100%);
+      --accent: #e62253;
+      --accent-2: #ff9f1a;
+    }
+    body[data-theme="kid"] {
+      --bg-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #00f2fe 100%);
+      --accent: #5f27cd;
+      --accent-2: #00a8ff;
+    }
+    body[data-theme="haibara"] {
+      --bg-gradient: linear-gradient(135deg, #f857a6 0%, #ff5858 50%, #ffc371 100%);
+      --accent: #e84393;
+      --accent-2: #ff6348;
+    }
+    body[data-theme="agasa"] {
+      --bg-gradient: linear-gradient(135deg, #00b09b 0%, #2ed573 48%, #ffe066 100%);
+      --accent: #009432;
+      --accent-2: #f39c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 850px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      padding: 15px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Inline SVG Conan Red Bowtie + Magnifying Glass Badge */
+    .conan-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0044cc, #00a8ff);
+      border: 2.5px solid #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-conan   { background: linear-gradient(135deg, #0066ff, #ff4757); }
+    .dot-bowtie  { background: linear-gradient(135deg, #ff2e63, #ffd166); }
+    .dot-kid     { background: linear-gradient(135deg, #6a11cb, #00f2fe); }
+    .dot-haibara { background: linear-gradient(135deg, #f857a6, #ffc371); }
+    .dot-agasa   { background: linear-gradient(135deg, #00b09b, #ffe066); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .filter-group, .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.36);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    /* RPG Detective HUD */
+    .rpg-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 16px;
+      padding: 7px 12px;
+      color: #ffffff;
+    }
+    .hero-avatar {
+      font-size: 1.55rem;
+      background: linear-gradient(135deg, #ffd43b, #ff6b6b);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .hero-level {
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .hero-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 13px;
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd43b, #ff4757, #2ed573);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-medal {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #005ce6, #00c6ff);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff3838, #ff9f1a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(255, 56, 56, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop { transform: scale(1.18); }
+
+    /* Conan Truth Toast Banner */
+    .truth-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #0044cc, #ff2e63);
+      color: #ffffff;
+      border: 2.5px solid #ffd43b;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      z-index: 120;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .truth-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 3D Flashcard Stage */
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 410px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 410px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 410px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .unit-tag {
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .unit-5 { background: linear-gradient(135deg, #0066ff, #00a8ff); }
+    .unit-6 { background: linear-gradient(135deg, #ff2e63, #ff7f50); }
+
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #2f3542;
+    }
+    .helper-chip {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff0f3;
+      color: #c81d4e;
+      border: 1.5px solid #ff8fa3;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 8px;
+      gap: 14px;
+    }
+
+    .rpg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .speaker-conan {
+      background: #e7f1ff;
+      color: #0044cc;
+      border: 1.5px solid #74b9ff;
+    }
+    .speaker-truth {
+      background: #ffe3e8;
+      color: #c9184a;
+      border: 1.5px solid #ff758f;
+    }
+
+    .card-emoji {
+      font-size: 3.05rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      max-width: 700px;
+    }
+
+    .answer-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.6;
+      color: #1e272e;
+      background: linear-gradient(transparent 66%, rgba(255, 224, 102, 0.56) 66%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 720px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(135deg, #eef6ff, #fff5f7);
+      border-left: 5px solid #0066ff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.52;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav    { background: rgba(255, 255, 255, 0.96); color: #2f3542; }
+    .btn-review { background: linear-gradient(135deg, #ffa502, #ff6348); color: #ffffff; }
+    .btn-master { background: linear-gradient(135deg, #0066ff, #ff2e63); color: #ffffff; }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.3rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #0066ff, #ff2e63);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #eef6ff;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.3rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 640px) {
+      .question-text { font-size: 1.13rem; }
+      .answer-text   { font-size: 1.06rem; }
+      .card-face     { padding: 18px 16px; min-height: 390px; }
+      .stage, .card-3d { min-height: 390px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="conan">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="truth-toast" id="truthToast">🎀 真相只有一個！</div>
+
+  <main class="app-container">
+    <!-- Header & Theme Switcher -->
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="conan-badge" aria-hidden="true">
+            <!-- Custom Cute Conan Red Bowtie + Magnifying Glass SVG -->
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="24" r="13" fill="#ffffff" fill-opacity="0.22" stroke="#ffd43b" stroke-width="3.5"/>
+              <path d="M41 33L50 42" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M12 40L28 48L12 56V40Z" fill="#ff2e63" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M52 40L36 48L52 56V40Z" fill="#ff2e63" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="32" cy="48" r="5.5" fill="#ff4757" stroke="#ffffff" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <h1>名偵探柯南 RPG｜七上英語三段學習卡</h1>
+            <p>Unit 5 日期與節日 (30) × Unit 6 There is / are (30)</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換 5 款柯南鮮豔漸層背景">
+          <button class="theme-dot dot-conan active" data-set-theme="conan" aria-label="柯南藍紅"></button>
+          <button class="theme-dot dot-bowtie" data-set-theme="bowtie" aria-label="變聲領結紅"></button>
+          <button class="theme-dot dot-kid" data-set-theme="kid" aria-label="怪盜基德月光紫"></button>
+          <button class="theme-dot dot-haibara" data-set-theme="haibara" aria-label="灰原哀莓果粉"></button>
+          <button class="theme-dot dot-agasa" data-set-theme="agasa" aria-label="阿笠博士發明綠"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部案件 (60)</button>
+          <button class="pill-btn" data-filter="5">Unit 5 日期節日 (30)</button>
+          <button class="pill-btn" data-filter="6">Unit 6 There is/are (30)</button>
+          <button class="pill-btn" data-filter="review">待複習 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">🗺️ 案件總覽</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RPG Detective HUD -->
+    <section class="glass-panel">
+      <div class="rpg-hud">
+        <div class="hero-box">
+          <div class="hero-avatar" id="heroAvatar">🔍</div>
+          <div>
+            <div class="hero-level" id="heroTitle">Lv.1 少年偵探團新人</div>
+            <div class="hero-sub" id="heroExp">EXP 0 / 600</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已破案 0 / 60 題</span>
+            <span id="indexText">第 1 / 60 案</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-badges">
+          <div class="badge-medal" title="破案獲得偵探勳章">
+            <span>🔍</span>
+            <span id="medalCount">0</span>
+          </div>
+          <div class="combo-badge" id="comboBadge" title="連續破案觸發柯南秘密道具">
+            <span>⚡</span>
+            <span>連擊 <span id="comboCount">0</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flashcard -->
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="frontUnit">Unit 5 日期與節日</span>
+              <span class="card-num-badge" id="frontNum">Case #01</span>
+            </div>
+            <span class="status-pill" id="frontStatus">📌 尚未破案</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-conan">🕵️‍♂️ 柯南線索提問：這道英語謎題的真相是？</div>
+            <div class="card-emoji" id="frontEmoji">📅</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+
+          <div class="flip-hint">🔍 點擊卡片或按空白鍵，讓柯南揭曉唯一真相！</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="backUnit">Unit 5 日期與節日</span>
+              <span class="card-num-badge" id="backNum">Case #01</span>
+              <span class="helper-chip" id="backHelper">裝備：蝴蝶結變聲器 🎀</span>
+            </div>
+            <span class="status-pill" id="backStatus">📌 尚未破案</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-truth">🎀 真相只有一個！推理揭曉：</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+
+          <div class="flip-hint">🔄 再點一次回到案件線索</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">🔍🏆</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">「待複習」的懸案全部偵破啦！</h2>
+      <p style="color: #57606f; font-weight: 500;">真不愧是名偵探！可以切回「全部案件 (60)」繼續挑戰或洗牌複習。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部案件</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一案</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待複習</button>
+      <button class="action-btn btn-master" id="masterBtn">🔍 破案了 (+10 EXP)</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一案 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待複習｜2 破案拿偵探勳章</div>
+  </main>
+
+  <!-- Custom Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🏆</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- 60 Cases Overview Modal -->
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">🗺️ 米花市案件總覽（全部 60 題快速跳轉）</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "📅",
+    "helper": "蝴蝶結變聲器 🎀",
+    "q": "英文詢問「今天幾月幾號？」最標準的問句是什麼？回答時日期前面要加介系詞 on 嗎？",
+    "a": "What's the date today?\n回答：It's / Today is + 月份 + 序數.（不加 on！例如：It's May 5th.）",
+    "tip": "柯南推理筆記：段考第一大陷阱！問「What's the date today?」直接回答日期「不加 on」；問「When is...?」才要加 on！"
+  },
+  {
+    "id": 2,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "📆",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "分辨「What day is it?」與「What's the date today?」兩者詢問的對象有何不同？",
+    "a": "What day is it? → 問「星期幾」（答：It's Sunday.）\nWhat's the date today? → 問「幾月幾號」（答：It's June thirteenth.）",
+    "tip": "柯南推理筆記：day 問星期（Monday~Sunday）；date 問日期（月份＋幾號），一字之差千萬別看錯！"
+  },
+  {
+    "id": 3,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "❓",
+    "helper": "手錶型麻醉槍 ⌚",
+    "q": "詢問某個節日或活動「在什麼時候」要用哪個疑問詞？回答「某月某日」要用哪個介系詞？",
+    "a": "疑問詞：When（例如：When is your birthday?）\n介系詞：on（例如：It's on November 14th.）",
+    "tip": "柯南推理筆記：特定某一天（包含幾月幾號、星期幾）全部用介系詞「on」；只有年份或月份才用「in」！"
+  },
+  {
+    "id": 4,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🗓️",
+    "helper": "灰原哀 🧪",
+    "q": "快速拼出序數「第一、第二、第三、第四」的英文完整拼法與縮寫！",
+    "a": "第一：first (1st)\n第二：second (2nd)\n第三：third (3rd)\n第四：fourth (4th)",
+    "tip": "柯南推理筆記：1、2、3 結尾特別變化（st, nd, rd），其他大多直接加 th！"
+  },
+  {
+    "id": 5,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🔢",
+    "helper": "阿笠博士 👴",
+    "q": "最容易拼錯的五大序數：「第五、第八、第九、第十二、第二十」英文怎麼拼？",
+    "a": "第五：fifth（ve 改 f 加 th）\n第八：eighth（去 t 直接加 h）\n第九：ninth（去 e 加 th）\n第十二：twelfth（ve 改 f 加 th）\n第二十：twentieth（去 y 改 ie 加 th）",
+    "tip": "柯南推理筆記：段考拼字必考這五個魔王！口訣：五和十二 ve 改 f，八少 t、九去 e，整十去 y 改 ieth！"
+  },
+  {
+    "id": 6,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🎂",
+    "helper": "太陽能滑板 🛹",
+    "q": "如何用英文寫出「12 月 31 日」與「2 月 29 日」？（數字請用英文拼出）",
+    "a": "12 月 31 日：December thirty-first\n2 月 29 日：February twenty-ninth",
+    "tip": "柯南推理筆記：二十一以上的序數，只把「個位數」改成序數，十位數維持基數，中間加連字號（-）！"
+  },
+  {
+    "id": 7,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🦃",
+    "helper": "毛利蘭 🥋",
+    "q": "美國的「感恩節（Thanksgiving）」是在什麼時候？請用完整英文句子回答。",
+    "a": "It's on the fourth Thursday of November.\n（在十一月的第四個星期四。）",
+    "tip": "柯南推理筆記：「某月的第幾個星期幾」句型：on the + 序數 + 星期 + of + 月份！"
+  },
+  {
+    "id": 8,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "💐",
+    "helper": "毛利蘭 🥋",
+    "q": "臺灣的「母親節（Mother's Day）」在什麼時候？若只說「在五月」介系詞怎麼用？",
+    "a": "完整日期：It's on the second Sunday of May.（五月第二個星期天）\n只說月份：Mother's Day is in May.（單獨月份用 in）",
+    "tip": "柯南推理筆記：有講到「星期天」用 on；只講「五月」沒有日期，一定要改用 in！"
+  },
+  {
+    "id": 9,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "👔",
+    "helper": "服部平次 🧢",
+    "q": "臺灣的「父親節」與美國的「父親節」分別在什麼時候？（請用英文回答）",
+    "a": "臺灣：It's on August eighth (8th).（八月八日）\n美國：It's on the third Sunday of June.（六月的第三個星期天）",
+    "tip": "柯南推理筆記：題目有寫 in Taiwan 還是 in the USA 要睜大眼睛看清楚喔！"
+  },
+  {
+    "id": 10,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🎄",
+    "helper": "怪盜基德 🎩",
+    "q": "請配對四大西方與國定節日日期：Christmas Eve、Christmas、New Year's Eve、New Year's Day。",
+    "a": "Christmas Eve（聖誕夜）：December 24th\nChristmas（聖誕節）：December 25th\nNew Year's Eve（跨年夜/元旦前夕）：December 31st\nNew Year's Day（元旦）：January 1st",
+    "tip": "柯南推理筆記：Eve 就是「前夕」，所以都在正式節日的前一天！"
+  },
+  {
+    "id": 11,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🎃",
+    "helper": "少年偵探團 🔍",
+    "q": "萬聖節（Halloween）與臺灣教師節（Teacher's Day）的英文日期分別是什麼？",
+    "a": "Halloween：on October 31st (thirty-first)\nTeacher's Day in Taiwan：on September 28th (twenty-eighth)",
+    "tip": "柯南推理筆記：月份縮寫與拼法要熟記：September (Sep.)、October (Oct.)、November (Nov.)、December (Dec.)！"
+  },
+  {
+    "id": 12,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "❄️",
+    "helper": "灰原哀 🧪",
+    "q": "1 月到 6 月的英文單字容易拼錯的是哪幾個？請一次默背 1～6 月！",
+    "a": "1 月 January、2 月 February、3 月 March、4 月 April、5 月 May、6 月 June",
+    "tip": "柯南推理筆記：特別小心 February 中間有「ru」，別漏拼了 r！所有月份開頭都要大寫！"
+  },
+  {
+    "id": 13,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🍂",
+    "helper": "阿笠博士 👴",
+    "q": "請默背 7 月到 12 月的英文單字，並寫出「9 月 30 日」的英文！",
+    "a": "7 月 July、8 月 August、9 月 September、10 月 October、11 月 November、12 月 December\n9 月 30 日：September thirtieth",
+    "tip": "柯南推理筆記：三十是 thirty，改序數去 y 加 ieth → thirtieth！"
+  },
+  {
+    "id": 14,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "⏰",
+    "helper": "增強腳力球鞋 👟",
+    "q": "時間介系詞 in / on / at 怎麼分？請填入：(1) ___ nine thirty (2) ___ July 10, 1999 (3) ___ December (4) ___ Friday evenings。",
+    "a": "(1) at nine thirty（幾點幾分用 at）\n(2) on July 10, 1999（有明確日期用 on）\n(3) in December（單獨月份用 in）\n(4) on Friday evenings（特定某天的早午晚用 on）",
+    "tip": "柯南推理筆記：只要出現「星期幾」或「幾月幾號」，不管後面有沒有年份或晚上，通通優先用「on」！"
+  },
+  {
+    "id": 15,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "👤",
+    "helper": "蝴蝶結變聲器 🎀",
+    "q": "英文人稱代名詞的「受格」（放在動詞或介系詞後面）有哪些？請對應主格 I, you, he, she, it, we, they。",
+    "a": "I → me、you → you、he → him、she → her、it → it、we → us、they → them",
+    "tip": "柯南推理筆記：例句：My parents are nice to me. I like them very much.（介系詞 to 與動詞 like 後都用受格！）"
+  },
+  {
+    "id": 16,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "💡",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "句型陷阱題：「This is my ___ to stay in America.」應該填 (A) the second year 還是 (B) second year？為什麼？",
+    "a": "(B) second year！\n因為序數前面已經有「所有格（my）」時，不可再加定冠詞 the！",
+    "tip": "柯南推理筆記：所有格（my, his, her）與 the 是死對頭，絕對不能同時出現在序數前面！"
+  },
+  {
+    "id": 17,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🙏",
+    "helper": "毛利蘭 🥋",
+    "q": "Unit 5 課文重要片語：「按照順序繞著桌子表達感謝」與「對……感到感謝」英文怎麼說？",
+    "a": "1. Let's go around the table and give our thanks.\n2. be thankful for + 人/事物（例如：I'm thankful for my family.）",
+    "tip": "柯南推理筆記：thankful 是形容詞，搭配 be 動詞與介系詞「for」！"
+  },
+  {
+    "id": 18,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🍗",
+    "helper": "少年偵探團 🔍",
+    "q": "課文片語：「準備好要……了」與「那……呢？」英文怎麼表達？",
+    "a": "1. be ready for + 名詞（例如：I'm ready for the second leg. 我準備好要吃第二隻火雞腿了。）\n2. How about...?（例如：How about you, girls?）",
+    "tip": "柯南推理筆記：be ready for 後面接名詞，詢問對方意見用 How about you?"
+  },
+  {
+    "id": 19,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "⭐",
+    "helper": "灰原哀 🧪",
+    "q": "單字「important（重要的）」常搭配哪兩個介系詞？請翻譯：「它在美國是一個重要的節日。」",
+    "a": "常搭配介系詞 to 或 for（be important to/for sb.）\n翻譯：It's an important holiday in the USA.",
+    "tip": "柯南推理筆記：important 開頭是母音發音，所以「一個重要的節日」要用「an」important holiday！"
+  },
+  {
+    "id": 20,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "💌",
+    "helper": "怪盜基德 🎩",
+    "q": "一字多義：單字「date」除了「日期」之外，還有什麼常見意思？片語「去約會」怎麼說？",
+    "a": "也表示「約會」；去約會：go on a date（例如：Can we go on a date tonight?）",
+    "tip": "柯南推理筆記：新一和小蘭去約會就是 go on a date！"
+  },
+  {
+    "id": 21,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🌙",
+    "helper": "手錶型麻醉槍 ⌚",
+    "q": "課文時間片語：「在感恩節的晚上」與「在感恩節的前一天」英文怎麼寫？",
+    "a": "在感恩節的晚上：on the night of Thanksgiving\n在感恩節的前一天：the day before Thanksgiving",
+    "tip": "柯南推理筆記：特定某個節日的晚上，介系詞要用「on」！before 表示「在…之前」。"
+  },
+  {
+    "id": 22,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "➕",
+    "helper": "阿笠博士 👴",
+    "q": "課文副詞「also（也）」與「too（也）」在句子中的位置有什麼不同？",
+    "a": "also：放在 be 動詞後面、一般動詞前面（My birthday is also next week.）\ntoo：放在句尾，前面通常加逗號（My brother's birthday is on that day, too.）",
+    "tip": "柯南推理筆記：位置記牢：be 動詞 + also；句尾 + , too！"
+  },
+  {
+    "id": 23,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "😰",
+    "helper": "服部平次 🧢",
+    "q": "Unit 5 閱讀《The Christmas Dinner》中，農場動物看到喬的太太走過來時非常「緊張」，這個形容詞怎麼拼？",
+    "a": "nervous（例句：The animals are nervous.）",
+    "tip": "柯南推理筆記：動物們緊張到以為自己要變成聖誕大餐啦！"
+  },
+  {
+    "id": 24,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🐷",
+    "helper": "太陽能滑板 🛹",
+    "q": "閱讀《The Christmas Dinner》中，彼得豬「正在發抖」、凱莉牛「跑來跑去」、茹比兔「跳上跳下」的英文動詞片語為何？",
+    "a": "正在發抖：is shaking（shake 去 e 加 ing）\n跑來跑去：is running around（run 重複 n 加 ing）\n跳上跳下：is jumping up and down",
+    "tip": "柯南推理筆記：注意現在分詞變化：shake → shaking、run → running！"
+  },
+  {
+    "id": 25,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🦃",
+    "helper": "增強腳力球鞋 👟",
+    "q": "閱讀中泰德火雞「大喊著」：「不要吃我！我又小又瘦。」英文怎麼說？",
+    "a": "Teddy the turkey is crying out, \"Oh no! Don't eat me! I'm small and thin.\"",
+    "tip": "柯南推理筆記：cry out 是「大喊」，祈使句否定用「Don't + 原形動詞」！"
+  },
+  {
+    "id": 26,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🍀",
+    "helper": "灰原哀 🧪",
+    "q": "閱讀句型：「大家都在想：『幸運兒』會是誰？」中，主詞 Everyone 搭配的 be 動詞是單數 is 還是複數 are？",
+    "a": "單數 is！\nEveryone is thinking, \"Who is the 'lucky' animal?\"",
+    "tip": "柯南推理筆記：Everyone / Everybody 雖然翻成「大家」，但在英文文法裡一律視為「第三人稱單數」，搭 is！"
+  },
+  {
+    "id": 27,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🚶",
+    "helper": "毛利蘭 🥋",
+    "q": "閱讀結局：「喬的太太只是在散步。農場裡的動物都很安全。」中的「只是」、「散步」與「安全的」英文怎麼說？",
+    "a": "只是：only\n散步：take a walk（is only taking a walk）\n安全的：safe（The animals on the farm are safe.）",
+    "tip": "柯南推理筆記：呼！原來聖誕晚餐是廚房裡的那條魚（The Christmas dinner is the fish in the kitchen.）！"
+  },
+  {
+    "id": 28,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "✍️",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "英文日期有「美式（月＋日）」與「英式（the＋序數＋of＋月）」兩種寫法，請用兩種方式寫出「1 月 1 日」！",
+    "a": "美式：January first (January 1st)\n英式：the first of January",
+    "tip": "柯南推理筆記：看到「the + 序數 + of + 月份」別慌張，它跟「月份 + 序數」意思完全一樣！"
+  },
+  {
+    "id": 29,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🗓️",
+    "helper": "蝴蝶結變聲器 🎀",
+    "q": "翻譯練習：「今天是十二月十五日，是我們學校的校慶。」（用 What's the date 的答句寫法）",
+    "a": "Today is December fifteenth, and it is our school day.",
+    "tip": "柯南推理筆記：fifteenth 注意不是 fiveteenth，要寫成 fifteenth 喔！"
+  },
+  {
+    "id": 30,
+    "unit": "5",
+    "unitLabel": "Unit 5 日期與節日",
+    "emoji": "🎯",
+    "helper": "服部平次 🧢",
+    "q": "文法除錯：「When is Halloween? — It's in October thirty-one.」這句話有哪「兩處」文法錯誤？",
+    "a": "1. 介系詞錯誤：特定日期應用「on」，不可用 in\n2. 數字錯誤：日期要用序數「thirty-first (31st)」，不可用基數 thirty-one\n正確：It's on October 31st.",
+    "tip": "柯南推理筆記：破案關鍵：看到具體日期，檢查「on」＋「序數」這兩個線索就對了！"
+  },
+  {
+    "id": 31,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🦁",
+    "helper": "蝴蝶結變聲器 🎀",
+    "q": "「There is / There are」句型用來表達什麼意思？基本句型結構為何？",
+    "a": "表達「某個地方有某人/某物」\n結構：There is / are + 主詞 + 地點（介系詞片語 / here / over there）.",
+    "tip": "柯南推理筆記：千萬別翻成「那裡有」又多寫 have！There is/are 本身就是「有」，絕不可與 have 連用！"
+  },
+  {
+    "id": 32,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "⚖️",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "在「There is / There are」句型中，be 動詞要用 is 還是 are 是由什麼決定的？哪一個可以縮寫？",
+    "a": "由後面的「主詞」決定：單數名詞或不可數名詞用 is，複數名詞用 are。\n縮寫：There is = There's；但「There are 不可以縮寫」！",
+    "tip": "柯南推理筆記：如果後面有兩個以上並列主詞（如 There is a dog and two cats），be 動詞依「最靠近的那個主詞」決定！"
+  },
+  {
+    "id": 33,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🐘",
+    "helper": "灰原哀 🧪",
+    "q": "「some」與「any」在 There is/are 句型中應該怎麼區分使用？",
+    "a": "some：用於「肯定句」（There are some elephants behind the lion.）\nany：用於「否定句」與「疑問句」（Are there any tigers? / There aren't any books.）",
+    "tip": "柯南推理筆記：口訣：「肯定用 some，疑問否定用 any」！"
+  },
+  {
+    "id": 34,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🚫",
+    "helper": "手錶型麻醉槍 ⌚",
+    "q": "There is/are 的「否定句」有哪兩種表達方式？（以「房子裡沒有狗」為例）",
+    "a": "1. There isn't a / any dog in the house.\n2. There is no dog in the house.（no = not a / not any，後面不加 a 或 any）",
+    "tip": "柯南推理筆記：小心陷阱！用了 no 就不能再加 not 或 a/any（不可寫 There isn't no dog）！"
+  },
+  {
+    "id": 35,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "❔",
+    "helper": "增強腳力球鞋 👟",
+    "q": "如何將「There is a monkey on the branch.」改為疑問句，並寫出肯定與否定簡答？",
+    "a": "疑問句：Is there a monkey on the branch?\n肯定簡答：Yes, there is.（不可縮寫成 Yes, there's!）\n否定簡答：No, there isn't.",
+    "tip": "柯南推理筆記：肯定簡答「Yes, there is.」絕對不可以縮寫，這是段考超愛考的送分題！"
+  },
+  {
+    "id": 36,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "📚",
+    "helper": "阿笠博士 👴",
+    "q": "如何將「Yes, there are some cows on the farm.」造原問句？並寫出它的否定詳答。",
+    "a": "原問句：Are there any cows on the farm?（注意 some 要改 any！）\n否定詳答：No, there aren't. There aren't any cows on the farm.",
+    "tip": "柯南推理筆記：從肯定句變疑問句，記得把「some」變成「any」才不會被扣分！"
+  },
+  {
+    "id": 37,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🅰️",
+    "helper": "少年偵探團 🔍",
+    "q": "「Is there ___ elephant over there?」空格該填 a 還是 an？為什麼？",
+    "a": "an！因為 elephant 的字首是母音發音 /ɛ/，單數可數名詞前要搭配冠詞 an（an elephant、an eraser、an oxpecker）。",
+    "tip": "柯南推理筆記：看到 a, e, i, o, u 母音開頭的單數名詞，立刻檢查是不是要填 an！"
+  },
+  {
+    "id": 38,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🦊",
+    "helper": "服部平次 🧢",
+    "q": "複數名詞變化檢查：請寫出 fox, bush, hippo, kangaroo, monkey, mouse 的複數形式！",
+    "a": "fox → foxes（x 結尾加 es）\nbush → bushes（sh 結尾加 es）\nhippo → hippos、kangaroo → kangaroos、monkey → monkeys（直接加 s）\nmouse → mice（不規則變化）",
+    "tip": "柯南推理筆記：字尾是 s, x, sh, ch 加 es；字尾是母音+y（monkey）直接加 s！"
+  },
+  {
+    "id": 39,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "👑",
+    "helper": "怪盜基德 🎩",
+    "q": "Unit 6 對話中，柴克說「你看，那邊有一隻獅子。」，由紀說「萬獸之王。」英文怎麼說？",
+    "a": "Zac: Look. There's a lion over there.\nYuki: Wow. The king of animals.",
+    "tip": "柯南推理筆記：「在那邊」是片語 over there，本身就是地點副詞，前面不加介系詞！"
+  },
+  {
+    "id": 40,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🐘",
+    "helper": "毛利蘭 🥋",
+    "q": "對話中關於大象的冷知識：「大象爸爸從來不會跟牠們的家人生活在象群裡面。」中的「從不」與「獸群/象群」英文怎麼說？",
+    "a": "從不：never\n象群/獸群：herd（Father elephants are never in the herd with their family.）",
+    "tip": "柯南推理筆記：never 放在 be 動詞後面（are never）！herd 指草食性動物的群體。"
+  },
+  {
+    "id": 41,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "😲",
+    "helper": "太陽能滑板 🛹",
+    "q": "對話中常考的三大口語回應：「不是這樣的」、「這我是第一次聽說」、「很高興知道」英文怎麼說？",
+    "a": "1. 不是這樣的：Not really.\n2. 這我是第一次聽說：That's new to me.\n3. 很高興知道：Good to know.",
+    "tip": "柯南推理筆記：這三句在對話選擇題與聽力測驗出現頻率超高，一定要整句背起來！"
+  },
+  {
+    "id": 42,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🐯",
+    "helper": "灰原哀 🧪",
+    "q": "「非洲有任何老虎嗎？」「不，沒有。老虎來自亞洲。」請翻譯成英文！",
+    "a": "A: Are there any tigers in Africa?\nB: No, there aren't. Tigers are from Asia.",
+    "tip": "柯南推理筆記：洲名要大寫：Africa（非洲）、Asia（亞洲）；「來自…」用 be from！"
+  },
+  {
+    "id": 43,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🦓",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "對話重點句：「那個在斑馬背上的是什麼？」「一隻牛椋鳥。牛椋鳥對斑馬大有幫助。」英文怎麼說？",
+    "a": "A: What's that on the zebra's back?\nB: An oxpecker. Oxpeckers are a big help to zebras.",
+    "tip": "柯南推理筆記：「對…大有幫助」＝ be a big help to + 對象（這裡的 help 是名詞喔！）。"
+  },
+  {
+    "id": 44,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🎓",
+    "helper": "阿笠博士 👴",
+    "q": "翻譯課文稱讚句：「對我來說，你真是一個動物專家。」其中「專家」的英文怎麼拼？",
+    "a": "You really are an animal expert to me.\n專家：expert（母音開頭，搭配 an）",
+    "tip": "柯南推理筆記：to me 放在句尾表示「對我來說」！"
+  },
+  {
+    "id": 45,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🌍",
+    "helper": "蝴蝶結變聲器 🎀",
+    "q": "Unit 6 閱讀《Oxpeckers and Zebras》開頭：「在動物世界，有些動物能互相幫助。」英文怎麼說？",
+    "a": "In the animal world, some animals can help each other.",
+    "tip": "柯南推理筆記：「互相、彼此」＝ each other；情態助動詞 can 後面一定要接「原形動詞」！"
+  },
+  {
+    "id": 46,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "📌",
+    "helper": "少年偵探團 🔍",
+    "q": "閱讀片語：「以下是一個例子」英文怎麼說？「例子」怎麼拼？",
+    "a": "Here is one example — oxpeckers and zebras.\n例子：example（例：for example 例如）",
+    "tip": "柯南推理筆記：Here is + 單數名詞（Here is one example），Here are + 複數名詞！"
+  },
+  {
+    "id": 47,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🐛",
+    "helper": "手錶型麻醉槍 ⌚",
+    "q": "閱讀句型：「斑馬的毛皮裡面有很多蟲子，而這些蟲子對牠們是有壞處的。」英文怎麼寫？",
+    "a": "There are many bugs in the zebras' coat, and these bugs are bad for them.",
+    "tip": "柯南推理筆記：「對…有害/有壞處」＝ be bad for + 受格；複數名詞 s 結尾的所有格直接加一撇（zebras'）！"
+  },
+  {
+    "id": 48,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🧹",
+    "helper": "增強腳力球鞋 👟",
+    "q": "閱讀重要動詞片語：「清除/清理乾淨」與「提供 A 給 B」英文怎麼用？",
+    "a": "1. clean up（The oxpeckers can clean up the bugs for the zebras.）\n2. provide A for B（The zebras can provide food for the oxpeckers.）",
+    "tip": "柯南推理筆記：provide 食物「for」對象！這個介系詞 for 是克漏字最愛挖的空格！"
+  },
+  {
+    "id": 49,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🌟",
+    "helper": "毛利蘭 🥋",
+    "q": "閱讀結尾金句：「幸好有彼此的幫助，牛椋鳥飽足又快樂，斑馬則乾淨又健康。」中的「幸好有／多虧」英文片語為何？",
+    "a": "Thanks to（Thanks to each other's help, the oxpeckers are full and happy, and the zebras are clean and healthy.）",
+    "tip": "柯南推理筆記：Thanks to + 名詞/名詞片語 ＝「幸虧、多虧」，後面不可接整句子喔！"
+  },
+  {
+    "id": 50,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🍀",
+    "helper": "灰原哀 🧪",
+    "q": "分辨形容詞「lucky（幸運的）」與副詞「luckily（幸運地）」在句子中的用法！",
+    "a": "lucky（形容詞，修飾名詞）：Who is the lucky animal?\nluckily（副詞，常放句首修飾整句）：Luckily, these bugs are the oxpeckers' food.",
+    "tip": "柯南推理筆記：句首有逗號隔開，用來修飾整個句子，要用副詞「Luckily, ...」！"
+  },
+  {
+    "id": 51,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🌳",
+    "helper": "服部平次 🧢",
+    "q": "地方介系詞大考驗：鳥或無尾熊「在樹上（枝葉間）」用 in the tree 還是 on the tree？「在樹枝上」用哪個？",
+    "a": "鳥/無尾熊在樹上（非樹本身長出來的）：in the tree（There are three koalas in the trees.）\n在樹枝上：on the branch（接觸表面用 on）",
+    "tip": "柯南推理筆記：樹自己長出來的果實葉子用 on the tree；飛來的鳥、爬上去的無尾熊用 in the tree！"
+  },
+  {
+    "id": 52,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "📍",
+    "helper": "太陽能滑板 🛹",
+    "q": "快速配對五大地點介系詞：behind, under, near, on the wall, in the living room。",
+    "a": "behind：在…後面（behind the bushes）\nunder：在…下面（under the sofa）\nnear：在…附近（near the bus）\non the wall：在牆壁上\nin the living room：在客廳裡",
+    "tip": "柯南推理筆記：There is/are 句型翻譯題幾乎每題都會搭配地點介系詞，拼字要零失誤！"
+  },
+  {
+    "id": 53,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🐹",
+    "helper": "少年偵探團 🔍",
+    "q": "Unit 6 動物單字大點名：河馬、無尾熊、袋鼠、天竺鼠、斑馬的英文怎麼拼？",
+    "a": "河馬：hippo\n無尾熊：koala\n袋鼠：kangaroo\n天竺鼠：guinea pig\n斑馬：zebra",
+    "tip": "柯南推理筆記：天竺鼠 guinea pig 別拼成 pig 而已喔！"
+  },
+  {
+    "id": 54,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "💰",
+    "helper": "怪盜基德 🎩",
+    "q": "文法選擇：「I'd love to buy some bread, but I don't have ___ money with me now.」應填 some、any 還是 no？",
+    "a": "any！因為前面已經有否定助動詞 don't，不可再用 no（雙重否定），否定句要用 any（any money）。",
+    "tip": "柯南推理筆記：money 是不可數名詞，否定句搭配 any，代表「我身上沒有任何錢」！"
+  },
+  {
+    "id": 55,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "✏️",
+    "helper": "犯人追蹤眼鏡 👓",
+    "q": "對話陷阱題：「___ many pencils in your pencil box? — No, there's only one.」空格應填 Are there 還是 Are they？",
+    "a": "Are there！因為問的是「你的鉛筆盒裡有很多支鉛筆嗎？」，且答句用 there's 回答，故問句必用 Are there！",
+    "tip": "柯南推理筆記：看到答句出現 there is / there are，問句 100% 是 Is there / Are there！"
+  },
+  {
+    "id": 56,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🏫",
+    "helper": "毛利蘭 🥋",
+    "q": "翻譯練習：「我們學校有兩隻兔子和很多鳥。」請用 There are 寫出完整句子！",
+    "a": "There are two rabbits and many birds in our school.",
+    "tip": "柯南推理筆記：兩個以上主詞先看最靠近 be 動詞的 two rabbits（複數），所以用 There are！"
+  },
+  {
+    "id": 57,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🖼️",
+    "helper": "阿笠博士 👴",
+    "q": "翻譯練習：「牆壁上沒有任何畫。」請用否定句寫出完整英文句子！",
+    "a": "There aren't any pictures on the wall.\n（或：There are no pictures on the wall.）",
+    "tip": "柯南推理筆記：pictures 要加複數 s，牆壁上貼著或掛著用介系詞 on the wall！"
+  },
+  {
+    "id": 58,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🗣️",
+    "helper": "灰原哀 🧪",
+    "q": "情境題：「School's over. ___ any students in the classroom? — I don't think so.」空格應填什麼？",
+    "a": "Are there（放學了，教室裡還有任何學生嗎？— 我想沒有吧。）",
+    "tip": "柯南推理筆記：any students 是複數，疑問句開頭一定要用 Are there！"
+  },
+  {
+    "id": 59,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🍎",
+    "helper": "手錶型麻醉槍 ⌚",
+    "q": "文法除錯：「There have three apples on the table.」這句台灣學生最常犯的錯怎麼改？",
+    "a": "把 have 改成 are！\n正確：There are three apples on the table.（絕不能寫 There have / There has！）",
+    "tip": "柯南推理筆記：名偵探鐵則：There 後面接「is / are」，絕對不接「have / has」！"
+  },
+  {
+    "id": 60,
+    "unit": "6",
+    "unitLabel": "Unit 6 There is / are",
+    "emoji": "🏆",
+    "helper": "柯南全體夥伴 🔍",
+    "q": "終極破案大統整：請各造一句 Unit 5（When + on + 序數日期）與 Unit 6（There are + some/any）的代表句！",
+    "a": "Unit 5：When is Christmas? It's on December twenty-fifth.\nUnit 6：Are there any zebras in Africa? Yes, there are some zebras over there.",
+    "tip": "柯南推理筆記：真相只有一個！恭喜你破解 60 道英語謎題，第三次段考必定滿分破關！"
+  }
+];
+
+    const STORAGE_KEY = "eng_7a_exam3_conan_rpg_60cards_v1";
+
+    const RANKS = [
+      { min: 0,  lv: "Lv.1", title: "少年偵探團新人", avatar: "🔍" },
+      { min: 12, lv: "Lv.2", title: "阿笠博士小助手", avatar: "🕶️" },
+      { min: 25, lv: "Lv.3", title: "毛利事務所實習生", avatar: "🕵️" },
+      { min: 40, lv: "Lv.4", title: "沉睡的小五郎破案王", avatar: "🎀" },
+      { min: 55, lv: "Lv.5", title: "真相只有一個・名偵探", avatar: "🏆" }
+    ];
+
+    const COMBO_MESSAGES = [
+      "🎀 蝴蝶結變聲器啟動！真相永遠只有一個！",
+      "👟 增強腳力球鞋發威！直接踢中段考滿分球門！",
+      "⌚ 手錶型麻醉槍命中！文法難題瞬間昏倒！",
+      "🛹 太陽能噴射滑板加速！單字句型全速破案！",
+      "👓 犯人追蹤眼鏡鎖定！所有考點陷阱無所遁形！"
+    ];
+
+    let state = {
+      theme: "conan",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const backHelper = document.getElementById("backHelper");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const medalCount = document.getElementById("medalCount");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroAvatar = document.getElementById("heroAvatar");
+    const heroExp = document.getElementById("heroExp");
+    const reviewCount = document.getElementById("reviewCount");
+    const truthToast = document.getElementById("truthToast");
+
+    let toastTimer = null;
+    function showTruthToast(msg) {
+      truthToast.textContent = msg;
+      truthToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => truthToast.classList.remove("show"), 2300);
+    }
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "5") return ordered.filter(c => c.unit === "5");
+      if (state.filter === "6") return ordered.filter(c => c.unit === "6");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function updateRpgHud(masteredTotal) {
+      let rank = RANKS[0];
+      for (const r of RANKS) {
+        if (masteredTotal >= r.min) rank = r;
+      }
+      heroAvatar.textContent = rank.avatar;
+      heroTitle.textContent = `${rank.lv} ${rank.title}`;
+      heroExp.textContent = `EXP ${masteredTotal * 10} / ${CARDS_DATA.length * 10}`;
+      medalCount.textContent = masteredTotal;
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      updateRpgHud(masteredTotal);
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已破案 ${masteredTotal} / ${CARDS_DATA.length} 題`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 案";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 案`;
+
+      const unitClass = card.unit === "5" ? "unit-tag unit-5" : "unit-tag unit-6";
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `Case #${String(card.id).padStart(2, "0")}`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+      backHelper.textContent = `裝備/夥伴：${card.helper}`;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "🔍 已破案" : st === "review" ? "🔁 待複習" : "📌 尚未破案";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["🔍", "🎀", "⚡", "⭐", "✨", "🏆"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 90;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 42;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 760 + Math.random() * 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "🔍 已破案" : st === "review" ? "🔁 待複習" : "📌 未破案";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          const msg = COMBO_MESSAGES[Math.floor(Math.random() * COMBO_MESSAGES.length)];
+          showTruthToast(`${state.combo} 連擊！${msg}`);
+        }
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "🏆🔍",
+          title: "真相只有一個！60 案全數偵破 🎉",
+          desc: "太強了！你已經集滿 60 枚偵探勳章並晉升「Lv.5 真相只有一個・名偵探」，第三次英語段考一定穩拿滿分！",
+          buttons: [{ label: "耶！完美結案！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+      showTruthToast("🔀 怪盜基德把 60 張案件卡重新洗牌囉！");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🔎",
+        title: "要重置所有破案紀錄嗎？",
+        desc: "這會清除目前的偵探等級、勳章數與已破案紀錄，讓你從 Lv.1 重新挑戰 60 道英語謎題！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "確定重置",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
