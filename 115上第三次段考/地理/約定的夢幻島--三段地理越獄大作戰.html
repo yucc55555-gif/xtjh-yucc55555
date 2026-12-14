@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>約定的夢幻島：七上三段地理越獄大作戰</title>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #d8f3dc 0%, #95d5b2 45%, #74c69d 100%);
+      --glass-bg: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --text-main: #1b2a22;
+      --text-sub: #40594c;
+      --accent: #e76f51;
+      --accent-dark: #c8553d;
+      --accent-2: #2a9d8f;
+      --gold: #f4a261;
+      --danger: #e63946;
+      --card-shadow: 0 12px 32px rgba(27, 42, 34, 0.14);
+    }
+
+    /* 5 種可即時切換的漸層背景主題 */
+    body[data-theme="meadow"] {
+      --bg-grad: linear-gradient(135deg, #e9f5db 0%, #b7e4c7 48%, #74c69d 100%);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --text-main: #1b2a22;
+      --text-sub: #3b5748;
+      --accent: #e76f51;
+      --accent-dark: #c8553d;
+      --accent-2: #2a9d8f;
+    }
+    body[data-theme="sunset"] {
+      --bg-grad: linear-gradient(135deg, #ffddd2 0%, #f4a261 48%, #e76f51 100%);
+      --glass-bg: rgba(255, 250, 245, 0.86);
+      --text-main: #3d1c15;
+      --text-sub: #6b3a2e;
+      --accent: #b5179e;
+      --accent-dark: #7209b7;
+      --accent-2: #e76f51;
+    }
+    body[data-theme="midnight"] {
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --accent-2: #0ea5e9;
+    }
+    body[data-theme="library"] {
+      --bg-grad: linear-gradient(135deg, #fefae0 0%, #faedcd 50%, #d4a373 100%);
+      --glass-bg: rgba(255, 252, 244, 0.88);
+      --text-main: #3e2723;
+      --text-sub: #6d4c41;
+      --accent: #bc6c25;
+      --accent-dark: #8c4a14;
+      --accent-2: #606c38;
+    }
+    body[data-theme="goldy"] {
+      --bg-grad: linear-gradient(135deg, #caf0f8 0%, #90e0ef 45%, #a29bfe 100%);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --text-main: #1a2340;
+      --text-sub: #3b4b75;
+      --accent: #6c5ce7;
+      --accent-dark: #4834d4;
+      --accent-2: #00b4d8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* 全螢幕煙火與紙花 Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 頂部工具列 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 10px 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .owl-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(231, 111, 81, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-dots {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { box-shadow: 0 0 0 2.5px var(--text-main); transform: scale(1.15); }
+
+    .btn-pill {
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-pill:hover { transform: translateY(-1px); background: #fff; }
+
+    /* 毛玻璃主卡片 */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* 角色設定畫面 */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-banner .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .hero-banner h2 {
+      margin: 4px 0 6px;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .hero-banner p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    .input-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+    .name-input {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(0,0,0,0.12);
+      font-size: 1rem;
+      font-weight: 700;
+      width: 260px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      text-align: center;
+    }
+    .name-input:focus { border-color: var(--accent); }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .char-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2.5px solid transparent;
+      border-radius: 20px;
+      padding: 15px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .char-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); }
+    .char-card.selected {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(231, 111, 81, 0.25);
+    }
+
+    .neck-id {
+      display: inline-block;
+      font-family: "Courier New", monospace;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      background: #1b2a22;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .char-avatar {
+      width: 96px;
+      height: 96px;
+      margin: 4px auto 8px;
+    }
+
+    .char-name { font-size: 1.12rem; font-weight: 900; margin: 2px 0; }
+    .char-role { font-size: 0.82rem; color: var(--accent-2); font-weight: 700; margin-bottom: 6px; }
+    .char-skill { font-size: 0.78rem; color: var(--text-sub); line-height: 1.45; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(231, 111, 81, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(231, 111, 81, 0.45); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    /* 越獄大地圖 Hub */
+    .player-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.05);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .hud-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stage-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .stage-card:hover:not(.locked) {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .stage-card.cleared {
+      border-color: var(--accent-2);
+      background: linear-gradient(135deg, #ffffff 65%, #e6fcf5 100%);
+    }
+    .stage-card.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+    .stage-card.boss-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+      border: 2px dashed var(--danger);
+    }
+    .stage-card.review-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 2px solid #6366f1;
+    }
+
+    .stage-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+    .stage-info h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 900; }
+    .stage-info p { margin: 0 0 7px; font-size: 0.83rem; color: var(--text-sub); }
+    .stage-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.07);
+    }
+    .stage-card.cleared .stage-badge {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    /* 戰鬥舞台 */
+    .battle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arena-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.94) 100%);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(0,0,0,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fighter {
+      text-align: center;
+      transition: transform 0.25s;
+    }
+    .fighter.attack-right { animation: lungeRight 0.45s ease; }
+    .fighter.attack-left { animation: lungeLeft 0.45s ease; }
+    .fighter.hit { animation: shakeHit 0.4s ease; }
+
+    @keyframes lungeRight {
+      0%, 100% { transform: translateX(0); }
+      45% { transform: translateX(36px) scale(1.06); }
+    }
+    @keyframes lungeLeft {
+      0%, 100% { transform: translateX(0); }
+      45% { transform: translateX(-36px) scale(1.06); }
+    }
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); filter: none; }
+      25% { transform: translateX(-10px); filter: brightness(1.45) saturate(1.8); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .fighter-svg {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 6px;
+    }
+    .fighter-name { font-weight: 800; font-size: 0.98rem; margin-bottom: 6px; }
+
+    .hp-wrap {
+      background: rgba(0,0,0,0.12);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      max-width: 210px;
+      margin: 0 auto 4px;
+    }
+    .hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2ecc71, #27ae60);
+      transition: width 0.4s ease;
+      border-radius: 999px;
+    }
+    .hp-fill.enemy { background: linear-gradient(90deg, #ff6b6b, #c0392b); }
+    .hp-fill.low { background: linear-gradient(90deg, #f39c12, #e74c3c); }
+    .hp-text { font-size: 0.78rem; font-weight: 800; color: var(--text-sub); }
+
+    .vs-center { text-align: center; }
+    .vs-badge {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--accent);
+      background: #fff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .combo-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--gold);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .item-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .item-btn {
+      border: 2px solid var(--accent-2);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .item-btn:hover:not(:disabled) { background: var(--accent-2); color: #fff; }
+    .item-btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: #bbb; }
+    .item-btn.active-buff { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 題目與選項 */
+    .q-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin: 0 0 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fff5f2;
+      transform: translateY(-2px);
+    }
+    .opt-btn.correct { border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .opt-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+    .opt-btn:disabled { cursor: default; }
+
+    /* 密涅瓦解析回饋 */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f0fdf4;
+      border-left: 5px solid #10b981;
+      animation: fadeUp 0.25s ease;
+    }
+    .feedback-box.wrong-fb {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+    }
+    .feedback-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 6px; }
+    .feedback-exp { font-size: 0.92rem; line-height: 1.6; color: #334155; margin-bottom: 12px; }
+
+    /* 結算畫面 */
+    .result-box { text-align: center; padding: 18px 8px; }
+    .result-emoji { font-size: 3.8rem; margin-bottom: 8px; }
+    .result-box h2 { margin: 6px 0 8px; font-size: 1.55rem; font-weight: 900; }
+    .result-box p { color: var(--text-sub); margin-bottom: 20px; line-height: 1.65; }
+
+    /* 飄字傷害 */
+    .floating-dmg {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1.35rem;
+      pointer-events: none;
+      animation: floatUp 0.9s ease forwards;
+      z-index: 20;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      50% { opacity: 1; transform: translateY(-28px) scale(1.18); }
+      100% { opacity: 0; transform: translateY(-54px) scale(1); }
+    }
+
+    @media (max-width: 720px) {
+      .char-grid { grid-template-columns: 1fr; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .stage-card.boss-card, .stage-card.review-card { grid-column: span 1; }
+      .options-grid { grid-template-columns: 1fr; }
+      .arena-stage { grid-template-columns: 1fr; gap: 10px; }
+      .vs-center { display: flex; justify-content: center; align-items: center; gap: 10px; }
+      .vs-badge { margin: 0; width: 38px; height: 38px; font-size: 1rem; }
+      .fighter-svg { width: 88px; height: 88px; }
+    }
+  </style>
+</head>
+<body data-theme="meadow">
+  <!-- 全螢幕慶祝煙火 Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- 頂部工具列 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="owl-badge" title="威廉・密涅瓦貓頭鷹印記">🦉</div>
+        <div>
+          <h1>約定的夢幻島：七上三段地理越獄大作戰</h1>
+          <p>L5 天氣與氣候 × L6 水文 ｜ 破解地理暗號・翻越高牆！</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="theme-dots" title="切換背景主題">
+          <button class="theme-dot active" data-theme="meadow" style="background:#74c69d" title="恩典農場晴空"></button>
+          <button class="theme-dot" data-theme="sunset" style="background:#e76f51" title="黃昏高牆警戒"></button>
+          <button class="theme-dot" data-theme="midnight" style="background:#312e81" title="深夜潛行計畫"></button>
+          <button class="theme-dot" data-theme="library" style="background:#d4a373" title="密涅瓦藏書室"></button>
+          <button class="theme-dot" data-theme="goldy" style="background:#6c5ce7" title="黃金池塘秘境"></button>
+        </div>
+        <button class="btn-pill" id="soundToggle">🔊 音效開</button>
+        <button class="btn-pill hidden" id="backHubBtn">🗺️ 返回地圖</button>
+      </div>
+    </header>
+
+    <!-- 畫面 1：角色設定畫面 -->
+    <section id="setupScreen" class="glass-card">
+      <div class="hero-banner">
+        <span class="tag">GRACE FIELD ESCAPE PLAN</span>
+        <h2>選擇你的越獄主角，迎戰三段地理！</h2>
+        <p>在恩典農場的高牆之外，隱藏著臺灣氣候與水文的秘密。連續答對 3 題即可獲得越獄道具獎勵！</p>
+      </div>
+
+      <div class="input-row">
+        <input id="playerNameInput" class="name-input" type="text" maxlength="12" placeholder="輸入你的代號（預設：特等生）" />
+      </div>
+
+      <div class="char-grid" id="charGrid"></div>
+
+      <button class="btn-primary" id="startGameBtn">🚀 啟動越獄計畫！</button>
+    </section>
+
+    <!-- 畫面 2：越獄大地圖 (Hub) -->
+    <section id="hubScreen" class="glass-card hidden">
+      <div class="player-hud">
+        <div class="hud-left">
+          <div class="hud-avatar" id="hudAvatar"></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong id="hudName" style="font-size:1.1rem;"></strong>
+              <span class="neck-id" id="hudNeckId">63194</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-sub);margin-top:2px;">
+              稱號：<strong id="hudRank" style="color:var(--accent);">恩典農場見習生 🌱</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-chip">⭐ 經驗值 <span id="hudExp">0</span></div>
+          <div class="stat-chip">🗝️ 破關 <span id="hudCleared">0</span>/5</div>
+          <div class="stat-chip">⏱️ 懷錶 <span id="hudWatch">1</span></div>
+          <div class="stat-chip">🪢 繩索 <span id="hudRope">1</span></div>
+        </div>
+      </div>
+
+      <div class="stage-grid" id="stageGrid"></div>
+    </section>
+
+    <!-- 畫面 3：對戰舞台 (Battle) -->
+    <section id="battleScreen" class="glass-card hidden">
+      <div class="battle-header">
+        <div>
+          <strong id="battleStageTitle" style="font-size:1.08rem;"></strong>
+          <div id="battleStageSub" style="font-size:0.82rem;color:var(--text-sub);"></div>
+        </div>
+        <div class="stat-chip" id="battleProgress">第 1 / 6 題</div>
+      </div>
+
+      <div class="arena-stage" id="arenaStage">
+        <div class="fighter" id="playerFighter">
+          <div class="fighter-svg" id="battlePlayerSvg"></div>
+          <div class="fighter-name" id="battlePlayerName"></div>
+          <div class="hp-wrap"><div class="hp-fill" id="playerHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="playerHpText">HP 100 / 100</div>
+        </div>
+
+        <div class="vs-center">
+          <div class="vs-badge">VS</div>
+          <div class="combo-pill" id="comboPill">連擊 0 🔥</div>
+        </div>
+
+        <div class="fighter" id="enemyFighter">
+          <div class="fighter-svg" id="battleEnemySvg"></div>
+          <div class="fighter-name" id="battleEnemyName"></div>
+          <div class="hp-wrap"><div class="hp-fill enemy" id="enemyHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="enemyHpText">警戒防禦 100%</div>
+        </div>
+      </div>
+
+      <div class="item-bar">
+        <button class="item-btn" id="useWatchBtn">⏱️ 密涅瓦懷錶 (+35 HP) [<span id="watchCount">1</span>]</button>
+        <button class="item-btn" id="useRopeBtn">🪢 越牆繩索 (下題雙倍傷害) [<span id="ropeCount">1</span>]</button>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <span id="qUnitTag">📍 L5 天氣與氣候</span>
+          <span id="qHintTag">答對發動技能攻擊！</span>
+        </div>
+        <p class="q-text" id="qText"></p>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-exp" id="feedbackExp"></div>
+          <button class="btn-primary" id="nextQBtn" style="max-width:220px;padding:10px 18px;font-size:0.98rem;">下一題 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畫面 4：結算畫面 -->
+    <section id="resultScreen" class="glass-card hidden">
+      <div class="result-box">
+        <div class="result-emoji" id="resEmoji">🎉</div>
+        <h2 id="resTitle">突破成功！</h2>
+        <p id="resDesc"></p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" id="resBackBtn" style="max-width:220px;">🗺️ 返回越獄地圖</button>
+          <button class="btn-pill" id="resRetryBtn" style="padding:12px 22px;font-size:1rem;">🔄 再次挑戰</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. Web Audio API 8-bit 復古音效合成器
+       ========================================================= */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioCtx = new AudioCtx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur = 0.12, type = 'triangle', vol = 0.14, delay = 0) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click: () => playTone(620, 0.06, 'sine', 0.1),
+      correct: () => {
+        playTone(523, 0.09, 'triangle', 0.15, 0);
+        playTone(659, 0.09, 'triangle', 0.15, 0.08);
+        playTone(784, 0.16, 'triangle', 0.16, 0.16);
+      },
+      wrong: () => {
+        playTone(220, 0.14, 'sawtooth', 0.12, 0);
+        playTone(170, 0.22, 'sawtooth', 0.12, 0.12);
+      },
+      item: () => {
+        playTone(587, 0.08, 'sine', 0.14, 0);
+        playTone(880, 0.18, 'sine', 0.14, 0.09);
+      },
+      win: () => {
+        [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, 'triangle', 0.16, i * 0.11));
+      }
+    };
+
+    /* =========================================================
+       2. 原創精緻 SVG 向量角色庫
+       ========================================================= */
+    const SVGS = {
+      emma: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ffe8d6"/><path d="M22 60 Q20 18 60 16 Q100 18 98 60 Q92 42 78 36 Q66 20 55 34 Q42 22 36 38 Q26 45 22 60Z" fill="#f77f00"/><path d="M58 18 Q64 4 74 12 Q66 20 62 24Z" fill="#f77f00"/><circle cx="60" cy="64" r="28" fill="#ffdfd0"/><circle cx="49" cy="62" r="4.5" fill="#1b4332"/><circle cx="71" cy="62" r="4.5" fill="#1b4332"/><circle cx="50.5" cy="60.5" r="1.5" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.5" fill="#fff"/><path d="M50 75 Q60 84 70 75" stroke="#d62828" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 94 Q60 84 85 94 L90 112 L30 112Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M54 90 L60 98 L66 90" fill="none" stroke="#f77f00" stroke-width="2.5"/></svg>`,
+      norman: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e0f2fe"/><path d="M24 58 Q24 18 60 16 Q96 18 96 58 Q88 38 68 35 Q50 34 32 45Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/><circle cx="60" cy="64" r="28" fill="#ffe5d9"/><circle cx="49" cy="62" r="4.2" fill="#0284c7"/><circle cx="71" cy="62" r="4.2" fill="#0284c7"/><circle cx="50.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.4" fill="#fff"/><path d="M52 76 Q60 80 68 76" stroke="#94a3b8" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M35 94 Q60 84 85 94 L90 112 L30 112Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><rect x="57" y="92" width="6" height="14" rx="2" fill="#0284c7"/></svg>`,
+      ray: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e2e8f0"/><path d="M22 62 Q22 16 60 15 Q98 18 96 60 Q85 38 68 36 L44 68 Q32 54 22 62Z" fill="#1e293b"/><circle cx="60" cy="64" r="28" fill="#fde2d2"/><path d="M32 36 Q52 38 56 66 L32 66Z" fill="#1e293b"/><circle cx="71" cy="62" r="4.2" fill="#0f172a"/><circle cx="72.5" cy="60.5" r="1.4" fill="#fff"/><path d="M53 77 L68 75" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/><path d="M35 94 Q60 84 85 94 L90 112 L30 112Z" fill="#ffffff" stroke="#64748b" stroke-width="2"/></svg>`,
+      krone: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fde68a"/><circle cx="60" cy="56" r="32" fill="#3f2718"/><circle cx="60" cy="64" r="27" fill="#8d5524"/><circle cx="48" cy="60" r="5.5" fill="#fff"/><circle cx="72" cy="60" r="5.5" fill="#fff"/><circle cx="48" cy="60" r="2.6" fill="#000"/><circle cx="72" cy="60" r="2.6" fill="#000"/><path d="M46 76 Q60 86 74 76" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 94 Q60 85 88 94 L92 112 L28 112Z" fill="#1e293b"/><path d="M48 92 L60 108 L72 92Z" fill="#fff"/></svg>`,
+      demon1: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#dcfce7"/><ellipse cx="60" cy="62" rx="32" ry="34" fill="#f8fafc" stroke="#334155" stroke-width="3"/><circle cx="46" cy="56" r="7" fill="#0f172a"/><circle cx="74" cy="56" r="7" fill="#0f172a"/><circle cx="60" cy="40" r="5" fill="#dc2626"/><circle cx="46" cy="56" r="2.5" fill="#ef4444"/><circle cx="74" cy="56" r="2.5" fill="#ef4444"/><path d="M44 76 L52 72 L60 77 L68 72 L76 76" stroke="#334155" stroke-width="3" fill="none"/></svg>`,
+      pursuer: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e0e7ff"/><path d="M26 70 Q60 10 94 70 L88 106 L32 106Z" fill="#312e81"/><ellipse cx="60" cy="62" rx="24" ry="26" fill="#e2e8f0"/><circle cx="50" cy="58" r="5" fill="#1e1b4b"/><circle cx="70" cy="58" r="5" fill="#1e1b4b"/><circle cx="50" cy="58" r="2" fill="#f59e0b"/><circle cx="70" cy="58" r="2" fill="#f59e0b"/><path d="M50 74 Q60 69 70 74" stroke="#475569" stroke-width="3" fill="none"/></svg>`,
+      lewis: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fae8ff"/><path d="M24 38 L96 38 L82 14 L38 14Z" fill="#581c87"/><rect x="18" y="36" width="84" height="8" rx="4" fill="#3b0764"/><ellipse cx="60" cy="68" rx="26" ry="28" fill="#f1f5f9" stroke="#581c87" stroke-width="3"/><circle cx="50" cy="63" r="5" fill="#000"/><circle cx="70" cy="63" r="5" fill="#000"/><circle cx="70" cy="63" r="2" fill="#ef4444"/><path d="M46 80 Q60 88 74 80" stroke="#7e22ce" stroke-width="3" fill="none"/></svg>`,
+      isabella: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ffe4e6"/><circle cx="60" cy="22" r="14" fill="#1e1b4b"/><path d="M26 58 Q28 20 60 20 Q92 20 94 58 Q82 38 60 36 Q38 38 26 58Z" fill="#1e1b4b"/><circle cx="60" cy="64" r="27" fill="#ffe4d6"/><circle cx="49" cy="62" r="4.2" fill="#6d28d9"/><circle cx="71" cy="62" r="4.2" fill="#6d28d9"/><circle cx="50.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.4" fill="#fff"/><path d="M51 77 Q60 82 69 77" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M32 94 Q60 84 88 94 L92 112 L28 112Z" fill="#111827"/><path d="M46 92 L60 110 L74 92Z" fill="#ffffff"/></svg>`,
+      owl: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e0e7ff"/><ellipse cx="60" cy="64" rx="34" ry="38" fill="#4338ca"/><circle cx="47" cy="54" r="11" fill="#fff"/><circle cx="73" cy="54" r="11" fill="#fff"/><circle cx="47" cy="54" r="5" fill="#1e1b4b"/><circle cx="73" cy="54" r="5" fill="#1e1b4b"/><polygon points="60,60 54,70 66,70" fill="#f59e0b"/><path d="M34 32 L46 42 M86 32 L74 42" stroke="#4338ca" stroke-width="7" stroke-linecap="round"/></svg>`
+    };
+
+    /* =========================================================
+       3. 主角設定與完整 30 題七上三段地理題庫
+       ========================================================= */
+    const HEROES = [
+      { id: 'emma', name: '艾瑪', neck: '63194', role: '體能之王・熱血領隊', skill: '技能「疾風越牆跳躍」：絕不放棄任何夥伴！', svg: SVGS.emma },
+      { id: 'norman', name: '諾曼', neck: '22194', role: '天才戰略家・滿分頭腦', skill: '技能「完美氣候推演」：瞬間識破題目陷阱！', svg: SVGS.norman },
+      { id: 'ray', name: '雷', neck: '81194', role: '博學情報員・冷靜策士', skill: '技能「水文暗號逆轉」：掌握所有關鍵考點！', svg: SVGS.ray }
+    ];
+
+    const STAGES = [
+      {
+        id: 0,
+        title: '第一關：恩典農場大廳',
+        sub: 'L5 天氣與氣候基礎 ｜ 對戰：克羅涅修女',
+        enemyName: '克羅涅修女',
+        enemySvg: SVGS.krone,
+        questions: [
+          {
+            unit: 'L5 天氣與氣候',
+            q: '王先生出國除了攜帶旅遊書，也善用手機 App 查詢資訊。下列哪一項資訊「僅能」從即時天氣 App 中獲得？',
+            opts: ['氣候類型', '年降水量', '盛行風向', '現在氣溫'],
+            ans: 3,
+            exp: '天氣為短時間大氣狀態（如現在氣溫），須靠即時氣象 App 查詢；氣候類型、年降水量與盛行風向為長期平均資料。'
+          },
+          {
+            unit: 'L5 天氣與氣候',
+            q: '下列哪些屬於「天氣」的敘述？(甲)今天天氣很好；(乙)颱風每年多在夏秋之交侵襲臺灣；(丙)最近這幾天陰雨綿綿；(丁)晴時多雲偶陣雨；(戊)臺灣歷年雨季集中於夏季。',
+            opts: ['甲乙丙', '甲丙丁', '乙丙戊', '甲丁戊'],
+            ans: 1,
+            exp: '今天、這幾天、晴時多雲偶陣雨屬短時間的天氣變化；乙、戊屬長期氣候規律。'
+          },
+          {
+            unit: 'L5 天氣與氣候',
+            q: '「焚風」的形成深受風向與地形影響，氣流越過高山下沉時溫度升高、變得乾燥。焚風最可能出現在下列何處？',
+            opts: ['迎風坡', '背風坡', '山頂上', '海岸邊'],
+            ans: 1,
+            exp: '氣流在迎風坡降雨後，越過山嶺於背風坡下沉增溫，形成乾熱的焚風。'
+          },
+          {
+            unit: 'L5 天氣與氣候',
+            q: '中央氣象署發布寒流警報，提醒西南沿海養殖漁業嚴防寒害。帶來臺灣冬季寒流的冷氣團，主要發源地位於何處？',
+            opts: ['日本', '越南', '蒙古', '菲律賓'],
+            ans: 2,
+            exp: '冬季冷氣團發源於歐亞大陸內部的蒙古、西伯利亞高氣壓。'
+          },
+          {
+            unit: 'L5 天氣與氣候',
+            q: '臺灣諺語「未食五日節粽，破裘毋甘放」指端午節前雖漸熱，但冬衣仍不能收起來。這主要形容哪一項天氣因子的變化？',
+            opts: ['風向', '氣溫', '風速', '降水量'],
+            ans: 1,
+            exp: '穿不穿冬衣取決於冷暖變化，形容春末夏初氣溫仍不穩定。'
+          },
+          {
+            unit: 'L5 天氣與氣候',
+            q: '比較四市月均溫：臺北(1月16.1℃/7月29.6℃)、臺中(16.6/28.6)、臺南(16.9/28.9)、高雄(19.3/29.2)。何者「年溫差」最大？造成四市冬季氣溫差異的主因為何？',
+            opts: ['臺北市；緯度', '高雄市；緯度', '臺北市；距海遠近', '臺南市；地勢高低'],
+            ans: 0,
+            exp: '臺北年溫差 13.5℃ 最大；臺灣冬季氣溫由南向北遞減，主因為緯度差異。'
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: '第二關：禁區森林邊界',
+        sub: 'L5 季風與降水類型 ｜ 對戰：森林偵察鬼',
+        enemyName: '森林偵察鬼',
+        enemySvg: SVGS.demon1,
+        questions: [
+          {
+            unit: 'L5 降水分布',
+            q: '臺灣降水特徵為「山地多於平地、東部多於西部、北部四季有雨、南部夏雨冬乾」。此一現象主要受哪兩個因素影響？',
+            opts: ['緯度、地形', '季風、洋流', '洋流、緯度', '地形、季風'],
+            ans: 3,
+            exp: '地形造成迎風坡與山地多雨，季風風向隨季節轉變造成南北雨季差異。'
+          },
+          {
+            unit: 'L5 降水類型',
+            q: '降水類型因氣流上升方式不同而有所區別，下列配對何者正確？',
+            opts: ['「颱風」屬於鋒面雨', '「梅雨」屬於鋒面雨', '「西北雨」屬於地形雨', '「雷陣雨」屬於地形雨'],
+            ans: 1,
+            exp: '梅雨為滯留鋒形成的鋒面雨；西北雨與雷陣雨屬對流雨。'
+          },
+          {
+            unit: 'L5 梅雨特徵',
+            q: '下列關於臺灣「梅雨」的敘述，何者「錯誤」？',
+            opts: ['雨勢強，雨時短', '可提供春耕及儲備夏季用水', '因為鋒面滯留而造成', '臺灣大約每年 5 月中進入梅雨季'],
+            ans: 0,
+            exp: '雨勢強、雨時短為對流雨特徵；梅雨為雨勢較緩、雨時長、雨區廣。'
+          },
+          {
+            unit: 'L5 梅雨季節',
+            q: '嘉義的伙基在日記寫道：「屋外綿綿細雨已經下了兩星期，討厭的鋒面不知還要停留多久？」這篇日記最可能寫於哪一天？',
+            opts: ['1 月 10 日', '3 月 23 日', '5 月 19 日', '9 月 20 日'],
+            ans: 2,
+            exp: '鋒面滯留綿綿細雨為每年 5～6 月梅雨季，故選 5 月 19 日。'
+          },
+          {
+            unit: 'L5 降水類型',
+            q: '臺灣俗諺「一粒雨擲死一個人」形容雨滴大、雨勢又急又猛，常出現在炎熱的夏季午後。這是指哪一種降水形式？',
+            opts: ['地形雨', '鋒面雨', '對流雨', '颱風雨'],
+            ans: 2,
+            exp: '夏季午後地表受熱強烈對流上升形成急驟大雨，即對流雨（西北雨）。'
+          },
+          {
+            unit: 'L5 季風影響',
+            q: '每年冬季盛行東北季風時，臺灣哪一個地區因位處迎風面，經常呈現陰雨綿綿的天氣（如基隆有「雨港」之稱）？',
+            opts: ['東北部', '西南部', '澎湖群島', '嘉南平原'],
+            ans: 0,
+            exp: '冬季東北季風在臺灣東北部受地形抬升形成地形雨，冬季多雨。'
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: '第三關：絕壁峽谷吊橋',
+        sub: 'L6 水循環與臺灣水系 ｜ 對戰：農園追捕隊',
+        enemyName: '農園追捕隊',
+        enemySvg: SVGS.pursuer,
+        questions: [
+          {
+            unit: 'L6 臺灣河川',
+            q: '臺灣大部分的河川，都呈現「由東向西」注入臺灣海峽的流向，其最主要原因為何？',
+            opts: ['臺灣海峽深度較淺', '西半部降水量較多', '西半部地勢起伏大', '臺灣山地位於中央偏東'],
+            ans: 3,
+            exp: '中央山脈位於島嶼中央偏東，成為東西分水嶺。'
+          },
+          {
+            unit: 'L6 臺灣河川',
+            q: '臺灣河川普遍具有「短小流急、少航運之利、中上游富含水力」的特徵，形成此種特徵的主因為何？',
+            opts: ['臺灣島窄山多', '多地震、火山', '地表植被稀疏', '降水季節分布不均'],
+            ans: 0,
+            exp: '島窄致河川短小，山多地勢陡峭致坡陡流急、富含水力。'
+          },
+          {
+            unit: 'L6 流域概念',
+            q: '關於「分水嶺」的敘述，下列何者正確？',
+            opts: ['分水嶺一定是高山山脈', '河川主流與支流合稱分水嶺', '分隔同一河川支流的山嶺叫分水嶺', '分隔兩個相鄰流域的分界即為分水嶺'],
+            ans: 3,
+            exp: '地勢相對較高、分隔兩相鄰流域的分界皆可為分水嶺，如丘陵亦可。'
+          },
+          {
+            unit: 'L6 流域分水嶺',
+            q: '北臺灣的「淡水河流域」與宜蘭的「蘭陽溪流域」之間，是由哪一座山脈作為分水嶺？',
+            opts: ['海岸山脈', '玉山山脈', '雪山山脈', '阿里山山脈'],
+            ans: 2,
+            exp: '雪山山脈分隔西北側淡水河流域與東南側蘭陽溪流域。'
+          },
+          {
+            unit: 'L6 臺灣河川',
+            q: '濁水溪是臺灣最長的河川，水利資源豐富。該河川之所以被命名為「濁水溪」，主要原因為何？',
+            opts: ['沿岸工廠排放過多汙水', '河水挾帶大量泥沙導致混濁', '上游流經住宅區排放廢水', '農藥與化肥大量流入河中'],
+            ans: 1,
+            exp: '流域地質脆弱、坡陡流急，河水輸沙量極高而混濁。'
+          },
+          {
+            unit: 'L6 水循環',
+            q: '地球上的水不斷在海洋、大氣與陸地之間流動，有關「水循環」的正確順序為何？',
+            opts: ['蒸發→凝結→降水→逕流', '蒸發→凝結→逕流→降水', '蒸發→降水→逕流→凝結', '凝結→降水→蒸發→逕流'],
+            ans: 0,
+            exp: '水受熱蒸發、高空凝結成雲、降水落回地表、匯成逕流回海洋。'
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: '第四關：地下秘道與水庫',
+        sub: 'L6 荒溪型河川與水資源 ｜ 對戰：雷烏維斯大公',
+        enemyName: '雷烏維斯大公',
+        enemySvg: SVGS.lewis,
+        questions: [
+          {
+            unit: 'L6 荒溪型河川',
+            q: '臺灣河川特別是在中南部，容易出現夏豐冬枯的「荒溪型」河川，其最主要原因為何？',
+            opts: ['地形起伏較小', '河川長度較短', '降水集中夏季', '河床坡度較緩'],
+            ans: 2,
+            exp: '中南部夏雨冬乾、降水集中夏季，形成夏豐冬枯的荒溪型河川。'
+          },
+          {
+            unit: 'L6 河川流量',
+            q: '降水季節分布是影響河川流量變化的主因。依此判斷，下列哪一條河川的「全年流量最穩定」？',
+            opts: ['淡水河', '濁水溪', '曾文溪', '高屏溪'],
+            ans: 0,
+            exp: '北部四季有雨，淡水河流量最穩定，昔日具航運之利。'
+          },
+          {
+            unit: 'L6 水資源利用',
+            q: '水庫是臺灣蓄存河水的重要設施。下列哪一座水庫主要提供「大臺北地區」重要的民生用水？',
+            opts: ['翡翠水庫', '霧社水庫', '德基水庫', '曾文水庫'],
+            ans: 0,
+            exp: '翡翠水庫位於新店溪支流北勢溪，供應大臺北地區民生用水。'
+          },
+          {
+            unit: 'L6 水資源危機',
+            q: '近年來臺灣許多水庫的蓄水功能降低、有效蓄水量逐年下降，這與臺灣河川的哪一項水文特性最有關？',
+            opts: ['降水分布不均', '河川輸沙量高', '河川長度短小', '河川東西分流'],
+            ans: 1,
+            exp: '河川輸沙量極高，大量泥沙淤積水庫使蓄水容量縮減。'
+          },
+          {
+            unit: 'L6 河川特色',
+            q: '臺東卑南溪冬季河床常因過於乾燥而揚起「風吹砂」，當地因此在河床旁設水覆蓋梯田。這與卑南溪何種特色有關？',
+            opts: ['坡陡、流急', '流量變化大', '東西分流', '流域面積廣'],
+            ans: 1,
+            exp: '流量變化大導致乾季河床裸露乾涸，易產生風吹砂。'
+          },
+          {
+            unit: 'L6 災害與保育',
+            q: '臺灣「土石流」災害的發生，除了本身地質脆弱、降水強度大等自然因素外，還與下列哪一項人為活動密切相關？',
+            opts: ['山坡地不當開發', '沿海超抽地下水', '溼地開發為工業區', '河川上游種植造林'],
+            ans: 0,
+            exp: '山坡地不當開發破壞水土保持，豪雨時易引發土石流。'
+          }
+        ]
+      }
+    ];
+
+    const BOSS_STAGE = {
+      id: 4,
+      title: '最終決戰：高牆越獄之夜',
+      sub: '三段地理全範圍總決戰 ｜ 對戰：伊莎貝拉媽媽',
+      enemyName: '伊莎貝拉媽媽',
+      enemySvg: SVGS.isabella,
+      questions: [
+        {
+          unit: 'L6 河川汙染',
+          q: '臺灣「南部河川汙染往往比北部嚴重」，汙染物容易滯留河床，這與南部河川的哪一項特性最有關？',
+          opts: ['流量變化較大', '河川長度較長', '流域面積較廣', '河川坡度較陡'],
+          ans: 0,
+          exp: '南部乾季水量極少，缺乏河水稀釋沖刷汙染物。'
+        },
+        {
+          unit: 'L6 枯水季節',
+          q: '「俯瞰濁水溪，河床上滿是大大小小的石頭，叢生著雜草。」這種枯水河床景觀，最可能出現在哪個季節？',
+          opts: ['全年都是', '夏秋之際', '端午節前後', '冬春之際'],
+          ans: 3,
+          exp: '濁水溪流域夏雨冬乾，冬春之際正值乾季末期水量最少。'
+        },
+        {
+          unit: 'L6 水源保育',
+          q: '一條河川的上游集水區若開放大量觀光開發與垃圾汙染，為什麼對整條河川衝擊最大？',
+          opts: ['上游水量本來就最大', '集水區流失的泥沙與汙染會隨河水帶往下游', '下游不會受到上游影響', '上游只會影響地下水'],
+          ans: 1,
+          exp: '集水區流失的土壤與汙染物會順流而下影響中下游水質。'
+        },
+        {
+          unit: 'L5 氣候配對',
+          q: '以下四組「季節與臺灣常見天氣現象」配對，何者完全正確？',
+          opts: ['冬季—西北雨', '春末夏初—梅雨', '冬季—颱風豪雨', '夏季—蒙古寒流'],
+          ans: 1,
+          exp: '梅雨在 5～6 月春末夏初；西北雨與颱風在夏秋；寒流在冬季。'
+        },
+        {
+          unit: 'L6 地形與流向',
+          q: '淡水河三大支流（大漢溪、新店溪、基隆河）匯流後向西北方注入臺灣海峽，由此可判斷淡水河流域地勢較高處多位於哪一方位？',
+          opts: ['西北方', '東北方', '西南方', '東南方'],
+          ans: 3,
+          exp: '水往低處流，河水流向西北方出海，代表源頭地勢較高處在東南方。'
+        },
+        {
+          unit: 'L5＋L6 終極暗號',
+          q: '臺灣年降水量高達 2,500 毫米（世界平均約 3 倍），卻仍是聯合國列名的缺水地區，下列哪一項「不是」主要原因？',
+          opts: ['人口稠密，每人分得水量少', '坡陡流急，雨水迅速流入大海', '降水時間與空間分布極度不均', '臺灣周圍缺乏海洋水氣來源'],
+          ans: 3,
+          exp: '臺灣四面環海，海洋水氣十分充沛！'
+        }
+      ]
+    };
+
+    /* =========================================================
+       4. 遊戲狀態管理
+       ========================================================= */
+    const state = {
+      hero: HEROES[0],
+      playerName: '特等生',
+      exp: 0,
+      cleared: [],
+      mistakes: [],
+      items: { watch: 1, rope: 1 },
+      currentStage: null,
+      isReviewMode: false,
+      qList: [],
+      qIdx: 0,
+      hp: 100,
+      maxHp: 100,
+      enemyHp: 120,
+      enemyMaxHp: 120,
+      combo: 0,
+      ropeActive: false,
+      correctCount: 0
+    };
+
+    const setupScreen = document.getElementById('setupScreen');
+    const hubScreen = document.getElementById('hubScreen');
+    const battleScreen = document.getElementById('battleScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const backHubBtn = document.getElementById('backHubBtn');
+
+    /* =========================================================
+       5. 主題切換與音效開關
+       ========================================================= */
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        SFX.click();
+        document.body.dataset.theme = dot.dataset.theme;
+        document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? '🔊 音效開' : '🔇 靜音中';
+      if (soundOn) SFX.click();
+    });
+
+    /* =========================================================
+       6. 角色設定畫面與切換
+       ========================================================= */
+    function renderSetup() {
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = '';
+      HEROES.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'char-card' + (state.hero.id === h.id ? ' selected' : '');
+        div.innerHTML = `
+          <span class="neck-id">${h.neck}</span>
+          <div class="char-avatar">${h.svg}</div>
+          <div class="char-name">${h.name}</div>
+          <div class="char-role">${h.role}</div>
+          <div class="char-skill">${h.skill}</div>
+        `;
+        div.addEventListener('click', () => {
+          SFX.click();
+          state.hero = h;
+          renderSetup();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById('startGameBtn').addEventListener('click', () => {
+      SFX.correct();
+      const val = document.getElementById('playerNameInput').value.trim();
+      state.playerName = val || '特等生';
+      showScreen('hub');
+    });
+
+    backHubBtn.addEventListener('click', () => {
+      SFX.click();
+      showScreen('hub');
+    });
+
+    function showScreen(name) {
+      setupScreen.classList.add('hidden');
+      hubScreen.classList.add('hidden');
+      battleScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+
+      if (name === 'setup') {
+        setupScreen.classList.remove('hidden');
+        backHubBtn.classList.add('hidden');
+      } else if (name === 'hub') {
+        hubScreen.classList.remove('hidden');
+        backHubBtn.classList.add('hidden');
+        renderHub();
+      } else if (name === 'battle') {
+        battleScreen.classList.remove('hidden');
+        backHubBtn.classList.remove('hidden');
+      } else if (name === 'result') {
+        resultScreen.classList.remove('hidden');
+        backHubBtn.classList.remove('hidden');
+      }
+    }
+
+    function getRank(clearedCount) {
+      if (clearedCount >= 5) return '自由世界的傳奇越獄者 🏆';
+      if (clearedCount >= 4) return '高牆突破指揮官 🔥';
+      if (clearedCount >= 2) return '滿分特等生・暗號破解者 🦉';
+      if (clearedCount >= 1) return '農場偵察菁英 🌿';
+      return '恩典農場見習生 🌱';
+    }
+
+    /* =========================================================
+       7. 越獄大地圖 Hub 渲染
+       ========================================================= */
+    function renderHub() {
+      document.getElementById('hudAvatar').innerHTML = state.hero.svg;
+      document.getElementById('hudName').textContent = state.playerName;
+      document.getElementById('hudNeckId').textContent = state.hero.neck;
+      document.getElementById('hudRank').textContent = getRank(state.cleared.length);
+      document.getElementById('hudExp').textContent = state.exp;
+      document.getElementById('hudCleared').textContent = state.cleared.length;
+      document.getElementById('hudWatch').textContent = state.items.watch;
+      document.getElementById('hudRope').textContent = state.items.rope;
+
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = '';
+
+      STAGES.forEach(st => {
+        const isCleared = state.cleared.includes(st.id);
+        const card = document.createElement('div');
+        card.className = 'stage-card' + (isCleared ? ' cleared' : '');
+        card.innerHTML = `
+          <div class="stage-icon">${st.enemySvg}</div>
+          <div class="stage-info">
+            <h3>${st.title}</h3>
+            <p>${st.sub}</p>
+            <span class="stage-badge">${isCleared ? '✅ 已突破（可重玩）' : '⚔️ 6 題挑戰'}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => { SFX.click(); startBattle(st, false); });
+        grid.appendChild(card);
+      });
+
+      const normalCleared = STAGES.filter(s => state.cleared.includes(s.id)).length;
+      const bossUnlocked = normalCleared >= 2;
+      const bossCleared = state.cleared.includes(BOSS_STAGE.id);
+      const bossCard = document.createElement('div');
+      bossCard.className = 'stage-card boss-card' + (bossCleared ? ' cleared' : '') + (!bossUnlocked ? ' locked' : '');
+      bossCard.innerHTML = `
+        <div class="stage-icon">${BOSS_STAGE.enemySvg}</div>
+        <div class="stage-info">
+          <h3>🔥 ${BOSS_STAGE.title}</h3>
+          <p>${BOSS_STAGE.sub}</p>
+          <span class="stage-badge">${bossCleared ? '🏆 越獄成功！（可重戰）' : bossUnlocked ? '⚡ 終極決戰已解鎖！' : `🔒 突破任意 2 關解鎖（目前 ${normalCleared}/2）`}</span>
+        </div>
+      `;
+      if (bossUnlocked) {
+        bossCard.addEventListener('click', () => { SFX.click(); startBattle(BOSS_STAGE, false); });
+      }
+      grid.appendChild(bossCard);
+
+      const revCard = document.createElement('div');
+      revCard.className = 'stage-card review-card' + (state.mistakes.length === 0 ? ' locked' : '');
+      revCard.innerHTML = `
+        <div class="stage-icon">${SVGS.owl}</div>
+        <div class="stage-info">
+          <h3>🦉 密涅瓦的暗號特訓室（錯題複習營）</h3>
+          <p>自動收錄對戰中答錯的地理題目，答對即可從錯題本移除！</p>
+          <span class="stage-badge">${state.mistakes.length > 0 ? `📘 目前有 ${state.mistakes.length} 題待破解` : '✨ 目前零錯題，完美無瑕！'}</span>
+        </div>
+      `;
+      if (state.mistakes.length > 0) {
+        revCard.addEventListener('click', () => {
+          SFX.click();
+          startBattle({
+            id: 99,
+            title: '密涅瓦的暗號特訓室',
+            sub: '錯題復仇戰 ｜ 清除所有段考弱點！',
+            enemyName: '密涅瓦暗號守衛',
+            enemySvg: SVGS.owl,
+            questions: [...state.mistakes]
+          }, true);
+        });
+      }
+      grid.appendChild(revCard);
+    }
+
+    /* =========================================================
+       8. 戰鬥邏輯與道具系統
+       ========================================================= */
+    function startBattle(stage, isReview) {
+      state.currentStage = stage;
+      state.isReviewMode = isReview;
+      state.qList = [...stage.questions];
+      state.qIdx = 0;
+      state.hp = 100;
+      state.maxHp = 100;
+      state.enemyMaxHp = state.qList.length * 20;
+      state.enemyHp = state.enemyMaxHp;
+      state.combo = 0;
+      state.ropeActive = false;
+      state.correctCount = 0;
+
+      document.getElementById('battleStageTitle').textContent = stage.title;
+      document.getElementById('battleStageSub').textContent = stage.sub;
+      document.getElementById('battlePlayerSvg').innerHTML = state.hero.svg;
+      document.getElementById('battlePlayerName').textContent = `${state.playerName} (${state.hero.neck})`;
+      document.getElementById('battleEnemySvg').innerHTML = stage.enemySvg;
+      document.getElementById('battleEnemyName').textContent = stage.enemyName;
+
+      showScreen('battle');
+      updateBattleUI();
+      renderQuestion();
+    }
+
+    function updateBattleUI() {
+      const pPct = Math.max(0, Math.round((state.hp / state.maxHp) * 100));
+      const ePct = Math.max(0, Math.round((state.enemyHp / state.enemyMaxHp) * 100));
+
+      const pBar = document.getElementById('playerHpBar');
+      pBar.style.width = pPct + '%';
+      pBar.classList.toggle('low', pPct <= 35);
+      document.getElementById('playerHpText').textContent = `HP ${state.hp} / ${state.maxHp}`;
+
+      document.getElementById('enemyHpBar').style.width = ePct + '%';
+      document.getElementById('enemyHpText').textContent = `警戒防禦 ${ePct}%`;
+
+      document.getElementById('comboPill').textContent = `連擊 ${state.combo} 🔥`;
+      document.getElementById('watchCount').textContent = state.items.watch;
+      document.getElementById('ropeCount').textContent = state.items.rope;
+
+      document.getElementById('useWatchBtn').disabled = state.items.watch <= 0 || state.hp >= state.maxHp;
+      const ropeBtn = document.getElementById('useRopeBtn');
+      ropeBtn.disabled = state.items.rope <= 0 || state.ropeActive;
+      ropeBtn.classList.toggle('active-buff', state.ropeActive);
+    }
+
+    function spawnFloat(text, color, side) {
+      const arena = document.getElementById('arenaStage');
+      const el = document.createElement('div');
+      el.className = 'floating-dmg';
+      el.textContent = text;
+      el.style.color = color;
+      el.style.top = '32%';
+      el.style.left = side === 'enemy' ? '70%' : '20%';
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    document.getElementById('useWatchBtn').addEventListener('click', () => {
+      if (state.items.watch <= 0 || state.hp >= state.maxHp) return;
+      SFX.item();
+      state.items.watch--;
+      state.hp = Math.min(state.maxHp, state.hp + 35);
+      spawnFloat('+35 HP!', '#10b981', 'player');
+      updateBattleUI();
+    });
+
+    document.getElementById('useRopeBtn').addEventListener('click', () => {
+      if (state.items.rope <= 0 || state.ropeActive) return;
+      SFX.item();
+      state.items.rope--;
+      state.ropeActive = true;
+      spawnFloat('雙倍越牆攻擊準備！', '#e76f51', 'player');
+      document.getElementById('qHintTag').textContent = '🪢 繩索爆擊發動中！';
+      updateBattleUI();
+    });
+
+    function renderQuestion() {
+      const q = state.qList[state.qIdx];
+      document.getElementById('battleProgress').textContent = `第 ${state.qIdx + 1} / ${state.qList.length} 題`;
+      document.getElementById('qUnitTag').textContent = `📍 ${q.unit}`;
+      document.getElementById('qHintTag').textContent = state.ropeActive ? '🪢 繩索爆擊發動中！' : '答對發動技能攻擊！';
+      document.getElementById('qText').textContent = q.q;
+
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span style="color:var(--accent);font-weight:900;">(${labels[i]})</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(choiceIdx, clickedBtn) {
+      const q = state.qList[state.qIdx];
+      const allBtns = document.querySelectorAll('#optionsGrid .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const pEl = document.getElementById('playerFighter');
+      const eEl = document.getElementById('enemyFighter');
+      pEl.classList.remove('attack-right', 'hit');
+      eEl.classList.remove('attack-left', 'hit');
+      void pEl.offsetWidth;
+
+      const fb = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbExp = document.getElementById('feedbackExp');
+
+      if (choiceIdx === q.ans) {
+        SFX.correct();
+        clickedBtn.classList.add('correct');
+        state.combo++;
+        state.correctCount++;
+        const dmg = state.ropeActive ? 40 : 20;
+        state.ropeActive = false;
+        state.enemyHp = Math.max(0, state.enemyHp - dmg);
+        state.exp += 25;
+
+        pEl.classList.add('attack-right');
+        eEl.classList.add('hit');
+        spawnFloat(`-${dmg} 突破！`, '#e76f51', 'enemy');
+
+        let bonusMsg = '';
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          state.items.watch++;
+          state.items.rope++;
+          bonusMsg = ' 🎁 3 連擊獎勵：密涅瓦懷錶×1、越牆繩索×1！';
+        }
+
+        if (state.isReviewMode) {
+          state.mistakes = state.mistakes.filter(m => m.q !== q.q);
+        }
+
+        fb.className = 'feedback-box';
+        fbTitle.textContent = `✅ 暗號破解成功！${state.hero.name} 發動反擊！${bonusMsg}`;
+        fbExp.textContent = `🦉 密涅瓦解析：${q.exp}`;
+      } else {
+        SFX.wrong();
+        clickedBtn.classList.add('wrong');
+        allBtns[q.ans].classList.add('correct');
+        state.combo = 0;
+        state.ropeActive = false;
+        state.hp = Math.max(0, state.hp - 22);
+
+        eEl.classList.add('attack-left');
+        pEl.classList.add('hit');
+        spawnFloat('-22 HP', '#e63946', 'player');
+
+        if (!state.mistakes.some(m => m.q === q.q)) {
+          state.mistakes.push(q);
+        }
+
+        fb.className = 'feedback-box wrong-fb';
+        fbTitle.textContent = '❌ 遭到警戒反擊！（已自動收錄至密涅瓦特訓室）';
+        fbExp.textContent = `🦉 密涅瓦解析：${q.exp}`;
+      }
+
+      updateBattleUI();
+      fb.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('nextQBtn');
+      if (state.hp <= 0 || state.enemyHp <= 0 || state.qIdx === state.qList.length - 1) {
+        nextBtn.textContent = '查看戰果 ➔';
+      } else {
+        nextBtn.textContent = '下一題 ➔';
+      }
+    }
+
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      SFX.click();
+      if (state.hp <= 0) {
+        finishBattle(false);
+        return;
+      }
+      if (state.enemyHp <= 0 || state.qIdx >= state.qList.length - 1) {
+        finishBattle(true);
+        return;
+      }
+      state.qIdx++;
+      renderQuestion();
+    });
+
+    function finishBattle(won) {
+      showScreen('result');
+      const emoji = document.getElementById('resEmoji');
+      const title = document.getElementById('resTitle');
+      const desc = document.getElementById('resDesc');
+
+      if (won) {
+        SFX.win();
+        launchFireworks();
+        if (!state.isReviewMode && !state.cleared.includes(state.currentStage.id)) {
+          state.cleared.push(state.currentStage.id);
+        }
+        const isBoss = state.currentStage.id === BOSS_STAGE.id;
+        emoji.textContent = isBoss ? '🎆' : '🎉';
+        title.textContent = isBoss
+          ? '越獄大成功！你成功翻越高牆抵達自由世界！'
+          : state.isReviewMode
+            ? '特訓完成！地理弱點已大幅清除！'
+            : `突破成功！擊退了 ${state.currentStage.enemyName}！`;
+        desc.innerHTML = `本次答對 <strong>${state.correctCount} / ${state.qList.length}</strong> 題，累計經驗值 <strong>${state.exp}</strong>！<br>${isBoss ? '恭喜制霸七上三段地理〈天氣與氣候〉與〈水文〉全部核心考點！' : '繼續前進下一個區域，朝向高牆外邁進吧！'}`;
+      } else {
+        emoji.textContent = '💨';
+        title.textContent = '暫時撤退！體力耗盡了…';
+        desc.innerHTML = `別氣餒！剛剛答錯的題目已收錄至「密涅瓦的暗號特訓室」。<br>先補充知識再重新挑戰 ${state.currentStage.enemyName} 吧！`;
+      }
+    }
+
+    document.getElementById('resBackBtn').addEventListener('click', () => { SFX.click(); showScreen('hub'); });
+    document.getElementById('resRetryBtn').addEventListener('click', () => { SFX.click(); startBattle(state.currentStage, state.isReviewMode); });
+
+    /* =========================================================
+       9. 通關煙火與紙花 Canvas 粒子特效
+       ========================================================= */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx2d = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchFireworks() {
+      const colors = ['#e76f51', '#f4a261', '#2a9d8f', '#e9c46a', '#6c5ce7', '#ff6b6b'];
+      for (let b = 0; b < 4; b++) {
+        setTimeout(() => {
+          const cx = Math.random() * canvas.width * 0.7 + canvas.width * 0.15;
+          const cy = Math.random() * canvas.height * 0.4 + canvas.height * 0.12;
+          for (let i = 0; i < 48; i++) {
+            const angle = (Math.PI * 2 * i) / 48;
+            const speed = Math.random() * 5 + 2;
+            particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              size: Math.random() * 5 + 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              life: 1
+            });
+          }
+        }, b * 240);
+      }
+    }
+
+    function animateFx() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.life -= 0.016;
+        ctx2d.globalAlpha = p.life;
+        ctx2d.fillStyle = p.color;
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx2d.fill();
+      });
+      ctx2d.globalAlpha = 1;
+      requestAnimationFrame(animateFx);
+    }
+
+    window.onload = function () {
+      renderSetup();
+      animateFx();
+    };
+  </script>
+</body>
+</html>
