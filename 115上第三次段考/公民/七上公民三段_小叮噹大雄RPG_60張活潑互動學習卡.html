@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上公民三段｜小叮噹×大雄 RPG 60 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0099ff 0%, #00c6ff 48%, #ffd200 100%);
+      --blob-1: rgba(255, 255, 255, 0.38);
+      --blob-2: rgba(255, 99, 132, 0.34);
+      --blob-3: rgba(255, 234, 100, 0.42);
+      --accent: #0088ee;
+      --accent-2: #ff4757;
+      --glass-bg: rgba(255, 255, 255, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.58);
+      --card-front-bg: rgba(255, 255, 255, 0.95);
+      --card-back-bg: rgba(255, 255, 255, 0.99);
+      --text-dark: #1e272e;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 5 款小叮噹主題鮮豔漸層背景 */
+    body[data-theme="dora"] {
+      --bg-gradient: linear-gradient(135deg, #0088ff 0%, #00d2ff 50%, #ffe066 100%);
+      --accent: #0077e6;
+      --accent-2: #ff3f34;
+    }
+    body[data-theme="door"] {
+      --bg-gradient: linear-gradient(135deg, #ff4d94 0%, #ff7eb3 48%, #ff9a56 100%);
+      --accent: #e84393;
+      --accent-2: #ff6b6b;
+    }
+    body[data-theme="copter"] {
+      --bg-gradient: linear-gradient(135deg, #00b894 0%, #55efc4 48%, #ffeaa7 100%);
+      --accent: #00a878;
+      --accent-2: #f39c12;
+    }
+    body[data-theme="timemachine"] {
+      --bg-gradient: linear-gradient(135deg, #6c5ce7 0%, #fd79a8 50%, #00cec9 100%);
+      --accent: #6c5ce7;
+      --accent-2: #e84393;
+    }
+    body[data-theme="dorayaki"] {
+      --bg-gradient: linear-gradient(135deg, #ff5f6d 0%, #ff9966 48%, #ffc371 100%);
+      --accent: #e17055;
+      --accent-2: #d63031;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 840px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      padding: 15px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Inline SVG Doraemon Bell Icon Badge */
+    .dora-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0095ff, #00d2ff);
+      border: 2.5px solid #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-dora        { background: linear-gradient(135deg, #0088ff, #ffe066); }
+    .dot-door        { background: linear-gradient(135deg, #ff4d94, #ff9a56); }
+    .dot-copter      { background: linear-gradient(135deg, #00b894, #ffeaa7); }
+    .dot-timemachine { background: linear-gradient(135deg, #6c5ce7, #fd79a8, #00cec9); }
+    .dot-dorayaki    { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .filter-group, .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.34);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    /* RPG Status HUD (Nobita Level + EXP + Dorayaki + Combo) */
+    .rpg-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
+      padding: 7px 12px;
+      color: #ffffff;
+    }
+    .hero-avatar {
+      font-size: 1.65rem;
+      background: #ffe066;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .hero-level {
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .hero-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 13px;
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe066, #ff9f43, #2ed573);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dorayaki-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #f6b93b, #e58e26);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff6b6b, #ff3838);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(255, 56, 56, 0.32);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop { transform: scale(1.18); }
+
+    /* Gadget Toast Banner */
+    .gadget-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #0095ff, #00d2ff);
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      z-index: 120;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .gadget-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 3D Flashcard Stage */
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 400px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 400px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 400px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .unit-tag {
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .unit-5 { background: linear-gradient(135deg, #0095ff, #00c6ff); }
+    .unit-6 { background: linear-gradient(135deg, #ff6b6b, #ff9f43); }
+
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #2f3542;
+    }
+    .gadget-chip {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff4d6;
+      color: #c05600;
+      border: 1.5px solid #ffd166;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 8px;
+      gap: 14px;
+    }
+
+    .rpg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .speaker-nobita {
+      background: #fff3bf;
+      color: #d9480f;
+      border: 1.5px solid #ffd43b;
+    }
+    .speaker-dora {
+      background: #e7f5ff;
+      color: #0077e6;
+      border: 1.5px solid #74c0fc;
+    }
+
+    .card-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      max-width: 680px;
+    }
+
+    .answer-text {
+      font-size: 1.22rem;
+      font-weight: 900;
+      line-height: 1.58;
+      color: #1e272e;
+      background: linear-gradient(transparent 64%, rgba(255, 224, 102, 0.58) 64%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 700px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 660px;
+      background: linear-gradient(135deg, #eef9ff, #fff9e6);
+      border-left: 5px solid #0095ff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav    { background: rgba(255, 255, 255, 0.96); color: #2f3542; }
+    .btn-review { background: linear-gradient(135deg, #ffa502, #ff6348); color: #ffffff; }
+    .btn-master { background: linear-gradient(135deg, #0095ff, #2ed573); color: #ffffff; }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.3rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #0095ff, #00d2ff);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #eef9ff;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.3rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 640px) {
+      .question-text { font-size: 1.15rem; }
+      .answer-text   { font-size: 1.08rem; }
+      .card-face     { padding: 18px 16px; min-height: 380px; }
+      .stage, .card-3d { min-height: 380px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="dora">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="gadget-toast" id="gadgetToast">🔔 小叮噹拿出秘密道具！</div>
+
+  <main class="app-container">
+    <!-- Header & Theme Switcher -->
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="dora-badge" aria-hidden="true">
+            <!-- Custom Cute Doraemon Bell SVG -->
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="8" width="48" height="12" rx="6" fill="#ff3f34" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="32" cy="36" r="19" fill="#ffd43b" stroke="#ffffff" stroke-width="3"/>
+              <path d="M14 31H50" stroke="#e67700" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="40" r="4.5" fill="#5c3d00"/>
+              <path d="M32 44.5V54" stroke="#5c3d00" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1>小叮噹×大雄 RPG｜七上公民三段學習卡</h1>
+            <p>第 5 課學生權利與校園生活 (30) × 第 6 課部落與公民參與 (30)</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換 5 款小叮噹鮮豔背景">
+          <button class="theme-dot dot-dora active" data-set-theme="dora" aria-label="小叮噹天藍"></button>
+          <button class="theme-dot dot-door" data-set-theme="door" aria-label="任意門粉紅"></button>
+          <button class="theme-dot dot-copter" data-set-theme="copter" aria-label="竹蜻蜓草綠"></button>
+          <button class="theme-dot dot-timemachine" data-set-theme="timemachine" aria-label="時光機極光"></button>
+          <button class="theme-dot dot-dorayaki" data-set-theme="dorayaki" aria-label="銅鑼燒夕陽"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部任務 (60)</button>
+          <button class="pill-btn" data-filter="5">第 5 課 校園權利 (30)</button>
+          <button class="pill-btn" data-filter="6">第 6 課 部落參與 (30)</button>
+          <button class="pill-btn" data-filter="review">待複習 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">🗺️ 冒險地圖</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RPG Hero HUD -->
+    <section class="glass-panel">
+      <div class="rpg-hud">
+        <div class="hero-box">
+          <div class="hero-avatar" id="heroAvatar">🤓</div>
+          <div>
+            <div class="hero-level" id="heroTitle">Lv.1 考前見習大雄</div>
+            <div class="hero-sub" id="heroExp">EXP 0 / 600</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已破關 0 / 60 題</span>
+            <span id="indexText">第 1 / 60 張</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-badges">
+          <div class="dorayaki-badge" title="學會題目獲得銅鑼燒">
+            <span>🥞</span>
+            <span id="dorayakiCount">0</span>
+          </div>
+          <div class="combo-badge" id="comboBadge" title="連續學會觸發秘密道具">
+            <span>🔥</span>
+            <span>連擊 <span id="comboCount">0</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flashcard -->
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="frontUnit">第 5 課 學生權利與校園生活</span>
+              <span class="card-num-badge" id="frontNum">#01</span>
+            </div>
+            <span class="status-pill" id="frontStatus">📌 尚未挑戰</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-nobita">🤓 大雄發問：小叮噹～這題怎麼解？</div>
+            <div class="card-emoji" id="frontEmoji">🎒</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+
+          <div class="flip-hint">🔔 點擊卡片或按空白鍵，請小叮噹拿出秘密道具解答！</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="backUnit">第 5 課 學生權利與校園生活</span>
+              <span class="card-num-badge" id="backNum">#01</span>
+              <span class="gadget-chip" id="backGadget">道具：記憶吐司 🍞</span>
+            </div>
+            <span class="status-pill" id="backStatus">📌 尚未挑戰</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-dora">🤖 小叮噹解答：看我的秘密道具！</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+
+          <div class="flip-hint">🔄 再點一次回到大雄的提問</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">🥞✨</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">大雄把「待複習」的難題都清空啦！</h2>
+      <p style="color: #57606f; font-weight: 500;">小叮噹請你吃銅鑼燒！可以切回「全部任務 (60)」繼續冒險。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部任務</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一張</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待複習</button>
+      <button class="action-btn btn-master" id="masterBtn">🥞 學會了 (+10 EXP)</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一張 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待複習｜2 學會了拿銅鑼燒</div>
+  </main>
+
+  <!-- Custom Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- 60 Cards Adventure Map Modal -->
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">🗺️ 小叮噹冒險地圖（全部 60 題快速跳轉）</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🎒",
+    "gadget": "任意門 🚪",
+    "q": "為什麼國家要保障學生在校園中的「受教育權與學習權」？這項權利包含哪些內涵？",
+    "a": "讓每位學生都能平等接受教育、適性發展；學校應提供良好學習環境、多元課程與社團活動，協助學生探索興趣與性向",
+    "tip": "小叮噹筆記：不管家境或城鄉差距，每個孩子都該享有平等學習與發掘才能的機會！"
+  },
+  {
+    "id": 2,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🏫",
+    "gadget": "放大燈 🔦",
+    "q": "偏鄉小校若因經費不足導致活動中心與硬體設施年久失修，主要影響當地學生的哪一項權利？",
+    "a": "受教育權與學習權（政府應縮短城鄉差距、維護偏鄉學生的學習資源與環境）",
+    "tip": "小叮噹筆記：修繕校舍、提供多元課程，都是在落實「受教育權與學習權」喔！"
+  },
+  {
+    "id": 3,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🚫",
+    "gadget": "空氣砲 💨",
+    "q": "校園暴力事件（例如推擠、過肩摔、毆打）或老師違法體罰，主要侵害學生的哪一項權利？",
+    "a": "身體自主權（每個人的身體都應受到尊重，不受任何形式的暴力、體罰或不當碰觸）",
+    "tip": "小叮噹筆記：未經同意碰觸身體、暴力霸凌、體罰，通通侵害「身體自主權」！"
+  },
+  {
+    "id": 4,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🛡️",
+    "gadget": "透明披風 🧥",
+    "q": "若有人在遊戲中故意碰觸兒少的私密部位，且對方已要求住手仍不停止，這侵害了哪項權利？",
+    "a": "身體自主權（應勇敢拒絕並立即向信任的大人、師長或專線求助）",
+    "tip": "小叮噹筆記：身體是自己的，只要覺得不舒服就要大聲說不並求助！"
+  },
+  {
+    "id": 5,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "💔",
+    "gadget": "誠實電波 📡",
+    "q": "同學間開帶有惡意的玩笑（例如當眾嘲笑家境貧窮、外貌或單親家庭），或師長當眾羞辱學生，侵害了哪項權利？",
+    "a": "人格發展權（維護個人的尊嚴、名譽與身心健全發展，不應因背景或特質遭到歧視與嘲笑）",
+    "tip": "小叮噹筆記：「開玩笑」不能建立在傷害別人的尊嚴上，那會侵害「人格發展權」！"
+  },
+  {
+    "id": 6,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🔒",
+    "gadget": "祕密筆記本 📓",
+    "q": "在校園中落實「尊重他人隱私權」，具體的做法應該包含哪些？",
+    "a": "不得隨意翻閱同學書包、抽屜、日記或手機等個人物品，也不可未經同意公開他人的個人資料或成績",
+    "tip": "小叮噹筆記：大雄最討厭胖虎亂翻他書包，保護個資與私人物品就是尊重「隱私權」！"
+  },
+  {
+    "id": 7,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "⚖️",
+    "gadget": "記憶吐司 🍞",
+    "q": "若導師因學生罰寫未完成，當眾羞辱學生並強迫學生請事假、禁止參加戶外教學，分別侵害了哪些學生權利？",
+    "a": "當眾羞辱 → 侵害「人格發展權」\n禁止參加戶外教學（剝奪學習機會）→ 侵害「受教育權」",
+    "tip": "小叮噹筆記：合理的作業輔導可以，但剝奪上課/戶外教學機會就侵害受教育權囉！"
+  },
+  {
+    "id": 8,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "📞",
+    "gadget": "求助電話亭 ☎️",
+    "q": "依據《教育基本法》，學生應不受任何形式的霸凌。若在校園目睹或遭遇霸凌，可撥打教育部哪支專線？",
+    "a": "教育部防制校園霸凌專線「1953」（諧音：你救我呀）",
+    "tip": "小叮噹筆記：看到霸凌絕不袖手旁觀！積極關懷、報告師長家長，或打 1953 專線！"
+  },
+  {
+    "id": 9,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🤝",
+    "gadget": "友情膠囊 💊",
+    "q": "目睹校園霸凌事件時，身為旁觀者的正確「積極作為」三步驟是什麼？",
+    "a": "1. 採取積極作為（不冷漠旁觀或起鬨）\n2. 主動給予受害同學關懷與支持\n3. 勇於向老師、家長報告或撥打 1953 請求協助",
+    "tip": "小叮噹筆記：霸凌不只是動手打人，言語嘲笑、網路排擠也算霸凌，加害者須負校規與法律責任！"
+  },
+  {
+    "id": 10,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "📝",
+    "gadget": "正義徽章 🏅",
+    "q": "在遵守法律與校規的前提下，若學生的權益遭到學校或師長「不當侵害」，可以透過校內哪個正式管道理性救濟？",
+    "a": "向學校的「學生申訴評議委員會」提出申訴，保障自身權益",
+    "tip": "小叮噹筆記：權益受損不用硬碰硬，透過「學生申訴評議委員會」理性申訴最有效！"
+  },
+  {
+    "id": 11,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🌈",
+    "gadget": "好心情徽章 😊",
+    "q": "什麼是「友善校園」？建立友善校園需要師生具備哪些態度？",
+    "a": "安全、免於恐懼且充滿尊重的學習環境；需要彼此尊重、接納多元差異、非暴力理性溝通、同儕互助共學",
+    "tip": "小叮噹筆記：老師管理秩序是為了保障大家學習，但不能「不擇手段」，要彼此尊重與講理！"
+  },
+  {
+    "id": 12,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🚧",
+    "gadget": "平衡天平 ⚖️",
+    "q": "「重視學生權利」等於「只要我喜歡，有什麼不可以」嗎？為什麼？",
+    "a": "不是！權利是有限制的，建立在「同理心」、「平等」與「尊重他人權利」之上，同時也要善盡遵守校規與法律的義務",
+    "tip": "小叮噹筆記：行使自己的自由時，絕不能妨礙到別人的權益喔！"
+  },
+  {
+    "id": 13,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "👕",
+    "gadget": "換衣照相機 📷",
+    "q": "現代校園民主下，學校訂定「服裝儀容規定」時應該把握哪些原則？",
+    "a": "應雙向溝通共同訂定，以「健康與安全」為優先考量，並尊重學生的個別需求與彈性調整（如依氣溫自行增減保暖衣物）",
+    "tip": "小叮噹筆記：校規不再是單向命令，服儀規定要兼顧健康、安全與彈性！"
+  },
+  {
+    "id": 14,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🏛️",
+    "gadget": "翻譯蒟蒻 🍡",
+    "q": "什麼是「學生自治」？落實學生自治的先決條件為何？",
+    "a": "由學生在學校中自己管理與參與校園公共事務（如班會、社團、學生會）；先決條件是「必須符合校規與社會規範（法律）」",
+    "tip": "小叮噹筆記：學生自治不是愛怎樣就怎樣，一定要在合法與符合校規的前提下進行！"
+  },
+  {
+    "id": 15,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🧩",
+    "gadget": "順序安排機 🗂️",
+    "q": "若學生想在學校創辦一個自治社團（如模擬聯合國社），「成立社員大會」、「訂定社團公約」、「推動交流活動」的正確實施順序為何？",
+    "a": "1. 成立自治組織（社員大會）→ 2. 訂定共同規範（社團公約）→ 3. 實際推動活動",
+    "tip": "小叮噹筆記：先組隊（成立組織）→ 再訂規則（訂公約）→ 最後出任務（辦活動）！"
+  },
+  {
+    "id": 16,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🗣️",
+    "gadget": "傳聲筒 📣",
+    "q": "依《國民教育法》規定，專門討論和決定學校重要事務的「校務會議」，為何應邀請學生代表列席？",
+    "a": "因為校務會議決議與學生權益息息相關，讓學生列席可保障表達意見的權利，並培養參與公共事務的公民素養",
+    "tip": "小叮噹筆記：大雄也能當班級代表去校務會議，為同學的權益發聲！"
+  },
+  {
+    "id": 17,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🗳️",
+    "gadget": "如果電話亭 📞",
+    "q": "選舉學生會會長或班級幹部時，若兩名候選人的「得票數完全相同」，依民主程序應如何決定當選人？",
+    "a": "採用「抽籤」方式決定（既公平又有效率，不需由校長指定或私下協調）",
+    "tip": "小叮噹筆記：平手怎麼辦？公平「抽籤」決定，這可是段考超愛考的送分題！"
+  },
+  {
+    "id": 18,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "📋",
+    "gadget": "時間包袱巾 🧣",
+    "q": "召開「班會」的標準會議流程順序為何？",
+    "a": "宣布開會 → 主席致詞 → 報告事項（幹部報告）→ 提案討論（先討論再表決）→ 臨時動議 → 導師講評 → 散會",
+    "tip": "小叮噹筆記：記住關鍵順序：「提案討論」一定在「臨時動議」之前！"
+  },
+  {
+    "id": 19,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "👨‍⚖️",
+    "gadget": "領袖徽章 ⭐",
+    "q": "班會中「主席」、「司儀」、「紀錄」與「導師（老師）」各自負責什麼工作？",
+    "a": "主席：宣布開會、主持討論、裁決秩序/權宜問題與主持表決\n司儀：引導會議程序進行\n紀錄：詳實記錄會議過程與決議\n導師：從旁協助、提示會議規則與最後講評",
+    "tip": "小叮噹筆記：開會宣布開始的是「主席」，不是司儀；提示規則與講評的是「導師」！"
+  },
+  {
+    "id": 20,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "✋",
+    "gadget": "暫停錶 ⏱️",
+    "q": "開班會討論劇目時，有同學突然發言偏離主題（例如硬要插隊先討論班遊），主席應以何種問題處理？",
+    "a": "「秩序問題」（針對違反會議程序、議事規則或發言偏離主題的情況提出糾正）",
+    "tip": "小叮噹筆記：違反議事規則、插隊、離題 → 找「秩序問題」！"
+  },
+  {
+    "id": 21,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🔊",
+    "gadget": "靜音噴霧 🔇",
+    "q": "開班會時，若教室突然停電、外面施工太吵，或兩位同學大吵大鬧導致會議無法進行，應提出何種問題優先處理？",
+    "a": "「權宜問題」（針對影響全體開會環境、安全或會場秩序的緊急突發狀況，須優先處理）",
+    "tip": "小叮噹筆記：影響現場安全或安靜環境（停電、吵鬧、冷氣故障）→ 找「權宜問題」！"
+  },
+  {
+    "id": 22,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🙋",
+    "gadget": "舉手機器人 🤖",
+    "q": "開班會表決時，如果有三位同學依序提出「甲案、乙案、丙案」，主席應該從哪一個提案開始表決？",
+    "a": "依照「先提先表決」原則，從最先提出的「甲案」開始依序表決",
+    "tip": "小叮噹筆記：誰先舉手提案，就先表決誰的案子（先提先表決）！"
+  },
+  {
+    "id": 23,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "📊",
+    "gadget": "多數決計數器 🔢",
+    "q": "民主會議在充分討論後，最常採用哪一種表決原則？同時必須兼顧什麼精神？",
+    "a": "採用「多數決原則」（少數服從多數），同時必須兼顧「多數尊重少數」的民主風度",
+    "tip": "小叮噹筆記：多數決不是贏家通吃，也要傾聽並尊重少數人的意見喔！"
+  },
+  {
+    "id": 24,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "💡",
+    "gadget": "點子燈泡 💡",
+    "q": "在班會的哪一個階段，同學可以提出原本未列入議程的新構想（且須經附議才能成立討論）？",
+    "a": "「臨時動議」階段（必須等既定的提案討論全部結束後才能進行）",
+    "tip": "小叮噹筆記：想臨時加碼討論班遊，要等到「臨時動議」時間再提，不能打斷原本議程！"
+  },
+  {
+    "id": 25,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🤝",
+    "gadget": "團結繩索 🪢",
+    "q": "班級舉辦公益園遊會，全班分工合作並將所得捐給慈善機構，這主要展現接受教育的哪項目的？",
+    "a": "學習人際互動、培養團結合作精神與關懷社會的公民德性",
+    "tip": "小叮噹筆記：學校教育不只學知識，更要學會團隊合作與關懷他人！"
+  },
+  {
+    "id": 26,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "⚖️",
+    "gadget": "法律百科 📖",
+    "q": "我國哪一部法律明確規定「學生應不受任何體罰及霸凌行為，造成身心之侵害」？",
+    "a": "《教育基本法》",
+    "tip": "小叮噹筆記：零體罰＋反霸凌的最高母法依據就是《教育基本法》！"
+  },
+  {
+    "id": 27,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🌐",
+    "gadget": "全球翻譯機 🌍",
+    "q": "聯合國制定的哪一份國際公約，強調兒童與少年擁有生存權、受教育權、表意權與免受暴力侵害等權利？",
+    "a": "《兒童權利公約》（CRC，我國已制定施行法將其國內法化）",
+    "tip": "小叮噹筆記：未滿 18 歲都受《兒童權利公約》保護，重視「兒童最佳利益」！"
+  },
+  {
+    "id": 28,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "📱",
+    "gadget": "防毒護盾 🛡️",
+    "q": "在網路群組散布同學的醜照、造謠中傷或刻意將某位同學踢出班群孤立他，這屬於什麼行為？",
+    "a": "「網路霸凌」（同樣屬於霸凌行為，侵害他人人格發展權與隱私權，並可能涉及法律責任）",
+    "tip": "小叮噹筆記：網路不是法外之地，按讚轉傳霸凌貼文也是幫兇，千萬不能做！"
+  },
+  {
+    "id": 29,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🎭",
+    "gadget": "同理心眼鏡 👓",
+    "q": "剛轉學進入新班級時，面對陌生的校園環境，採取哪種態度最有助於融入並營造友善校園？",
+    "a": "主動認識新朋友、學習欣賞他人優點特質、包容不同想法，遇到不友善時勇敢理性反映而非一味忍耐",
+    "tip": "小叮噹筆記：尊重多元、不以成績或家境貼標籤，大家就能成為好夥伴！"
+  },
+  {
+    "id": 30,
+    "unit": "5",
+    "unitLabel": "第 5 課 學生權利與校園生活",
+    "emoji": "🌟",
+    "gadget": "竹蜻蜓 🚁",
+    "q": "整理「校園公共事務參與」的三個主要途徑，學生可以透過哪些管道練習民主自治？",
+    "a": "1. 班級層級：召開班會、選舉班級幹部\n2. 社團層級：籌組與經營學生社團\n3. 全校層級：參與學生會選舉、推派學生代表列席校務會議或獎懲/服儀會議",
+    "tip": "小叮噹筆記：從班會到校務會議，積極發聲就是最棒的公民實踐！"
+  },
+  {
+    "id": 31,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "⛰️",
+    "gadget": "任意門 🚪",
+    "q": "依照我國《原住民族基本法》，「部落」的法定意義為何？須經由哪個單位核定？",
+    "a": "原住民於「原住民族地區」一定區域內，依其傳統規範、共同生活結合而成的團體，並須經「政府（原住民族委員會）」核定",
+    "tip": "小叮噹筆記：部落不是隨便叫的，要符合傳統規範且經「原住民族委員會」核定喔！"
+  },
+  {
+    "id": 32,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🏛️",
+    "gadget": "百科全書 📘",
+    "q": "我國負責原住民族政策推動、部落核定與振興原住民族文化的中央主管機關是哪個單位？",
+    "a": "行政院「原住民族委員會」（簡稱原民會）",
+    "tip": "小叮噹筆記：原民會是「協助與尊重」部落自治，不會直接派人當部落領袖喔！"
+  },
+  {
+    "id": 33,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🔥",
+    "gadget": "時光電視 📺",
+    "q": "「部落」對原住民族具有哪三大核心重要性？",
+    "a": "1. 文化與認同的根源\n2. 生產與分配的單位\n3. 自治的基礎",
+    "tip": "小叮噹筆記：段考必背三大支柱：「文化認同」、「生產分配」、「部落自治」！"
+  },
+  {
+    "id": 34,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🎶",
+    "gadget": "留聲機 🎵",
+    "q": "為什麼說部落是原住民族「文化與認同的根源」？若族人離開原本土地容易面臨什麼危機？",
+    "a": "部落是傳統生活空間、語言與信仰重心，連結族群獨特文化；若離開原本生活空間，容易產生「文化失根」與認同危機",
+    "tip": "小叮噹筆記：土地與部落緊緊相連，這也是為何族人重視返鄉參與祭典！"
+  },
+  {
+    "id": 35,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🐟",
+    "gadget": "生態觀察鏡 🔭",
+    "q": "泰雅族長老每年春天將小苦花魚背到深山溪流放養，稱為「種魚（muya qolih）」，這展現部落的何種文化觀念？",
+    "a": "重視「與大自然和諧共存、永續發展」的生態智慧，而非過度掠奪自然資源",
+    "tip": "小叮噹筆記：先種魚、等長大再適量捕抓，這就是原住民族超棒的永續生態觀！"
+  },
+  {
+    "id": 36,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🌾",
+    "gadget": "分享餐桌 🍱",
+    "q": "部落作為「生產與分配的單位」，族人在農耕、狩獵、老屋重建或共享店鋪中展現什麼傳統精神？",
+    "a": "「互助合作、共享互惠」的精神（例如共工換工、均分獵物或觀光收益，並照顧弱勢族人）",
+    "tip": "小叮噹筆記：部落就像大家庭，大家一起做、一起分享，誰有困難就互相幫忙！"
+  },
+  {
+    "id": 37,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🗣️",
+    "gadget": "集會鈴鐺 🔔",
+    "q": "部落作為「自治的基礎」，族人主要透過哪一個正式會議來討論並決議部落的公共事務？",
+    "a": "「部落會議」（由部落領袖帶領族人召開，其決議為族人共同遵行的依據）",
+    "tip": "小叮噹筆記：部落的事由族人自己開「部落會議」決定，這就是部落自治的核心！"
+  },
+  {
+    "id": 38,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🌲",
+    "gadget": "放大燈 🔦",
+    "q": "新竹縣尖石鄉泰雅族「司馬庫斯部落」建立「共營（Tnunan）」制度，將觀光收益共享並照顧族人，展現了哪兩種精神？",
+    "a": "「部落自治」（族人共同討論解決問題）與「共享互助」（均分收益並協助困難族人）",
+    "tip": "小叮噹筆記：司馬庫斯（上帝的部落）是部落自治與共享共營的經典典範！"
+  },
+  {
+    "id": 39,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "⚠️",
+    "gadget": "危機雷達 📡",
+    "q": "當代原住民族部落面臨哪「四大挑戰」？",
+    "a": "1. 傳統文化的斷層\n2. 部落經濟的停滯\n3. 傳統領域的爭議\n4. 文化與法律的衝突",
+    "tip": "小叮噹筆記：四大魔王關卡：「文化斷層、經濟停滯、傳統領域爭議、文化法律衝突」！"
+  },
+  {
+    "id": 40,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "📉",
+    "gadget": "語言翻譯機 🎙️",
+    "q": "造成部落「傳統文化斷層」的主要原因有哪些？",
+    "a": "過去歷史政策壓抑族語文化、青年因就業外移都市、長輩凋零，導致族語、歌謠、祭儀與傳統工藝逐漸失傳",
+    "tip": "小叮噹筆記：年輕人到都市討生活，語言和技藝沒人學，就會出現文化斷層。"
+  },
+  {
+    "id": 41,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "📜",
+    "gadget": "記憶吐司 🍞",
+    "q": "我國於 2017 年通過《原住民族語言發展法》，將原住民族語列為「國家語言」，主要想解決哪項部落挑戰？",
+    "a": "改善「傳統文化的斷層」，珍視原住民族特有文化資產，保障族語的保存、使用與傳承",
+    "tip": "小叮噹筆記：把族語列為國家語言，是為了尊重多元文化與復振族語，不是特權喔！"
+  },
+  {
+    "id": 42,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🗓️",
+    "gadget": "日曆調整機 📅",
+    "q": "政府規定具原住民身分者在本人、父母或配偶的「歲時祭儀」放假日期中，可擇 3 日放假，這項政策的主要目的為何？",
+    "a": "尊重多元文化，讓在外求學或工作的族人能返鄉參與祭典，促進部落文化傳承",
+    "tip": "小叮噹筆記：舉辦歲時祭儀是為了文化傳承與敬天謝祖，絕不是為了賺觀光財喔！"
+  },
+  {
+    "id": 43,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🎤",
+    "gadget": "胖虎麥克風 🎙️",
+    "q": "屏東泰武國小查馬克老師蒐集部落長輩（VuVu）古調成立古謠傳唱隊，以及屏東馬卡道族青年重製傳統服飾，展現什麼意義？",
+    "a": "主動傳承傳統文化，並凝聚族人（特別是青年與孩童）對自身文化的認同",
+    "tip": "小叮噹筆記：文化保存不只靠政府，部落老師與青年主動行動超有力量！"
+  },
+  {
+    "id": 44,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🏡",
+    "gadget": "時光包袱巾 🧣",
+    "q": "莫拉克風災後，高雄「日光小林社區」的大武壠族人開辦歌舞文化節並出版《種回小林村的記憶》，展現什麼精神？",
+    "a": "傳承自我傳統文化、維繫部落與土地的深厚連結，以及尊重自然永續發展的態度",
+    "tip": "小叮噹筆記：即使家園受災，族人依然靠文化溯源找回根源與重生的力量！"
+  },
+  {
+    "id": 45,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "💼",
+    "gadget": "創業百寶袋 🎒",
+    "q": "屏東縣政府辦理「部落經紀人」課程，以及臺東延平鄉培育布農族祭典導覽人員，主要想解決哪項部落困境？",
+    "a": "解決「部落經濟的停滯」，結合文化與商業行銷、發展深度生態旅遊，創造青年返鄉就業機會",
+    "tip": "小叮噹筆記：有工作機會、有穩定收入，部落年輕人才能安心回家打拚！"
+  },
+  {
+    "id": 46,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "⚡",
+    "gadget": "太陽能竹蜻蜓 ☀️",
+    "q": "臺東「達魯瑪克綠能電力公司」由魯凱族部落出資成立公民電廠並發展生態旅遊，帶來哪些正面效益？",
+    "a": "推動再生能源與部落經濟發展、爭取傳統領域溪流自主權，並凝聚族人向心力吸引青年返鄉參與公共事務",
+    "tip": "小叮噹筆記：綠能＋文化＋生態旅遊，讓部落走出永續自立的新路！"
+  },
+  {
+    "id": 47,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🗺️",
+    "gadget": "立體地圖 🗺️",
+    "q": "什麼是「傳統領域」？為什麼當代部落常面臨「傳統領域的爭議」？",
+    "a": "傳統領域指原住民族過去世代生活、狩獵、耕作與祭祀的土地範圍；因歷史政權更迭將土地收歸國有或私有，當財團或政府進駐開發時，便容易與族人產生土地權與生態保護爭議",
+    "tip": "小叮噹筆記：依法在原住民族土地進行大型開發前，應尊重並徵詢部落的「諮商同意權」！"
+  },
+  {
+    "id": 48,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🐟",
+    "gadget": "守護屏障 🛡️",
+    "q": "嘉義阿里山山美部落鄒族人發起「達娜伊谷護魚運動」，成功復育鯝魚並拒絕財團任意開發，成功關鍵為何？",
+    "a": "「部落凝聚共識」（拜訪長老、獲得五大氏族同意並訂定自律公約，共同保衛生態環境）",
+    "tip": "小叮噹筆記：達娜伊谷護魚成功不是靠政府命令，而是族人齊心凝聚共識！"
+  },
+  {
+    "id": 49,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "⚖️",
+    "gadget": "法律天平 ⚖️",
+    "q": "為什麼過去常發生原住民族因狩獵或採集山林資源而觸法，引發「文化與法律的衝突」？",
+    "a": "因為過去國家制定的法律（如槍砲彈藥、野生動物保育、森林法規）未充分考量原住民族的傳統慣習與狩獵文化",
+    "tip": "小叮噹筆記：法律要與時俱進，才能在「生態保育」與「文化傳承」間取得平衡！"
+  },
+  {
+    "id": 50,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🏹",
+    "gadget": "和平鴿哨 🕊️",
+    "q": "近年來政府林業機關與原住民族推動「山林共管」與設置「合法狩獵區」，有何雙贏意義？",
+    "a": "一方面尊重原住民族傳統狩獵文化、發展林下經濟；另一方面由領有獵人證的族人遵守自律公約並協助巡視山林，共同守護生態",
+    "tip": "小叮噹筆記：從對立走向「山林共管」，族人是最了解山林的守護者！"
+  },
+  {
+    "id": 51,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🌱",
+    "gadget": "自然肥料 🌿",
+    "q": "花蓮富里鄉「吉拉米代部落」阿美族人堅持不用農藥、以人力拔草撿拾福壽螺，展現原住民族何種特質？",
+    "a": "採用自然與有機農法，展現「與自然萬物共生共存」的傳統生態理念",
+    "tip": "小叮噹筆記：友善土地、不用農藥，把乾淨的環境留給下一代！"
+  },
+  {
+    "id": 52,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "📦",
+    "gadget": "任意快遞門 🚚",
+    "q": "「樹不老共享店鋪」透過數位平臺幫山區部落農民賣農產、跑腿買日用品與送餐關懷，主要展現部落的哪項功能？",
+    "a": "「生產與分配（互助共享）」的精神，用現代數位工具延續族人共同解決生活需求的傳統",
+    "tip": "小叮噹筆記：科技結合互助精神，讓偏鄉部落生活更便利！"
+  },
+  {
+    "id": 53,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🙋‍♂️",
+    "gadget": "公民徽章 🎖️",
+    "q": "面對當代部落的四大挑戰，可以透過哪「三方力量」的公民參與來共同解決？",
+    "a": "1. 部落自身：發起原住民族運動、凝聚部落共識與文化復興\n2. 政府機關：制定與推動相關法規政策（如族語法、山林共管）\n3. 一般大眾：了解、尊重並關心原住民族議題",
+    "tip": "小叮噹筆記：部落＋政府＋一般大眾，三方合作才能讓部落文化永續綻放！"
+  },
+  {
+    "id": 54,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🙏",
+    "gadget": "禮儀雷達 📶",
+    "q": "當一般民眾受邀或前往參觀原住民族的「歲時祭儀」時，應抱持什麼態度與行為？",
+    "a": "事先了解祭典文化內涵，並「確實遵守原住民族的禁忌與禮儀」，不隨意闖入祭場、不喧嘩或未經同意拍照干擾儀式",
+    "tip": "小叮噹筆記：尊重禁忌與禮儀，才是高素質的深度文化旅人喔！"
+  },
+  {
+    "id": 55,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "📢",
+    "gadget": "大聲公 📣",
+    "q": "原住民族曾發起「正名運動」、「還我土地運動」等原住民族運動，這些行動屬於哪一種公民參與？",
+    "a": "透過集會、倡議與社會運動，喚起社會大眾重視原住民族歷史正義、文化認同與土地權益",
+    "tip": "小叮噹筆記：從「山胞」正名為「原住民」，就是原住民族運動爭取尊嚴的重要里程碑！"
+  },
+  {
+    "id": 56,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🤝",
+    "gadget": "愛心光束 💖",
+    "q": "一般社會大眾除了去部落旅遊外，還可以用哪些具體方式參與並支持原住民族部落發展？",
+    "a": "關心原住民族相關新聞與公共議題、購買部落友善耕作農產品與手作工藝、參與部落志工服務、在日常生活中消除族群刻板印象與歧視",
+    "tip": "小叮噹筆記：不貼標籤、支持部落產業、關心議題，大雄也能成為友善盟友！"
+  },
+  {
+    "id": 57,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "⚖️",
+    "gadget": "檢驗鏡 🔍",
+    "q": "判斷是非：「部落都是自然形成，不須經過政府核定，且原住民族委員會負責直接管理各部落日常事務。」這句話哪裡錯了？",
+    "a": "錯在兩點：\n1. 部落須經「政府（原民會）核定」\n2. 部落日常事務是由族人透過「部落會議」自治管理，而非政府直接管轄",
+    "tip": "小叮噹筆記：段考最愛考的陷阱題！記住「政府核定、部落自治」八個字！"
+  },
+  {
+    "id": 58,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🏡",
+    "gadget": "時空膠囊 💊",
+    "q": "部落推動「獵人學校」或讓部落長老帶領孩童認識野菜與山林智慧，主要是為了達成什麼目標？",
+    "a": "將原住民族與自然共存的傳統知識、生活技能與倫理規範代代相傳，避免傳統文化斷層",
+    "tip": "小叮噹筆記：山林就是最棒的教室，獵人學校教的是敬畏自然與文化傳承！"
+  },
+  {
+    "id": 59,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🌍",
+    "gadget": "多元萬花筒 🔮",
+    "q": "為什麼學習公民科要認識原住民族部落與文化？這與「多元文化社會」有何關聯？",
+    "a": "臺灣是多元族群組成的社會，理解並尊重原住民族的歷史、土地與文化價值，能減少偏見與衝突，實現族群平等與共榮",
+    "tip": "小叮噹筆記：互相理解、彼此尊重，多元文化才會成為臺灣最美的風景！"
+  },
+  {
+    "id": 60,
+    "unit": "6",
+    "unitLabel": "第 6 課 部落與公民參與",
+    "emoji": "🏆",
+    "gadget": "滿分王冠 👑",
+    "q": "統整第 5 課與第 6 課：無論是「校園學生自治」還是「原住民族部落自治」，共同的核心民主精神是什麼？",
+    "a": "尊重彼此權利與多元差異，透過理性溝通、會議討論凝聚共識，共同決定並承擔屬於群體的公共事務",
+    "tip": "小叮噹筆記：恭喜大雄破關！學會尊重權利＋積極公民參與，你就是滿分公民冒險王！"
+  }
+];
+
+    const STORAGE_KEY = "civics_7a_exam3_dora_rpg_60cards_v1";
+
+    const RANKS = [
+      { min: 0,  lv: "Lv.1", title: "考前見習大雄", avatar: "🤓" },
+      { min: 12, lv: "Lv.2", title: "記憶吐司學徒", avatar: "🍞" },
+      { min: 25, lv: "Lv.3", title: "校園自治小隊長", avatar: "🎒" },
+      { min: 40, lv: "Lv.4", title: "部落守護勇者", avatar: "🛡️" },
+      { min: 55, lv: "Lv.5", title: "滿分公民冒險王", avatar: "👑" }
+    ];
+
+    const COMBO_MESSAGES = [
+      "🍞 小叮噹發動【記憶吐司】！大雄記憶力爆棚！",
+      "🚪 打開【任意門】！直達段考高分寶庫！",
+      "🚁 戴上【竹蜻蜓】！分數一路往上飛！",
+      "🥞 獲得滿滿【銅鑼燒】！小叮噹開心轉圈圈！",
+      "🔦 發動【放大燈】！考點細節全都看得一清二楚！"
+    ];
+
+    let state = {
+      theme: "dora",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const backGadget = document.getElementById("backGadget");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const dorayakiCount = document.getElementById("dorayakiCount");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroAvatar = document.getElementById("heroAvatar");
+    const heroExp = document.getElementById("heroExp");
+    const reviewCount = document.getElementById("reviewCount");
+    const gadgetToast = document.getElementById("gadgetToast");
+
+    let toastTimer = null;
+    function showGadgetToast(msg) {
+      gadgetToast.textContent = msg;
+      gadgetToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => gadgetToast.classList.remove("show"), 2200);
+    }
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "5") return ordered.filter(c => c.unit === "5");
+      if (state.filter === "6") return ordered.filter(c => c.unit === "6");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function updateRpgHud(masteredTotal) {
+      let rank = RANKS[0];
+      for (const r of RANKS) {
+        if (masteredTotal >= r.min) rank = r;
+      }
+      heroAvatar.textContent = rank.avatar;
+      heroTitle.textContent = `${rank.lv} ${rank.title}`;
+      heroExp.textContent = `EXP ${masteredTotal * 10} / ${CARDS_DATA.length * 10}`;
+      dorayakiCount.textContent = masteredTotal;
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      updateRpgHud(masteredTotal);
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已破關 ${masteredTotal} / ${CARDS_DATA.length} 題`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 張";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 張`;
+
+      const unitClass = card.unit === "5" ? "unit-tag unit-5" : "unit-tag unit-6";
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `#${String(card.id).padStart(2, "0")}`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+      backGadget.textContent = `道具：${card.gadget}`;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "🥞 已破關" : st === "review" ? "🔁 待複習" : "📌 尚未挑戰";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["🥞", "🔔", "⭐", "✨", "🚁", "🚪"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 90;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 42;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 760 + Math.random() * 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "🥞 已破關" : st === "review" ? "🔁 待複習" : "📌 未挑戰";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          const msg = COMBO_MESSAGES[Math.floor(Math.random() * COMBO_MESSAGES.length)];
+          showGadgetToast(`${state.combo} 連擊！${msg}`);
+        }
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "🏆🥞",
+          title: "大雄滿分通關！60 題全數征服 🎉",
+          desc: "太厲害了！你已經收集滿 60 個銅鑼燒並升級為「Lv.5 滿分公民冒險王」，小叮噹為你歡呼，段考一定拿高分！",
+          buttons: [{ label: "耶！開吃銅鑼燒！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+      showGadgetToast("🔀 小叮噹把 60 張卡片重新洗牌囉！");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🕰️",
+        title: "要搭時光機重置進度嗎？",
+        desc: "這會清除目前的等級、銅鑼燒數與已破關紀錄，讓大雄從 Lv.1 重新挑戰 60 題！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "啟動時光機重置",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
