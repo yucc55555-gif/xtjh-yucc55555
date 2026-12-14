@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>七上三段生物：寶可夢大冒險 RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Fredoka -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Noto Sans TC', sans-serif;
+      --font-num: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      transition: background 0.6s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-num {
+      font-family: var(--font-num);
+    }
+
+    /* 5 種可即時切換的漸層背景主題 */
+    .theme-pallet {
+      background: linear-gradient(135deg, #a8e063 0%, #56ab2f 50%, #2c7744 100%);
+    }
+    .theme-viridian {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 50%, #0f5132 100%);
+    }
+    .theme-cerulean {
+      background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 50%, #1e3c72 100%);
+    }
+    .theme-goldenrod {
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 50%, #c0392b 100%);
+    }
+    .theme-indigo {
+      background: linear-gradient(135deg, #141e30 0%, #243b55 50%, #4b134f 100%);
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* 寶可夢動畫 */
+    @keyframes floatIdle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+    .poke-idle {
+      animation: floatIdle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes attackPlayer {
+      0% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(60px, -35px) scale(1.15); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .anim-attack-player {
+      animation: attackPlayer 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes attackEnemy {
+      0% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(-60px, 35px) scale(1.15); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .anim-attack-enemy {
+      animation: attackEnemy 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes hitBlink {
+      0%, 100% { opacity: 1; filter: brightness(1); }
+      20%, 60% { opacity: 0.2; filter: brightness(2.5) saturate(0); }
+      40%, 80% { opacity: 1; filter: brightness(1.5); }
+    }
+    .anim-hit {
+      animation: hitBlink 0.55s ease-in-out;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+    .anim-shake {
+      animation: screenShake 0.4s ease-in-out;
+    }
+
+    @keyframes pokeballThrow {
+      0% { transform: translate(-140px, 120px) scale(0.5) rotate(0deg); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translate(0, 0) scale(1.1) rotate(720deg); opacity: 1; }
+    }
+    @keyframes pokeballWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(22deg); }
+    }
+    .anim-ball-throw {
+      animation: pokeballThrow 0.6s ease-out forwards;
+    }
+    .anim-ball-wobble {
+      animation: pokeballWobble 0.55s ease-in-out 3;
+    }
+
+    /* 絕招按鈕立體感 */
+    .move-btn {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+    .move-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="theme-pallet min-h-screen text-slate-800 flex flex-col">
+
+  <!-- 煙火與彩帶 Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 頂部導覽列 (遊戲開始後顯示) -->
+  <header id="top-nav" class="hidden sticky top-0 z-30 glass-dark text-white px-3 py-2 sm:px-6 shadow-lg">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="nav-avatar" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center p-1 border border-white/40"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="nav-trainer-name" class="font-bold text-sm sm:text-base">生物訓練家</span>
+            <span id="nav-level" class="font-num text-xs bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded-full">Lv.1</span>
+          </div>
+          <div class="w-24 sm:w-32 h-2 bg-slate-700 rounded-full overflow-hidden mt-1">
+            <div id="nav-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主題切換與功能按鈕 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 5 種背景主題 -->
+        <div class="flex items-center bg-black/30 rounded-full p-1 gap-1" title="切換冒險場景">
+          <button onclick="setTheme('theme-pallet')" class="w-5 h-5 rounded-full bg-gradient-to-br from-lime-400 to-green-600 border border-white/80 hover:scale-110 transition" title="真新鎮草原"></button>
+          <button onclick="setTheme('theme-viridian')" class="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-400 to-teal-700 border border-white/80 hover:scale-110 transition" title="常磐森林"></button>
+          <button onclick="setTheme('theme-cerulean')" class="w-5 h-5 rounded-full bg-gradient-to-br from-sky-300 to-blue-700 border border-white/80 hover:scale-110 transition" title="華藍海岸"></button>
+          <button onclick="setTheme('theme-goldenrod')" class="w-5 h-5 rounded-full bg-gradient-to-br from-orange-400 to-red-600 border border-white/80 hover:scale-110 transition" title="黃金市晚霞"></button>
+          <button onclick="setTheme('theme-indigo')" class="w-5 h-5 rounded-full bg-gradient-to-br from-slate-700 to-purple-900 border border-white/80 hover:scale-110 transition" title="石英高原星夜"></button>
+        </div>
+
+        <button onclick="openPokedex()" class="px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-xs sm:text-sm font-bold flex items-center gap-1 transition shadow">
+          <span>📱</span><span class="hidden sm:inline">圖鑑</span>
+          <span id="nav-dex-count" class="font-num bg-black/25 px-1.5 rounded-md">1/10</span>
+        </button>
+
+        <button onclick="openWrongBook()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-1 transition shadow">
+          <span>📓</span><span class="hidden sm:inline">錯題</span>
+          <span id="nav-wrong-count" class="font-num bg-black/15 px-1.5 rounded-md">0</span>
+        </button>
+
+        <button id="btn-mute" onclick="toggleMute()" class="p-1.5 sm:p-2 rounded-xl bg-white/15 hover:bg-white/25 transition text-base" title="切換音效">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 w-full max-w-5xl mx-auto p-3 sm:p-5 flex flex-col justify-center">
+
+    <!-- ==================== 畫面 1：開局選角畫面 ==================== -->
+    <section id="screen-start" class="glass-card rounded-3xl p-5 sm:p-8 text-center animate-fade-in">
+      <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 border border-amber-300">
+        <span>⚡ 七上三段生物段考大作戰</span>
+        <span>•</span>
+        <span>CH5 協調作用 & CH6 恆定性</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-slate-800 tracking-tight mb-2">
+        寶可夢<span class="text-rose-600">生物大冒險</span> RPG
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base mb-6">
+        挑選你的初始夥伴，挑戰四大生物道館與冠軍聯盟，收服傳說寶可夢並稱霸段考！
+      </p>
+
+      <!-- 訓練家名稱 -->
+      <div class="max-w-sm mx-auto mb-6">
+        <label for="input-name" class="block text-left text-xs font-bold text-slate-600 mb-1 ml-1">訓練家名字</label>
+        <input id="input-name" type="text" value="生物訓練家" maxlength="12"
+          class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none text-center font-bold text-lg bg-white/90 shadow-inner"
+          placeholder="請輸入你的名字..." />
+      </div>
+
+      <!-- 4 隻初始寶可夢選擇 -->
+      <h2 class="text-base sm:text-lg font-bold text-slate-700 mb-3">選擇你的初始夥伴</h2>
+      <div id="starter-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
+        <!-- 由 JS 動態生成 -->
+      </div>
+
+      <button onclick="startGame()"
+        class="move-btn w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-red-500 to-orange-500 hover:brightness-110 text-white font-black text-xl tracking-wider shadow-xl">
+        🚀 出發！開始生物冒險
+      </button>
+    </section>
+
+    <!-- ==================== 畫面 2：關都生物冒險地圖 ==================== -->
+    <section id="screen-map" class="hidden space-y-5">
+      <!-- 訓練家狀態與徽章盒 -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <div id="map-partner-svg" class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-blue-100 to-emerald-100 rounded-2xl p-2 border-2 border-white shadow-inner poke-idle shrink-0"></div>
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">目前搭檔</div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+              <span id="map-partner-name">皮卡丘</span>
+              <span id="map-partner-type" class="text-xs px-2 py-0.5 rounded-full bg-amber-400 text-slate-900">電系</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              專屬絕招：<span id="map-partner-move" class="font-bold text-rose-600">十萬伏特</span>
+            </p>
+            <div class="flex items-center gap-2 mt-2 text-xs font-bold text-slate-600">
+              <span>🧪 傷藥 x<span id="map-potion-count" class="font-num text-emerald-600">3</span></span>
+              <span>•</span>
+              <span>🔭 望遠鏡 x<span id="map-scope-count" class="font-num text-blue-600">2</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 枚道館徽章展示 -->
+        <div class="w-full md:w-auto bg-slate-900/5 rounded-2xl p-3 sm:p-4 border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 mb-2 text-center md:text-left">關都生物道館徽章盒</div>
+          <div id="badge-box" class="flex items-center justify-center gap-3">
+            <!-- JS 動態生成 4 枚徽章 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 道館與冠軍聯盟卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gym-list">
+        <!-- JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：回合制寶可夢對戰 ==================== -->
+    <section id="screen-battle" class="hidden space-y-4">
+      <!-- 對戰競技場 -->
+      <div id="battle-arena" class="glass-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+        <!-- 頂部道館標題與進度 -->
+        <div class="flex items-center justify-between mb-3 relative z-10">
+          <span id="battle-gym-tag" class="px-3 py-1 rounded-full bg-slate-800 text-white text-xs sm:text-sm font-bold shadow">
+            ⚡ 電擊神經道館
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="battle-combo" class="hidden px-2.5 py-1 rounded-full bg-orange-500 text-white text-xs font-black animate-bounce">
+              🔥 0 連擊
+            </span>
+            <span id="battle-progress" class="font-num text-xs sm:text-sm font-bold bg-white/80 px-3 py-1 rounded-full border border-slate-200">
+              第 1 / 6 題
+            </span>
+          </div>
+        </div>
+
+        <!-- 對戰舞台 (敵我雙方) -->
+        <div class="relative bg-gradient-to-b from-sky-200/70 via-emerald-100/70 to-emerald-300/80 rounded-2xl p-4 sm:p-6 border-2 border-white/80 min-h-[230px] sm:min-h-[260px] flex flex-col justify-between overflow-hidden">
+          <!-- 裝飾背景草地圓台 -->
+          <div class="absolute right-6 top-20 w-36 h-12 bg-emerald-500/25 rounded-full blur-sm"></div>
+          <div class="absolute left-6 bottom-6 w-36 h-12 bg-emerald-600/25 rounded-full blur-sm"></div>
+
+          <!-- 敵方區塊 (右上) -->
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <!-- 敵方血條 HUD -->
+            <div class="bg-white/90 rounded-2xl p-2.5 sm:p-3 border-2 border-slate-700 shadow-md w-48 sm:w-64">
+              <div class="flex justify-between items-center mb-1">
+                <span id="enemy-name" class="font-black text-sm sm:text-base text-slate-800">耿鬼</span>
+                <span id="enemy-lv" class="font-num text-xs font-bold text-slate-500">Lv.15</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-400">
+                <div id="enemy-hp-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%"></div>
+              </div>
+              <div class="text-right font-num text-[11px] font-bold text-slate-500 mt-0.5" id="enemy-hp-text">120 / 120</div>
+            </div>
+
+            <!-- 敵方寶可夢 SVG + 精靈球收服容器 -->
+            <div class="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mr-2 sm:mr-8">
+              <div id="enemy-svg" class="w-full h-full poke-idle transition-all duration-300"></div>
+              <div id="pokeball-overlay" class="hidden absolute inset-0 flex items-center justify-center">
+                <!-- 精靈球 SVG -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow-xl">
+                  <circle cx="50" cy="50" r="46" fill="#fff" stroke="#1e293b" stroke-width="6"/>
+                  <path d="M4,50 A46,46 0 0,1 96,50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>
+                  <line x1="4" y1="50" x2="96" y2="50" stroke="#1e293b" stroke-width="7"/>
+                  <circle cx="50" cy="50" r="14" fill="#fff" stroke="#1e293b" stroke-width="6"/>
+                  <circle cx="50" cy="50" r="6" fill="#e2e8f0"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中央特效與戰鬥訊息條 -->
+          <div id="battle-fx-text" class="hidden absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+            <span class="px-5 py-2 rounded-2xl bg-amber-400 text-slate-900 font-black text-xl sm:text-2xl shadow-2xl border-4 border-white transform -rotate-3">
+              效果絕佳！
+            </span>
+          </div>
+
+          <!-- 我方區塊 (左下) -->
+          <div class="flex items-end justify-between gap-2 relative z-10 mt-2">
+            <!-- 我方寶可夢 SVG -->
+            <div class="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center ml-2 sm:ml-8">
+              <div id="player-svg" class="w-full h-full poke-idle"></div>
+            </div>
+
+            <!-- 我方血條 HUD -->
+            <div class="bg-white/90 rounded-2xl p-2.5 sm:p-3 border-2 border-slate-700 shadow-md w-48 sm:w-64">
+              <div class="flex justify-between items-center mb-1">
+                <span id="player-name" class="font-black text-sm sm:text-base text-slate-800">皮卡丘</span>
+                <span id="player-lv" class="font-num text-xs font-bold text-slate-500">Lv.1</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-400">
+                <div id="player-hp-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%"></div>
+              </div>
+              <div class="text-right font-num text-[11px] font-bold text-slate-500 mt-0.5" id="player-hp-text">100 / 100</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 戰鬥訊息框 -->
+        <div id="battle-log" class="mt-3 px-4 py-2.5 rounded-2xl bg-slate-900 text-white font-bold text-sm sm:text-base border-2 border-slate-600 shadow-inner">
+          野生的耿鬼跳出來了！請選擇正確的生物觀念發動攻擊！
+        </div>
+      </div>
+
+      <!-- 題目與 4 個絕招選項區 -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div id="question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed mb-4">
+          題目載入中...
+        </div>
+
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <!-- JS 動態生成 4 個絕招按鈕 -->
+        </div>
+
+        <!-- 道具欄與撤退按鈕 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+          <div class="flex items-center gap-2">
+            <button id="btn-potion" onclick="usePotion()"
+              class="move-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span>🧪 傷藥 (+40HP)</span>
+              <span id="battle-potion-count" class="font-num bg-black/20 px-1.5 rounded-md">3</span>
+            </button>
+            <button id="btn-scope" onclick="useScope()"
+              class="move-btn px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span>🔭 提示望遠鏡</span>
+              <span id="battle-scope-count" class="font-num bg-black/20 px-1.5 rounded-md">2</span>
+            </button>
+          </div>
+          <button onclick="exitBattle()"
+            class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+            🏃 返回冒險地圖
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Modal 1：大木博士的生物筆記 (答錯解析) ==================== -->
+  <div id="modal-oak" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-12 h-12 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0">👨‍🔬</div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-rose-600">大木博士的生物筆記</h3>
+          <p class="text-xs text-slate-500 font-bold">別灰心！這題已自動收錄至「錯題特訓本」</p>
+        </div>
+      </div>
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 mb-3">
+        <div class="text-xs font-bold text-emerald-700 mb-1">✅ 正確答案</div>
+        <div id="oak-correct-ans" class="font-black text-slate-800 text-base"></div>
+      </div>
+      <div class="bg-white/90 border border-slate-200 rounded-2xl p-3.5 mb-5">
+        <div class="text-xs font-bold text-slate-500 mb-1">💡 觀念解析</div>
+        <p id="oak-explanation" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+      </div>
+      <button onclick="closeOakModal()"
+        class="move-btn w-full py-3 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-black text-base">
+        我記住了！繼續戰鬥 ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2：道館過關 / 冠軍勝利 ==================== -->
+  <div id="modal-victory" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 text-center border-4 border-yellow-400 shadow-2xl">
+      <div class="text-5xl mb-2">🏆</div>
+      <h3 id="victory-title" class="text-2xl sm:text-3xl font-black text-slate-800 mb-1">道館挑戰成功！</h3>
+      <p id="victory-sub" class="text-sm text-slate-600 font-bold mb-4">成功收服了耿鬼並獲得電擊徽章！</p>
+      <div id="victory-poke-svg" class="w-32 h-32 mx-auto my-3 poke-idle"></div>
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-5 text-sm font-bold text-amber-800" id="victory-reward">
+        獲得經驗值 +150 XP & 道具補給！
+      </div>
+      <button onclick="closeVictoryModal()"
+        class="move-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-black text-lg">
+        返回冒險地圖 🗺️
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3：HP 歸零 (寶可夢中心回復) ==================== -->
+  <div id="modal-defeat" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 text-center border-4 border-rose-400 shadow-2xl">
+      <div class="text-5xl mb-2">🏥</div>
+      <h3 class="text-2xl font-black text-rose-600 mb-2">眼前一片漆黑...</h3>
+      <p class="text-sm text-slate-600 mb-5">
+        你的夥伴體力耗盡了！喬伊小姐已為你的寶可夢完全恢復體力，整理好「錯題特訓本」後再次挑戰吧！
+      </p>
+      <button onclick="closeDefeatModal()"
+        class="move-btn w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-base">
+        恢復體力並返回地圖
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 4：生物寶可夢圖鑑 ==================== -->
+  <div id="modal-pokedex" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800">📱 生物寶可夢圖鑑</h3>
+          <p class="text-xs text-slate-500 font-bold">收服各道館寶可夢，解鎖必考生物小知識！</p>
+        </div>
+        <button onclick="closeModal('modal-pokedex')" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700">✕</button>
+      </div>
+      <div id="pokedex-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1">
+        <!-- JS 動態生成 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 5：錯題特訓本 ==================== -->
+  <div id="modal-wrong" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-800">📓 錯題特訓本</h3>
+          <p class="text-xs text-slate-500 font-bold">在特訓中答對即可將題目移出錯題本，徹底消滅盲點！</p>
+        </div>
+        <button onclick="closeModal('modal-wrong')" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700">✕</button>
+      </div>
+      <div id="wrong-list" class="space-y-2.5 overflow-y-auto flex-1 pr-1 mb-4">
+        <!-- JS 動態生成 -->
+      </div>
+      <button id="btn-start-wrong" onclick="startWrongTraining()"
+        class="move-btn w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-base disabled:opacity-40">
+        🐉 挑戰快龍！開始錯題特訓
+      </button>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-white font-bold text-sm shadow-2xl border border-white/20">
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. Web Audio API 8-bit 復古音效引擎 (無須外部音檔)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playTone(freq, duration, type = 'square', volume = 0.08, delay = 0) {
+        if (muted) return;
+        init();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        click() { playTone(660, 0.07, 'square', 0.06); },
+        attack() {
+          playTone(320, 0.08, 'sawtooth', 0.09, 0);
+          playTone(540, 0.08, 'sawtooth', 0.09, 0.06);
+          playTone(880, 0.14, 'square', 0.09, 0.12);
+        },
+        superEffective() {
+          playTone(523, 0.09, 'square', 0.09, 0);
+          playTone(659, 0.09, 'square', 0.09, 0.09);
+          playTone(784, 0.09, 'square', 0.09, 0.18);
+          playTone(1046, 0.22, 'square', 0.1, 0.27);
+        },
+        hit() {
+          playTone(190, 0.12, 'sawtooth', 0.11, 0);
+          playTone(120, 0.2, 'sawtooth', 0.11, 0.1);
+        },
+        heal() {
+          playTone(440, 0.1, 'triangle', 0.1, 0);
+          playTone(554, 0.1, 'triangle', 0.1, 0.1);
+          playTone(659, 0.2, 'triangle', 0.1, 0.2);
+        },
+        capture() {
+          [523, 659, 784, 1046, 784, 1046].forEach((f, i) => {
+            playTone(f, i === 5 ? 0.35 : 0.11, 'square', 0.08, i * 0.12);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. 煙火與彩帶 Canvas 特效
+       ========================================================================= */
+    const CelebrationFX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function spawnBurst(x, y, count = 45) {
+        const colors = ['#facc15', '#fb7185', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 6;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.01
+          });
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(idx, 1);
+            return;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        ctx.globalAlpha = 1;
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(loop);
+        } else {
+          animId = null;
+        }
+      }
+
+      return {
+        fire() {
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+              spawnBurst(
+                canvas.width * (0.2 + Math.random() * 0.6),
+                canvas.height * (0.2 + Math.random() * 0.4),
+                50
+              );
+              if (!animId) loop();
+            }, i * 320);
+          }
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. 自製精選 SVG 寶可夢角色庫
+       ========================================================================= */
+    const POKE_SVG = {
+      pikachu: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M25,42 L12,10 L42,28 Z" fill="#facc15" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M12,10 L22,20 L17,24 Z" fill="#1e293b"/>
+          <path d="M95,42 L108,10 L78,28 Z" fill="#facc15" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M108,10 L98,20 L103,24 Z" fill="#1e293b"/>
+          <path d="M88,82 L106,65 L96,65 L112,48 L100,68 L108,68 Z" fill="#eab308" stroke="#1e293b" stroke-width="2.5"/>
+          <ellipse cx="60" cy="68" rx="36" ry="34" fill="#facc15" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="45" cy="60" r="5" fill="#1e293b"/><circle cx="43.5" cy="58.5" r="1.8" fill="#fff"/>
+          <circle cx="75" cy="60" r="5" fill="#1e293b"/><circle cx="73.5" cy="58.5" r="1.8" fill="#fff"/>
+          <circle cx="35" cy="72" r="7" fill="#ef4444"/>
+          <circle cx="85" cy="72" r="7" fill="#ef4444"/>
+          <path d="M55,70 Q60,75 65,70" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      bulbasaur: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M35,52 C35,20 60,12 60,12 C60,12 85,20 85,52 Z" fill="#22c55e" stroke="#1e293b" stroke-width="3.5"/>
+          <path d="M60,12 L60,48 M46,24 Q60,36 74,24" fill="none" stroke="#15803d" stroke-width="2.5"/>
+          <rect x="24" y="48" width="72" height="50" rx="24" fill="#5eead4" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="43" cy="68" r="5.5" fill="#dc2626"/><circle cx="41.5" cy="66.5" r="2" fill="#fff"/>
+          <circle cx="77" cy="68" r="5.5" fill="#dc2626"/><circle cx="75.5" cy="66.5" r="2" fill="#fff"/>
+          <path d="M48,82 Q60,88 72,82" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="34" cy="57" r="4" fill="#0d9488"/><circle cx="84" cy="58" r="5" fill="#0d9488"/>
+        </svg>`,
+      charmander: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M88,88 Q108,82 106,62" fill="none" stroke="#fb923c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M106,62 Q115,48 104,40 Q96,52 106,62 Z" fill="#ef4444"/>
+          <path d="M106,60 Q110,52 105,47 Q101,53 106,60 Z" fill="#fde047"/>
+          <ellipse cx="58" cy="70" rx="34" ry="34" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="58" cy="84" rx="20" ry="15" fill="#fef08a"/>
+          <circle cx="44" cy="60" r="5" fill="#0284c7"/><circle cx="42.5" cy="58.5" r="2" fill="#fff"/>
+          <circle cx="72" cy="60" r="5" fill="#0284c7"/><circle cx="70.5" cy="58.5" r="2" fill="#fff"/>
+          <path d="M48,72 Q58,79 68,72" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      squirtle: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <ellipse cx="64" cy="74" rx="34" ry="30" fill="#b45309" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="56" cy="72" rx="31" ry="31" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="56" cy="84" rx="20" ry="14" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="43" cy="60" r="5.5" fill="#7c2d12"/><circle cx="41.5" cy="58.5" r="2" fill="#fff"/>
+          <circle cx="69" cy="60" r="5.5" fill="#7c2d12"/><circle cx="67.5" cy="58.5" r="2" fill="#fff"/>
+          <path d="M46,71 Q56,78 66,71" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      gengar: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M22,55 L14,16 L44,34 L60,20 L76,34 L106,16 L98,55 C102,88 86,104 60,104 C34,104 18,88 22,55 Z" fill="#7e22ce" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="36,54 54,64 38,68" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="84,54 66,64 82,68" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+          <path d="M34,76 Q60,96 86,76 Q60,84 34,76 Z" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="48" y1="80" x2="48" y2="87" stroke="#1e293b" stroke-width="2"/>
+          <line x1="60" y1="81" x2="60" y2="89" stroke="#1e293b" stroke-width="2"/>
+          <line x1="72" y1="80" x2="72" y2="87" stroke="#1e293b" stroke-width="2"/>
+        </svg>`,
+      snorlax: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <polygon points="30,36 24,14 48,26" fill="#0f766e" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="90,36 96,14 72,26" fill="#0f766e" stroke="#1e293b" stroke-width="3"/>
+          <ellipse cx="60" cy="68" rx="44" ry="40" fill="#0f766e" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="60" cy="76" rx="32" ry="26" fill="#fef3c7"/>
+          <ellipse cx="60" cy="48" rx="22" ry="15" fill="#fef3c7"/>
+          <path d="M44,47 Q50,43 56,47" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M64,47 Q70,43 76,47" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52,55 Q60,59 68,55" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>`,
+      lapras: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M46,66 C46,36 74,30 92,48 C104,60 98,86 78,92 L46,92 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="3.5"/>
+          <path d="M32,90 C24,70 30,38 40,26 C46,20 56,24 54,36 C52,48 48,66 56,74 C72,74 88,82 94,94 C72,102 42,102 32,90 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="3.5"/>
+          <circle cx="42" cy="34" r="3.5" fill="#1e293b"/><circle cx="41" cy="33" r="1.2" fill="#fff"/>
+          <circle cx="72" cy="52" r="5" fill="#cbd5e1"/><circle cx="84" cy="66" r="6" fill="#cbd5e1"/>
+        </svg>`,
+      charizard: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M54,56 L10,20 L20,66 Z" fill="#0d9488" stroke="#1e293b" stroke-width="3"/>
+          <path d="M66,56 L110,20 L100,66 Z" fill="#0d9488" stroke="#1e293b" stroke-width="3"/>
+          <ellipse cx="60" cy="70" rx="28" ry="34" fill="#f97316" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="60" cy="78" rx="18" ry="20" fill="#fde047"/>
+          <polygon points="46,38 38,20 54,32" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="74,38 82,20 66,32" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="50" cy="52" r="4" fill="#1e293b"/><circle cx="70" cy="52" r="4" fill="#1e293b"/>
+          <path d="M50,62 Q60,67 70,62" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>`,
+      dragonite: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M46,56 L16,32 L26,68 Z" fill="#0f766e" stroke="#1e293b" stroke-width="3"/>
+          <path d="M74,56 L104,32 L94,68 Z" fill="#0f766e" stroke="#1e293b" stroke-width="3"/>
+          <path d="M46,30 Q38,14 48,14" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M74,30 Q82,14 72,14" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="70" rx="30" ry="34" fill="#fbbf24" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="60" cy="80" rx="19" ry="19" fill="#fef3c7"/>
+          <circle cx="49" cy="50" r="4.5" fill="#1e293b"/><circle cx="71" cy="50" r="4.5" fill="#1e293b"/>
+          <path d="M50,62 Q60,68 70,62" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      mewtwo: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <path d="M76,86 Q108,92 104,54 Q100,36 86,44" fill="none" stroke="#9333ea" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="60" cy="72" rx="24" ry="30" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/>
+          <ellipse cx="60" cy="78" rx="14" ry="18" fill="#a855f7"/>
+          <circle cx="60" cy="38" r="18" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/>
+          <polygon points="46,26 42,10 54,22" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="74,26 78,10 66,22" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="49,38 57,41 50,43" fill="#9333ea"/>
+          <polygon points="71,38 63,41 70,43" fill="#9333ea"/>
+        </svg>`
+    };
+
+    /* =========================================================================
+       4. 寶可夢圖鑑資料 & 24 題精選真實段考題庫
+       ========================================================================= */
+    const STARTERS = [
+      { id: 'pikachu', name: '皮卡丘', type: '電系', move: '十萬伏特', color: 'from-amber-300 to-yellow-500', badgeBg: 'bg-amber-400 text-slate-900', tip: '神經傳導就像電流一樣快速，負責動物的即時反應！' },
+      { id: 'bulbasaur', name: '妙蛙種子', type: '草系', move: '飛葉快刀', color: 'from-emerald-300 to-green-500', badgeBg: 'bg-emerald-500 text-white', tip: '植物雖無神經系統，但能透過向性與膨壓改變感應環境！' },
+      { id: 'charmander', name: '小火龍', type: '火系', move: '噴射火焰', color: 'from-orange-400 to-red-500', badgeBg: 'bg-orange-500 text-white', tip: '內溫動物靠細胞呼吸氧化養分產熱，維持體溫恆定！' },
+      { id: 'squirtle', name: '傑尼龜', type: '水系', move: '水砲衝擊', color: 'from-sky-300 to-blue-500', badgeBg: 'bg-sky-500 text-white', tip: '腎臟過濾血液形成尿液，幫助人體排除尿素與多餘水分！' }
+    ];
+
+    const POKEDEX_INFO = {
+      pikachu: { name: '皮卡丘', type: '電系', tip: '神經系統傳導快速但作用短暫，就像皮卡丘的電擊！' },
+      bulbasaur: { name: '妙蛙種子', type: '草系', tip: '植物的向光性與負向地性是由生長素分布不均所引起。' },
+      charmander: { name: '小火龍', type: '火系', tip: '細胞呼吸作用分解養分釋放熱能，是內溫動物體溫的主要來源。' },
+      squirtle: { name: '傑尼龜', type: '水系', tip: '水生單細胞生物（如變形蟲）可直接將含氮廢物以「氨」排出。' },
+      gengar: { name: '耿鬼', type: '幽靈系', tip: '【CH5 神經】反射動作不經大腦意識，能爭取時間保護身體。' },
+      snorlax: { name: '卡比獸', type: '一般系', tip: '【CH5 激素】腦垂腺是內分泌總指揮，可調控其他內分泌腺。' },
+      lapras: { name: '拉普拉斯', type: '水系', tip: '【CH6 呼吸排泄】吸氣時肋骨上舉、橫膈下降，胸腔擴大。' },
+      charizard: { name: '噴火龍', type: '火系', tip: '【CH6 血糖體溫】胰島素降血糖，升糖素與腎上腺素升血糖。' },
+      dragonite: { name: '快龍', type: '龍系', tip: '【特訓大師】反覆複習錯題是大腦神經突觸強化的最佳學習行為！' },
+      mewtwo: { name: '超夢', type: '超能力系', tip: '【三段王者】協調作用與恆定性共同維持生物體內環境的穩定！' }
+    };
+
+    const QUESTIONS = [
+      // 道館一：電擊神經道館 (6題)
+      { id: 1, gym: 'gym1', q: '動物所產生的各種生理反應，主要是由下列哪兩個器官系統共同控制？', options: ['消化系統、循環系統', '循環系統、神經系統', '神經系統、內分泌系統', '內分泌系統、呼吸系統'], ans: 2, exp: '動物體主要由「神經系統」（快速、短暫）與「內分泌系統」（緩慢、持久）共同協調各項生理反應。' },
+      { id: 2, gym: 'gym1', q: '當受器連續接受刺激後，有時會降低對刺激的敏感度，我們稱此現象為什麼？', options: ['神經衰弱', '知覺失調', '感覺遲鈍', '感覺疲勞'], ans: 3, exp: '例如「入鮑魚之肆，久而不聞其臭」或雙手冷熱水實驗，皆是受器連續受刺激產生「感覺疲勞」。' },
+      { id: 3, gym: 'gym1', q: '下列何者「不屬於」反射動作？', options: ['砂子飛入眼中，自然產生眨眼的動作', '腳踩到鐵釘，立刻縮回', '臉頰被蚊子叮咬，覺得很癢，用手去抓癢處', '手指無意中被火燙到，立刻移開'], ans: 2, exp: '覺得癢並用手去抓是有意識的行為，由大腦控制，屬於意識動作而非反射動作。' },
+      { id: 4, gym: 'gym1', q: '爸爸開車突然看到石虎衝出，趕緊腳踩煞車阻止路殺，並感覺鬆了一口氣。關於此過程何者正確？', options: ['踩煞車為反射動作', '此過程的受器在腳部肌肉', '神經傳導路徑會經過脊髓', '鬆了一口氣的感覺是由感覺神經元產生'], ans: 2, exp: '眼睛受器→感覺神經元→大腦（決定踩煞車與產生感覺）→脊髓→運動神經元→腳部肌肉動器，因此會經過脊髓。' },
+      { id: 5, gym: 'gym1', q: '若以電腦的運作模式和人體神經系統比較，電腦鍵盤與螢幕分別相當於哪一部位？', options: ['動器、受器', '受器、動器', '大腦、脊髓', '脊髓、大腦'], ans: 1, exp: '鍵盤負責接收外部輸入（相當於受器）；螢幕與印表機負責呈現結果（相當於動器）。' },
+      { id: 6, gym: 'gym1', q: '關於人類受器的敘述，下列何者錯誤？', options: ['眼睛可接受光線刺激傳到大腦視覺區', '舌頭的受器可接受化學分子的刺激', '皮膚具有多種不同的感覺受器', '眼睛亦可偵測到聲波'], ans: 3, exp: '聲波是由耳朵內的聽覺受器接收，眼睛只負責接收光線刺激。' },
+
+      // 道館二：草木激素道館 (6題)
+      { id: 7, gym: 'gym2', q: '人體的內分泌系統中，哪一個腺體可分泌激素以調控其他內分泌腺的分泌，被稱為內分泌總指揮？', options: ['腦垂腺', '胰島', '甲狀腺', '副甲狀腺'], ans: 0, exp: '腦垂腺位於大腦下方，可分泌生長激素及多種促激素來影響其他內分泌腺的活動。' },
+      { id: 8, gym: 'gym2', q: '某內分泌腺分泌不足時，會造成血鈣太低、肌肉抽搐，嚴重甚至導致死亡，請問這是哪個腺體？', options: ['甲狀腺', '副甲狀腺', '腎上腺', '性腺'], ans: 1, exp: '副甲狀腺分泌副甲狀腺素，負責調節血液中的鈣離子濃度。' },
+      { id: 9, gym: 'gym2', q: '運動員在比賽前若違規注射「腎上腺素」，會有違公平競賽精神，因為腎上腺素有何作用？', options: ['增進食慾，補充營養', '使肌肉做強而有力的收縮', '使情緒放鬆以免緊張', '緩和呼吸和循環'], ans: 1, exp: '腎上腺素能促使心跳加快、血壓上升、血糖升高，讓肌肉做出強而有力的收縮以應付緊急狀況。' },
+      { id: 10, gym: 'gym2', q: '動物的行為有些是與生俱來的（本能），下列何者「不屬於」與生俱來的行為？', options: ['蜘蛛結網捕食昆蟲', '導盲犬協助盲人過馬路', '候鳥冬天遷徙到溫暖的地方', '鳥類的築巢及育幼能力'], ans: 1, exp: '導盲犬協助盲人是經過後天反覆訓練而成的「學習行為」，與大腦發達程度有關。' },
+      { id: 11, gym: 'gym2', q: '含羞草的小葉受到碰觸時會立刻閉合，此現象稱為什麼？與何種機制有關？', options: ['向光性，生長素分布不均', '睡眠運動，光照變化', '向觸性，細胞分裂差異', '觸發運動，局部細胞膨壓改變'], ans: 3, exp: '含羞草受碰觸閉合屬於「觸發運動」，是因葉柄基部細胞水分流失、膨壓改變所致，反應快速且可自我保護。' },
+      { id: 12, gym: 'gym2', q: '下列哪一種植物現象屬於「向性」？', options: ['梅花在冬天開花', '碰觸含羞草時葉片閉合', '酢漿草氣孔在白天打開', '橫放的豆苗盆栽，其莖彎曲向上生長'], ans: 3, exp: '橫放的豆苗莖背離地心引力向上彎曲生長，屬於「負向地性」，是由生長素分布不均導致的向性。' },
+
+      // 道館三：流水呼吸排泄道館 (6題)
+      { id: 13, gym: 'gym3', q: '有關呼吸作用的敘述，下列何者正確？', options: ['人類在陸地、魚類在水中，兩者呼吸作用產生的氣體不同', '動物、植物行呼吸作用，所產生的氣體皆相同', '植物行呼吸作用與光合作用釋放的氣體相同', '蝌蚪用鰓、青蛙用肺，兩者呼吸所需的氣體不同'], ans: 1, exp: '動植物行呼吸作用皆是消耗氧氣、分解養分產生能量，並釋放出二氧化碳與水。' },
+      { id: 14, gym: 'gym3', q: '小明做胸部 X 光檢查時需要吸氣後閉氣，吸氣過程中他的肋骨和橫膈如何運動？', options: ['肋骨上舉、橫膈上升', '肋骨上舉、橫膈下降', '肋骨下降、橫膈上升', '肋骨下降、橫膈下降'], ans: 1, exp: '吸氣時肋骨上舉、橫膈下降，使胸腔體積擴大、壓力變小，空氣便進入肺部（注意是胸腔先擴大，肺才跟著被動擴大）。' },
+      { id: 15, gym: 'gym3', q: '將人體呼出的氣體吹入裝有澄清石灰水的試管，並以乾燥氯化亞鈷試紙檢驗呼出氣體中的水氣，試問兩者顏色變化分別為何？', options: ['石灰水變粉紅、試紙變藍', '石灰水變混濁、試紙由藍變粉紅', '石灰水無變化、試紙由粉紅變藍', '石灰水變藍綠、試紙不變色'], ans: 1, exp: '二氧化碳會使澄清石灰水變混濁；水氣會使乾燥的藍色氯化亞鈷試紙變成粉紅色。' },
+      { id: 16, gym: 'gym3', q: '下列有關人體將物質排出體外的過程，何者「不可」稱為排泄作用？', options: ['水分由皮膚排汗到體外', '二氧化碳由肺部呼出體外', '尿素由腎臟形成尿液排出體外', '食物殘渣由肛門排出體外'], ans: 3, exp: '排泄作用是指排出細胞代謝產生的廢物（如二氧化碳、尿素、多餘水分）；食物殘渣是未消化的物質，由肛門排出稱為「排遺」。' },
+      { id: 17, gym: 'gym3', q: '下列哪種動物可將體內的含氮廢物，直接以毒性最強的「氨」形式排出體外？', options: ['青蛙', '麻雀', '變形蟲', '蝗蟲'], ans: 2, exp: '單細胞水生生物（如變形蟲、草履蟲）與多數魚類，因周圍有大量水分可稀釋，直接將含氮廢物以「氨」擴散排出。' },
+      { id: 18, gym: 'gym3', q: '人體的「肝臟」沒有下列哪一種功能？', options: ['將血液中的氨轉變成尿素', '分泌膽汁協助脂質消化', '過濾血液，將其中的尿素加以分離形成尿液', '調節血糖濃度（儲存與分解肝糖）'], ans: 2, exp: '過濾血液並將尿素分離形成尿液是「腎臟」的功能；肝臟負責將氨轉變為毒性較低的尿素。' },
+
+      // 道館四：烈焰血糖體溫道館 (6題)
+      { id: 19, gym: 'gym4', q: '下列何者為人體引發「飢餓感」的直接原因？', options: ['腸胃中沒有食物', '細胞中缺少蛋白質', '血糖濃度太低', '肝臟中肝糖太多'], ans: 2, exp: '當血液中葡萄糖（血糖）濃度過低時，會刺激大腦產生飢餓感，促使個體進食。' },
+      { id: 20, gym: 'gym4', q: '血糖濃度的調節作用主要與下列哪些激素有關？(甲)腎上腺素、(乙)胰島素、(丙)性激素、(丁)升糖素。', options: ['甲丙丁', '乙丙丁', '甲乙丙', '甲乙丁'], ans: 3, exp: '胰島素負責降低血糖；升糖素與腎上腺素負責促使肝糖分解、升高血糖。' },
+      { id: 21, gym: 'gym4', q: '進食後的 2～3 小時之間，原本偏高的血糖濃度逐漸下降恢復正常，其主要原因為何？', options: ['胰島素促使血糖進入細胞被利用或轉成肝糖儲存', '腎上腺素促使血糖儲藏在肝臟中', '細胞中的肝糖大量轉變為血糖', '多餘的血糖全部直接隨尿液排出'], ans: 0, exp: '飯後血糖升高會刺激胰島分泌「胰島素」，讓血糖進入細胞利用或合成肝糖儲存在肝臟與肌肉中。' },
+      { id: 22, gym: 'gym4', q: '若參加「飢餓三十」長時間未進食，血糖濃度偏低時，身體會如何調節？', options: ['促進胰島素分泌、抑制升糖素分泌', '抑制胰島素分泌、促進升糖素分泌', '兩者同時大量分泌', '兩者同時停止分泌'], ans: 1, exp: '血糖過低時，胰島會減少（抑制）胰島素分泌，並增加（促進）升糖素分泌，將肝糖分解為葡萄糖釋放至血液中。' },
+      { id: 23, gym: 'gym4', q: '寒流來襲時，人在戶外臉色會較為蒼白，其主要原因及生理作用為何？', options: ['皮膚血管收縮，減少散熱', '皮膚血管收縮，增加散熱', '皮膚血管擴張，減少散熱', '皮膚血管擴張，增加散熱'], ans: 0, exp: '天氣寒冷時，皮膚微血管收縮以減少流經體表的血流量，藉此減少體熱散失，因此臉色看起來較蒼白。' },
+      { id: 24, gym: 'gym4', q: '下列何者為內溫動物（如哺乳類、鳥類）產生體溫的主要原因？', options: ['心臟的搏動摩擦', '衣服與羽毛的保暖', '體內養分的氧化分解', '喝下溫熱的開水'], ans: 2, exp: '內溫動物主要依靠細胞呼吸作用分解養分所釋放的熱能來產生體溫，並由腦幹體溫調節中樞維持恆定。' }
+    ];
+
+    const GYMS = [
+      { id: 'gym1', name: '電擊神經道館', icon: '⚡', badge: '電擊徽章', boss: 'gengar', bossName: '耿鬼', bossLv: 15, desc: 'CH5 刺激、受器、感覺疲勞、反射與神經傳導', color: 'from-purple-500 to-indigo-600' },
+      { id: 'gym2', name: '草木激素道館', icon: '🌿', badge: '草木徽章', boss: 'snorlax', bossName: '卡比獸', bossLv: 22, desc: 'CH5 內分泌系統、動物行為、植物向性與觸發運動', color: 'from-emerald-500 to-teal-600' },
+      { id: 'gym3', name: '流水呼吸排泄道館', icon: '💧', badge: '流水徽章', boss: 'lapras', bossName: '拉普拉斯', bossLv: 30, desc: 'CH6 呼吸運動、實驗檢驗、含氮廢物與肝腎功能', color: 'from-sky-500 to-blue-600' },
+      { id: 'gym4', name: '烈焰血糖體溫道館', icon: '🔥', badge: '烈焰徽章', boss: 'charizard', bossName: '噴火龍', bossLv: 38, desc: 'CH6 血糖恆定激素、體溫調節、內溫與外溫動物', color: 'from-orange-500 to-rose-600' },
+      { id: 'champion', name: '三段生物冠軍聯盟', icon: '👑', badge: '冠軍獎盃', boss: 'mewtwo', bossName: '超夢', bossLv: 50, desc: '隨機綜合高難度 8 題挑戰！擊敗四大道館或隨時挑戰', color: 'from-fuchsia-600 via-purple-600 to-amber-500', fullWidth: true }
+    ];
+
+    /* =========================================================================
+       5. 遊戲狀態管理
+       ========================================================================= */
+    const state = {
+      trainerName: '生物訓練家',
+      selectedStarter: 'pikachu',
+      level: 1,
+      xp: 0,
+      xpToNext: 100,
+      badges: [],
+      pokedex: [],
+      wrongIds: [],
+      potions: 3,
+      scopes: 2,
+      // 戰鬥中狀態
+      battle: null
+    };
+
+    /* =========================================================================
+       6. 初始化選角畫面與共用 UI
+       ========================================================================= */
+    function initStartScreen() {
+      const grid = document.getElementById('starter-grid');
+      grid.innerHTML = STARTERS.map(s => `
+        <button onclick="selectStarter('${s.id}')" id="starter-${s.id}"
+          class="starter-card rounded-2xl p-3 sm:p-4 bg-white/90 border-4 transition-all text-center flex flex-col items-center hover:scale-105 ${s.id === state.selectedStarter ? 'border-rose-500 ring-4 ring-rose-300 shadow-lg' : 'border-transparent shadow'}">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 mb-2 poke-idle">${POKE_SVG[s.id]}</div>
+          <div class="font-black text-base sm:text-lg text-slate-800">${s.name}</div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full mt-1 ${s.badgeBg}">${s.type}</span>
+          <div class="text-xs text-slate-500 font-bold mt-1.5">絕招：${s.move}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectStarter(id) {
+      SoundFX.click();
+      state.selectedStarter = id;
+      document.querySelectorAll('.starter-card').forEach(el => {
+        el.classList.remove('border-rose-500', 'ring-4', 'ring-rose-300', 'shadow-lg');
+        el.classList.add('border-transparent', 'shadow');
+      });
+      const active = document.getElementById(`starter-${id}`);
+      active.classList.remove('border-transparent', 'shadow');
+      active.classList.add('border-rose-500', 'ring-4', 'ring-rose-300', 'shadow-lg');
+    }
+
+    function startGame() {
+      SoundFX.superEffective();
+      const nameInput = document.getElementById('input-name').value.trim();
+      state.trainerName = nameInput || '生物訓練家';
+      if (!state.pokedex.includes(state.selectedStarter)) {
+        state.pokedex.push(state.selectedStarter);
+      }
+
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('top-nav').classList.remove('hidden');
+      document.getElementById('screen-map').classList.remove('hidden');
+
+      updateNav();
+      renderMap();
+    }
+
+    function setTheme(themeClass) {
+      SoundFX.click();
+      document.body.className = `${themeClass} min-h-screen text-slate-800 flex flex-col`;
+    }
+
+    function toggleMute() {
+      const isMuted = SoundFX.toggleMute();
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇' : '🔊';
+      showToast(isMuted ? '音效已靜音' : '音效已開啟');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    function updateNav() {
+      document.getElementById('nav-avatar').innerHTML = POKE_SVG[state.selectedStarter];
+      document.getElementById('nav-trainer-name').textContent = state.trainerName;
+      document.getElementById('nav-level').textContent = `Lv.${state.level}`;
+      document.getElementById('nav-xp-bar').style.width = `${Math.min(100, (state.xp / state.xpToNext) * 100)}%`;
+      document.getElementById('nav-dex-count').textContent = `${state.pokedex.length}/10`;
+      document.getElementById('nav-wrong-count').textContent = state.wrongIds.length;
+    }
+
+    function gainXP(amount) {
+      state.xp += amount;
+      while (state.xp >= state.xpToNext) {
+        state.xp -= state.xpToNext;
+        state.level++;
+        state.xpToNext = Math.floor(state.xpToNext * 1.25);
+        showToast(`🎉 恭喜升級！訓練家達到 Lv.${state.level}！`);
+      }
+      updateNav();
+    }
+
+    /* =========================================================================
+       7. 關都生物冒險地圖渲染
+       ========================================================================= */
+    function renderMap() {
+      const starter = STARTERS.find(s => s.id === state.selectedStarter);
+      document.getElementById('map-partner-svg').innerHTML = POKE_SVG[starter.id];
+      document.getElementById('map-partner-name').textContent = starter.name;
+      const typeEl = document.getElementById('map-partner-type');
+      typeEl.textContent = starter.type;
+      typeEl.className = `text-xs px-2 py-0.5 rounded-full font-bold ${starter.badgeBg}`;
+      document.getElementById('map-partner-move').textContent = starter.move;
+      document.getElementById('map-potion-count').textContent = state.potions;
+      document.getElementById('map-scope-count').textContent = state.scopes;
+
+      // 徽章盒
+      const badgeBox = document.getElementById('badge-box');
+      badgeBox.innerHTML = GYMS.slice(0, 4).map(g => {
+        const earned = state.badges.includes(g.id);
+        return `
+          <div class="flex flex-col items-center">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-xl border-2 transition-all ${earned ? 'bg-gradient-to-br ' + g.color + ' text-white border-yellow-300 shadow-lg scale-105' : 'bg-slate-200 text-slate-400 border-slate-300 grayscale opacity-60'}">
+              ${g.icon}
+            </div>
+            <span class="text-[11px] font-bold mt-1 ${earned ? 'text-slate-800' : 'text-slate-400'}">${g.badge}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 道館列表
+      const gymList = document.getElementById('gym-list');
+      gymList.innerHTML = GYMS.map(g => {
+        const cleared = state.badges.includes(g.id);
+        return `
+          <div onclick="startGymBattle('${g.id}')"
+            class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 hover:scale-[1.02] transition-all flex items-center justify-between gap-4 border-2 ${cleared ? 'border-emerald-400' : 'border-white/80'} ${g.fullWidth ? 'md:col-span-2 bg-gradient-to-r from-purple-900/90 to-indigo-900/90 text-white' : ''}">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xl">${g.icon}</span>
+                <h3 class="text-lg sm:text-xl font-black ${g.fullWidth ? 'text-amber-300' : 'text-slate-800'}">${g.name}</h3>
+                ${cleared ? '<span class="text-xs bg-emerald-500 text-white px-2 py-0.5 rounded-full font-bold">已通關</span>' : ''}
+              </div>
+              <p class="text-xs sm:text-sm ${g.fullWidth ? 'text-slate-200' : 'text-slate-600'} mb-2">${g.desc}</p>
+              <div class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full ${g.fullWidth ? 'bg-white/15 text-amber-200' : 'bg-slate-100 text-slate-700'}">
+                <span>館主夥伴：${g.bossName} (Lv.${g.bossLv})</span>
+              </div>
+            </div>
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 poke-idle">
+              ${POKE_SVG[g.boss]}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. 回合制寶可夢對戰核心邏輯
+       ========================================================================= */
+    function startGymBattle(gymId) {
+      SoundFX.click();
+      const gym = GYMS.find(g => g.id === gymId);
+      let pool = [];
+      if (gymId === 'champion') {
+        pool = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 8);
+      } else {
+        pool = QUESTIONS.filter(q => q.gym === gymId);
+      }
+      launchBattle({
+        mode: gymId,
+        title: `${gym.icon} ${gym.name}`,
+        bossId: gym.boss,
+        bossName: gym.bossName,
+        bossLv: gym.bossLv,
+        questions: pool
+      });
+    }
+
+    function startWrongTraining() {
+      if (state.wrongIds.length === 0) return;
+      SoundFX.click();
+      closeModal('modal-wrong');
+      const pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      launchBattle({
+        mode: 'wrong',
+        title: '🐉 錯題特訓營',
+        bossId: 'dragonite',
+        bossName: '快龍',
+        bossLv: 45,
+        questions: pool
+      });
+    }
+
+    function launchBattle(config) {
+      const totalQ = config.questions.length;
+      const enemyMaxHp = totalQ * 20;
+      state.battle = {
+        ...config,
+        qIndex: 0,
+        playerHp: 100,
+        playerMaxHp: 100,
+        enemyHp: enemyMaxHp,
+        enemyMaxHp: enemyMaxHp,
+        combo: 0,
+        locked: false,
+        usedScopeThisTurn: false
+      };
+
+      document.getElementById('screen-map').classList.add('hidden');
+      document.getElementById('screen-battle').classList.remove('hidden');
+
+      const starter = STARTERS.find(s => s.id === state.selectedStarter);
+      document.getElementById('battle-gym-tag').textContent = config.title;
+      document.getElementById('enemy-name').textContent = config.bossName;
+      document.getElementById('enemy-lv').textContent = `Lv.${config.bossLv}`;
+      document.getElementById('enemy-svg').innerHTML = POKE_SVG[config.bossId];
+      document.getElementById('enemy-svg').classList.remove('opacity-0', 'scale-0');
+      document.getElementById('pokeball-overlay').classList.add('hidden');
+
+      document.getElementById('player-name').textContent = starter.name;
+      document.getElementById('player-lv').textContent = `Lv.${state.level}`;
+      document.getElementById('player-svg').innerHTML = POKE_SVG[starter.id];
+
+      document.getElementById('battle-log').textContent = `野生的 ${config.bossName} 跳出來了！請選出正確答案發動「${starter.move}」！`;
+
+      updateBattleHUD();
+      renderCurrentQuestion();
+    }
+
+    function updateBattleHUD() {
+      const b = state.battle;
+      if (!b) return;
+
+      // Enemy HP
+      const ePct = Math.max(0, (b.enemyHp / b.enemyMaxHp) * 100);
+      const eBar = document.getElementById('enemy-hp-bar');
+      eBar.style.width = `${ePct}%`;
+      eBar.className = `h-full transition-all duration-500 ${ePct > 50 ? 'bg-emerald-500' : ePct > 25 ? 'bg-amber-400' : 'bg-rose-500'}`;
+      document.getElementById('enemy-hp-text').textContent = `${b.enemyHp} / ${b.enemyMaxHp}`;
+
+      // Player HP
+      const pPct = Math.max(0, (b.playerHp / b.playerMaxHp) * 100);
+      const pBar = document.getElementById('player-hp-bar');
+      pBar.style.width = `${pPct}%`;
+      pBar.className = `h-full transition-all duration-500 ${pPct > 50 ? 'bg-emerald-500' : pPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}`;
+      document.getElementById('player-hp-text').textContent = `${b.playerHp} / ${b.playerMaxHp}`;
+
+      // Progress & Combo & Items
+      document.getElementById('battle-progress').textContent = `第 ${Math.min(b.qIndex + 1, b.questions.length)} / ${b.questions.length} 題`;
+      const comboEl = document.getElementById('battle-combo');
+      if (b.combo >= 2) {
+        comboEl.textContent = `🔥 ${b.combo} 連擊`;
+        comboEl.classList.remove('hidden');
+      } else {
+        comboEl.classList.add('hidden');
+      }
+
+      document.getElementById('battle-potion-count').textContent = state.potions;
+      document.getElementById('battle-scope-count').textContent = state.scopes;
+      document.getElementById('btn-potion').disabled = state.potions <= 0 || b.playerHp >= b.playerMaxHp || b.locked;
+      document.getElementById('btn-scope').disabled = state.scopes <= 0 || b.usedScopeThisTurn || b.locked;
+    }
+
+    function renderCurrentQuestion() {
+      const b = state.battle;
+      const qObj = b.questions[b.qIndex];
+      b.usedScopeThisTurn = false;
+      b.locked = false;
+
+      document.getElementById('question-text').textContent = `Q${b.qIndex + 1}. ${qObj.q}`;
+      const labels = ['A', 'B', 'C', 'D'];
+      const btnColors = [
+        'bg-sky-50 hover:bg-sky-100 border-sky-300 text-slate-800',
+        'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-slate-800',
+        'bg-amber-50 hover:bg-amber-100 border-amber-300 text-slate-800',
+        'bg-rose-50 hover:bg-rose-100 border-rose-300 text-slate-800'
+      ];
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = qObj.options.map((opt, idx) => `
+        <button id="opt-btn-${idx}" onclick="submitAnswer(${idx})"
+          class="move-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 ${btnColors[idx]}">
+          <span class="font-num shrink-0 w-7 h-7 rounded-xl bg-slate-800 text-white flex items-center justify-center text-sm">${labels[idx]}</span>
+          <span class="leading-snug">${opt}</span>
+        </button>
+      `).join('');
+
+      updateBattleHUD();
+    }
+
+    function submitAnswer(choiceIdx) {
+      const b = state.battle;
+      if (!b || b.locked) return;
+      b.locked = true;
+
+      const qObj = b.questions[b.qIndex];
+      const starter = STARTERS.find(s => s.id === state.selectedStarter);
+      const isCorrect = choiceIdx === qObj.ans;
+
+      // 標示按鈕顏色
+      const chosenBtn = document.getElementById(`opt-btn-${choiceIdx}`);
+      const correctBtn = document.getElementById(`opt-btn-${qObj.ans}`);
+
+      if (isCorrect) {
+        chosenBtn.className = 'move-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-emerald-500 border-emerald-700 text-white';
+        SoundFX.attack();
+        setTimeout(() => SoundFX.superEffective(), 180);
+
+        // 我方攻擊動畫 & 敵方受傷
+        const pSvg = document.getElementById('player-svg');
+        const eSvg = document.getElementById('enemy-svg');
+        const arena = document.getElementById('battle-arena');
+        const fxText = document.getElementById('battle-fx-text');
+
+        pSvg.classList.add('anim-attack-player');
+        eSvg.classList.add('anim-hit');
+        arena.classList.add('anim-shake');
+        fxText.classList.remove('hidden');
+
+        b.enemyHp = Math.max(0, b.enemyHp - 20);
+        b.combo++;
+        gainXP(25);
+
+        // 若在錯題特訓中答對，從錯題本移除
+        if (b.mode === 'wrong') {
+          state.wrongIds = state.wrongIds.filter(id => id !== qObj.id);
+          updateNav();
+        }
+
+        // 每 3 連擊送道具
+        let bonusMsg = '';
+        if (b.combo > 0 && b.combo % 3 === 0) {
+          state.potions++;
+          state.scopes++;
+          bonusMsg = '（🔥 3連擊獎勵：傷藥與望遠鏡各 +1！）';
+        }
+
+        document.getElementById('battle-log').textContent = `${starter.name} 使出了「${starter.move}」！效果絕佳！${bonusMsg}`;
+        updateBattleHUD();
+
+        setTimeout(() => {
+          pSvg.classList.remove('anim-attack-player');
+          eSvg.classList.remove('anim-hit');
+          arena.classList.remove('anim-shake');
+          fxText.classList.add('hidden');
+
+          if (b.enemyHp <= 0 || b.qIndex >= b.questions.length - 1) {
+            triggerCaptureSequence();
+          } else {
+            b.qIndex++;
+            renderCurrentQuestion();
+          }
+        }, 950);
+
+      } else {
+        // 答錯處理
+        chosenBtn.className = 'move-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-rose-500 border-rose-700 text-white';
+        correctBtn.className = 'move-btn p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-emerald-500 border-emerald-700 text-white';
+        SoundFX.hit();
+
+        const pSvg = document.getElementById('player-svg');
+        const eSvg = document.getElementById('enemy-svg');
+        const arena = document.getElementById('battle-arena');
+
+        eSvg.classList.add('anim-attack-enemy');
+        pSvg.classList.add('anim-hit');
+        arena.classList.add('anim-shake');
+
+        b.playerHp = Math.max(0, b.playerHp - 25);
+        b.combo = 0;
+
+        // 自動收入錯題特訓本
+        if (!state.wrongIds.includes(qObj.id)) {
+          state.wrongIds.push(qObj.id);
+          updateNav();
+        }
+
+        document.getElementById('battle-log').textContent = `糟糕！${b.bossName} 發動反擊，${starter.name} 受到 25 點傷害！`;
+        updateBattleHUD();
+
+        setTimeout(() => {
+          eSvg.classList.remove('anim-attack-enemy');
+          pSvg.classList.remove('anim-hit');
+          arena.classList.remove('anim-shake');
+
+          // 開啟大木博士解析卡片
+          const labels = ['A', 'B', 'C', 'D'];
+          document.getElementById('oak-correct-ans').textContent = `(${labels[qObj.ans]}) ${qObj.options[qObj.ans]}`;
+          document.getElementById('oak-explanation').textContent = qObj.exp;
+          document.getElementById('modal-oak').classList.remove('hidden');
+        }, 700);
+      }
+    }
+
+    function closeOakModal() {
+      SoundFX.click();
+      document.getElementById('modal-oak').classList.add('hidden');
+      const b = state.battle;
+      if (b.playerHp <= 0) {
+        document.getElementById('modal-defeat').classList.remove('hidden');
+      } else {
+        // 留在同一題或進入下一題？答錯後進入下一題，避免卡關（該題已進錯題本）
+        if (b.qIndex >= b.questions.length - 1) {
+          triggerCaptureSequence();
+        } else {
+          b.qIndex++;
+          renderCurrentQuestion();
+        }
+      }
+    }
+
+    function triggerCaptureSequence() {
+      const b = state.battle;
+      document.getElementById('battle-log').textContent = `${b.bossName} 體力耗盡了！丟出精靈球收服中...`;
+
+      const eSvg = document.getElementById('enemy-svg');
+      const ball = document.getElementById('pokeball-overlay');
+      eSvg.classList.add('opacity-0', 'scale-0');
+      ball.classList.remove('hidden');
+      ball.classList.add('anim-ball-throw');
+
+      setTimeout(() => {
+        ball.classList.remove('anim-ball-throw');
+        ball.classList.add('anim-ball-wobble');
+      }, 600);
+
+      setTimeout(() => {
+        ball.classList.remove('anim-ball-wobble');
+        SoundFX.capture();
+        CelebrationFX.fire();
+
+        // 登錄圖鑑與徽章
+        if (!state.pokedex.includes(b.bossId)) {
+          state.pokedex.push(b.bossId);
+        }
+        if (b.mode !== 'wrong' && !state.badges.includes(b.mode)) {
+          state.badges.push(b.mode);
+        }
+        gainXP(150);
+        state.potions += 1;
+        state.scopes += 1;
+        updateNav();
+
+        const gym = GYMS.find(g => g.id === b.mode);
+        document.getElementById('victory-title').textContent = b.mode === 'wrong' ? '錯題特訓完成！' : `${gym.name} 通關！`;
+        document.getElementById('victory-sub').textContent = b.mode === 'wrong'
+          ? `太棒了！成功收服快龍，觀念更紮實了！`
+          : `成功收服 ${b.bossName} 並獲得「${gym.badge}」！`;
+        document.getElementById('victory-poke-svg').innerHTML = POKE_SVG[b.bossId];
+        document.getElementById('modal-victory').classList.remove('hidden');
+      }, 2100);
+    }
+
+    function closeVictoryModal() {
+      SoundFX.click();
+      document.getElementById('modal-victory').classList.add('hidden');
+      exitBattle();
+    }
+
+    function closeDefeatModal() {
+      SoundFX.heal();
+      document.getElementById('modal-defeat').classList.add('hidden');
+      exitBattle();
+    }
+
+    function exitBattle() {
+      state.battle = null;
+      document.getElementById('screen-battle').classList.add('hidden');
+      document.getElementById('screen-map').classList.remove('hidden');
+      renderMap();
+    }
+
+    /* =========================================================================
+       9. 戰鬥道具：傷藥 & 提示望遠鏡
+       ========================================================================= */
+    function usePotion() {
+      const b = state.battle;
+      if (!b || state.potions <= 0 || b.playerHp >= b.playerMaxHp || b.locked) return;
+      SoundFX.heal();
+      state.potions--;
+      b.playerHp = Math.min(b.playerMaxHp, b.playerHp + 40);
+      document.getElementById('battle-log').textContent = `使用了傷藥！夥伴回復了 40 點體力！`;
+      updateBattleHUD();
+    }
+
+    function useScope() {
+      const b = state.battle;
+      if (!b || state.scopes <= 0 || b.usedScopeThisTurn || b.locked) return;
+      SoundFX.click();
+      const qObj = b.questions[b.qIndex];
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== qObj.ans);
+      const removeIdx = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+      const btn = document.getElementById(`opt-btn-${removeIdx}`);
+      btn.disabled = true;
+      btn.classList.add('opacity-25', 'line-through');
+
+      state.scopes--;
+      b.usedScopeThisTurn = true;
+      document.getElementById('battle-log').textContent = `🔭 提示望遠鏡發揮作用！已為你排除一個錯誤選項！`;
+      updateBattleHUD();
+    }
+
+    /* =========================================================================
+       10. 圖鑑 Modal & 錯題特訓本 Modal
+       ========================================================================= */
+    function openPokedex() {
+      SoundFX.click();
+      const grid = document.getElementById('pokedex-grid');
+      grid.innerHTML = Object.keys(POKEDEX_INFO).map(id => {
+        const info = POKEDEX_INFO[id];
+        const caught = state.pokedex.includes(id);
+        return `
+          <div class="rounded-2xl p-3.5 border-2 flex items-center gap-3 ${caught ? 'bg-white border-emerald-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-75'}">
+            <div class="w-16 h-16 shrink-0 ${caught ? '' : 'brightness-0 opacity-30'}">${POKE_SVG[id]}</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-black text-slate-800">${caught ? info.name : '？？？'}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">${info.type}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                ${caught ? info.tip : '尚未收服，挑戰對應道館即可解鎖生物必考筆記！'}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('modal-pokedex').classList.remove('hidden');
+    }
+
+    function openWrongBook() {
+      SoundFX.click();
+      const list = document.getElementById('wrong-list');
+      const btn = document.getElementById('btn-start-wrong');
+      if (state.wrongIds.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 text-slate-500 font-bold">
+            <div class="text-4xl mb-2">✨</div>
+            目前沒有錯題！你的生物觀念非常穩固！
+          </div>
+        `;
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        const labels = ['A', 'B', 'C', 'D'];
+        list.innerHTML = state.wrongIds.map(id => {
+          const q = QUESTIONS.find(item => item.id === id);
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-amber-200 shadow-sm">
+              <div class="font-bold text-sm text-slate-800 mb-1">${q.q}</div>
+              <div class="text-xs font-bold text-emerald-600 mb-1">正解：(${labels[q.ans]}) ${q.options[q.ans]}</div>
+              <div class="text-xs text-slate-500">${q.exp}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('modal-wrong').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      SoundFX.click();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // 啟動初始化
+    window.onload = function () {
+      initStartScreen();
+    };
+  </script>
+</body>
+</html>
