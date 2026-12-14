@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>鬼滅之刃：七上三段公民斬鬼錄</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC (和風標題) & Noto Sans TC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Noto Sans TC', sans-serif;
+      --font-serif: 'Noto Serif TC', serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      transition: background 0.6s ease;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-jp {
+      font-family: var(--font-serif);
+    }
+
+    /* 5 種鬼滅和風漸層主題 */
+    .theme-water {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 35%, #1e3a8a 100%);
+      background-image:
+        radial-gradient(rgba(255,255,255,0.06) 2px, transparent 2px),
+        linear-gradient(135deg, #065f46 0%, #0f766e 45%, #1e3a8a 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+    .theme-flame {
+      background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 48%, #f59e0b 100%);
+    }
+    .theme-thunder {
+      background: linear-gradient(135deg, #312e81 0%, #581c87 48%, #eab308 100%);
+    }
+    .theme-insect {
+      background: linear-gradient(135deg, #3b0764 0%, #6d28d9 48%, #1e3a8a 100%);
+    }
+    .theme-sakura {
+      background: linear-gradient(135deg, #be185d 0%, #f472b6 50%, #15803d 100%);
+    }
+
+    /* 毛玻璃卡片 (Glassmorphism) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* 角色呼吸浮動 */
+    @keyframes floatBreath {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+    .anim-float {
+      animation: floatBreath 2.6s ease-in-out infinite;
+    }
+
+    /* 隊士斬擊衝刺 */
+    @keyframes slayerSlash {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(65px, -25px) scale(1.18) rotate(8deg); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .anim-slayer-attack {
+      animation: slayerSlash 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 魔王血鬼術反擊 */
+    @keyframes demonStrike {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(-65px, 25px) scale(1.18) rotate(-8deg); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .anim-demon-attack {
+      animation: demonStrike 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 受擊閃爍 */
+    @keyframes hitFlash {
+      0%, 100% { opacity: 1; filter: brightness(1); }
+      25%, 75% { opacity: 0.25; filter: brightness(2.6) saturate(0.2); }
+      50% { opacity: 1; filter: brightness(1.6); }
+    }
+    .anim-hit {
+      animation: hitFlash 0.5s ease-in-out;
+    }
+
+    /* 畫面震動 */
+    @keyframes arenaShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 5px); }
+      40% { transform: translate(8px, -5px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+    .anim-shake {
+      animation: arenaShake 0.4s ease-in-out;
+    }
+
+    /* 斬擊光效 */
+    @keyframes slashBeam {
+      0% { transform: scale(0.3) rotate(-35deg); opacity: 0; }
+      35% { transform: scale(1.25) rotate(-35deg); opacity: 1; }
+      100% { transform: scale(1.6) rotate(-35deg); opacity: 0; }
+    }
+    .anim-slash-beam {
+      animation: slashBeam 0.55s ease-out forwards;
+    }
+
+    /* 立體按鈕 */
+    .btn-3d {
+      transition: all 0.14s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.28); border-radius: 999px; }
+  </style>
+</head>
+<body class="theme-water min-h-screen text-slate-800 flex flex-col">
+
+  <!-- 煙火與紫藤花瓣慶祝 Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 頂部工具列 (遊戲開始後顯示) -->
+  <header id="top-nav" class="hidden sticky top-0 z-30 glass-dark text-white px-3 py-2 sm:px-6 shadow-xl">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- 隊士資訊 -->
+      <div class="flex items-center gap-2.5">
+        <div id="nav-avatar" class="w-10 h-10 bg-white/15 rounded-full p-1 border border-white/40 shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span id="nav-name" class="font-bold text-sm sm:text-base">鬼殺隊士</span>
+            <span id="nav-rank" class="font-serif-jp text-xs bg-amber-400 text-slate-900 font-black px-2 py-0.5 rounded-full">癸</span>
+          </div>
+          <div class="w-24 sm:w-32 h-2 bg-slate-700 rounded-full overflow-hidden mt-1">
+            <div id="nav-xp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-300 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 主題切換 + 圖鑑/錯題 + 音效 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-black/35 rounded-full p-1 gap-1" title="切換呼吸法背景主題">
+          <button onclick="setTheme('theme-water')" class="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-500 to-blue-800 border border-white/80 hover:scale-110 transition" title="炭治郎・水之呼吸"></button>
+          <button onclick="setTheme('theme-flame')" class="w-5 h-5 rounded-full bg-gradient-to-br from-red-600 to-amber-400 border border-white/80 hover:scale-110 transition" title="煉獄・炎之呼吸"></button>
+          <button onclick="setTheme('theme-thunder')" class="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-400 to-purple-800 border border-white/80 hover:scale-110 transition" title="善逸・雷之呼吸"></button>
+          <button onclick="setTheme('theme-insect')" class="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-indigo-900 border border-white/80 hover:scale-110 transition" title="蝴蝶忍・蟲之呼吸"></button>
+          <button onclick="setTheme('theme-sakura')" class="w-5 h-5 rounded-full bg-gradient-to-br from-pink-400 to-green-700 border border-white/80 hover:scale-110 transition" title="禰豆子・櫻吹雪"></button>
+        </div>
+
+        <button onclick="openDexModal()" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-xs sm:text-sm font-bold flex items-center gap-1 transition shadow">
+          <span>📖</span><span class="hidden sm:inline">圖鑑</span>
+          <span id="nav-dex-count" class="bg-black/25 px-1.5 rounded-md">0/5</span>
+        </button>
+
+        <button onclick="openWrongModal()" class="px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-xs sm:text-sm font-bold flex items-center gap-1 transition shadow">
+          <span>🦋</span><span class="hidden sm:inline">錯題</span>
+          <span id="nav-wrong-count" class="bg-black/25 px-1.5 rounded-md">0</span>
+        </button>
+
+        <button id="btn-mute" onclick="toggleMute()" class="p-1.5 sm:p-2 rounded-xl bg-white/15 hover:bg-white/25 transition text-base" title="切換音效">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="flex-1 w-full max-w-5xl mx-auto p-3 sm:p-5 flex flex-col justify-center">
+
+    <!-- ==================== 畫面 1：創角與開局畫面 ==================== -->
+    <section id="screen-start" class="glass-card rounded-3xl p-5 sm:p-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-slate-900 text-amber-300 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 shadow">
+        <span>⚔️ 國中七上第三次段考・公民科</span>
+        <span>•</span>
+        <span>L5 校園生活 × L6 部落參與</span>
+      </div>
+      <h1 class="font-serif-jp text-3xl sm:text-5xl font-black text-slate-900 tracking-wide mb-2">
+        鬼滅之刃：<span class="text-rose-700">公民斬鬼錄</span>
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base mb-6">
+        拔出你的日輪刀！以正確的公民素養施展呼吸法，斬殺十二鬼月與鬼舞辻無慘，奪下段考滿分！
+      </p>
+
+      <!-- 隊士名稱輸入 -->
+      <div class="max-w-sm mx-auto mb-6">
+        <label for="input-slayer-name" class="block text-left text-xs font-bold text-slate-600 mb-1 ml-1">輸入鬼殺隊士名稱</label>
+        <input id="input-slayer-name" type="text" value="正義隊士" maxlength="12"
+          class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-teal-600 focus:outline-none text-center font-bold text-lg bg-white shadow-inner"
+          placeholder="請輸入隊士名稱..." />
+      </div>
+
+      <!-- 4 位鬼殺隊夥伴選擇 -->
+      <h2 class="font-serif-jp text-base sm:text-lg font-black text-slate-800 mb-3">選擇出戰的鬼殺隊劍士</h2>
+      <div id="slayer-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
+        <!-- JS 動態生成 -->
+      </div>
+
+      <button onclick="startAdventure()"
+        class="btn-3d w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 hover:brightness-110 text-white font-serif-jp font-black text-xl tracking-widest shadow-xl">
+        ⚔️ 全集中！出發斬鬼
+      </button>
+    </section>
+
+    <!-- ==================== 畫面 2：鬼殺隊總部主選單 ==================== -->
+    <section id="screen-hq" class="hidden space-y-5">
+      <!-- 隊士狀態儀表板 -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <div id="hq-avatar" class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-slate-100 to-teal-50 rounded-2xl p-2 border-2 border-slate-200 shadow-inner anim-float shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="hq-slayer-name" class="font-serif-jp text-xl sm:text-2xl font-black text-slate-900">竈門炭治郎</span>
+              <span id="hq-rank-badge" class="font-serif-jp text-xs px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 font-black">階級：癸</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold mt-1">
+              奧義：<span id="hq-skill-name" class="text-teal-700">水之呼吸・生生流轉</span>
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mt-2 text-xs font-bold text-slate-600">
+              <span>⚔️ 已斬殺魔王：<strong id="hq-defeated" class="text-rose-600">0 / 5</strong></span>
+              <span>🎯 總正確率：<strong id="hq-accuracy" class="text-emerald-600">0%</strong></span>
+              <span>✨ 總經驗：<strong id="hq-xp" class="text-indigo-600">0 XP</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 階級晉升進度 -->
+        <div class="w-full md:w-64 bg-slate-900/5 rounded-2xl p-3.5 border border-slate-200">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span>鬼殺隊階級晉升</span>
+            <span id="hq-next-rank" class="text-teal-700">下一階：壬</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+            <div id="hq-xp-bar" class="h-full bg-gradient-to-r from-teal-500 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="text-[11px] text-slate-500 font-bold mt-1.5 text-center">
+            癸 ➔ 壬 ➔ 辛 ➔ 庚 ➔ 己 ➔ 戊 ➔ 丁 ➔ 丙 ➔ 乙 ➔ 甲 ➔ 柱
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 大主線關卡 + 1 個蝶屋敷錯題復健營 -->
+      <div id="stage-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：回合制斬鬼戰鬥畫面 ==================== -->
+    <section id="screen-battle" class="hidden space-y-4">
+      <!-- 對戰舞台卡片 -->
+      <div id="battle-arena" class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+        <!-- 頂部關卡標籤、連擊與進度 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative z-10">
+          <span id="battle-stage-title" class="font-serif-jp px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs sm:text-sm font-black shadow">
+            第一章・藤襲山
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="battle-combo" class="hidden px-2.5 py-1 rounded-full bg-gradient-to-r from-orange-500 to-rose-600 text-white text-xs font-black animate-bounce shadow">
+              🔥 0 連擊
+            </span>
+            <span id="battle-progress" class="text-xs sm:text-sm font-bold bg-white/90 px-3 py-1 rounded-full border border-slate-300">
+              第 1 / 5 題
+            </span>
+          </div>
+        </div>
+
+        <!-- 戰鬥舞台背景 (和風月夜感) -->
+        <div class="relative bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-800 rounded-2xl p-4 sm:p-6 border-2 border-amber-400/40 min-h-[235px] sm:min-h-[260px] flex flex-col justify-between overflow-hidden text-white">
+          <!-- 滿月裝飾 -->
+          <div class="absolute right-8 top-4 w-20 h-20 rounded-full bg-amber-100/20 blur-sm"></div>
+          <div class="absolute right-10 top-6 w-14 h-14 rounded-full bg-amber-100/80 shadow-[0_0_30px_rgba(254,243,199,0.6)]"></div>
+
+          <!-- 敵方魔王區 (右上) -->
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <div class="bg-slate-900/85 rounded-2xl p-2.5 sm:p-3 border border-rose-400/50 shadow-lg w-48 sm:w-64">
+              <div class="flex justify-between items-center mb-1">
+                <span id="boss-name" class="font-serif-jp font-black text-sm sm:text-base text-rose-300">手鬼</span>
+                <span id="boss-tag" class="text-[11px] font-bold bg-rose-900/80 text-rose-200 px-2 py-0.5 rounded-full">BOSS</span>
+              </div>
+              <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden border border-slate-500">
+                <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-600 to-pink-400 transition-all duration-500" style="width: 100%"></div>
+              </div>
+              <div class="text-right text-[11px] font-bold text-slate-300 mt-0.5" id="boss-hp-text">100 / 100</div>
+            </div>
+
+            <div class="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center mr-1 sm:mr-6">
+              <div id="boss-svg" class="w-full h-full anim-float"></div>
+              <!-- 斬擊光效覆蓋 -->
+              <div id="slash-fx" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-36 h-4 bg-gradient-to-r from-transparent via-cyan-300 to-white rounded-full shadow-[0_0_20px_#38bdf8]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中央奧義台詞特效 -->
+          <div id="battle-shout" class="hidden absolute inset-0 flex items-center justify-center z-20 pointer-events-none px-4">
+            <div id="battle-shout-text" class="font-serif-jp px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-900 font-black text-lg sm:text-2xl shadow-2xl border-4 border-white text-center">
+              水之呼吸・生生流轉！
+            </div>
+          </div>
+
+          <!-- 我方隊士區 (左下) -->
+          <div class="flex items-end justify-between gap-2 relative z-10 mt-2">
+            <div class="relative w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center ml-1 sm:ml-6">
+              <div id="slayer-svg" class="w-full h-full anim-float"></div>
+            </div>
+
+            <div class="bg-slate-900/85 rounded-2xl p-2.5 sm:p-3 border border-teal-400/50 shadow-lg w-48 sm:w-64">
+              <div class="flex justify-between items-center mb-1">
+                <span id="slayer-name" class="font-serif-jp font-black text-sm sm:text-base text-teal-300">竈門炭治郎</span>
+                <span id="slayer-buff" class="hidden text-[10px] font-black bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded-full">⚡雙倍傷害</span>
+              </div>
+              <!-- HP 條 -->
+              <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden border border-slate-500">
+                <div id="slayer-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-500" style="width: 100%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[11px] font-bold text-slate-300 mt-0.5">
+                <span>HP</span>
+                <span id="slayer-hp-text">100 / 100</span>
+              </div>
+              <!-- 全集中氣量條 -->
+              <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden mt-1.5">
+                <div id="breath-bar" class="h-full bg-gradient-to-r from-amber-400 to-yellow-200 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between items-center text-[10px] font-bold text-amber-300 mt-0.5">
+                <span>全集中・常中</span>
+                <span id="breath-text">0 / 3 連擊</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 戰鬥訊息與道具列 -->
+        <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+          <div id="battle-log" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-900 text-white font-bold text-sm sm:text-base border-2 border-slate-700">
+            魔王現身了！請選出正確的公民觀念發動呼吸法斬擊！
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-blade" onclick="useBladeBuff()"
+              class="btn-3d px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-slate-900 font-black text-xs sm:text-sm flex items-center gap-1">
+              <span>🗡️ 日輪刀強化</span>
+              <span id="item-blade-count" class="bg-black/15 px-1.5 rounded-md">0</span>
+            </button>
+            <button id="btn-wisteria" onclick="useWisteriaHeal()"
+              class="btn-3d px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:opacity-40 text-white font-black text-xs sm:text-sm flex items-center gap-1">
+              <span>🌸 紫藤花藥</span>
+              <span id="item-heal-count" class="bg-black/25 px-1.5 rounded-md">1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 題目與 4 選項區 -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div id="question-text" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed mb-4">
+          題目載入中...
+        </div>
+
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <!-- JS 動態生成 4 個選項按鈕 -->
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+          <button onclick="restartCurrentStage()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition">
+            🔄 重新挑戰本關
+          </button>
+          <button onclick="returnToHQ()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition">
+            🏯 返回鬼殺隊總部
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Modal 1：🦋 蝴蝶忍的公民重點解析 (答錯彈窗) ==================== -->
+  <div id="modal-shinobu" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-6 border-4 border-purple-400 shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div id="shinobu-avatar-box" class="w-16 h-16 rounded-2xl bg-purple-100 border-2 border-purple-400 p-1 shrink-0"></div>
+        <div>
+          <h3 class="font-serif-jp text-lg sm:text-xl font-black text-purple-800">🦋 蝴蝶忍的公民重點解析</h3>
+          <p class="text-xs text-slate-500 font-bold">「別急躁喔～這題已幫你收進蝶屋敷錯題本了！」</p>
+        </div>
+      </div>
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 mb-3">
+        <div class="text-xs font-bold text-emerald-700 mb-1">✅ 正確答案</div>
+        <div id="shinobu-correct" class="font-black text-slate-900 text-base"></div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 mb-5">
+        <div class="text-xs font-bold text-purple-600 mb-1">💡 觀念解說</div>
+        <p id="shinobu-exp" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+      </div>
+      <button onclick="closeShinobuModal()"
+        class="btn-3d w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black text-base">
+        明白了！繼續斬鬼 ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2：過關結算 / 勝利凱歌 ==================== -->
+  <div id="modal-result" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 text-center border-4 border-amber-400 shadow-2xl">
+      <div id="result-icon" class="text-5xl mb-2">⚔️</div>
+      <h3 id="result-title" class="font-serif-jp text-2xl sm:text-3xl font-black text-slate-900 mb-1">斬鬼成功！</h3>
+      <p id="result-sub" class="text-sm text-slate-600 font-bold mb-3">成功擊敗魔王！</p>
+      <div id="result-stars" class="text-3xl mb-3 tracking-widest">⭐⭐⭐</div>
+      <div id="result-stats" class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-5 text-sm font-bold text-amber-900 space-y-1">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="retryFromResult()" class="btn-3d py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm sm:text-base">
+          🔄 重新挑戰
+        </button>
+        <button onclick="hqFromResult()" class="btn-3d py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-black text-sm sm:text-base">
+          🏯 返回總部
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3：鬼滅公民圖鑑 ==================== -->
+  <div id="modal-dex" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-serif-jp text-xl sm:text-2xl font-black text-slate-900">📖 鬼滅公民魔王圖鑑</h3>
+          <p class="text-xs text-slate-500 font-bold">擊敗各章節魔王即可解鎖對應的段考必背核心心法！</p>
+        </div>
+        <button onclick="closeModal('modal-dex')" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700">✕</button>
+      </div>
+      <div id="dex-list" class="space-y-3 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 4：蝶屋敷錯題筆記 ==================== -->
+  <div id="modal-wrong" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-serif-jp text-xl sm:text-2xl font-black text-purple-900">🦋 蝶屋敷・錯題復健筆記</h3>
+          <p class="text-xs text-slate-500 font-bold">進入蝶屋敷特訓並答對題目，即可將錯題徹底清除！</p>
+        </div>
+        <button onclick="closeModal('modal-wrong')" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700">✕</button>
+      </div>
+      <div id="wrong-list" class="space-y-2.5 overflow-y-auto flex-1 pr-1 mb-4"></div>
+      <button id="btn-start-rehab" onclick="startRehabStage()"
+        class="btn-3d w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-black text-base disabled:opacity-40">
+        🦋 開始蝶屋敷錯題復健訓練
+      </button>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-amber-300 font-bold text-sm shadow-2xl border border-amber-400/40"></div>
+
+  <script>
+    /* =========================================================================
+       1. Web Audio API 復古音效合成器
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, dur, type = 'square', vol = 0.08, delay = 0) {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      }
+
+      return {
+        toggleMute() { muted = !muted; return muted; },
+        click() { tone(700, 0.06, 'triangle', 0.07); },
+        slash() {
+          tone(280, 0.07, 'sawtooth', 0.09, 0);
+          tone(620, 0.08, 'sawtooth', 0.09, 0.05);
+          tone(1080, 0.14, 'square', 0.09, 0.11);
+        },
+        crit() {
+          tone(523, 0.08, 'square', 0.09, 0);
+          tone(784, 0.08, 'square', 0.09, 0.08);
+          tone(1046, 0.22, 'square', 0.1, 0.16);
+        },
+        hit() {
+          tone(180, 0.12, 'sawtooth', 0.11, 0);
+          tone(110, 0.22, 'sawtooth', 0.11, 0.1);
+        },
+        heal() {
+          tone(440, 0.1, 'triangle', 0.1, 0);
+          tone(587, 0.1, 'triangle', 0.1, 0.1);
+          tone(880, 0.2, 'triangle', 0.1, 0.2);
+        },
+        victory() {
+          [523, 659, 784, 1046, 880, 1046].forEach((f, i) => {
+            tone(f, i === 5 ? 0.4 : 0.11, 'square', 0.08, i * 0.11);
+          });
+        }
+      };
+    })();
+
+    /* =========================================================================
+       2. Canvas 煙火與紫藤花瓣慶祝特效
+       ========================================================================= */
+    const CelebrationFX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let items = [];
+      let animId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function spawnBurst(x, y) {
+        const colors = ['#c084fc', '#e879f9', '#facc15', '#38bdf8', '#fb7185', '#4ade80'];
+        for (let i = 0; i < 42; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 5.5;
+          items.push({
+            type: 'spark',
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.01
+          });
+        }
+      }
+
+      function spawnPetals() {
+        const petalColors = ['#d8b4fe', '#c084fc', '#e9d5ff', '#f0abfc'];
+        for (let i = 0; i < 36; i++) {
+          items.push({
+            type: 'petal',
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 180,
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: 1.5 + Math.random() * 2.2,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.08,
+            size: 6 + Math.random() * 5,
+            color: petalColors[Math.floor(Math.random() * petalColors.length)],
+            alpha: 0.95,
+            decay: 0.004
+          });
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = items.length - 1; i >= 0; i--) {
+          const p = items[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.type === 'spark') p.vy += 0.11;
+          else p.rot += p.vrot;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0 || p.y > canvas.height + 30) {
+            items.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          if (p.type === 'spark') {
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          } else {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (items.length > 0) animId = requestAnimationFrame(loop);
+        else animId = null;
+      }
+
+      return {
+        celebrate() {
+          spawnPetals();
+          for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+              spawnBurst(canvas.width * (0.25 + Math.random() * 0.5), canvas.height * (0.2 + Math.random() * 0.35));
+              if (!animId) loop();
+            }, i * 320);
+          }
+          if (!animId) loop();
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. 原創內嵌 SVG 向量角色庫 (4 劍士 + 5 魔王 + 蝴蝶忍)
+       ========================================================================= */
+    const CHAR_SVG = {
+      tanjiro: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="24" y="74" width="72" height="38" rx="14" fill="#10b981" stroke="#0f172a" stroke-width="3.5"/>
+          <rect x="24" y="74" width="18" height="18" fill="#0f172a"/><rect x="60" y="74" width="18" height="18" fill="#0f172a"/>
+          <rect x="42" y="92" width="18" height="18" fill="#0f172a"/><rect x="78" y="92" width="18" height="18" fill="#0f172a"/>
+          <circle cx="60" cy="48" r="28" fill="#fde68a" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M28,44 Q32,12 60,12 Q88,12 92,44 L82,30 L70,38 L60,26 L48,38 L38,30 Z" fill="#450a0a" stroke="#0f172a" stroke-width="3"/>
+          <path d="M40,28 L46,35 L41,38 Z" fill="#b91c1c"/>
+          <circle cx="48" cy="50" r="4.5" fill="#7f1d1d"/><circle cx="46.8" cy="48.5" r="1.5" fill="#fff"/>
+          <circle cx="72" cy="50" r="4.5" fill="#7f1d1d"/><circle cx="70.8" cy="48.5" r="1.5" fill="#fff"/>
+          <path d="M54,62 Q60,67 66,62" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="26" y="54" width="6" height="13" rx="2" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="29" cy="59" r="2" fill="#dc2626"/>
+          <rect x="88" y="54" width="6" height="13" rx="2" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="91" cy="59" r="2" fill="#dc2626"/>
+        </svg>`,
+      zenitsu: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="24" y="74" width="72" height="38" rx="14" fill="#facc15" stroke="#0f172a" stroke-width="3.5"/>
+          <polygon points="36,82 44,96 28,96" fill="#fff"/><polygon points="60,86 68,100 52,100" fill="#fff"/><polygon points="84,82 92,96 76,96" fill="#fff"/>
+          <circle cx="60" cy="48" r="28" fill="#fef3c7" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M26,48 L32,16 L46,24 L60,12 L74,24 L88,16 L94,48 L82,34 L68,40 L60,30 L52,40 L38,34 Z" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <path d="M28,44 L36,36 M84,36 L92,44" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="48" cy="52" r="4.5" fill="#b45309"/><circle cx="46.8" cy="50.5" r="1.5" fill="#fff"/>
+          <circle cx="72" cy="52" r="4.5" fill="#b45309"/><circle cx="70.8" cy="50.5" r="1.5" fill="#fff"/>
+          <path d="M55,63 Q60,67 65,63" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`,
+      inosuke: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="28" y="76" width="64" height="36" rx="14" fill="#fde68a" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M26,94 L94,94 L94,112 L26,112 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="3"/>
+          <ellipse cx="60" cy="50" rx="34" ry="30" fill="#94a3b8" stroke="#0f172a" stroke-width="3.5"/>
+          <polygon points="30,30 22,12 42,22" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="90,30 98,12 78,22" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/>
+          <ellipse cx="60" cy="60" rx="16" ry="11" fill="#fda4af" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="54" cy="60" r="3" fill="#0f172a"/><circle cx="66" cy="60" r="3" fill="#0f172a"/>
+          <circle cx="44" cy="44" r="5" fill="#0284c7" stroke="#0f172a" stroke-width="2"/><circle cx="43" cy="43" r="1.5" fill="#fff"/>
+          <circle cx="76" cy="44" r="5" fill="#0284c7" stroke="#0f172a" stroke-width="2"/><circle cx="75" cy="43" r="1.5" fill="#fff"/>
+          <path d="M40,66 Q32,58 38,54" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M80,66 Q88,58 82,54" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+        </svg>`,
+      rengoku: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="22" y="74" width="76" height="38" rx="14" fill="#fff" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M22,98 L34,88 L46,100 L60,86 L74,100 L86,88 L98,98 L98,112 L22,112 Z" fill="#ef4444"/>
+          <circle cx="60" cy="48" r="27" fill="#fde68a" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M24,48 L18,22 L38,26 L48,10 L60,22 L72,10 L82,26 L102,22 L96,48 L82,32 L60,36 L38,32 Z" fill="#facc15" stroke="#dc2626" stroke-width="3.5"/>
+          <circle cx="48" cy="50" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/><circle cx="48" cy="50" r="2" fill="#dc2626"/>
+          <circle cx="72" cy="50" r="5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/><circle cx="72" cy="50" r="2" fill="#dc2626"/>
+          <path d="M42,42 L54,45 M78,42 L66,45" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M51,62 Q60,69 69,62" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      shinobu: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+          <rect x="26" y="74" width="68" height="38" rx="14" fill="#fff" stroke="#4c1d95" stroke-width="3"/>
+          <path d="M26,96 Q60,86 94,96 L94,112 L26,112 Z" fill="#a855f7"/>
+          <circle cx="60" cy="48" r="26" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+          <path d="M30,48 Q32,16 60,16 Q88,16 90,48 L80,32 L60,36 L40,32 Z" fill="#1e1b4b"/>
+          <path d="M76,16 Q96,8 92,28 Q80,32 76,16 Z" fill="#c084fc" stroke="#4c1d95" stroke-width="2"/>
+          <circle cx="49" cy="50" r="4.5" fill="#7e22ce"/><circle cx="47.8" cy="48.5" r="1.5" fill="#fff"/>
+          <circle cx="71" cy="50" r="4.5" fill="#7e22ce"/><circle cx="69.8" cy="48.5" r="1.5" fill="#fff"/>
+          <path d="M53,61 Q60,66 67,61" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+      handdemon: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <ellipse cx="60" cy="64" rx="42" ry="40" fill="#4d7c0f" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M18,56 Q8,36 22,28 Q32,36 28,52" fill="#84cc16" stroke="#0f172a" stroke-width="3"/>
+          <path d="M102,56 Q112,36 98,28 Q88,36 92,52" fill="#84cc16" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="44" cy="56" r="7" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/><circle cx="44" cy="56" r="2.5" fill="#dc2626"/>
+          <circle cx="76" cy="56" r="7" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/><circle cx="76" cy="56" r="2.5" fill="#dc2626"/>
+          <path d="M40,78 Q60,92 80,78" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <polygon points="48,79 52,86 56,79" fill="#fff"/><polygon points="64,79 68,86 72,79" fill="#fff"/>
+        </svg>`,
+      rui: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="26" y="76" width="68" height="36" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M36,80 L84,110 M84,80 L36,110" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="27" fill="#f1f5f9" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M26,52 Q28,14 60,14 Q92,14 94,52 L82,36 L70,46 L60,30 L48,46 L36,36 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="48" cy="52" r="5" fill="#dc2626"/><circle cx="72" cy="52" r="5" fill="#dc2626"/>
+          <circle cx="40" cy="56" r="2.5" fill="#dc2626"/><circle cx="80" cy="56" r="2.5" fill="#dc2626"/>
+          <path d="M54,64 L66,64" stroke="#0f172a" stroke-width="2.5"/>
+        </svg>`,
+      enmu: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="24" y="76" width="72" height="36" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+          <polygon points="52,76 68,76 60,96" fill="#e2e8f0"/>
+          <circle cx="60" cy="48" r="27" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M26,54 Q28,14 60,14 Q92,14 94,54 L82,34 L60,38 L38,34 Z" fill="#0f172a"/>
+          <path d="M26,54 L34,68 M94,54 L86,68" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="48" cy="50" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="72" cy="50" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+          <path d="M52,63 Q60,68 68,63" fill="none" stroke="#be185d" stroke-width="3"/>
+        </svg>`,
+      akaza: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="26" y="76" width="68" height="36" rx="14" fill="#be185d" stroke="#0f172a" stroke-width="3.5"/>
+          <circle cx="60" cy="48" r="28" fill="#f1f5f9" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M28,44 L34,14 L48,22 L60,10 L72,22 L86,14 L92,44 L78,32 L60,34 L42,32 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="3"/>
+          <path d="M36,48 L48,54 M84,48 L72,54 M38,60 L48,60 M82,60 L72,60" stroke="#1d4ed8" stroke-width="3"/>
+          <circle cx="48" cy="50" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="72" cy="50" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          <path d="M50,64 Q60,70 70,64" fill="none" stroke="#0f172a" stroke-width="3"/>
+        </svg>`,
+      muzan: `
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-lg">
+          <rect x="22" y="76" width="76" height="36" rx="14" fill="#0f172a" stroke="#dc2626" stroke-width="3"/>
+          <polygon points="52,76 68,76 60,98" fill="#dc2626"/>
+          <circle cx="60" cy="50" r="27" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M28,48 Q30,18 60,18 Q90,18 92,48 L80,36 L60,38 L40,36 Z" fill="#0f172a"/>
+          <rect x="22" y="18" width="76" height="9" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="34" y="6" width="52" height="14" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="34" y="15" width="52" height="4" fill="#dc2626"/>
+          <circle cx="48" cy="52" r="5" fill="#dc2626"/><circle cx="48" cy="52" r="1.8" fill="#0f172a"/>
+          <circle cx="72" cy="52" r="5" fill="#dc2626"/><circle cx="72" cy="52" r="1.8" fill="#0f172a"/>
+          <path d="M52,65 Q60,62 68,65" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+        </svg>`
+    };
+
+    /* =========================================================================
+       4. 鬼殺隊劍士、關卡與 24 題真實段考題庫
+       ========================================================================= */
+    const SLAYERS = [
+      { id: 'tanjiro', name: '竈門炭治郎', breath: '水之呼吸・生生流轉', badge: 'bg-teal-600 text-white', shout: '水之呼吸・拾之型 生生流轉！' },
+      { id: 'zenitsu', name: '我妻善逸', breath: '雷之呼吸・霹靂一閃', badge: 'bg-amber-400 text-slate-900', shout: '雷之呼吸・壹之型 霹靂一閃！' },
+      { id: 'inosuke', name: '嘴平伊之助', breath: '獸之呼吸・豬突猛進', badge: 'bg-blue-600 text-white', shout: '獸之呼吸・漆之牙 豬突猛進！' },
+      { id: 'rengoku', name: '煉獄杏壽郎', breath: '炎之呼吸・不知火', badge: 'bg-red-600 text-white', shout: '炎之呼吸・壹之型 不知火！' }
+    ];
+
+    const RANKS = ['癸', '壬', '辛', '庚', '己', '戊', '丁', '丙', '乙', '甲', '柱'];
+
+    const STAGES = [
+      { id: 'ch1', title: '第一章【藤襲山・校園權利試煉】', subtitle: 'L5-1 學生權利與維護', bossId: 'handdemon', bossName: '手鬼', dexTip: '《教育基本法》保障學生不受霸凌；身體自主權、人格發展權、受教育權受侵害時，可透過「學生申訴評議委員會」理性救濟。', color: 'from-emerald-600 to-teal-700' },
+      { id: 'ch2', title: '第二章【淺草・民主班會之戰】', subtitle: 'L5-2 學生自治與會議規範', bossId: 'rui', bossName: '下弦之伍・累', dexTip: '學生自治須遵守校規；口頭動議須「附議」；違反程序提「秩序問題」，突發干擾提「權宜問題」；表決採「先提先決」。', color: 'from-rose-600 to-red-700' },
+      { id: 'ch3', title: '第三章【無限列車・部落文化守護】', subtitle: 'L6-1 部落的意義與精神', bossId: 'enmu', bossName: '下弦之壹・魘夢', dexTip: '部落須經「原住民族委員會」核定；核心精神包含與自然共存永續、共享互助分配，傳統歷史多以「口語相傳」延續。', color: 'from-indigo-600 to-blue-800' },
+      { id: 'ch4', title: '第四章【遊郭・公民參與與挑戰】', subtitle: 'L6-2 部落挑戰與公民參與', bossId: 'akaza', bossName: '上弦之參・猗窩座', dexTip: '歲時祭儀放假、國家語言與恢復族名展現多元文化尊重；透過「部落會議」落實自治；善用網路科技可提升公共參與意願。', color: 'from-fuchsia-600 to-rose-700' },
+      { id: 'ch5', title: '最終決戰【無限城・三段大決戰】', subtitle: 'L5~L6 綜合必考精選', bossId: 'muzan', bossName: '鬼舞辻無慘', dexTip: '遵守班會決議、列席校務會議、明確班會分工（主席/老師/紀錄）以及守護部落傳統領域，都是優質公民素養的展現！', color: 'from-slate-800 via-purple-900 to-red-900' }
+    ];
+
+    const QUESTIONS = [
+      // 第一章：藤襲山・校園權利試煉（5題）
+      { id: 1, stage: 'ch1', q: '小貞看到班上同學疑似遭遇霸凌，下列哪一種作法最有助於維護學生權利？', options: ['阿泰看到家境好的同學才會主動關懷', '咪咪因為同學是單親家庭而取笑對方', '小貞主動給予關懷，並向師長報告或協助通報', '小華假裝沒有看見，以免惹禍上身'], ans: 2, exp: '《教育基本法》規定學生應不受任何形式的霸凌。目睹霸凌事件應採取積極作為，主動關懷受害同學並向父母、師長求助，或撥打教育部防制校園霸凌專線 1953。' },
+      { id: 2, stage: 'ch1', q: '有校園暴力事件中，多名少年押著一名同學，將其過肩摔倒地並用腳重踹頭部。施暴者主要侵害受害同學的哪一項權利？', options: ['名譽權', '隱私權', '受教育權', '身體自主權'], ans: 3, exp: '身體自主權保障個人身體不受任何形式的暴力傷害、體罰或未經同意的碰觸。毆打、推擠等暴力行為直接侵害了身體自主權。' },
+      { id: 3, stage: 'ch1', q: '阿本未經小智許可，擅自翻閱他的聯絡簿並大聲朗讀給全班聽，使小智成為全班笑柄。阿本的行為主要侵犯到小智的哪一項權利？', options: ['生存權', '學習權', '人格發展權', '身體自主權'], ans: 2, exp: '未經同意公開他人私事並加以嘲笑、貶低尊嚴，會傷害個人自尊心與健全發展，屬於侵害「人格發展權」（亦涉及不尊重他人隱私）。' },
+      { id: 4, stage: 'ch1', q: '為配合多元智慧思潮，學校規劃多元課程與手作活動，並協助偏鄉小校修繕學習設施，這主要是為了落實學生的哪項權利？', options: ['隱私權', '身體自主權', '投票權', '受教育權與學習權'], ans: 3, exp: '學校提供適性發展的多元課程、改善硬體設備以保障學習品質，正是落實學生的「受教育權與學習權」。' },
+      { id: 5, stage: 'ch1', q: '某導師因學生未完成大量罰寫，當眾宣布不准其參加戶外教學，甚至強迫學生當天請事假在家。若學生權益遭學校不當侵害，依法可透過下列何種管道理性解決？', options: ['向學校提出召開「學生申訴評議委員會」', '在網路上號召網友肉搜老師', '直接拒絕到校上課以示抗議', '請校外民意代表到校施壓'], ans: 0, exp: '當學生的受教育權等權益遭到學校不當侵害時，可在遵守法律與校規前提下，透過「學生申訴評議委員會」理性申訴，保障自身權益。' },
+
+      // 第二章：淺草・民主班會之戰（5題）
+      { id: 6, stage: 'ch2', q: '學生自治能培養公民素養，下列關於「學生自治」的敘述，何者正確？', options: ['學生自治必須符合校規與社會規範', '學生可以透過班會表決要求老師必須穿班服', '成績不及格的同學不得參加班會投票', '學生自治是為了掌控並統治學校的權力'], ans: 0, exp: '學生自治的先決條件是「必須符合校規與社會規範」，且自治範圍僅限於學生自身事務，不能逾越權限規範老師或剝奪同學參與權。' },
+      { id: 7, stage: 'ch2', q: '開班會討論園遊會販賣商品時，下列哪一種情況，主席必須徵求其他成員「附議」？', options: ['會議前以書面提交的提案', '會議中以口頭提出「販賣棉花糖」的動議', '會議中警鈴大響，向主席提出權宜問題', '未經討論即強行表決，向主席提出秩序問題'], ans: 1, exp: '依據會議規範，會議中以口頭提出的「動議」必須經過他人「附議」才能成立並進入討論；書面提案通常已有連署，權宜與秩序問題則無須附議。' },
+      { id: 8, stage: 'ch2', q: '班會討論英語話劇比賽劇目時，同學依序提議了「灰姑娘」、「睡美人」、「白雪公主」，此時阿浩卻突然提議「週末排演完去班遊」，明顯偏離主題。主席應如何處理？', options: ['權宜問題', '秩序問題', '臨時動議', '直接交付表決'], ans: 1, exp: '發言偏離主題、未經討論就表決、或違反開會程序（如先提名後表決）等違反議事規則的情形，屬於「秩序問題」。' },
+      { id: 9, stage: 'ch2', q: '承上題，表決過程中，小清和阿翔一言不合大聲爭吵，導致教室秩序大亂，甚至有同學起鬨干擾會議進行。此時可向主席提出何種問題？', options: ['秩序問題', '順序問題', '權宜問題', '權益問題'], ans: 2, exp: '當會場發生突發狀況（如大聲喧嘩吵架、教室停電、校狗闖入、火警等）影響會議進行或成員安全舒適時，應提出「權宜問題」優先處理。' },
+      { id: 10, stage: 'ch2', q: '班會討論班遊地點，同學先後提議：(1)南科考古館、(2)曾文水庫、(3)四草綠色隧道、(4)新化林場。若依議事規則，主席應該「最後」表決哪一個地點？', options: ['南科考古館', '新化林場', '曾文水庫', '四草綠色隧道'], ans: 1, exp: '一般議案表決採「先提先決」原則，先提出的先表決，因此最後提出的新化林場應該最後表決。（若是選舉候選人得票相同，則採抽籤決定。）' },
+
+      // 第三章：無限列車・部落文化守護（5題）
+      { id: 11, stage: 'ch3', q: '下列關於我國原住民族「部落」的敘述，何者最為正確？', options: ['部落是自然形成，完全不需要政府核定', '部落是由中央政府直接指派領袖所組成', '部落是依傳統規範共同生活結合而成的團體，並經由原住民族委員會核定', '部落成員彼此的權利義務完全由《民法》強制規定'], ans: 2, exp: '依《原住民族基本法》，部落係指原住民於原住民族地區一定區域內，依其傳統規範共同生活結合而成之團體，並經中央原住民族主管機關（原住民族委員會）核定者。' },
+      { id: 12, stage: 'ch3', q: '泰雅族長老每年春天將小苦花魚背到深山溪流中放流，稱為「種魚（muya qolih）」，等長大後再適度捕撈；吉拉米代部落則採自然有機農法不施農藥。這凸顯了部落的何種觀念？', options: ['重視與自然共存、資源永續發展', '以創造最大商業利益為唯一目標', '相信人定勝天、加強土地開發', '強調現代化科技取代傳統'], ans: 0, exp: '原住民族部落與土地、大自然有著深厚連結，透過「種魚」、自然農法與適量狩獵，展現尊重生態平衡與資源永續發展的智慧。' },
+      { id: 13, stage: 'ch3', q: '高雄茂林區多納部落（魯凱族）的「黑米祭」中，家家戶戶將黑米與獵物集中，召集耆老與大家族商討如何分配；太魯閣族狩獵也會將獵物平分不獨占。這展現了部落的哪項精神？', options: ['個人主義競爭', '共享互助與分配精神', '部落觀光商業化', '中央集權統治'], ans: 1, exp: '原住民族部落就像一個大家庭，透過共工共耕、老屋重建互助、共享店鋪及獵物與貢物平分，展現了「共享互助」的傳統價值觀。' },
+      { id: 14, stage: 'ch3', q: '莫拉克風災後，倖存的大武壠族人移居「日光小林社區」，青年返鄉出版專書、舉辦「大武壠族歌舞文化節」，找回自己的根源。這項行動主要傳達了什麼理念？', options: ['鼓勵青年全數移居都市', '回歸主流文化並放棄傳統', '傳承自我傳統文化與土地連結', '向政府要求全面開發山林'], ans: 2, exp: '部落青年透過田野調查、記錄工藝與舉辦歌舞文化節，積極維繫並傳承自身的傳統文化，強化部落與土地的歷史記憶。' },
+      { id: 15, stage: 'ch3', q: '花蓮秀林部落的古地名隱含著部落過去的傳統生活方式與遷徙歷史。在原住民族傳統文化中，這類部落故事與歷史主要是以何種方式世代流傳？', options: ['印刷報紙發行', '口語相傳', '網路社群媒體', '國家憲法明文記載'], ans: 1, exp: '臺灣原住民族傳統上沒有文字，因此部落歷史、古地名由來、神話傳說與生活智慧，主要是透過長輩「口語相傳」與歌謠祭典代代延續。' },
+
+      // 第四章：遊郭・公民參與與挑戰（5題）
+      { id: 16, stage: 'ch4', q: '政府規定具原住民身分者，在本人、父母或配偶所屬族群的「歲時祭儀」放假日期中，可擇日放假。這項政策最主要的考量為何？', options: ['推動大量觀光開發，讓祭典全面商業化', '尊重多元文化，促進原住民族部落文化傳承', '提升地方政府行政效率', '強制要求外地遊客參與祭典'], ans: 1, exp: '歲時祭儀是原住民族凝聚族人向心力與文化傳承的核心，放假政策讓在外工作的族人能返鄉參與，展現國家尊重多元文化與支持文化傳承的精神。' },
+      { id: 17, stage: 'ch4', q: '我國於 2017 年通過《原住民族語言發展法》，將原住民族語列為國家語言；現行法律也保障原住民可到戶政機關登記「恢復族名」。這兩項作為的共同意義為何？', options: ['讓原住民族成為法定特權階級', '珍視部落特有文化資產、促進族群文化認同', '消弭漢人文化與其他族群文化', '鼓勵原住民隱藏身分以融入都市'], ans: 1, exp: '將族語列為國家語言及保障恢復傳統姓名，都是為了保存瀕危的文化資產，並讓族人對自身文化與身分感到驕傲與認同。' },
+      { id: 18, stage: 'ch4', q: '南投縣信義鄉的羅娜部落召開「部落會議」，與鄉公所合作修整破損路段並商討地方公約，期盼結合後山森林發展觀光，同時維護自然生態。這種方式最能說明下列何者？', options: ['藉由部落自治推展部落經濟與生態保護', '由中央政府直接接管部落所有事務', '透過出售部落土地來換取短期利益', '廢除傳統規範以全面現代化'], ans: 0, exp: '部落會議是原住民族落實「部落自治」的重要機制，由族人共同討論地方公約，在發展部落經濟產業的同時兼顧生態永續。' },
+      { id: 19, stage: 'ch4', q: '臺東縣延平鄉與布農族部落合作培育「祭典導覽人員」，帶領遊客深度了解祭典神聖性。若我們身為一般公民前往參加原住民族祭典，下列哪種行為最合適？', options: ['全程隨意闖入祭儀核心區近距離拍照', '以漢人觀點主動指導祭司該如何進行儀式', '抱持尊重態度，遵守部落的禁忌與禮儀', '要求主辦單位讓自己擔任重要祭典職務'], ans: 2, exp: '原住民族祭典具有神聖的文化內涵與傳統禁忌，外來訪客參與時應保持尊重、事先了解並遵守部落既定規定與禮儀。' },
+      { id: 20, stage: 'ch4', q: '某國中學生自治選舉前調查發現，各年級願意「實體投票」的比例約 42%~49%，但願意「網路投票」的比例高達 90%~95%。由此結果可推論下列何者最適當？', options: ['實體投票比網路投票更能形成共識', '網路投票完全沒有任何風險', '合理使用科技有助於提升學生參與公共事務的程度', '國中生不適合參與任何校園選舉'], ans: 2, exp: '這是會考經典素養題概念！從數據明顯看出，善用數位與網路科技能降低參與門檻，大幅提升學生參與校園公共事務的意願。' },
+
+      // 最終決戰：無限城・三段大決戰（4題）
+      { id: 21, stage: 'ch5', q: '慧如本來想趁校慶園遊會穿名牌便服，但想到班會已表決通過「全班穿班服」，最後仍決定穿班服出席。慧如的決定實踐了哪一種公民德性？', options: ['遵守共同的團體規範', '極力展現個人獨特性', '放棄個人所有權利', '盲從多數人的意見'], ans: 0, exp: '個人權利必須與群體利益取得平衡，當班會透過民主程序形成共同決議後，遵守大家認同的規範正是良好公民德性的展現。' },
+      { id: 22, stage: 'ch5', q: '《國民教育法》規定，學校「校務會議」成員除校長、教師、家長及職工代表外，亦應邀請學生列席。此規定的主要目的為何？', options: ['為了保障學生的隱私權', '校務會議與學生權益息息相關，鼓勵學生表達意見與參與校園公共事務', '讓學生取代校長決定學校預算', '僅為形式上的規定，學生不能發表任何看法'], ans: 1, exp: '校務會議討論學校重要事務（如校規、服儀、行事曆等），邀請學生列席能培養學生參與公共事務的素養，落實校園民主與表意權。' },
+      { id: 23, stage: 'ch5', q: '在開班會時，(甲)宣布開會並主持流程、(乙)在混亂時提示會議規則、(丙)將表決結果完整記錄下來。請問在班會角色分工中，(甲)、(乙)、(丙)依序最可能是誰？', options: ['老師、主席、司儀', '主席、老師、紀錄', '紀錄、老師、主席', '班長、司儀、副班長'], ans: 1, exp: '班會中「主席」負責主持會議與裁決秩序/權宜問題；「老師」擔任指導角色，不介入表決，但在必要時提示會議規則；「紀錄」負責記錄會議討論與表決結果。' },
+      { id: 24, stage: 'ch5', q: '面臨人口外移與文化斷層的挑戰，下列哪一項作法「最不可能」幫助原住民族部落達成永續發展與文化延續的目標？', options: ['推動部落特色編織、農產與深度生態觀光，創造青年返鄉就業機會', '鼓勵部落青年學習母語歌謠並參與歲時祭儀', '透過部落會議凝聚共識，共同管理部落事務', '將部落傳統領域土地全面出售給財團進行大規模開發'], ans: 3, exp: '土地與傳統領域是原住民族文化與生命的根基，全面出售土地進行大規模商業開發會破壞生態與部落連結，反而危及部落永續發展。' }
+    ];
+
+    /* =========================================================================
+       5. 遊戲全域狀態
+       ========================================================================= */
+    const state = {
+      playerName: '正義隊士',
+      slayerId: 'tanjiro',
+      totalXp: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      clearedStages: {}, // { ch1: 3, ch2: 2 ... } 紀錄最高星等
+      wrongIds: [],
+      bladeItems: 1,
+      healItems: 1,
+      battle: null
+    };
+
+    /* =========================================================================
+       6. 開局創角與共用工具函式
+       ========================================================================= */
+    function initStartScreen() {
+      const grid = document.getElementById('slayer-grid');
+      grid.innerHTML = SLAYERS.map(s => `
+        <button onclick="selectSlayer('${s.id}')" id="card-${s.id}"
+          class="slayer-card rounded-2xl p-3 sm:p-4 bg-white border-4 transition-all text-center flex flex-col items-center hover:scale-105 ${s.id === state.slayerId ? 'border-teal-600 ring-4 ring-teal-200 shadow-lg' : 'border-transparent shadow'}">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 mb-2 anim-float">${CHAR_SVG[s.id]}</div>
+          <div class="font-serif-jp font-black text-base sm:text-lg text-slate-900">${s.name}</div>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full mt-1.5 ${s.badge}">${s.breath}</span>
+        </button>
+      `).join('');
+      document.getElementById('shinobu-avatar-box').innerHTML = CHAR_SVG.shinobu;
+    }
+
+    function selectSlayer(id) {
+      SoundFX.click();
+      state.slayerId = id;
+      document.querySelectorAll('.slayer-card').forEach(el => {
+        el.classList.remove('border-teal-600', 'ring-4', 'ring-teal-200', 'shadow-lg');
+        el.classList.add('border-transparent', 'shadow');
+      });
+      const active = document.getElementById(`card-${id}`);
+      active.classList.remove('border-transparent', 'shadow');
+      active.classList.add('border-teal-600', 'ring-4', 'ring-teal-200', 'shadow-lg');
+    }
+
+    function startAdventure() {
+      SoundFX.crit();
+      const input = document.getElementById('input-slayer-name').value.trim();
+      state.playerName = input || '正義隊士';
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('top-nav').classList.remove('hidden');
+      document.getElementById('screen-hq').classList.remove('hidden');
+      updateNav();
+      renderHQ();
+    }
+
+    function setTheme(cls) {
+      SoundFX.click();
+      document.body.className = `${cls} min-h-screen text-slate-800 flex flex-col`;
+    }
+
+    function toggleMute() {
+      const m = SoundFX.toggleMute();
+      document.getElementById('btn-mute').textContent = m ? '🔇' : '🔊';
+      showToast(m ? '音效已靜音' : '音效已開啟');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function getRankInfo() {
+      const step = 120;
+      const idx = Math.min(RANKS.length - 1, Math.floor(state.totalXp / step));
+      const pct = idx === RANKS.length - 1 ? 100 : Math.floor(((state.totalXp % step) / step) * 100);
+      const nextRank = idx === RANKS.length - 1 ? '已達最高階級「柱」' : `下一階：${RANKS[idx + 1]}`;
+      return { rank: RANKS[idx], pct, nextRank };
+    }
+
+    function updateNav() {
+      const r = getRankInfo();
+      document.getElementById('nav-avatar').innerHTML = CHAR_SVG[state.slayerId];
+      document.getElementById('nav-name').textContent = state.playerName;
+      document.getElementById('nav-rank').textContent = r.rank;
+      document.getElementById('nav-xp-bar').style.width = `${r.pct}%`;
+      document.getElementById('nav-dex-count').textContent = `${Object.keys(state.clearedStages).length}/5`;
+      document.getElementById('nav-wrong-count').textContent = state.wrongIds.length;
+    }
+
+    /* =========================================================================
+       7. 鬼殺隊總部主選單渲染
+       ========================================================================= */
+    function renderHQ() {
+      const slayer = SLAYERS.find(s => s.id === state.slayerId);
+      const r = getRankInfo();
+      const acc = state.totalAnswered === 0 ? 0 : Math.round((state.totalCorrect / state.totalAnswered) * 100);
+
+      document.getElementById('hq-avatar').innerHTML = CHAR_SVG[slayer.id];
+      document.getElementById('hq-slayer-name').textContent = `${state.playerName}（${slayer.name}）`;
+      document.getElementById('hq-rank-badge').textContent = `階級：${r.rank}`;
+      document.getElementById('hq-skill-name').textContent = slayer.breath;
+      document.getElementById('hq-defeated').textContent = `${Object.keys(state.clearedStages).length} / 5`;
+      document.getElementById('hq-accuracy').textContent = `${acc}%`;
+      document.getElementById('hq-xp').textContent = `${state.totalXp} XP`;
+      document.getElementById('hq-next-rank').textContent = r.nextRank;
+      document.getElementById('hq-xp-bar').style.width = `${r.pct}%`;
+
+      const grid = document.getElementById('stage-grid');
+      const mainCards = STAGES.map(st => {
+        const stars = state.clearedStages[st.id] || 0;
+        const qCount = QUESTIONS.filter(q => q.stage === st.id).length;
+        return `
+          <div onclick="startStage('${st.id}')"
+            class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 hover:scale-[1.02] transition-all flex items-center justify-between gap-3 border-2 ${stars > 0 ? 'border-emerald-400' : 'border-white/80'}">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-gradient-to-r ${st.color} text-white">${st.subtitle}</span>
+                ${stars > 0 ? `<span class="text-xs font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-300">已斬殺 ${'⭐'.repeat(stars)}</span>` : ''}
+              </div>
+              <h3 class="font-serif-jp text-base sm:text-lg font-black text-slate-900 mb-1">${st.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 font-bold">Boss：${st.bossName} ・ 共 ${qCount} 題</p>
+            </div>
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 anim-float">
+              ${CHAR_SVG[st.bossId]}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rehabCard = `
+        <div onclick="startRehabStage()"
+          class="cursor-pointer glass-card rounded-3xl p-4 sm:p-5 hover:scale-[1.02] transition-all flex items-center justify-between gap-3 border-2 border-purple-400 bg-gradient-to-r from-purple-50/95 to-fuchsia-50/95">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-600 text-white">特別特訓</span>
+              <span class="text-xs font-black bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">待復健：${state.wrongIds.length} 題</span>
+            </div>
+            <h3 class="font-serif-jp text-base sm:text-lg font-black text-purple-900 mb-1">蝶屋敷・錯題復健營</h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold">由蝴蝶忍陪伴複習答錯題目，答對立即清除！</p>
+          </div>
+          <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 anim-float">
+            ${CHAR_SVG.shinobu}
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = mainCards + rehabCard;
+    }
+
+    /* =========================================================================
+       8. 戰鬥系統核心邏輯
+       ========================================================================= */
+    function startStage(stageId) {
+      SoundFX.click();
+      const st = STAGES.find(s => s.id === stageId);
+      const pool = QUESTIONS.filter(q => q.stage === stageId);
+      launchBattle({
+        mode: stageId,
+        title: st.title,
+        bossId: st.bossId,
+        bossName: st.bossName,
+        questions: pool
+      });
+    }
+
+    function startRehabStage() {
+      if (state.wrongIds.length === 0) {
+        showToast('🦋 蝶屋敷目前沒有錯題！去挑戰主線魔王吧！');
+        return;
+      }
+      SoundFX.click();
+      closeModal('modal-wrong');
+      const pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+      launchBattle({
+        mode: 'rehab',
+        title: '🦋 蝶屋敷・錯題復健營',
+        bossId: 'shinobu',
+        bossName: '蝴蝶忍（特訓指導）',
+        questions: pool
+      });
+    }
+
+    function launchBattle(cfg) {
+      const bossMaxHp = cfg.questions.length * 25;
+      state.battle = {
+        ...cfg,
+        qIndex: 0,
+        slayerHp: 100,
+        slayerMaxHp: 100,
+        bossHp: bossMaxHp,
+        bossMaxHp: bossMaxHp,
+        combo: 0,
+        correctInStage: 0,
+        doubleDamage: false,
+        locked: false
+      };
+
+      document.getElementById('screen-hq').classList.add('hidden');
+      document.getElementById('screen-battle').classList.remove('hidden');
+
+      const slayer = SLAYERS.find(s => s.id === state.slayerId);
+      document.getElementById('battle-stage-title').textContent = cfg.title;
+      document.getElementById('boss-name').textContent = cfg.bossName;
+      document.getElementById('boss-tag').textContent = cfg.mode === 'rehab' ? '特訓' : 'BOSS';
+      document.getElementById('boss-svg').innerHTML = CHAR_SVG[cfg.bossId];
+      document.getElementById('slayer-name').textContent = slayer.name;
+      document.getElementById('slayer-svg').innerHTML = CHAR_SVG[slayer.id];
+      document.getElementById('battle-log').textContent = `${cfg.bossName} 現身了！選出正確的公民觀念發動「${slayer.breath}」！`;
+
+      updateBattleHUD();
+      renderQuestion();
+    }
+
+    function updateBattleHUD() {
+      const b = state.battle;
+      if (!b) return;
+
+      const bossPct = Math.max(0, (b.bossHp / b.bossMaxHp) * 100);
+      document.getElementById('boss-hp-bar').style.width = `${bossPct}%`;
+      document.getElementById('boss-hp-text').textContent = `${b.bossHp} / ${b.bossMaxHp}`;
+
+      const slayerPct = Math.max(0, (b.slayerHp / b.slayerMaxHp) * 100);
+      const sBar = document.getElementById('slayer-hp-bar');
+      sBar.style.width = `${slayerPct}%`;
+      sBar.className = `h-full transition-all duration-500 ${slayerPct > 50 ? 'bg-gradient-to-r from-emerald-500 to-teal-300' : slayerPct > 25 ? 'bg-amber-400' : 'bg-rose-500'}`;
+      document.getElementById('slayer-hp-text').textContent = `${b.slayerHp} / ${b.slayerMaxHp}`;
+
+      // 全集中氣量條 (每 3 連擊滿格)
+      const breathStep = b.combo % 3;
+      const breathPct = (b.combo > 0 && breathStep === 0) ? 100 : Math.round((breathStep / 3) * 100);
+      document.getElementById('breath-bar').style.width = `${breathPct}%`;
+      document.getElementById('breath-text').textContent = `${breathStep} / 3 連擊`;
+
+      const comboEl = document.getElementById('battle-combo');
+      if (b.combo >= 2) {
+        comboEl.textContent = `🔥 ${b.combo} 連擊`;
+        comboEl.classList.remove('hidden');
+      } else {
+        comboEl.classList.add('hidden');
+      }
+
+      document.getElementById('slayer-buff').classList.toggle('hidden', !b.doubleDamage);
+      document.getElementById('battle-progress').textContent = `第 ${Math.min(b.qIndex + 1, b.questions.length)} / ${b.questions.length} 題`;
+
+      document.getElementById('item-blade-count').textContent = state.bladeItems;
+      document.getElementById('item-heal-count').textContent = state.healItems;
+      document.getElementById('btn-blade').disabled = state.bladeItems <= 0 || b.doubleDamage || b.locked;
+      document.getElementById('btn-wisteria').disabled = state.healItems <= 0 || b.slayerHp >= b.slayerMaxHp || b.locked;
+    }
+
+    function renderQuestion() {
+      const b = state.battle;
+      const qObj = b.questions[b.qIndex];
+      b.locked = false;
+
+      document.getElementById('question-text').textContent = `第 ${b.qIndex + 1} 題：${qObj.q}`;
+      const labels = ['A', 'B', 'C', 'D'];
+      const styles = [
+        'bg-teal-50 hover:bg-teal-100 border-teal-300 text-slate-900',
+        'bg-amber-50 hover:bg-amber-100 border-amber-300 text-slate-900',
+        'bg-indigo-50 hover:bg-indigo-100 border-indigo-300 text-slate-900',
+        'bg-rose-50 hover:bg-rose-100 border-rose-300 text-slate-900'
+      ];
+
+      document.getElementById('options-grid').innerHTML = qObj.options.map((opt, idx) => `
+        <button id="opt-${idx}" onclick="submitAnswer(${idx})"
+          class="btn-3d p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 ${styles[idx]}">
+          <span class="shrink-0 w-7 h-7 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center text-sm font-black">${labels[idx]}</span>
+          <span class="leading-snug">${opt}</span>
+        </button>
+      `).join('');
+
+      updateBattleHUD();
+    }
+
+    function submitAnswer(choiceIdx) {
+      const b = state.battle;
+      if (!b || b.locked) return;
+      b.locked = true;
+
+      const qObj = b.questions[b.qIndex];
+      const slayer = SLAYERS.find(s => s.id === state.slayerId);
+      const isCorrect = choiceIdx === qObj.ans;
+
+      state.totalAnswered++;
+      const chosenBtn = document.getElementById(`opt-${choiceIdx}`);
+      const correctBtn = document.getElementById(`opt-${qObj.ans}`);
+
+      if (isCorrect) {
+        state.totalCorrect++;
+        b.correctInStage++;
+        b.combo++;
+        chosenBtn.className = 'btn-3d p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-emerald-500 border-emerald-700 text-white';
+
+        const dmg = b.doubleDamage ? 50 : 25;
+        b.doubleDamage = false;
+        b.bossHp = Math.max(0, b.bossHp - dmg);
+        state.totalXp += 30;
+
+        // 錯題復健答對即清除
+        if (b.mode === 'rehab') {
+          state.wrongIds = state.wrongIds.filter(id => id !== qObj.id);
+        }
+
+        // 每 3 連擊觸發「全集中・常中」獎勵道具
+        let comboReward = '';
+        if (b.combo > 0 && b.combo % 3 === 0) {
+          state.bladeItems++;
+          state.healItems++;
+          comboReward = '【全集中・常中發動！日輪刀強化與紫藤花藥各 +1】';
+        }
+
+        SoundFX.slash();
+        setTimeout(() => SoundFX.crit(), 160);
+
+        const sSvg = document.getElementById('slayer-svg');
+        const bSvg = document.getElementById('boss-svg');
+        const slashFx = document.getElementById('slash-fx');
+        const shout = document.getElementById('battle-shout');
+        const arena = document.getElementById('battle-arena');
+
+        sSvg.classList.add('anim-slayer-attack');
+        bSvg.classList.add('anim-hit');
+        slashFx.classList.remove('hidden');
+        slashFx.firstElementChild.classList.add('anim-slash-beam');
+        arena.classList.add('anim-shake');
+        document.getElementById('battle-shout-text').textContent = slayer.shout;
+        shout.classList.remove('hidden');
+
+        document.getElementById('battle-log').textContent = `⚔️ ${slayer.name} 造成 ${dmg} 點斬擊傷害！${comboReward}`;
+        updateNav();
+        updateBattleHUD();
+
+        setTimeout(() => {
+          sSvg.classList.remove('anim-slayer-attack');
+          bSvg.classList.remove('anim-hit');
+          slashFx.classList.add('hidden');
+          slashFx.firstElementChild.classList.remove('anim-slash-beam');
+          arena.classList.remove('anim-shake');
+          shout.classList.add('hidden');
+
+          if (b.bossHp <= 0 || b.qIndex >= b.questions.length - 1) {
+            finishBattle(true);
+          } else {
+            b.qIndex++;
+            renderQuestion();
+          }
+        }, 950);
+
+      } else {
+        // 答錯：魔王發動血鬼術反擊
+        chosenBtn.className = 'btn-3d p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-rose-500 border-rose-700 text-white';
+        correctBtn.className = 'btn-3d p-3.5 sm:p-4 rounded-2xl border-2 text-left font-bold text-sm sm:text-base flex items-start gap-2.5 bg-emerald-500 border-emerald-700 text-white';
+
+        SoundFX.hit();
+        b.combo = 0;
+        b.slayerHp = Math.max(0, b.slayerHp - 25);
+
+        if (!state.wrongIds.includes(qObj.id)) {
+          state.wrongIds.push(qObj.id);
+        }
+
+        const sSvg = document.getElementById('slayer-svg');
+        const bSvg = document.getElementById('boss-svg');
+        const arena = document.getElementById('battle-arena');
+        bSvg.classList.add('anim-demon-attack');
+        sSvg.classList.add('anim-hit');
+        arena.classList.add('anim-shake');
+
+        document.getElementById('battle-log').textContent = `💥 ${b.bossName} 發動血鬼術反擊！受到 25 點傷害！`;
+        updateNav();
+        updateBattleHUD();
+
+        setTimeout(() => {
+          bSvg.classList.remove('anim-demon-attack');
+          sSvg.classList.remove('anim-hit');
+          arena.classList.remove('anim-shake');
+
+          const labels = ['A', 'B', 'C', 'D'];
+          document.getElementById('shinobu-correct').textContent = `(${labels[qObj.ans]}) ${qObj.options[qObj.ans]}`;
+          document.getElementById('shinobu-exp').textContent = qObj.exp;
+          document.getElementById('modal-shinobu').classList.remove('hidden');
+        }, 700);
+      }
+    }
+
+    function closeShinobuModal() {
+      SoundFX.click();
+      document.getElementById('modal-shinobu').classList.add('hidden');
+      const b = state.battle;
+      if (b.slayerHp <= 0) {
+        finishBattle(false);
+      } else if (b.qIndex >= b.questions.length - 1) {
+        finishBattle(true);
+      } else {
+        b.qIndex++;
+        renderQuestion();
+      }
+    }
+
+    function useBladeBuff() {
+      const b = state.battle;
+      if (!b || state.bladeItems <= 0 || b.doubleDamage || b.locked) return;
+      SoundFX.crit();
+      state.bladeItems--;
+      b.doubleDamage = true;
+      document.getElementById('battle-log').textContent = '🗡️ 日輪刀赫刀化！下次答對將造成雙倍傷害（50點）！';
+      updateBattleHUD();
+    }
+
+    function useWisteriaHeal() {
+      const b = state.battle;
+      if (!b || state.healItems <= 0 || b.slayerHp >= b.slayerMaxHp || b.locked) return;
+      SoundFX.heal();
+      state.healItems--;
+      b.slayerHp = Math.min(b.slayerMaxHp, b.slayerHp + 40);
+      document.getElementById('battle-log').textContent = '🌸 飲用紫藤花藥！恢復 40 點體力！';
+      updateBattleHUD();
+    }
+
+    function finishBattle(survived) {
+      const b = state.battle;
+      const ratio = b.correctInStage / b.questions.length;
+      const stars = !survived ? 0 : ratio >= 0.99 ? 3 : ratio >= 0.6 ? 2 : 1;
+
+      if (survived) {
+        SoundFX.victory();
+        CelebrationFX.celebrate();
+        state.totalXp += 100;
+        if (b.mode !== 'rehab') {
+          state.clearedStages[b.mode] = Math.max(state.clearedStages[b.mode] || 0, stars);
+        }
+        updateNav();
+
+        document.getElementById('result-icon').textContent = b.mode === 'rehab' ? '🦋' : '🏆';
+        document.getElementById('result-title').textContent = b.mode === 'rehab' ? '蝶屋敷復健完成！' : '斬鬼任務達成！';
+        document.getElementById('result-sub').textContent = b.mode === 'rehab'
+          ? '蝴蝶忍：「做得很好喔，觀念越來越清晰了！」'
+          : `成功擊敗 ${b.bossName}！`;
+        document.getElementById('result-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+        document.getElementById('result-stats').innerHTML = `
+          <div>本關答對：${b.correctInStage} / ${b.questions.length} 題</div>
+          <div>獲得通關經驗：+100 XP（目前階級：${getRankInfo().rank}）</div>
+        `;
+      } else {
+        document.getElementById('result-icon').textContent = '🏥';
+        document.getElementById('result-title').textContent = '體力耗盡...';
+        document.getElementById('result-sub').textContent = '已被隱部隊護送回蝶屋敷治療，整理錯題後再戰吧！';
+        document.getElementById('result-stars').textContent = '☆☆☆';
+        document.getElementById('result-stats').innerHTML = `
+          <div>本關答對：${b.correctInStage} / ${b.questions.length} 題</div>
+          <div>錯題已全數收錄至「蝶屋敷錯題本」</div>
+        `;
+      }
+      document.getElementById('modal-result').classList.remove('hidden');
+    }
+
+    function restartCurrentStage() {
+      if (!state.battle) return;
+      const mode = state.battle.mode;
+      if (mode === 'rehab') startRehabStage();
+      else startStage(mode);
+    }
+
+    function retryFromResult() {
+      document.getElementById('modal-result').classList.add('hidden');
+      restartCurrentStage();
+    }
+
+    function hqFromResult() {
+      document.getElementById('modal-result').classList.add('hidden');
+      returnToHQ();
+    }
+
+    function returnToHQ() {
+      SoundFX.click();
+      state.battle = null;
+      document.getElementById('screen-battle').classList.add('hidden');
+      document.getElementById('screen-hq').classList.remove('hidden');
+      renderHQ();
+    }
+
+    /* =========================================================================
+       9. 圖鑑與錯題筆記彈窗
+       ========================================================================= */
+    function openDexModal() {
+      SoundFX.click();
+      document.getElementById('dex-list').innerHTML = STAGES.map(st => {
+        const cleared = !!state.clearedStages[st.id];
+        return `
+          <div class="rounded-2xl p-3.5 border-2 flex items-center gap-3 ${cleared ? 'bg-white border-emerald-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-75'}">
+            <div class="w-16 h-16 shrink-0 ${cleared ? '' : 'brightness-0 opacity-30'}">${CHAR_SVG[st.bossId]}</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif-jp font-black text-slate-900">${cleared ? st.bossName : '？？？'}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">${st.subtitle}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                ${cleared ? st.dexTip : '尚未斬殺此魔王，通關對應章節即可解鎖公民必考心法！'}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('modal-dex').classList.remove('hidden');
+    }
+
+    function openWrongModal() {
+      SoundFX.click();
+      const list = document.getElementById('wrong-list');
+      const btn = document.getElementById('btn-start-rehab');
+      if (state.wrongIds.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 text-slate-500 font-bold"><div class="text-4xl mb-2">✨</div>目前沒有錯題！你的公民觀念非常穩固！</div>`;
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        const labels = ['A', 'B', 'C', 'D'];
+        list.innerHTML = state.wrongIds.map(id => {
+          const q = QUESTIONS.find(item => item.id === id);
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-purple-200 shadow-sm">
+              <div class="font-bold text-sm text-slate-900 mb-1">${q.q}</div>
+              <div class="text-xs font-bold text-emerald-600 mb-1">正解：(${labels[q.ans]}) ${q.options[q.ans]}</div>
+              <div class="text-xs text-slate-600">${q.exp}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('modal-wrong').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      SoundFX.click();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    window.onload = function () {
+      initStartScreen();
+    };
+  </script>
+</body>
+</html>
