@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上地理三段｜60 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #00b4db 0%, #00d2ff 45%, #1dd1a1 100%);
+      --blob-1: rgba(255, 255, 255, 0.34);
+      --blob-2: rgba(29, 209, 161, 0.35);
+      --blob-3: rgba(255, 234, 167, 0.38);
+      --accent: #0097e6;
+      --accent-2: #10ac84;
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.55);
+      --card-front-bg: rgba(255, 255, 255, 0.94);
+      --card-back-bg: rgba(255, 255, 255, 0.98);
+      --text-dark: #1e272e;
+      --text-muted: #485460;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.18);
+    }
+
+    body[data-theme="island"] {
+      --bg-gradient: linear-gradient(135deg, #00b4db 0%, #00d2ff 45%, #1dd1a1 100%);
+      --accent: #0097e6;
+      --accent-2: #10ac84;
+    }
+    body[data-theme="sunset"] {
+      --bg-gradient: linear-gradient(135deg, #ff5f6d 0%, #ff9966 48%, #ffc371 100%);
+      --accent: #ff4757;
+      --accent-2: #ffa502;
+    }
+    body[data-theme="aurora"] {
+      --bg-gradient: linear-gradient(135deg, #8e44ad 0%, #e84393 48%, #00cec9 100%);
+      --accent: #8e44ad;
+      --accent-2: #e84393;
+    }
+    body[data-theme="lemon"] {
+      --bg-gradient: linear-gradient(135deg, #f7b731 0%, #fa8231 50%, #eb3b5a 100%);
+      --accent: #eb3b5a;
+      --accent-2: #fa8231;
+    }
+    body[data-theme="neon"] {
+      --bg-gradient: linear-gradient(135deg, #5f27cd 0%, #ff6b81 52%, #ff9ff3 100%);
+      --accent: #5f27cd;
+      --accent-2: #ff4757;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      padding: 16px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .brand-title .logo-badge {
+      font-size: 1.8rem;
+      background: rgba(255, 255, 255, 0.3);
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.65);
+    }
+    .brand-title h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-island { background: linear-gradient(135deg, #00b4db, #1dd1a1); }
+    .dot-sunset { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+    .dot-aurora { background: linear-gradient(135deg, #8e44ad, #e84393, #00cec9); }
+    .dot-lemon  { background: linear-gradient(135deg, #f7b731, #eb3b5a); }
+    .dot-neon   { background: linear-gradient(135deg, #5f27cd, #ff6b81); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.3);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff200, #fffa65, #32ff7e);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ff9f1a, #ff3838);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(255, 56, 56, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop {
+      transform: scale(1.18);
+    }
+
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 380px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 380px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 380px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #2f3542;
+    }
+    .unit-tag {
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .unit-5 { background: linear-gradient(135deg, #ff7f50, #ff4757); }
+    .unit-6 { background: linear-gradient(135deg, #0097e6, #00d2d3); }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 8px;
+      gap: 16px;
+    }
+
+    .card-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.8s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #1e272e;
+      max-width: 660px;
+    }
+
+    .answer-label {
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      background: rgba(0, 151, 230, 0.12);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .answer-text {
+      font-size: 1.26rem;
+      font-weight: 900;
+      line-height: 1.58;
+      color: #1e272e;
+      background: linear-gradient(transparent 64%, rgba(254, 202, 87, 0.5) 64%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 680px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(135deg, #f8f9ff, #eef7ff);
+      border-left: 5px solid var(--accent-2);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.95);
+      color: #2f3542;
+    }
+    .btn-review {
+      background: linear-gradient(135deg, #ffa502, #ff7f50);
+      color: #ffffff;
+    }
+    .btn-master {
+      background: linear-gradient(135deg, #2ed573, #1e90ff);
+      color: #ffffff;
+    }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.58);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 700px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.2rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #00b4db, #1dd1a1);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #f0faff;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.25rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 620px) {
+      .question-text { font-size: 1.15rem; }
+      .answer-text   { font-size: 1.08rem; }
+      .card-face     { padding: 20px 18px; min-height: 360px; }
+      .stage, .card-3d { min-height: 360px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="island">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="logo-badge">💧</div>
+          <div>
+            <h1>七上地理三段・60 張活潑學習卡</h1>
+            <p>第 5 課天氣與氣候 (30) × 第 6 課水文 (30)</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換鮮豔漸層背景">
+          <button class="theme-dot dot-island active" data-set-theme="island" aria-label="清新海島"></button>
+          <button class="theme-dot dot-sunset" data-set-theme="sunset" aria-label="熱帶夕陽"></button>
+          <button class="theme-dot dot-aurora" data-set-theme="aurora" aria-label="夢幻極光"></button>
+          <button class="theme-dot dot-lemon"  data-set-theme="lemon"  aria-label="檸檬派對"></button>
+          <button class="theme-dot dot-neon"   data-set-theme="neon"   aria-label="霓虹糖果"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部 (60)</button>
+          <button class="pill-btn" data-filter="5">第 5 課 天氣與氣候 (30)</button>
+          <button class="pill-btn" data-filter="6">第 6 課 水文 (30)</button>
+          <button class="pill-btn" data-filter="review">待複習 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">📋 題目總覽</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-panel">
+      <div class="stats-bar">
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已掌握 0 / 60 題</span>
+            <span id="indexText">第 1 / 60 張</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="combo-badge" id="comboBadge">
+          <span>🔥</span>
+          <span>連擊 <span id="comboCount">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="frontUnit">第 5 課 天氣與氣候</span>
+              <span class="card-num-badge" id="frontNum">#01</span>
+            </div>
+            <span class="status-pill" id="frontStatus">尚未標記</span>
+          </div>
+          <div class="card-body">
+            <div class="card-emoji" id="frontEmoji">🌤️</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+          <div class="flip-hint">✨ 點擊卡片或按空白鍵翻面看解答</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-5" id="backUnit">第 5 課 天氣與氣候</span>
+              <span class="card-num-badge" id="backNum">#01</span>
+            </div>
+            <span class="status-pill" id="backStatus">尚未標記</span>
+          </div>
+          <div class="card-body">
+            <span class="answer-label">💡 核心解答</span>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+          <div class="flip-hint">🔄 再點一次回到題目</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">🌟</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">目前沒有「待複習」的卡片！</h2>
+      <p style="color: #57606f; font-weight: 500;">太棒了！可以切回「全部 (60)」繼續挑戰或重新洗牌複習。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部題目</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一張</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待複習</button>
+      <button class="action-btn btn-master" id="masterBtn">✅ 我學會了</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一張 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待複習｜2 我學會了</div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">📋 全部 60 張學習卡快速跳轉</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌤️",
+    "q": "「天氣」與「氣候」最大的差別是什麼？",
+    "a": "天氣：短時間內的大氣狀態（變化快，如今天豔陽高照）\n氣候：長時間（通常 30 年以上）平均的大氣狀態（較穩定，如臺灣夏季高溫多雨）",
+    "tip": "記憶小撇步：天氣看「短時間」（今天穿什麼）；氣候看「長時間」（當地四季特徵）。"
+  },
+  {
+    "id": 2,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌡️",
+    "q": "與我們日常生活最相關的四大「天氣要素」有哪些？",
+    "a": "氣溫、降水（量）、氣壓、風（風向與風速）",
+    "tip": "記憶小撇步：看氣象預報必看「溫、雨、壓、風」！"
+  },
+  {
+    "id": 3,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "📊",
+    "q": "「日均溫」、「日溫差」與「年溫差」分別要怎麼計算？",
+    "a": "日均溫：一天中觀測氣溫的平均值\n日溫差：一天中最高溫減最低溫\n年溫差：一年中最暖月均溫減最冷月均溫",
+    "tip": "記憶小撇步：臺灣平地通常「七月」最暖、「一月」最冷！"
+  },
+  {
+    "id": 4,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🏔️",
+    "q": "氣溫隨海拔高度上升會如何變化？（氣溫垂直遞減率）",
+    "a": "海拔高度每上升 1,000 公尺，氣溫約下降 6℃（或每上升 100 公尺下降 0.6℃）",
+    "tip": "記憶小撇步：玉山與嘉義緯度相近，但玉山海拔高，所以氣溫比嘉義低很多！"
+  },
+  {
+    "id": 5,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "❄️",
+    "q": "為什麼臺灣的平地較難看到下雪，但冬天寒流來襲時合歡山武嶺卻可能降雪？",
+    "a": "臺灣位於中、低緯度，平地均溫較高不易降雪；但高山海拔高、氣溫低，寒流來襲且水氣充足時便會降雪",
+    "tip": "記憶小撇步：下雪兩大條件＝「氣溫夠低（≤0℃）」＋「水氣充足」。"
+  },
+  {
+    "id": 6,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌧️",
+    "q": "降水形成的共同核心原理是什麼？",
+    "a": "暖溼空氣上升 → 溫度降低 → 水氣凝結成雲 → 水滴變重降落地面",
+    "tip": "記憶小撇步：不管哪種雨，關鍵第一步都是「空氣上升冷卻」！"
+  },
+  {
+    "id": 7,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "⛰️",
+    "q": "「地形雨」是如何形成的？哪一側雨量較多、哪一側較乾燥？",
+    "a": "潮溼氣流受山脈阻擋被迫抬升凝結致雨；「迎風坡」多雨，「背風坡」少雨乾燥",
+    "tip": "記憶小撇步：迎風面一直下雨，翻過山頭到背風面水氣沒了就變乾燥！"
+  },
+  {
+    "id": 8,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "⛈️",
+    "q": "臺灣夏季午後常見的「西北雨（午後雷陣雨）」屬於哪一種降水類型？有何特徵？",
+    "a": "對流雨（受強烈太陽照射，地面空氣受熱對流上升成雲）；特徵是雨勢強、雨時短、雨區小，常伴隨雷電",
+    "tip": "記憶小撇步：對流雨＝來得快去得快，「強、短、小」！"
+  },
+  {
+    "id": 9,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌦️",
+    "q": "每年 5、6 月臺灣的「梅雨」屬於哪一種降水類型？有何特徵？",
+    "a": "鋒面雨（冷暖氣團相遇形成滯留鋒，暖空氣沿鋒面上升成雨）；特徵是雨時長、雨區大，常連續陰雨數週",
+    "tip": "記憶小撇步：梅雨鋒面雨＝「長、大」（下很久、範圍廣）！"
+  },
+  {
+    "id": 10,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌀",
+    "q": "臺灣夏秋之際帶來豐沛雨量但也常釀災的「颱風雨」，主要出現在哪個季節？",
+    "a": "夏季與秋季（約 7～9 月最多），由熱帶海面生成的強烈低氣壓帶來強風豪雨",
+    "tip": "記憶小撇步：颱風雖然危險，但也是臺灣水庫最重要的進帳來源之一！"
+  },
+  {
+    "id": 11,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🎈",
+    "q": "什麼是「氣壓」？單位為何？海拔高度與氣壓有何關係？",
+    "a": "地表單位面積所承載的空氣重量，單位為百帕（hPa）；海拔愈高，空氣愈稀薄，氣壓愈低",
+    "tip": "記憶小撇步：登高山會得「高山症」、餅乾包裝會膨脹，都是因為高山氣壓太低！"
+  },
+  {
+    "id": 12,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "⬆️",
+    "q": "氣溫高低如何影響高氣壓（H）與低氣壓（L）的形成？天氣狀況有何不同？",
+    "a": "氣溫高 → 空氣膨脹上升 → 低氣壓（L），易成雲致雨\n氣溫低 → 空氣收縮下沉 → 高氣壓（H），多晴朗穩定",
+    "tip": "記憶小撇步：冷氣機裝高處也是利用「冷空氣下沉、暖空氣上升」的循環原理！"
+  },
+  {
+    "id": 13,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🗺️",
+    "q": "「地面天氣圖」上的「等壓線」代表什麼？如何判讀風的流向？",
+    "a": "將相同氣壓處連接起來的線稱為等壓線；風永遠由「高氣壓（H）」吹向「低氣壓（L）」",
+    "tip": "記憶小撇步：等壓線愈密集，氣壓差愈大，風速就愈強！"
+  },
+  {
+    "id": 14,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "❄️",
+    "q": "地面天氣圖上的「冷鋒」、「暖鋒」與「滯留鋒」分別是什麼意思？",
+    "a": "冷鋒：冷空氣推向暖空氣（藍色三角形）\n暖鋒：暖空氣推向冷空氣（紅色半圓形）\n滯留鋒：冷暖空氣勢力相當，移動緩慢近似停滯",
+    "tip": "記憶小撇步：梅雨季節在台灣上空徘徊的就是「滯留鋒」！"
+  },
+  {
+    "id": 15,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🛰️",
+    "q": "「衛星雲圖」與「地面天氣圖」的功能有何不同？",
+    "a": "衛星雲圖：顯示雲層型態、厚薄與移動動態（雲越白越厚越容易下雨）\n地面天氣圖：顯示高/低氣壓、等壓線與鋒面位置",
+    "tip": "記憶小撇步：看颱風眼和雲帶找「衛星雲圖」，看 H/L 與鋒面找「地面天氣圖」。"
+  },
+  {
+    "id": 16,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🧭",
+    "q": "氣象學上的「風向」是指風的「來向」還是「去向」？看煙火應站在哪一側？",
+    "a": "風向指風的「來向」（如從東方吹來叫東風）；看煙火應站在「上風處」（吹東風時站東側），才不會被煙霧遮住",
+    "tip": "記憶小撇步：風向標箭頭指向哪裡，風就從哪裡來（例：箭頭指東北＝東北風）！"
+  },
+  {
+    "id": 17,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌏",
+    "q": "影響臺灣氣候特徵的三大主要因素是什麼？",
+    "a": "緯度（北回歸線通過）、地形（高山縱貫）、季風（冬夏風向相反）",
+    "tip": "記憶小撇步：三大關鍵字：「緯度、地形、季風」！"
+  },
+  {
+    "id": 18,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "☀️",
+    "q": "北回歸線（23.5°N）橫貫臺灣中南部，將臺灣劃分為哪兩種季風氣候區？",
+    "a": "北回歸線以北：副熱帶季風氣候\n北回歸線以南：熱帶季風氣候",
+    "tip": "記憶小撇步：南熱帶、北副熱帶，分界線就是北回歸線（嘉義、花蓮一帶）！"
+  },
+  {
+    "id": 19,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🔥",
+    "q": "臺灣平地「冬季」與「夏季」的氣溫南北差異有何不同？",
+    "a": "冬季：南高北低（受緯度與東北季風影響，差異明顯）\n夏季：全臺平原普遍高溫（南北差異不大）",
+    "tip": "記憶小撇步：冬天南部穿短袖、北部穿羽絨；夏天全臺一起熱呼呼！"
+  },
+  {
+    "id": 20,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌬️",
+    "q": "臺灣的「冬季季風」與「夏季季風」風向分別為何？",
+    "a": "冬季盛行「東北季風」（由歐亞大陸冷高壓吹向海洋）\n夏季盛行「西南季風」（由海洋吹向歐亞大陸低壓）",
+    "tip": "記憶小撇步：冬東北、夏西南；西部海邊風力發電機冬天會面向東北方！"
+  },
+  {
+    "id": 21,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "☔",
+    "q": "臺灣平均年降水量約為多少毫米？在「時間分布」上呈現什麼特徵？",
+    "a": "約 2,500 毫米；時間分布不均，除北部迎東北季風全年有雨外，大多呈現「夏雨冬乾」（尤其西南部乾季最明顯）",
+    "tip": "記憶小撇步：臺灣總雨量很夠，但幾乎都集中在夏天的梅雨和颱風季！"
+  },
+  {
+    "id": 22,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🗺️",
+    "q": "臺灣降水的「空間分布」呈現哪三大差異？",
+    "a": "1. 山區多於平地與離島\n2. 迎風坡多於背風坡\n3. 北部（全年有雨）多於南部（冬季乾燥）",
+    "tip": "記憶小撇步：山區＞平地＞離島；迎風坡＞背風坡；北＞南！"
+  },
+  {
+    "id": 23,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌂",
+    "q": "為什麼基隆與宜蘭在冬季依然陰雨綿綿，甚至有「雨港」與「竹風蘭雨」之稱？",
+    "a": "冬季盛行東北季風，經過海面帶來豐富水氣，在臺灣東北部遇山脈抬升形成地形雨",
+    "tip": "記憶小撇步：東北部冬天正好在東北季風的「迎風坡」！"
+  },
+  {
+    "id": 24,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "☀️",
+    "q": "為什麼臺灣西南部（如嘉南平原、高雄）非常適合發展太陽能光電與早期曬鹽業？",
+    "a": "因為位於冬季東北季風的「背風坡」，冬季降水量少、晴天日數多、日照充足",
+    "tip": "記憶小撇步：西南部冬天少雨陽光足，曬鹽、發太陽能最合適！"
+  },
+  {
+    "id": 25,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "💨",
+    "q": "屏東恆春半島冬季特有的強風「落山風」是如何形成的？",
+    "a": "冬季東北季風翻越中央山脈南端，順著山坡快速下衝，形成強勁乾燥的落山風",
+    "tip": "記憶小撇步：落山風強到能把人吹歪，但也造就了恆春知名的洋蔥與瓊麻！"
+  },
+  {
+    "id": 26,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🔥",
+    "q": "臺灣臺東等地在颱風過境時常出現高溫乾燥的「焚風」，其成因為何？",
+    "a": "氣流在迎風坡降雨後水氣減少，翻越山嶺至背風坡下沉增溫（每下降 1,000 公尺約增溫 10℃），形成乾熱的焚風",
+    "tip": "記憶小撇步：焚風＝背風坡下沉增溫，容易讓農作物（如釋迦）乾枯受損！"
+  },
+  {
+    "id": 27,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🌊",
+    "q": "氣象諺語「6 月 19 日，無風水也吼」以及「媽祖婆雨，大道公風」分別形容什麼天氣現象？",
+    "a": "「無風水也吼」：夏季颱風來臨前的長浪預兆\n「媽祖婆雨，大道公風」：春季（農曆三月）鋒面過境、天氣不穩定的特徵",
+    "tip": "記憶小撇步：農曆 3 月春天看鋒面，農曆 6、7 月夏天防颱風！"
+  },
+  {
+    "id": 28,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🥶",
+    "q": "臺灣常見的「寒害」通常發生在什麼季節？對哪兩類產業衝擊最大？",
+    "a": "發生在冬季（大陸冷氣團或寒流南下，氣溫驟降至 10℃ 以下）；對「農業（蔬果）」與「養殖漁業（虱目魚等）」衝擊最大",
+    "tip": "記憶小撇步：寒流一來，中南部魚塭最怕魚群凍斃！"
+  },
+  {
+    "id": 29,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "🏜️",
+    "q": "臺灣什麼情況下最容易發生「乾旱」災害？通常哪個地區最嚴重？",
+    "a": "若夏季颱風少、梅雨季雨量不足，加上冬季原為乾季，便易爆發乾旱；以「中南部」乾季最長、影響最嚴重",
+    "tip": "記憶小撇步：沒梅雨＋沒颱風＝隔年春天鬧水荒！"
+  },
+  {
+    "id": 30,
+    "unit": "5",
+    "unitLabel": "第 5 課 天氣與氣候",
+    "emoji": "📈",
+    "q": "如何判讀一張「氣候圖」？（長條圖與折線圖各代表什麼？如何判斷南北半球？）",
+    "a": "長條圖＝各月降水量（mm）；折線圖＝各月平均氣溫（℃）\n7 月最熱（折線向上凸）＝北半球；1 月最熱（向下凹）＝南半球",
+    "tip": "記憶小撇步：長條像水柱＝雨量；折線看高溫月份就能秒分南北半球！"
+  },
+  {
+    "id": 31,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌍",
+    "q": "地球表面海洋占了多少比例？全球水資源中，海水與人類容易直接取用的河水/淡水湖水比例各如何？",
+    "a": "地表約 71% 是海洋；海水占全球總水量 97%，剩下 3% 多為冰雪與地下水，方便取用的河水與淡水湖水只占極小比例",
+    "tip": "記憶小撇步：97% 是不能直接喝的鹹海水，淡水真的超級珍貴！"
+  },
+  {
+    "id": 32,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🔄",
+    "q": "什麼是「水循環」？包含哪幾個主要環節？",
+    "a": "水在海洋、大氣與陸地之間不斷循環的過程；主要包含：蒸發（蒸散）→ 凝結成雲 → 降水 → 地表逕流與下滲（地下水）→ 回流海洋",
+    "tip": "記憶小撇步：靠水循環，水資源才能生生不息、反覆再利用！"
+  },
+  {
+    "id": 33,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌿",
+    "q": "什麼是「水系」？一條完整的水系由哪些部分組成？",
+    "a": "由一條主要幹流（主流）與所有匯入它的大小支流，共同組成的完整河道網絡系統",
+    "tip": "記憶小撇步：水系就像一棵大樹，樹幹是主流、樹枝是支流！"
+  },
+  {
+    "id": 34,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏞️",
+    "q": "「流域」、「集水區」與「分水嶺」三者的定義與關係為何？",
+    "a": "集水區：河川某一段收集雨水的範圍\n流域：整條水系（主支流）所有的集水範圍總和\n分水嶺：分隔相鄰兩條流域的高地或山稜線",
+    "tip": "記憶小撇步：分水嶺＝兩條河之間的「山脊界線」，臺灣最大分水嶺是中央山脈！"
+  },
+  {
+    "id": 35,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "⛰️",
+    "q": "受限於臺灣島東西狹窄、中央山脈偏東縱貫的地形，臺灣河川在「流向與長度」上有何特徵？",
+    "a": "多呈「東西分流」，流程普遍短小（西半部河川較長、東半部河川更短促）",
+    "tip": "記憶小撇步：中央山脈偏東，所以西邊河道比東邊長一些，但整體都很短！"
+  },
+  {
+    "id": 36,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "⚡",
+    "q": "臺灣河川大多具有「坡陡流急」的特徵，這帶來了哪一項優點與哪兩項缺點？",
+    "a": "優點：上游落差大，水力發電潛能豐富\n缺點：不利航運、暴雨時洪水迅速暴漲且泥沙沖刷量大（含沙量高）",
+    "tip": "記憶小撇步：坡陡流急＝適合發電，但不利行船、大雨一來就暴漲！"
+  },
+  {
+    "id": 37,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏜️",
+    "q": "什麼是「荒溪型河川」？臺灣哪一個區域的河川最明顯呈現此特徵？",
+    "a": "受降水季節不均影響，豐水期河水暴漲、枯水期河床乾涸見底（流量變化極大）的河川；以「中南部（尤其南部）」最明顯",
+    "tip": "記憶小撇步：夏雨冬乾→夏天滾滾洪水、冬天乾到能走人＝荒溪型！"
+  },
+  {
+    "id": 38,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🚢",
+    "q": "臺灣三大河川中，唯一「全年流量穩定」、昔日具有良好航運之利的是哪一條？",
+    "a": "淡水河（位於北部，因全年有雨流量穩定，昔日帶動艋舺、大稻埕等河港聚落興起）",
+    "tip": "記憶小撇步：北部全年有雨 → 淡水河流量最穩，曾是北臺灣黃金水道！"
+  },
+  {
+    "id": 39,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏙️",
+    "q": "為什麼淡水河昔日航運發達，後來河運卻逐漸沒落？",
+    "a": "因為河道泥沙淤積、現代陸運（鐵公路）興起，且大型船隻改停泊在港闊水深的基隆港",
+    "tip": "記憶小撇步：淤積＋陸運興起＋基隆港取代＝淡水河運走入歷史。"
+  },
+  {
+    "id": 40,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "📏",
+    "q": "臺灣「長度最長」且「輸沙量（含沙量）最大」的河川是哪一條？",
+    "a": "濁水溪（位於中部，上游落差大水力資源豐富，冬季流量變化較大）",
+    "tip": "記憶小撇步：臺灣第一長河＝濁水溪（泥沙多到水都變濁了）！"
+  },
+  {
+    "id": 41,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🗺️",
+    "q": "臺灣「流域面積最廣」、長度第二長的河川是哪一條？其流量特徵為何？",
+    "a": "高屏溪（位於南部，是高雄、屏東農業與民生用水主要來源；因南部冬雨最少，流量變化最大）",
+    "tip": "記憶小撇步：最長＝濁水溪；流域最廣＋流量變化最大＝高屏溪！"
+  },
+  {
+    "id": 42,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "📊",
+    "q": "比較淡水河、濁水溪、高屏溪三者的「流量變化幅度」，由小到大應如何排列？",
+    "a": "淡水河（最穩定）＜ 濁水溪（變化較大）＜ 高屏溪（變化最大）",
+    "tip": "記憶小撇步：越往南冬季越乾旱，河川流量變化就越劇烈！"
+  },
+  {
+    "id": 43,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "💧",
+    "q": "臺灣年降水量高達 2,500 毫米（約世界平均 2.5 倍），卻名列全球缺水地區，主要哪四大原因？",
+    "a": "1. 降水時空分布不均（多集中在夏秋）\n2. 地形陡峭、河川短促，雨水迅速流入大海\n3. 人口稠密，每人平均分配水量極少\n4. 河川汙染與水庫淤積降低可用水量",
+    "tip": "記憶小撇步：留不住（坡陡河短）＋下不均（夏多冬少）＋人太多（分母大）！"
+  },
+  {
+    "id": 44,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏗️",
+    "q": "為什麼臺灣大部分的水庫都興建在河川的「上游」地區？",
+    "a": "山區降水量較豐富、河川泥沙含量與人為汙染較少，且人口分布少，較易取得乾淨充足的水源",
+    "tip": "記憶小撇步：上游水多、水乾淨、人口少，最適合蓋水庫蓄水！"
+  },
+  {
+    "id": 45,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏞️",
+    "q": "興建水庫有哪些主要功能？請舉出至少四項。",
+    "a": "蓄水供水（民生、農業灌溉、工業用水）、防洪滯洪、水力發電、觀光遊憩",
+    "tip": "記憶小撇步：水庫像超大型存錢筒：雨季存水防洪，乾季放水供水發電！"
+  },
+  {
+    "id": 46,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "📍",
+    "q": "請配對臺灣北、中、南代表性水庫：翡翠/石門、德基/日月潭、曾文/烏山頭分別供應哪區？",
+    "a": "北部：翡翠水庫（大臺北）、石門水庫（桃園新北）\n中部：德基水庫（大甲溪）、日月潭水庫（南投）\n南部：曾文水庫（全臺蓄水量最大）、烏山頭水庫（嘉南平原）",
+    "tip": "記憶小撇步：全臺最大水庫在臺南「曾文水庫」，西南部農業超依賴它！"
+  },
+  {
+    "id": 47,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏖️",
+    "q": "興建水庫與攔沙壩雖然能蓄水，卻可能對中下游與海岸帶來什麼負面環境影響？",
+    "a": "淹沒區改變原有河川生態；攔阻沙石使中下游沙源減少，導致河口地區出現「海岸線後退、國土流失」現象",
+    "tip": "記憶小撇步：沙子被水庫攔住了，海邊沙灘少了補給就被海浪淘空！"
+  },
+  {
+    "id": 48,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🪨",
+    "q": "為什麼南投「霧社水庫」會出現嚴重泥沙淤積、影響蓄水容量？應如何改善？",
+    "a": "集水區山勢陡峭、地質脆弱，大雨沖刷易崩塌造成大量泥沙流入；應做好集水區「水土保持」（減少過度開發、植林）並定期清淤",
+    "tip": "記憶小撇步：水庫壽命看「水土保持」，集水區種樹護坡最關鍵！"
+  },
+  {
+    "id": 49,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏊",
+    "q": "臺灣第一大天然湖泊、最早為水力發電而興建水庫，如今也是萬人泳渡觀光勝地的是哪裡？",
+    "a": "日月潭水庫（位於南投縣，兼具水力發電、防洪蓄水與觀光功能）",
+    "tip": "記憶小撇步：日月潭＝第一大天然湖泊＋發電水庫＋知名觀光景點！"
+  },
+  {
+    "id": 50,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🚰",
+    "q": "為什麼臺灣西南部沿海地區（如雲林、彰化、嘉義、屏東）經常大量抽取「地下水」？",
+    "a": "因為西南部冬季乾季明顯、地面水不足，且當地農業灌溉與沿海養殖漁業需水量大，地下水乾淨且穩定",
+    "tip": "記憶小撇步：冬天地面沒水，養殖魚塭與農田就靠抽地下水撐場！"
+  },
+  {
+    "id": 51,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "📉",
+    "q": "「超抽地下水」會引發哪三大嚴重的環境災害？",
+    "a": "1. 地層下陷（房屋傾斜、逢雨必淹）\n2. 海水倒灌\n3. 土壤鹽化（農地無法耕種）",
+    "tip": "記憶小撇步：超抽三部曲：地層下陷 → 海水倒灌 → 土壤鹽化！"
+  },
+  {
+    "id": 52,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🧂",
+    "q": "什麼是「土壤鹽化」？為什麼會造成農地荒廢？",
+    "a": "沿海地區超抽地下水後，海水滲入地下水層或倒灌無法排出，導致土壤鹽分過高、農作物無法生長",
+    "tip": "記憶小撇步：土裡都是鹽巴，植物喝不到淡水就枯死了！"
+  },
+  {
+    "id": 53,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🦆",
+    "q": "雲林的「椬梧溼地」與「成龍溼地」是如何形成的？如今扮演什麼角色？",
+    "a": "原為地層下陷加上颱風海水倒灌而長期積水的農地；轉型保育為重要溼地後，成為候鳥棲息地、滯洪池與生態觀光景點",
+    "tip": "記憶小撇步：把下陷淹水地轉化成「生態溼地」，危機變轉機！"
+  },
+  {
+    "id": 54,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌾",
+    "q": "除了禁止超抽外，有哪些具體做法可以幫助「涵養地下水」？",
+    "a": "保留溼地、減少水泥與柏油等人造不透水鋪面（改用透水鋪面）、維持水田耕作（稻田插秧期灌水有助下滲補注地下水）",
+    "tip": "記憶小撇步：讓雨水能「滲進土裡」就是涵養地下水的秘訣！"
+  },
+  {
+    "id": 55,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🏭",
+    "q": "臺灣河川水質汙染的三大主要來源是什麼？",
+    "a": "生活汙水（家庭廢水）、工業廢水（工廠偷排重金屬）、農牧業廢水（養豬廢水、農藥化肥）",
+    "tip": "記憶小撇步：生活＋工業＋農牧，三大汙染源都要建置汙水下水道與嚴格取締！"
+  },
+  {
+    "id": 56,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌊",
+    "q": "面對水資源不足，政府在「開源」方面除了興建水庫外，還有哪些多元開發方式？（尤其離島地區）",
+    "a": "海水淡化廠（如澎湖、金門、馬祖離島重要水源）、興建再生水廠（工業廢水回收再利用）、人工湖與伏流水開發",
+    "tip": "記憶小撇步：離島沒大山蓋大水庫，靠「海水淡化廠」把海水變淡水！"
+  },
+  {
+    "id": 57,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🚿",
+    "q": "在日常生活中，我們可以如何落實水資源的「節流」與永續利用？",
+    "a": "選用省水標章器材（兩段式馬桶、省水龍頭）、淋浴代替盆浴、洗菜水澆花拖地、汰換漏水老舊管線、減少水足跡",
+    "tip": "記憶小撇步：開源不易，「節流省水」每個人天天都能做到！"
+  },
+  {
+    "id": 58,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌲",
+    "q": "為什麼說「集水區的水土保持」與水資源保育密不可分？",
+    "a": "森林植被能涵養水源（如天然海綿）、減緩地表逕流並抓牢土壤，既能減少土石流與水庫淤積，又能延長枯水期供水",
+    "tip": "記憶小撇步：森林就是大自然最棒的「綠色水庫」！"
+  },
+  {
+    "id": 59,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "🌀",
+    "q": "為什麼臺灣的水庫蓄水量與「颱風」息息相關？呈現什麼兩難現象？",
+    "a": "颱風帶來大量降雨能快速幫水庫解渴蓄滿；但若颱風過多過強易引發洪水與土石流，若一年沒颱風來又可能面臨隔年缺水危機",
+    "tip": "記憶小撇步：颱風是雙面刃：不來怕缺水，來太猛又怕淹水！"
+  },
+  {
+    "id": 60,
+    "unit": "6",
+    "unitLabel": "第 6 課 水文",
+    "emoji": "⚖️",
+    "q": "氣候變遷對臺灣的水文與水資源管理帶來什麼新挑戰？",
+    "a": "極端降雨增加（強降雨更猛、無雨日拉長），使「豐水期更易淹水、枯水期更易乾旱」，更加考驗區域調水、防洪與多元備援水源能力",
+    "tip": "記憶小撇步：氣候變遷＝乾的更乾、濕的更濕，珍惜水資源刻不容緩！"
+  }
+];
+
+    const STORAGE_KEY = "geo_7a_exam3_60cards_v1";
+
+    let state = {
+      theme: "island",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const reviewCount = document.getElementById("reviewCount");
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "5") return ordered.filter(c => c.unit === "5");
+      if (state.filter === "6") return ordered.filter(c => c.unit === "6");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已掌握 ${masteredTotal} / ${CARDS_DATA.length} 題`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 張";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 張`;
+
+      const unitClass = card.unit === "5" ? "unit-tag unit-5" : "unit-tag unit-6";
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `#${String(card.id).padStart(2, "0")}`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "✅ 已掌握" : st === "review" ? "🔁 待複習" : "📌 尚未標記";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["⭐", "✨", "🎉", "🌟", "💧", "🌤️"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 85;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 40;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 750 + Math.random() * 250, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "✅ 已掌握" : st === "review" ? "🔁 待複習" : "📌 未標記";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "🏆",
+          title: "段考必勝！60 題全數通關 🎉",
+          desc: "太強了！你已經把七上地理三段（天氣氣候＋水文）60 張學習卡全部掌握，考前可以按洗牌再快速複習一遍喔！",
+          buttons: [{ label: "太棒了！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🔄",
+        title: "要重置學習進度嗎？",
+        desc: "這會清除目前的「已掌握」、「待複習」紀錄與連擊數，讓你重新挑戰 60 題！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "確定重置",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
