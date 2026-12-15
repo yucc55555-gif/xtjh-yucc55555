@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎸 孤獨搖滾！七上國文三段・結束樂團 Live House 大作戰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #ff9a9e 0%, #fecfef 48%, #ff758c 100%);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --text-main: #1e1b2e;
+      --text-sub: #4c4466;
+      --accent: #ec4899;
+      --accent-dark: #db2777;
+      --accent-2: #0ea5e9;
+      --gold: #f59e0b;
+      --danger: #e11d48;
+      --card-shadow: 0 14px 36px rgba(30, 27, 46, 0.18);
+    }
+
+    /* 5 款《孤獨搖滾！》結束樂團漸層背景主題 */
+    body[data-theme="bocchi"] {
+      --bg-grad: linear-gradient(135deg, #ff9a9e 0%, #fbc2eb 48%, #f472b6 100%);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #2a1224;
+      --text-sub: #633455;
+      --accent: #ec4899;
+      --accent-dark: #be185d;
+      --accent-2: #0284c7;
+    }
+    body[data-theme="nijika"] {
+      --bg-grad: linear-gradient(135deg, #fde047 0%, #fbbf24 50%, #f97316 100%);
+      --glass-bg: rgba(255, 253, 244, 0.88);
+      --text-main: #291804;
+      --text-sub: #664214;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-2: #eab308;
+    }
+    body[data-theme="ryo"] {
+      --bg-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 52%, #1e3a8a 100%);
+      --glass-bg: rgba(255, 255, 255, 0.89);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-2: #0284c7;
+    }
+    body[data-theme="kita"] {
+      --bg-grad: linear-gradient(135deg, #fb7185 0%, #f43f5e 48%, #e11d48 100%);
+      --glass-bg: rgba(255, 250, 251, 0.88);
+      --text-main: #2d0a14;
+      --text-sub: #6e2337;
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --accent-2: #f59e0b;
+    }
+    body[data-theme="starry"] {
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #312e81 50%, #6d28d9 100%);
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --accent-2: #ec4899;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* 舞台霓虹點陣紋理 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px 34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 頂部工具列 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 10px 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rock-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 23px;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-dots {
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { box-shadow: 0 0 0 2.5px var(--text-main); transform: scale(1.15); }
+
+    .btn-pill {
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-pill:hover { transform: translateY(-1px); background: #fff; }
+
+    /* 毛玻璃主卡片 */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* 角色選擇畫面 */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-banner .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 1.2px;
+      margin-bottom: 8px;
+    }
+    .hero-banner h2 {
+      margin: 4px 0 6px;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .hero-banner p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    .input-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+    .name-input {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(15, 23, 42, 0.14);
+      font-size: 1rem;
+      font-weight: 700;
+      width: 260px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      text-align: center;
+    }
+    .name-input:focus { border-color: var(--accent); }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .char-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid transparent;
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .char-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,0.12); }
+    .char-card.selected {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
+    }
+
+    .band-badge {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      background: #1e1b2e;
+      color: #f9a8d4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .char-avatar {
+      width: 90px;
+      height: 90px;
+      margin: 4px auto 8px;
+    }
+
+    .char-name { font-size: 1.06rem; font-weight: 900; margin: 2px 0; }
+    .char-role { font-size: 0.78rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+    .char-skill { font-size: 0.75rem; color: var(--text-sub); line-height: 1.4; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(236, 72, 153, 0.45); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    /* Live 地圖大廳 Hub */
+    .player-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      background: rgba(236, 72, 153, 0.08);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .hud-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: rgba(15, 23, 42, 0.06);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stage-card {
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .stage-card:hover:not(.locked) {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .stage-card.cleared {
+      border-color: #10b981;
+      background: linear-gradient(135deg, #ffffff 65%, #ecfdf5 100%);
+    }
+    .stage-card.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+    .stage-card.boss-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 100%);
+      border: 2px dashed var(--accent);
+    }
+    .stage-card.review-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 2px solid #0284c7;
+    }
+
+    .stage-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+    .stage-info h3 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 900; }
+    .stage-info p { margin: 0 0 7px; font-size: 0.82rem; color: var(--text-sub); }
+    .stage-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .stage-card.cleared .stage-badge {
+      background: #10b981;
+      color: #fff;
+    }
+
+    /* 搖滾對決舞台 */
+    .battle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arena-stage {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(253, 242, 248, 0.85) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(236, 72, 153, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fighter {
+      text-align: center;
+      transition: transform 0.25s;
+    }
+    .fighter.attack-right { animation: rockLungeRight 0.45s ease; }
+    .fighter.attack-left { animation: rockLungeLeft 0.45s ease; }
+    .fighter.hit { animation: stageShake 0.4s ease; }
+
+    @keyframes rockLungeRight {
+      0%, 100% { transform: translateX(0); }
+      45% { transform: translateX(36px) scale(1.07); }
+    }
+    @keyframes rockLungeLeft {
+      0%, 100% { transform: translateX(0); }
+      45% { transform: translateX(-36px) scale(1.07); }
+    }
+    @keyframes stageShake {
+      0%, 100% { transform: translateX(0); filter: none; }
+      25% { transform: translateX(-10px); filter: brightness(1.35) saturate(1.7); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .fighter-svg {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 6px;
+    }
+    .fighter-name { font-weight: 900; font-size: 0.98rem; margin-bottom: 6px; }
+
+    .hp-wrap {
+      background: rgba(15, 23, 42, 0.12);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      max-width: 210px;
+      margin: 0 auto 4px;
+    }
+    .hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      transition: width 0.4s ease;
+      border-radius: 999px;
+    }
+    .hp-fill.enemy { background: linear-gradient(90deg, #f43f5e, #be123c); }
+    .hp-fill.low { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .hp-text { font-size: 0.78rem; font-weight: 800; color: var(--text-sub); }
+
+    .vs-center { text-align: center; }
+    .vs-badge {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--accent);
+      background: #fff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 8px;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22);
+    }
+    .combo-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .item-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .item-btn {
+      border: 2px solid var(--accent);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .item-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+    .item-btn:disabled { opacity: 0.45; cursor: not-allowed; border-color: #cbd5e1; }
+    .item-btn.active-buff { background: #f59e0b; color: #fff; border-color: #d97706; }
+
+    /* 題目與選項 */
+    .q-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin: 0 0 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fdf2f8;
+      transform: translateY(-2px);
+    }
+    .opt-btn.correct { border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .opt-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+    .opt-btn:disabled { cursor: default; }
+
+    /* PA 小姐國文筆記回饋 */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fdf2f8;
+      border-left: 5px solid #ec4899;
+      animation: fadeUp 0.25s ease;
+    }
+    .feedback-box.wrong-fb {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+    }
+    .feedback-title { font-weight: 800; font-size: 0.98rem; margin-bottom: 6px; }
+    .feedback-exp { font-size: 0.92rem; line-height: 1.6; color: #334155; margin-bottom: 12px; }
+
+    /* 結算畫面 */
+    .result-box { text-align: center; padding: 18px 8px; }
+    .result-emoji { font-size: 3.8rem; margin-bottom: 8px; }
+    .result-box h2 { margin: 6px 0 8px; font-size: 1.55rem; font-weight: 900; }
+    .result-box p { color: var(--text-sub); margin-bottom: 20px; line-height: 1.65; }
+
+    /* 飄字傷害 */
+    .floating-dmg {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1.32rem;
+      pointer-events: none;
+      animation: floatUp 0.9s ease forwards;
+      z-index: 20;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      50% { opacity: 1; transform: translateY(-28px) scale(1.18); }
+      100% { opacity: 0; transform: translateY(-54px) scale(1); }
+    }
+
+    @media (max-width: 820px) {
+      .char-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .char-grid { grid-template-columns: 1fr; }
+      .stage-grid { grid-template-columns: 1fr; }
+      .stage-card.boss-card, .stage-card.review-card { grid-column: span 1; }
+      .options-grid { grid-template-columns: 1fr; }
+      .arena-stage { grid-template-columns: 1fr; gap: 10px; }
+      .vs-center { display: flex; justify-content: center; align-items: center; gap: 10px; }
+      .vs-badge { margin: 0; width: 38px; height: 38px; font-size: 1rem; }
+      .fighter-svg { width: 88px; height: 88px; }
+    }
+  </style>
+</head>
+<body data-theme="bocchi">
+  <!-- 全螢幕彩色煙火與音符彩帶 Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- 頂部工具列 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="rock-badge" title="結束樂團 Kessoku Band">🎸</div>
+        <div>
+          <h1>🎸 孤獨搖滾！七上國文三段・結束樂團 Live House 大作戰</h1>
+          <p>L7 兒時記趣 × L8 朋友相交 × L9 音樂家與職籃巨星 × L10 玫瑰淚</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="theme-dots" title="切換結束樂團背景主題">
+          <button class="theme-dot active" data-theme="bocchi" style="background:#f472b6" title="小孤獨粉紅運動服"></button>
+          <button class="theme-dot" data-theme="nijika" style="background:#fbbf24" title="虹夏元氣向日葵"></button>
+          <button class="theme-dot" data-theme="ryo" style="background:#2563eb" title="山田涼冷酷群青"></button>
+          <button class="theme-dot" data-theme="kita" style="background:#f43f5e" title="喜多郁代閃亮赤紅"></button>
+          <button class="theme-dot" data-theme="starry" style="background:#4f46e5" title="STARRY 深夜 Live 霓虹"></button>
+        </div>
+        <button class="btn-pill" id="soundToggle">🔊 搖滾音效開</button>
+        <button class="btn-pill hidden" id="backHubBtn">🗺️ 返回 Live 地圖</button>
+      </div>
+    </header>
+
+    <!-- 畫面 1：角色選擇畫面 -->
+    <section id="setupScreen" class="glass-card">
+      <div class="hero-banner">
+        <span class="tag">KESSOKU BAND × CHINESE EXAM LIVE</span>
+        <h2>選擇你的結束樂團成員，登上三段國文舞台！</h2>
+        <p>在下北澤 STARRY 練團室集結！連續答對 3 題即可獲得「完熟芒果箱」與「吉他效果器」支援道具！</p>
+      </div>
+
+      <div class="input-row">
+        <input id="playerNameInput" class="name-input" type="text" maxlength="12" placeholder="輸入樂手暱稱（預設：吉他英雄）" />
+      </div>
+
+      <div class="char-grid" id="charGrid"></div>
+
+      <button class="btn-primary" id="startGameBtn">🤘 拿起樂器！開始 Live 巡演</button>
+    </section>
+
+    <!-- 畫面 2：Live 地圖大廳 (Hub) -->
+    <section id="hubScreen" class="glass-card hidden">
+      <div class="player-hud">
+        <div class="hud-left">
+          <div class="hud-avatar" id="hudAvatar"></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong id="hudName" style="font-size:1.12rem;"></strong>
+              <span class="band-badge" id="hudRoleTag">社恐吉他英雄</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-sub);margin-top:3px;">
+              樂團稱號：<strong id="hudRank" style="color:var(--accent);">下北澤見習生 🎵</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-chip">⭐ 搖滾 EXP <span id="hudExp">0</span></div>
+          <div class="stat-chip">🎫 制霸舞台 <span id="hudCleared">0</span>/5</div>
+          <div class="stat-chip">📦 芒果箱 <span id="hudMango">1</span></div>
+          <div class="stat-chip">🎛️ 效果器 <span id="hudPedal">1</span></div>
+        </div>
+      </div>
+
+      <div class="stage-grid" id="stageGrid"></div>
+    </section>
+
+    <!-- 畫面 3：Live House 對決舞台 (Battle) -->
+    <section id="battleScreen" class="glass-card hidden">
+      <div class="battle-header">
+        <div>
+          <strong id="battleStageTitle" style="font-size:1.08rem;"></strong>
+          <div id="battleStageSub" style="font-size:0.82rem;color:var(--text-sub);"></div>
+        </div>
+        <div class="stat-chip" id="battleProgress">第 1 / 6 題</div>
+      </div>
+
+      <div class="arena-stage" id="arenaStage">
+        <div class="fighter" id="playerFighter">
+          <div class="fighter-svg" id="battlePlayerSvg"></div>
+          <div class="fighter-name" id="battlePlayerName"></div>
+          <div class="hp-wrap"><div class="hp-fill" id="playerHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="playerHpText">演出氣勢 100 / 100</div>
+        </div>
+
+        <div class="vs-center">
+          <div class="vs-badge">VS</div>
+          <div class="combo-pill" id="comboPill">連擊 0 🔥</div>
+        </div>
+
+        <div class="fighter" id="enemyFighter">
+          <div class="fighter-svg" id="battleEnemySvg"></div>
+          <div class="fighter-name" id="battleEnemyName"></div>
+          <div class="hp-wrap"><div class="hp-fill enemy" id="enemyHpBar" style="width:100%"></div></div>
+          <div class="hp-text" id="enemyHpText">舞台考驗 100%</div>
+        </div>
+      </div>
+
+      <div class="item-bar">
+        <button class="item-btn" id="useMangoBtn">📦 完熟芒果箱 (+35 HP) [<span id="mangoCount">1</span>]</button>
+        <button class="item-btn" id="usePedalBtn">🎛️ 吉他效果器 (下題雙倍傷害) [<span id="pedalCount">1</span>]</button>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <span id="qUnitTag">📍 L7《兒時記趣》沈復</span>
+          <span id="qHintTag">答對演奏 Solo 攻擊！</span>
+        </div>
+        <p class="q-text" id="qText"></p>
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-exp" id="feedbackExp"></div>
+          <button class="btn-primary" id="nextQBtn" style="max-width:220px;padding:10px 18px;font-size:0.98rem;">下一首曲目 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畫面 4：結算畫面 -->
+    <section id="resultScreen" class="glass-card hidden">
+      <div class="result-box">
+        <div class="result-emoji" id="resEmoji">🎉</div>
+        <h2 id="resTitle">LIVE 大成功！</h2>
+        <p id="resDesc"></p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" id="resBackBtn" style="max-width:220px;">🗺️ 返回 Live 地圖</button>
+          <button class="btn-pill" id="resRetryBtn" style="padding:12px 22px;font-size:1rem;">🔄 安可再戰一場</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. Web Audio API 8-bit 搖滾合成器音效（無外部音檔）
+       ========================================================= */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioCtx = new AudioCtx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur = 0.12, type = 'sawtooth', vol = 0.12, delay = 0) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      click: () => playTone(660, 0.06, 'triangle', 0.11),
+      correct: () => {
+        // 電吉他強力五度和弦上行
+        playTone(329.63, 0.10, 'sawtooth', 0.11, 0);
+        playTone(493.88, 0.10, 'sawtooth', 0.11, 0.05);
+        playTone(659.25, 0.22, 'sawtooth', 0.13, 0.11);
+      },
+      wrong: () => {
+        // 低音貝斯失真滑落
+        playTone(146.83, 0.15, 'sawtooth', 0.13, 0);
+        playTone(110.00, 0.25, 'sawtooth', 0.13, 0.12);
+      },
+      item: () => {
+        playTone(587.33, 0.08, 'triangle', 0.14, 0);
+        playTone(880.00, 0.18, 'triangle', 0.14, 0.08);
+      },
+      win: () => {
+        // 搖滾獨奏勝利旋律
+        const notes = [523.25, 659.25, 783.99, 659.25, 1046.50];
+        notes.forEach((f, i) => playTone(f, i === 4 ? 0.32 : 0.12, 'sawtooth', 0.12, i * 0.11));
+      }
+    };
+
+    /* =========================================================
+       2. 原創高質感可愛 SVG 向量角色與魔王庫
+       ========================================================= */
+    const SVGS = {
+      bocchi: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fce7f3"/><path d="M22 86 Q20 20 60 16 Q100 20 98 86 L88 46 Q60 36 32 46Z" fill="#f472b6" stroke="#db2777" stroke-width="2"/><circle cx="60" cy="63" r="26" fill="#ffedd5"/><rect x="75" y="34" width="8" height="8" rx="2" fill="#38bdf8"/><rect x="83" y="34" width="8" height="8" rx="2" fill="#facc15"/><circle cx="49" cy="61" r="4.3" fill="#0284c7"/><circle cx="71" cy="61" r="4.3" fill="#0284c7"/><circle cx="50.5" cy="59.5" r="1.5" fill="#fff"/><circle cx="72.5" cy="59.5" r="1.5" fill="#fff"/><path d="M52 75 Q56 72 60 75 Q64 78 68 75" stroke="#ec4899" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 93 Q60 83 88 93 L92 112 L28 112Z" fill="#f472b6"/><line x1="60" y1="88" x2="60" y2="112" stroke="#be185d" stroke-width="2.5"/></svg>`,
+      nijika: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fef9c3"/><polygon points="56,22 64,6 72,22" fill="#facc15" stroke="#eab308" stroke-width="2"/><path d="M24 62 Q24 20 60 18 Q96 20 96 62 L86 40 Q60 34 34 40Z" fill="#fde047"/><path d="M22 54 Q14 70 24 84 Q30 70 30 56Z" fill="#facc15"/><circle cx="60" cy="64" r="26" fill="#ffedd5"/><circle cx="49" cy="62" r="4.4" fill="#dc2626"/><circle cx="71" cy="62" r="4.4" fill="#dc2626"/><circle cx="50.5" cy="60.5" r="1.5" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.5" fill="#fff"/><path d="M49 75 Q60 85 71 75" stroke="#ea580c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 94 Q60 84 87 94 L91 112 L29 112Z" fill="#fbbf24"/><path d="M50 91 L60 104 L70 91Z" fill="#ffffff"/></svg>`,
+      ryo: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#dbeafe"/><path d="M23 70 Q22 18 60 16 Q98 18 97 70 L86 42 L68 36 L54 52 L38 38 Z" fill="#1d4ed8"/><rect x="74" y="36" width="13" height="5" rx="2.5" fill="#facc15"/><circle cx="60" cy="64" r="26" fill="#ffedd5"/><circle cx="49" cy="62" r="4.2" fill="#ca8a04"/><circle cx="71" cy="62" r="4.2" fill="#ca8a04"/><circle cx="50.3" cy="60.5" r="1.4" fill="#fff"/><circle cx="72.3" cy="60.5" r="1.4" fill="#fff"/><path d="M53 77 L67 76" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/><path d="M33 94 Q60 84 87 94 L91 112 L29 112Z" fill="#1e293b"/><path d="M52 92 L60 106 L68 92Z" fill="#38bdf8"/></svg>`,
+      kita: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ffe4e6"/><path d="M22 48 Q10 70 22 90 Q30 72 28 54Z" fill="#f43f5e"/><path d="M98 48 Q110 70 98 90 Q90 72 92 54Z" fill="#f43f5e"/><path d="M25 58 Q25 18 60 17 Q95 18 95 58 Q80 36 60 36 Q40 36 25 58Z" fill="#fb7185"/><circle cx="60" cy="64" r="26" fill="#ffedd5"/><circle cx="49" cy="62" r="4.4" fill="#d97706"/><circle cx="71" cy="62" r="4.4" fill="#d97706"/><circle cx="50.5" cy="60.5" r="1.6" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.6" fill="#fff"/><path d="M48 75 Q60 86 72 75" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 94 Q60 84 86 94 L90 112 L30 112Z" fill="#3b82f6"/><path d="M52 92 L60 105 L68 92Z" fill="#facc15"/></svg>`,
+      mangoMonster: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#fef3c7"/><rect x="26" y="34" width="68" height="58" rx="10" fill="#d97706" stroke="#92400e" stroke-width="3.5"/><line x1="26" y1="54" x2="94" y2="54" stroke="#92400e" stroke-width="3"/><text x="60" y="48" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="900">完熟マンゴー</text><circle cx="46" cy="70" r="5" fill="#1e1b2e"/><circle cx="74" cy="70" r="5" fill="#1e1b2e"/><path d="M52 80 Q60 74 68 80" stroke="#1e1b2e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 64 L26 60 M102 64 L94 60" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/></svg>`,
+      grassGhost: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#dcfce7"/><path d="M30 88 Q28 28 60 26 Q92 28 90 88 L80 80 L70 90 L60 80 L50 90 L40 80 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><circle cx="48" cy="54" r="5" fill="#1d4ed8"/><circle cx="72" cy="54" r="5" fill="#1d4ed8"/><path d="M52 68 Q60 74 68 68" stroke="#1d4ed8" stroke-width="2.5" fill="none"/><path d="M58 26 Q50 12 42 18 Q52 24 58 26Z" fill="#22c55e"/><path d="M62 26 Q70 10 78 18 Q68 24 62 26Z" fill="#16a34a"/></svg>`,
+      typhoonDemon: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e0e7ff"/><path d="M22 60 Q26 24 60 22 Q94 24 98 60 Q82 86 60 88 Q38 86 22 60Z" fill="#4338ca" stroke="#312e81" stroke-width="3"/><path d="M16 44 Q40 16 84 26" stroke="#818cf8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 76 Q80 104 36 94" stroke="#818cf8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="56" r="6" fill="#facc15"/><circle cx="72" cy="56" r="6" fill="#facc15"/><polygon points="46,72 54,66 60,72 66,66 74,72 68,78 52,78" fill="#fff"/></svg>`,
+      dollGuard: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ffe4e6"/><rect x="30" y="28" width="60" height="68" rx="14" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/><circle cx="60" cy="56" r="20" fill="#fff1f2"/><circle cx="52" cy="53" r="3.5" fill="#881337"/><circle cx="68" cy="53" r="3.5" fill="#881337"/><path d="M53 64 Q60 69 67 64" stroke="#e11d48" stroke-width="2.5" fill="none"/><path d="M46 28 L60 14 L74 28Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/></svg>`,
+      seika: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ede9fe"/><path d="M24 64 Q22 18 60 16 Q98 18 96 64 L84 40 Q60 34 36 40Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/><polygon points="56,22 62,8 68,22" fill="#facc15"/><circle cx="60" cy="64" r="26" fill="#ffedd5"/><circle cx="49" cy="62" r="4.3" fill="#b91c1c"/><circle cx="71" cy="62" r="4.3" fill="#b91c1c"/><circle cx="50.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="72.5" cy="60.5" r="1.4" fill="#fff"/><path d="M42 54 L54 57 M78 54 L66 57" stroke="#713f12" stroke-width="2.6" stroke-linecap="round"/><path d="M51 76 Q60 82 69 76" stroke="#b91c1c" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M32 94 Q60 84 88 94 L92 112 L28 112Z" fill="#1e1b2e"/><path d="M50 92 L60 107 L70 92Z" fill="#a855f7"/></svg>`,
+      paSan: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e0f2fe"/><path d="M22 82 Q20 18 60 16 Q100 18 98 82 L86 42 Q60 34 34 42Z" fill="#0f172a"/><circle cx="60" cy="63" r="26" fill="#ffedd5"/><circle cx="49" cy="61" r="4.3" fill="#059669"/><circle cx="71" cy="61" r="4.3" fill="#059669"/><circle cx="50.5" cy="59.5" r="1.5" fill="#fff"/><circle cx="72.5" cy="59.5" r="1.5" fill="#fff"/><circle cx="60" cy="70" r="2" fill="#db2777"/><path d="M51 76 Q60 83 69 76" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 93 Q60 83 88 93 L92 112 L28 112Z" fill="#334155"/><rect x="24" y="54" width="7" height="16" rx="3" fill="#38bdf8"/><rect x="89" y="54" width="7" height="16" rx="3" fill="#38bdf8"/></svg>`
+    };
+
+    /* =========================================================
+       3. 結束樂團 4 位主角 & 完整 30 題七上國文三段題庫
+       ========================================================= */
+    const HEROES = [
+      { id: 'bocchi', name: '後藤一里（小孤獨）', role: '社恐吉他英雄', skill: '「社恐妄想・超絕速彈 Solo」：用超高速指法破除盲點！', shout: '社恐妄想・超絕速彈 Solo！！', svg: SVGS.bocchi },
+      { id: 'nijika', name: '伊地知虹夏', role: '結束樂團天使隊長', skill: '「天使鼓點・元氣連擊」：穩定節奏帶領全團邁向滿分！', shout: '天使鼓點・元氣連擊！！', svg: SVGS.nijika },
+      { id: 'ryo', name: '山田涼', role: '吃草系冷面貝斯手', skill: '「深海貝斯・精準破防」：冷靜低音直擊文意核心！', shout: '深海貝斯・精準破防！！', svg: SVGS.ryo },
+      { id: 'kita', name: '喜多郁代', role: '喜多 Aura 社交達人', skill: '「喜多靈氣・閃耀和弦」：用耀眼陽光照亮所有字音字形！', shout: '喜多靈氣・閃耀和弦！！', svg: SVGS.kita }
+    ];
+
+    const STAGES = [
+      {
+        id: 0,
+        title: '第一關：下北澤 STARRY 排練室',
+        sub: 'L7《兒時記趣》沈復 ｜ 對戰：社恐小箱子怪',
+        enemyName: '社恐小箱子怪',
+        enemySvg: SVGS.mangoMonster,
+        questions: [
+          {
+            unit: 'L7《兒時記趣》沈復',
+            q: '沈復在《兒時記趣》中將夏蚊「私擬作群鶴舞空」，又留蚊於素帳中徐噴以煙，作「青雲白鶴觀」，主要是運用了哪一種能力？',
+            opts: ['敏銳的觀察力', '豐富的想像力', '誇張的修辭法', '冷靜的分析力'],
+            ans: 1,
+            exp: '作者將蚊子與煙霧想像成白鶴與青雲，展現童稚時期豐富的想像力，從平凡事物中獲得「物外之趣」。'
+          },
+          {
+            unit: 'L7《兒時記趣》字義',
+            q: '下列《兒時記趣》文句中「為」字的音義配對，何者「錯誤」？',
+            opts: ['項「為」之強：音ㄨㄟˋ，因為', '以叢草「為」林：音ㄨㄟˊ，當作', '二蟲盡「為」所吞：音ㄨㄟˊ，被', '「為」之怡然稱快：音ㄨㄟˊ，當作'],
+            ans: 3,
+            exp: '「為之怡然稱快」的「為」音ㄨㄟˋ，意思是「因為」（因為這幅景象而心滿意足地大聲叫好）。'
+          },
+          {
+            unit: 'L7《兒時記趣》代詞',
+            q: '下列《兒時記趣》文句中「之」字的指代對象或意思，何者說明「正確」？',
+            opts: ['物外「之」趣：代詞，指蚊子', '驅「之」別院：代詞，指二蟲', '使「之」沖煙飛鳴：代詞，指蚊子', '觀「之」，興正濃：代詞，指癩蝦蟆'],
+            ans: 2,
+            exp: '(A)「之」為結構助詞「的」；(B)「驅之別院」的「之」指癩蝦蟆；(D)「觀之」的「之」指二蟲鬥草間這件事。'
+          },
+          {
+            unit: 'L7《兒時記趣》主語',
+            q: '文言文中常有省略主語的現象，下列文句括號內所補充的主語，何者「錯誤」？',
+            opts: ['（余）昂首觀之，項為之強', '（蚊子）果如鶴唳雲端', '（余）見二蟲鬥草間，觀之，興正濃', '（二蟲）舌一吐而二蟲盡為所吞'],
+            ans: 3,
+            exp: '「舌一吐而二蟲盡為所吞」的主語是龐然大物「癩蝦蟆」，牠舌頭一吐就把兩隻小蟲吞下去了！'
+          },
+          {
+            unit: 'L7 形音義快篩',
+            q: '下列各組「 」中的字形與讀音，何者完全正確？',
+            opts: ['暴「戾」之氣／風聲鶴「唳」：皆讀ㄌㄧˋ', '星光閃「爍」／瓦「礫」堆下：皆讀ㄕㄨㄛˋ', '未雨綢「繆」／荒「謬」絕倫：皆讀ㄇㄧㄡˋ', '「豁」然開朗／群山萬「壑」：皆讀ㄏㄨㄛˋ'],
+            ans: 0,
+            exp: '(A)「戾」與「唳」皆讀ㄌㄧˋ；(B)「礫」讀ㄌㄧˋ；(C)「綢繆」讀ㄇㄡˊ；(D)「壑」讀ㄏㄜˋ。'
+          },
+          {
+            unit: 'L7 成語應用',
+            q: '下列成語運用何者「正確」？',
+            opts: ['爺爺年屆七十，依然「童言無忌」，熱愛組裝模型與看動漫', '他們兩人從小就是「兩小無猜」的玩伴，長大後結為連理', '弟弟年紀還小不懂事，你就當他是「童心未泯」，別把話放在心上', '這家老店貨真價實、「望穿秋水」，深受鄰里信賴'],
+            ans: 1,
+            exp: '(A)宜用「童心未泯」；(C)宜用「童言無忌」；(D)宜用「童叟無欺」。'
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: '第二關：街頭路演舞台',
+        sub: 'L8《朋友相交》杏林子 ｜ 對戰：吃草缺錢貝斯幽靈',
+        enemyName: '吃草缺錢貝斯幽靈',
+        enemySvg: SVGS.grassGhost,
+        questions: [
+          {
+            unit: 'L8《朋友相交》杏林子',
+            q: '杏林子在《朋友相交》中提到：「至於像『友直、友諒、友多聞』，則更傾心以交，願能潛移默化。」這段話主要表達什麼意思？',
+            opts: ['結交這類朋友在現代社會非常困難', '希望結交正直、誠信、見聞廣博的朋友，並受其品格熏陶', '只有自己先具備多聞的特質，才配交朋友', '交朋友應該只看重對方的學識高低'],
+            ans: 1,
+            exp: '「友直、友諒、友多聞」語出《論語》，是益友的三種標準；「潛移默化」指在不知不覺中受到好朋友良善品格的影響。'
+          },
+          {
+            unit: 'L8 交友成語',
+            q: '下列成語，何者用以形容「初次見面就相處融洽，如同老朋友一般」？',
+            opts: ['一見如故', '患難之交', '點頭之交', '管寧割席'],
+            ans: 0,
+            exp: '(A)一見如故：初次見面就像老朋友；(B)患難之交：共同經歷艱難的朋友；(C)點頭之交：交情很淺；(D)管寧割席：比喻與朋友絕交。'
+          },
+          {
+            unit: 'L8 交友成語配對',
+            q: '下列「交友成語」的配對，何者「錯誤」？',
+            opts: ['從小便相契要好的朋友：總角之交', '不拘年歲行輩而結交的朋友：忘年之交', '貧賤時所交往的朋友：布衣之交', '僅止於見過一次面的交情：刎頸之交'],
+            ans: 3,
+            exp: '「刎頸之交」比喻可以同生共死的至交好友；僅見過一次面的交情應為「一面之交」或「泛泛之交」。'
+          },
+          {
+            unit: 'L8 語境成語運用',
+            q: '下列文句「 」中的成語，何者使用「最恰當」？',
+            opts: ['我跟他不過是「刎頸之交」罷了，平時很少聯絡', '他們本就是「莫逆之交」，如今又結成兒女親家，真是親上加親', '小波與喜多兩人年紀相仿、同班同學，因此結為「忘年之交」', '真正的君子懂得「趨炎附勢」，絕不阿諛奉承權貴'],
+            ans: 1,
+            exp: '「莫逆之交」指心意相投、至好無嫌的朋友。(A)宜用「泛泛之交」；(C)同齡同學不適用「忘年之交」；(D)「趨炎附勢」為貶義詞，指巴結權貴。'
+          },
+          {
+            unit: 'L8 字形字音辨析',
+            q: '下列各組字形與詞語的搭配，何者「完全正確」？',
+            opts: ['三「緘」其口／老少「咸」宜／「箴」言', '坦「蕩」磊落／「蕩」鞦韆／「燙」手山芋', '「歷」久彌新／行事「歷」／「曆」歷在目', '差以毫釐，「繆」以千里／未雨綢「謬」'],
+            ans: 0,
+            exp: '(B)「盪」鞦韆；(C)行事「曆」、「歷」歷在目；(D)未雨綢「繆」。'
+          },
+          {
+            unit: 'L8 論語交友之道',
+            q: '子貢曰：「君子之過也，如日月之食焉。過也，人皆見之；更也，人皆仰之。」這段話的主旨與交友相處的哪種態度最相近？',
+            opts: ['君子從來不會犯錯', '犯錯時應想辦法掩飾，維護面子', '勇於承認錯誤並立即改正，反而更受人敬重', '朋友犯錯時應該立刻絕交'],
+            ans: 2,
+            exp: '君子的過錯就像日蝕、月蝕一樣大家都會看見，但只要坦然改正（「更也」），大家依然會敬仰他。'
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: '第三關：文化祭禮堂舞台',
+        sub: 'L9《音樂家與職籃巨星》王溢嘉 ｜ 對戰：狂風暴雨台風魔神',
+        enemyName: '狂風暴雨台風魔神',
+        enemySvg: SVGS.typhoonDemon,
+        questions: [
+          {
+            unit: 'L9《音樂家與職籃巨星》',
+            q: '王溢嘉在《音樂家與職籃巨星》中提到：「我們常常迷惑於莫札特、貝多芬等人特殊的天分或資賦，而忽略了絢麗背後更可貴的苦練。」這句話的涵義與下列何者最接近？',
+            opts: ['謀事在人，成事在天', '人前顯貴，人後受罪', '前人種樹，後人乘涼', '臨渴掘井，為時已晚'],
+            ans: 1,
+            exp: '「人前顯貴，人後受罪」意指人們往往只看到成功者表面風光絢麗的一面，卻忽略他們在背後付出的無數汗水與苦練。'
+          },
+          {
+            unit: 'L9 文意理解',
+            q: '「即使你的資質再好，若沒有經過琢磨，也是一塊沒有什麼價值的璞玉。」這句話強調後天努力的重要，下列詩句何者涵義與此最相近？',
+            opts: ['梅須遜雪三分白，雪卻輸梅一段香', '不經一番寒澈骨，焉得梅花撲鼻香', '尋常一樣窗前月，才有梅花便不同', '牆角數枝梅，凌寒獨自開'],
+            ans: 1,
+            exp: '「不經一番寒澈骨，焉得梅花撲鼻香」比喻人必須經過艱苦的磨練，才能獲得珍貴的成就，與琢磨璞玉的道理一致。'
+          },
+          {
+            unit: 'L9 議論文筆法',
+            q: '下列文句中，何者屬於議論文中的「議論（講道理）」筆法，而非敘述事例？',
+            opts: ['喬丹在練球時，總是第一個到場，最後一個離開', '因為身高「暴漲」，他才順利被選為學校正式代表隊隊員', '魯賓斯坦每天心無旁騖地練琴六到八小時', '苦練雖然不一定能成功，但可以創造成功的機會'],
+            ans: 3,
+            exp: '(A)(B)(C)皆為敘述人物具體經歷的「例證」；(D)則是作者提出觀點與哲理的「議論」。'
+          },
+          {
+            unit: 'L9 同音字辨析',
+            q: '下列「 」中的同音字，何者用字「完全正確」？',
+            opts: ['鬼鬼「祟祟」／「崇」山峻嶺／「崇」拜偶像', '球藝精「堪」／狼狽不「湛」／校「勘」文字', '不「冀」而飛／如虎添「翼」／有所希「翼」', '待琢「樸」玉／生活儉「璞」／飛蛾「撲」火'],
+            ans: 0,
+            exp: '(B)球藝精「湛」、狼狽不「堪」；(C)不「翼」而飛、有所希「冀」；(D)待琢「璞」玉、生活儉「樸」。'
+          },
+          {
+            unit: 'L9 成語填空',
+            q: '阿翰參加籃球校隊甄選後，每天（甲）地認真練習基本動作，終於使球技達到（乙）的境界，場上表現令眾人（丙），成功從替補球員中（丁）。缺空處依序應填入哪些成語？',
+            opts: ['心無旁騖／出神入化／嘆為觀止／脫穎而出', '出神入化／心無旁騖／脫穎而出／嘆為觀止', '臨渴掘井／嘆為觀止／出神入化／心無旁騖', '脫穎而出／心無旁騖／出神入化／嘆為觀止'],
+            ans: 0,
+            exp: '專心不分心為「心無旁騖」；技藝高超絕妙為「出神入化」；讚美事物好到極點為「嘆為觀止」；才能顯露超越眾人為「脫穎而出」。'
+          },
+          {
+            unit: 'L9 哲理思辨',
+            q: '林肯身高 190 公分，有人問他：「一個人的腿要多長比較好？」林肯幽默回答：「以能碰到地面最為理想。」這句話的言外之意為何？',
+            opts: ['身高太高容易導致脊椎受傷', '做人做事應該「腳踏實地」，不慕虛榮', '嘲笑發問者身材矮小', '腿長的人比較適合打籃球'],
+            ans: 1,
+            exp: '林肯雙關「腿碰到地面」，勉勵世人無論條件如何，做人處事都要「腳踏實地」。'
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: '第四關：聖誕夜溫馨小劇場',
+        sub: 'L10《玫瑰淚》威廉斯・科貝爾 ｜ 對戰：洋娃娃櫃檯冷酷守衛',
+        enemyName: '洋娃娃櫃檯冷酷守衛',
+        enemySvg: SVGS.dollGuard,
+        questions: [
+          {
+            unit: 'L10《玫瑰淚》情節',
+            q: '關於《玫瑰淚》一文的內容，下列敘述何者「正確」？',
+            opts: ['主角一開始在百貨商店就順利買到了送給孫兒們的頂級禮物', '小男孩買洋娃娃是想送給生病住院的妹妹', '主角把自己的錢悄悄混入小男孩的錢裡，幫他付清了洋娃娃的費用', '小男孩最後將買來的白玫瑰送給了百貨公司的結帳小姐'],
+            ans: 2,
+            exp: '主角「我」為了保護小男孩的自尊心，假裝幫忙數錢並悄悄混入自己的鈔票，體貼地成全了小男孩的心願。'
+          },
+          {
+            unit: 'L10 象徵意義',
+            q: '下列關於《玫瑰淚》文中「物品象徵意義」的說明，何者「正確」？',
+            opts: ['洋娃娃：小男孩想買來送給妹妹的禮物，代表哥哥對妹妹的疼惜', '照片：照片裡是媽媽與妹妹的合照，代表家人的幸福時光', '白玫瑰：妹妹最喜歡的花，代表小男孩對妹妹的思念', '鈔票與銅板：代表主角對金錢不在意、隨意揮霍的態度'],
+            ans: 0,
+            exp: '(B)照片裡只有小男孩一人，媽媽生前帶在身邊以解思念；(C)白玫瑰是媽媽喜歡的花；(D)鈔票與銅板凝聚了小男孩對家人的愛與主角的體貼善意。'
+          },
+          {
+            unit: 'L10 小說伏筆技巧',
+            q: '小說創作中常運用「伏筆」手法，讓前後文相互映照並產生恍然大悟的效果。下列《玫瑰淚》中的哪一句話「最具有伏筆作用」？',
+            opts: ['這些玩具太廉價、太普通，我的孫兒們肯定看不上眼', '小男孩說：「妹妹已經跟上帝在一起了，媽媽也要去跟妹妹在一起了」', '百貨公司裡人潮擁擠，充滿聖誕節的歡樂氣氛', '教堂裡的管風琴正演奏著莊嚴的聖歌'],
+            ans: 1,
+            exp: '小男孩童稚的話語看似天真，直到主角兩天後在報紙上看到酒駕母女車禍新聞，才恍然大悟原來妹妹已過世、媽媽也傷重不治！'
+          },
+          {
+            unit: 'L10 成語辨析',
+            q: '下列成語中，何者與「體貼關心、幫助他人」無關？',
+            opts: ['設身處地', '雪中送炭', '卑辭厚禮', '慷慨解囊'],
+            ans: 2,
+            exp: '「卑辭厚禮」指謙恭的言辭和豐厚的禮物（常用於求賢或外交禮節），與體貼關懷弱勢無關。'
+          },
+          {
+            unit: 'L10 成語誤用診斷',
+            q: '下列「 」中的成語運用，何者「錯誤」？',
+            opts: ['鄰居每次出遠門都帶伴手禮給我們，這次我們也該「投桃報李」了', '他在最困頓的時候得到貴人「雪中送炭」，內心充滿感激', '李先生常熱心公益、「慷慨解囊」，捐款幫助偏鄉學童', '得知母親離世的消息，小男孩當場「老淚縱橫」，令人鼻酸'],
+            ans: 3,
+            exp: '「老淚縱橫」專指「老年人」淚流滿面的樣子，不能用來形容小男孩！小男孩宜用「淚流滿面」或「泣不成聲」。'
+          },
+          {
+            unit: 'L10 主旨情懷',
+            q: '主角在《玫瑰淚》結尾買了一束白玫瑰前往教堂參加追思禮拜，這個舉動最能展現主角的何種情懷？',
+            opts: ['對百貨公司服務態度的抗議', '對小男孩喪母之痛的深切同情與悲憫胸襟', '希望在報社記者面前展現善心', '為了確認小男孩有沒有把錢花光'],
+            ans: 1,
+            exp: '主角素昧平生卻親自獻上白玫瑰悼念，展現出跨越血緣的同理心與悲憫胸襟。'
+          }
+        ]
+      }
+    ];
+
+    const BOSS_STAGE = {
+      id: 4,
+      title: '最終決戰：Zepp 巡演終極 LIVE',
+      sub: '第三次段考快篩形音義＋全冊綜合挑戰 ｜ 對戰：STARRY 店長・伊地知星歌',
+      enemyName: 'STARRY 店長・伊地知星歌',
+      enemySvg: SVGS.seika,
+      questions: [
+        {
+          unit: '三段快篩・字音辨析',
+          q: '下列選項「 」中的字，何組讀音「前後相同」？',
+          opts: ['三「緘」其口／老少「咸」宜', '「逾」時不候／至死不「渝」', '星光閃「爍」／瓦「礫」堆下', '球技精「湛」／欺人太「甚」'],
+          ans: 1,
+          exp: '(B)「逾」與「渝」皆讀ㄩˊ；(A)ㄐㄧㄢ／ㄒㄧㄢˊ；(C)ㄕㄨㄛˋ／ㄌㄧˋ；(D)ㄓㄢˋ／ㄕㄣˋ。'
+        },
+        {
+          unit: '三段快篩・字形辨析',
+          q: '下列詞語「 」中的國字，何者「前後相同」？',
+          opts: ['「或」然開朗／群山萬「或」', '暴「立」之氣／風聲鶴「立」', '差距「懸」殊／「懸」崖勒馬', '成長「卓」壯／勤能補「卓」'],
+          ans: 2,
+          exp: '(C)皆為「懸」；(A)「豁」然開朗／群山萬「壑」；(B)暴「戾」之氣／風聲鶴「唳」；(D)成長「茁」壯／勤能補「拙」。'
+        },
+        {
+          unit: '三段快篩・一字多義',
+          q: '下列詞語「 」中的字，意思「前後相同」的是何者？',
+          opts: ['憂「戚」與共／面容悲「戚」', '「毫」髮無傷／「毫」無章法', '以叢草「為」林／二蟲盡「為」所吞', '心「之」所向／送孟浩然「之」廣陵'],
+          ans: 0,
+          exp: '(A)皆作「憂傷」解；(B)細毛／一點點；(C)當作／被；(D)結構助詞（無義）／動詞「往、到」。'
+        },
+        {
+          unit: '三段快篩・成語總檢',
+          q: '下列文句「 」中的成語，何者運用「有誤」？',
+          opts: ['許多不當的言論，都是因為沒有深思熟慮，就「脫穎而出」所造成的', '無論嫌犯多麼狡猾，終難逃過警方的「明察秋毫」', '他們不計較年齡差距，真誠相待，如此的「忘年之交」令人欣羨', '段考要提早準備，若到最後一天才抱佛腳，恐怕是「江心補漏」，為時已晚'],
+          ans: 0,
+          exp: '(A)「脫穎而出」比喻才能超越眾人，不符合說話不經思考的文意，應改為「脫口而出」。'
+        },
+        {
+          unit: '文言素養・沈復《避暑記樂》',
+          q: '沈復《避暑記樂》：「鄰僅老夫婦二人，灌園為業，知余夫婦避暑於此，先來通殷勤，並釣池魚、摘園蔬為饋。償其價不受；芸作鞋報之，始謝而受。」關於文中互動，下列何者「正確」？',
+          opts: ['沈復夫妻與老夫婦一起種菜釣魚', '老夫婦送魚和蔬菜，沈復夫妻回送鞋子', '老夫婦送鞋子，沈復夫妻回送魚和蔬菜', '沈復夫妻硬塞錢買下魚和蔬菜'],
+          ans: 1,
+          exp: '老夫婦贈送池魚與園蔬（「為饋」），不肯收錢（「償其價不受」），沈復的妻子陳芸親手做鞋回報（「作鞋報之」），充分體現「投桃報李」的溫厚人情。'
+        },
+        {
+          unit: '白話素養・田威寧《青城之戀》',
+          q: '田威寧《青城之戀》中，老師請學生用螢光筆慎重畫記「相視而笑，莫逆於心」這句話，其主要用意為何？',
+          opts: ['提醒學生這句話是段考必考默寫題', '透過個人回憶，祝福學生在青春時代也能遇見心意相投的知己好友', '要求學生背誦所有與友情有關的成語', '說明高中生活比國中生活更加快樂'],
+          ans: 1,
+          exp: '作者分享自己學生時代與摯友默契相視的感動，祝福學生也能在求學歲月中遇見「莫逆於心」的知音。'
+        }
+      ]
+    };
+
+    /* =========================================================
+       4. 遊戲狀態管理
+       ========================================================= */
+    const state = {
+      hero: HEROES[0],
+      playerName: '吉他英雄',
+      exp: 0,
+      cleared: [],
+      mistakes: [],
+      items: { mango: 1, pedal: 1 },
+      currentStage: null,
+      isReviewMode: false,
+      qList: [],
+      qIdx: 0,
+      hp: 100,
+      maxHp: 100,
+      enemyHp: 120,
+      enemyMaxHp: 120,
+      combo: 0,
+      pedalActive: false,
+      correctCount: 0
+    };
+
+    const setupScreen = document.getElementById('setupScreen');
+    const hubScreen = document.getElementById('hubScreen');
+    const battleScreen = document.getElementById('battleScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const backHubBtn = document.getElementById('backHubBtn');
+
+    /* =========================================================
+       5. 主題切換與音效控制
+       ========================================================= */
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        SFX.click();
+        document.body.dataset.theme = dot.dataset.theme;
+        document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? '🔊 搖滾音效開' : '🔇 靜音中';
+      if (soundOn) SFX.click();
+    });
+
+    /* =========================================================
+       6. 角色選擇畫面
+       ========================================================= */
+    function renderSetup() {
+      const grid = document.getElementById('charGrid');
+      grid.innerHTML = '';
+      HEROES.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'char-card' + (state.hero.id === h.id ? ' selected' : '');
+        div.innerHTML = `
+          <span class="band-badge">結束樂團</span>
+          <div class="char-avatar">${h.svg}</div>
+          <div class="char-name">${h.name}</div>
+          <div class="char-role">${h.role}</div>
+          <div class="char-skill">${h.skill}</div>
+        `;
+        div.addEventListener('click', () => {
+          SFX.click();
+          state.hero = h;
+          renderSetup();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById('startGameBtn').addEventListener('click', () => {
+      SFX.correct();
+      const val = document.getElementById('playerNameInput').value.trim();
+      state.playerName = val || '吉他英雄';
+      showScreen('hub');
+    });
+
+    backHubBtn.addEventListener('click', () => {
+      SFX.click();
+      showScreen('hub');
+    });
+
+    function showScreen(name) {
+      setupScreen.classList.add('hidden');
+      hubScreen.classList.add('hidden');
+      battleScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+
+      if (name === 'setup') {
+        setupScreen.classList.remove('hidden');
+        backHubBtn.classList.add('hidden');
+      } else if (name === 'hub') {
+        hubScreen.classList.remove('hidden');
+        backHubBtn.classList.add('hidden');
+        renderHub();
+      } else if (name === 'battle') {
+        battleScreen.classList.remove('hidden');
+        backHubBtn.classList.remove('hidden');
+      } else if (name === 'result') {
+        resultScreen.classList.remove('hidden');
+        backHubBtn.classList.remove('hidden');
+      }
+    }
+
+    function getRank(clearedCount) {
+      if (clearedCount >= 5) return 'Zepp 滿場搖滾巨星 🎸';
+      if (clearedCount >= 4) return '文化祭傳奇樂團 🔥';
+      if (clearedCount >= 2) return 'STARRY 正式樂手 ✨';
+      if (clearedCount >= 1) return '下北澤街頭新星 🌟';
+      return '下北澤見習生 🎵';
+    }
+
+    /* =========================================================
+       7. Live 地圖大廳 Hub 渲染
+       ========================================================= */
+    function renderHub() {
+      document.getElementById('hudAvatar').innerHTML = state.hero.svg;
+      document.getElementById('hudName').textContent = state.playerName;
+      document.getElementById('hudRoleTag').textContent = state.hero.role;
+      document.getElementById('hudRank').textContent = getRank(state.cleared.length);
+      document.getElementById('hudExp').textContent = state.exp;
+      document.getElementById('hudCleared').textContent = state.cleared.length;
+      document.getElementById('hudMango').textContent = state.items.mango;
+      document.getElementById('hudPedal').textContent = state.items.pedal;
+
+      const grid = document.getElementById('stageGrid');
+      grid.innerHTML = '';
+
+      STAGES.forEach(st => {
+        const isCleared = state.cleared.includes(st.id);
+        const card = document.createElement('div');
+        card.className = 'stage-card' + (isCleared ? ' cleared' : '');
+        card.innerHTML = `
+          <div class="stage-icon">${st.enemySvg}</div>
+          <div class="stage-info">
+            <h3>${st.title}</h3>
+            <p>${st.sub}</p>
+            <span class="stage-badge">${isCleared ? '✅ LIVE 制霸（可安可）' : '🎸 6 首曲目挑戰'}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => { SFX.click(); startBattle(st, false); });
+        grid.appendChild(card);
+      });
+
+      const normalCleared = STAGES.filter(s => state.cleared.includes(s.id)).length;
+      const bossUnlocked = normalCleared >= 2;
+      const bossCleared = state.cleared.includes(BOSS_STAGE.id);
+      const bossCard = document.createElement('div');
+      bossCard.className = 'stage-card boss-card' + (bossCleared ? ' cleared' : '') + (!bossUnlocked ? ' locked' : '');
+      bossCard.innerHTML = `
+        <div class="stage-icon">${BOSS_STAGE.enemySvg}</div>
+        <div class="stage-info">
+          <h3>🔥 ${BOSS_STAGE.title}</h3>
+          <p>${BOSS_STAGE.sub}</p>
+          <span class="stage-badge">${bossCleared ? '🏆 Zepp 巡演大成功！（可重戰）' : bossUnlocked ? '⚡ 終極 LIVE 已解鎖！' : `🔒 制霸任意 2 個舞台解鎖（目前 ${normalCleared}/2）`}</span>
+        </div>
+      `;
+      if (bossUnlocked) {
+        bossCard.addEventListener('click', () => { SFX.click(); startBattle(BOSS_STAGE, false); });
+      }
+      grid.appendChild(bossCard);
+
+      const revCard = document.createElement('div');
+      revCard.className = 'stage-card review-card' + (state.mistakes.length === 0 ? ' locked' : '');
+      revCard.innerHTML = `
+        <div class="stage-icon">${SVGS.paSan}</div>
+        <div class="stage-info">
+          <h3>🎧 PA 小姐的地下室練團室（錯題複習營）</h3>
+          <p>自動收錄對戰中答錯的國文題目，答對即可從錯題本移除！</p>
+          <span class="stage-badge">${state.mistakes.length > 0 ? `🎵 目前有 ${state.mistakes.length} 題待特訓` : '✨ 目前零錯題，音準完美無瑕！'}</span>
+        </div>
+      `;
+      if (state.mistakes.length > 0) {
+        revCard.addEventListener('click', () => {
+          SFX.click();
+          startBattle({
+            id: 99,
+            title: 'PA 小姐的地下室練團室',
+            sub: '錯題重練特訓 ｜ 克服所有段考盲點！',
+            enemyName: 'PA 小姐特訓挑戰',
+            enemySvg: SVGS.paSan,
+            questions: [...state.mistakes]
+          }, true);
+        });
+      }
+      grid.appendChild(revCard);
+    }
+
+    /* =========================================================
+       8. 戰鬥邏輯與道具系統
+       ========================================================= */
+    function startBattle(stage, isReview) {
+      state.currentStage = stage;
+      state.isReviewMode = isReview;
+      state.qList = [...stage.questions];
+      state.qIdx = 0;
+      state.hp = 100;
+      state.maxHp = 100;
+      state.enemyMaxHp = state.qList.length * 20;
+      state.enemyHp = state.enemyMaxHp;
+      state.combo = 0;
+      state.pedalActive = false;
+      state.correctCount = 0;
+
+      document.getElementById('battleStageTitle').textContent = stage.title;
+      document.getElementById('battleStageSub').textContent = stage.sub;
+      document.getElementById('battlePlayerSvg').innerHTML = state.hero.svg;
+      document.getElementById('battlePlayerName').textContent = `${state.playerName} (${state.hero.name})`;
+      document.getElementById('battleEnemySvg').innerHTML = stage.enemySvg;
+      document.getElementById('battleEnemyName').textContent = stage.enemyName;
+
+      showScreen('battle');
+      updateBattleUI();
+      renderQuestion();
+    }
+
+    function updateBattleUI() {
+      const pPct = Math.max(0, Math.round((state.hp / state.maxHp) * 100));
+      const ePct = Math.max(0, Math.round((state.enemyHp / state.enemyMaxHp) * 100));
+
+      const pBar = document.getElementById('playerHpBar');
+      pBar.style.width = pPct + '%';
+      pBar.classList.toggle('low', pPct <= 35);
+      document.getElementById('playerHpText').textContent = `演出氣勢 ${state.hp} / ${state.maxHp}`;
+
+      document.getElementById('enemyHpBar').style.width = ePct + '%';
+      document.getElementById('enemyHpText').textContent = `舞台考驗 ${ePct}%`;
+
+      document.getElementById('comboPill').textContent = `連擊 ${state.combo} 🔥`;
+      document.getElementById('mangoCount').textContent = state.items.mango;
+      document.getElementById('pedalCount').textContent = state.items.pedal;
+
+      document.getElementById('useMangoBtn').disabled = state.items.mango <= 0 || state.hp >= state.maxHp;
+      const pedalBtn = document.getElementById('usePedalBtn');
+      pedalBtn.disabled = state.items.pedal <= 0 || state.pedalActive;
+      pedalBtn.classList.toggle('active-buff', state.pedalActive);
+    }
+
+    function spawnFloat(text, color, side) {
+      const arena = document.getElementById('arenaStage');
+      const el = document.createElement('div');
+      el.className = 'floating-dmg';
+      el.textContent = text;
+      el.style.color = color;
+      el.style.top = '30%';
+      el.style.left = side === 'enemy' ? '68%' : '18%';
+      arena.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    document.getElementById('useMangoBtn').addEventListener('click', () => {
+      if (state.items.mango <= 0 || state.hp >= state.maxHp) return;
+      SFX.item();
+      state.items.mango--;
+      state.hp = Math.min(state.maxHp, state.hp + 35);
+      spawnFloat('+35 社恐平復！', '#10b981', 'player');
+      updateBattleUI();
+    });
+
+    document.getElementById('usePedalBtn').addEventListener('click', () => {
+      if (state.items.pedal <= 0 || state.pedalActive) return;
+      SFX.item();
+      state.items.pedal--;
+      state.pedalActive = true;
+      spawnFloat('破音效果器 ON！雙倍傷害', '#d97706', 'player');
+      document.getElementById('qHintTag').textContent = '🎛️ 效果器雙倍傷害發動中！';
+      updateBattleUI();
+    });
+
+    function renderQuestion() {
+      const q = state.qList[state.qIdx];
+      document.getElementById('battleProgress').textContent = `第 ${state.qIdx + 1} / ${state.qList.length} 題`;
+      document.getElementById('qUnitTag').textContent = `📍 ${q.unit}`;
+      document.getElementById('qHintTag').textContent = state.pedalActive ? '🎛️ 效果器雙倍傷害發動中！' : '答對演奏 Solo 攻擊！';
+      document.getElementById('qText').textContent = q.q;
+
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      q.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span style="color:var(--accent);font-weight:900;">(${labels[i]})</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(choiceIdx, clickedBtn) {
+      const q = state.qList[state.qIdx];
+      const allBtns = document.querySelectorAll('#optionsGrid .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const pEl = document.getElementById('playerFighter');
+      const eEl = document.getElementById('enemyFighter');
+      pEl.classList.remove('attack-right', 'hit');
+      eEl.classList.remove('attack-left', 'hit');
+      void pEl.offsetWidth;
+
+      const fb = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbExp = document.getElementById('feedbackExp');
+
+      if (choiceIdx === q.ans) {
+        SFX.correct();
+        clickedBtn.classList.add('correct');
+        state.combo++;
+        state.correctCount++;
+        const dmg = state.pedalActive ? 40 : 20;
+        state.pedalActive = false;
+        state.enemyHp = Math.max(0, state.enemyHp - dmg);
+        state.exp += 25;
+
+        pEl.classList.add('attack-right');
+        eEl.classList.add('hit');
+        spawnFloat(`-${dmg} ${state.hero.shout}`, '#ec4899', 'enemy');
+
+        let bonusMsg = '';
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          state.items.mango++;
+          state.items.pedal++;
+          bonusMsg = ' 🎁 3 連擊安可獎勵：完熟芒果箱×1、吉他效果器×1！';
+        }
+
+        if (state.isReviewMode) {
+          state.mistakes = state.mistakes.filter(m => m.q !== q.q);
+        }
+
+        fb.className = 'feedback-box';
+        fbTitle.textContent = `🎸 演奏完美！${state.hero.name} 刷出超燃和弦！${bonusMsg}`;
+        fbExp.textContent = `🎧 PA 小姐的國文筆記：${q.exp}`;
+      } else {
+        SFX.wrong();
+        clickedBtn.classList.add('wrong');
+        allBtns[q.ans].classList.add('correct');
+        state.combo = 0;
+        state.pedalActive = false;
+        state.hp = Math.max(0, state.hp - 22);
+
+        eEl.classList.add('attack-left');
+        pEl.classList.add('hit');
+        spawnFloat('-22 氣勢（社恐發作！）', '#e11d48', 'player');
+
+        if (!state.mistakes.some(m => m.q === q.q)) {
+          state.mistakes.push(q);
+        }
+
+        fb.className = 'feedback-box wrong-fb';
+        fbTitle.textContent = '💥 彈錯音符遭到反擊！（已自動收錄至 PA 小姐練團室）';
+        fbExp.textContent = `🎧 PA 小姐的國文筆記：${q.exp}`;
+      }
+
+      updateBattleUI();
+      fb.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('nextQBtn');
+      if (state.hp <= 0 || state.enemyHp <= 0 || state.qIdx === state.qList.length - 1) {
+        nextBtn.textContent = '查看 LIVE 戰果 ➔';
+      } else {
+        nextBtn.textContent = '下一首曲目 ➔';
+      }
+    }
+
+    document.getElementById('nextQBtn').addEventListener('click', () => {
+      SFX.click();
+      if (state.hp <= 0) {
+        finishBattle(false);
+        return;
+      }
+      if (state.enemyHp <= 0 || state.qIdx >= state.qList.length - 1) {
+        finishBattle(true);
+        return;
+      }
+      state.qIdx++;
+      renderQuestion();
+    });
+
+    function finishBattle(won) {
+      showScreen('result');
+      const emoji = document.getElementById('resEmoji');
+      const title = document.getElementById('resTitle');
+      const desc = document.getElementById('resDesc');
+
+      if (won) {
+        SFX.win();
+        launchFireworks();
+        if (!state.isReviewMode && !state.cleared.includes(state.currentStage.id)) {
+          state.cleared.push(state.currentStage.id);
+        }
+        const isBoss = state.currentStage.id === BOSS_STAGE.id;
+        emoji.textContent = isBoss ? '🎆' : '🎸';
+        title.textContent = isBoss
+          ? 'Zepp 巡演大成功！結束樂團登上搖滾巔峰！'
+          : state.isReviewMode
+            ? '地下室特訓完成！國文弱點已全數克服！'
+            : `LIVE 大成功！順利征服 ${state.currentStage.enemyName}！`;
+        desc.innerHTML = `本場演出答對 <strong>${state.correctCount} / ${state.qList.length}</strong> 題，累計搖滾 EXP <strong>${state.exp}</strong>！<br>${isBoss ? '恭喜制霸七上國文三段 L7～L10 暨形音義全部核心考點！' : '繼續前往下一個 Live House，朝向滿場巡演邁進吧！'}`;
+      } else {
+        emoji.textContent = '📦';
+        title.textContent = '社恐發作躲進芒果箱了…暫時撤退！';
+        desc.innerHTML = `別灰心！剛剛答錯的題目已經收錄到「PA 小姐的地下室練團室」。<br>整理好國文筆記後再次挑戰 ${state.currentStage.enemyName} 吧！`;
+      }
+    }
+
+    document.getElementById('resBackBtn').addEventListener('click', () => { SFX.click(); showScreen('hub'); });
+    document.getElementById('resRetryBtn').addEventListener('click', () => { SFX.click(); startBattle(state.currentStage, state.isReviewMode); });
+
+    /* =========================================================
+       9. 通關彩色煙火與音符彩帶 Canvas 粒子特效
+       ========================================================= */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx2d = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchFireworks() {
+      const colors = ['#ec4899', '#facc15', '#38bdf8', '#f43f5e', '#a855f7', '#10b981'];
+      const symbols = ['♪', '♫', '★', '🎸'];
+      for (let b = 0; b < 4; b++) {
+        setTimeout(() => {
+          const cx = Math.random() * canvas.width * 0.7 + canvas.width * 0.15;
+          const cy = Math.random() * canvas.height * 0.4 + canvas.height * 0.12;
+          for (let i = 0; i < 48; i++) {
+            const angle = (Math.PI * 2 * i) / 48;
+            const speed = Math.random() * 5 + 2;
+            particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              size: Math.random() * 5 + 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              symbol: i % 6 === 0 ? symbols[Math.floor(Math.random() * symbols.length)] : null,
+              life: 1
+            });
+          }
+        }, b * 240);
+      }
+    }
+
+    function animateFx() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.life -= 0.016;
+        ctx2d.globalAlpha = p.life;
+        ctx2d.fillStyle = p.color;
+        if (p.symbol) {
+          ctx2d.font = 'bold 18px sans-serif';
+          ctx2d.fillText(p.symbol, p.x, p.y);
+        } else {
+          ctx2d.beginPath();
+          ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+      });
+      ctx2d.globalAlpha = 1;
+      requestAnimationFrame(animateFx);
+    }
+
+    window.onload = function () {
+      renderSetup();
+      animateFx();
+    };
+  </script>
+</body>
+</html>
