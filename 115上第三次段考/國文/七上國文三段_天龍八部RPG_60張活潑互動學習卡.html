@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七上國文三段｜天龍八部 RPG 60 張活潑互動學習卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #d63031 0%, #ff7675 45%, #fdcb6e 100%);
+      --blob-1: rgba(255, 255, 255, 0.34);
+      --blob-2: rgba(255, 215, 0, 0.36);
+      --blob-3: rgba(255, 118, 117, 0.38);
+      --accent: #c0392b;
+      --accent-2: #e67e22;
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.56);
+      --card-front-bg: rgba(255, 255, 255, 0.95);
+      --card-back-bg: rgba(255, 255, 255, 0.99);
+      --text-dark: #1e272e;
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 5 款天龍八部武俠鮮豔漸層背景主題 */
+    body[data-theme="qiaofeng"] {
+      --bg-gradient: linear-gradient(135deg, #e52d27 0%, #ff6b35 48%, #ffd166 100%);
+      --accent: #d62828;
+      --accent-2: #f77f00;
+    }
+    body[data-theme="duanyu"] {
+      --bg-gradient: linear-gradient(135deg, #00b09b 0%, #00d2ff 48%, #96c93d 100%);
+      --accent: #009432;
+      --accent-2: #0097e6;
+    }
+    body[data-theme="xuzhu"] {
+      --bg-gradient: linear-gradient(135deg, #6a11cb 0%, #c471ed 48%, #12c2e9 100%);
+      --accent: #6c5ce7;
+      --accent-2: #e84393;
+    }
+    body[data-theme="wangyuyan"] {
+      --bg-gradient: linear-gradient(135deg, #ff3366 0%, #ff758c 48%, #ffe066 100%);
+      --accent: #e84393;
+      --accent-2: #ff6b6b;
+    }
+    body[data-theme="shaolin"] {
+      --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 46%, #f7b731 100%);
+      --accent: #1e3c72;
+      --accent-2: #f39c12;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 320px; height: 320px; background: var(--blob-1); top: -80px; left: -60px; }
+    .blob-2 { width: 380px; height: 380px; background: var(--blob-2); bottom: -110px; right: -80px; animation-delay: -5s; }
+    .blob-3 { width: 260px; height: 260px; background: var(--blob-3); top: 42%; left: 65%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.14); }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      padding: 15px 20px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Inline SVG Wuxia Dragon Crest + Sword Badge */
+    .wuxia-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #b31217, #ff9f1a);
+      border: 2.5px solid #ffd43b;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.25;
+    }
+    .brand-title p {
+      font-size: 0.84rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.92), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .dot-qiaofeng  { background: linear-gradient(135deg, #e52d27, #ffd166); }
+    .dot-duanyu    { background: linear-gradient(135deg, #00b09b, #00d2ff); }
+    .dot-xuzhu     { background: linear-gradient(135deg, #6a11cb, #12c2e9); }
+    .dot-wangyuyan { background: linear-gradient(135deg, #ff3366, #ffe066); }
+    .dot-shaolin   { background: linear-gradient(135deg, #1e3c72, #f7b731); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 13px;
+    }
+    .filter-group, .util-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      background: rgba(0, 0, 0, 0.24);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .pill-btn:hover {
+      background: rgba(0, 0, 0, 0.36);
+      transform: translateY(-1px);
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: #ffffff;
+      text-shadow: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    /* RPG Wuxia HUD */
+    .rpg-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 16px;
+      padding: 7px 12px;
+      color: #ffffff;
+    }
+    .hero-avatar {
+      font-size: 1.55rem;
+      background: linear-gradient(135deg, #ffd43b, #ff6b35);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .hero-level {
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .hero-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 190px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 13px;
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd43b, #ff6b35, #2ed573);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #f39c12, #d35400);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    }
+    .combo-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff3838, #ff9f1a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 5px 12px rgba(255, 56, 56, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .combo-badge.pop { transform: scale(1.18); }
+
+    /* Wuxia Martial Arts Toast Banner */
+    .wuxia-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #b31217, #ff6b35);
+      color: #ffffff;
+      border: 2.5px solid #ffd43b;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      z-index: 120;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .wuxia-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 3D Flashcard Stage */
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      min-height: 415px;
+      position: relative;
+    }
+
+    .card-3d {
+      width: 100%;
+      min-height: 415px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      min-height: 415px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 30px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+    }
+
+    .card-front {
+      background: var(--card-front-bg);
+      backdrop-filter: blur(18px);
+    }
+    .card-back {
+      background: var(--card-back-bg);
+      transform: rotateY(180deg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .unit-tag {
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 5px 13px;
+      border-radius: 999px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .unit-7  { background: linear-gradient(135deg, #e52d27, #ff6b35); }
+    .unit-8  { background: linear-gradient(135deg, #00b09b, #00a8ff); }
+    .unit-9  { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+    .unit-10 { background: linear-gradient(135deg, #e84393, #ff7675); }
+
+    .card-num-badge {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: #2f3542;
+    }
+    .skill-chip {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff4d6;
+      color: #b84d00;
+      border: 1.5px solid #ffd166;
+    }
+
+    .status-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f2f6;
+      color: #57606f;
+    }
+    .status-pill.mastered { background: #dff9fb; color: #009432; }
+    .status-pill.review   { background: #fff3cd; color: #d35400; }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 8px;
+      gap: 14px;
+    }
+
+    .rpg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+    .speaker-quest {
+      background: #fff1e6;
+      color: #c0392b;
+      border: 1.5px solid #ff9f43;
+    }
+    .speaker-master {
+      background: #eef6ff;
+      color: #1e3c72;
+      border: 1.5px solid #74b9ff;
+    }
+
+    .card-emoji {
+      font-size: 3.05rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      animation: bounceSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .question-text {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.56;
+      color: #1e272e;
+      max-width: 720px;
+      white-space: pre-line;
+    }
+
+    .answer-text {
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.6;
+      color: #1e272e;
+      background: linear-gradient(transparent 66%, rgba(255, 214, 102, 0.56) 66%);
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 730px;
+      white-space: pre-line;
+    }
+
+    .tip-box {
+      width: 100%;
+      max-width: 690px;
+      background: linear-gradient(135deg, #fff8eb, #fff0f3);
+      border-left: 5px solid #e52d27;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #2f3542;
+      line-height: 1.52;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .flip-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #747d8c;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .action-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-nav    { background: rgba(255, 255, 255, 0.96); color: #2f3542; }
+    .btn-review { background: linear-gradient(135deg, #ffa502, #ff6348); color: #ffffff; }
+    .btn-master { background: linear-gradient(135deg, #e52d27, #ff9f1a); color: #ffffff; }
+
+    .shortcut-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .empty-state {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 46px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .empty-state.show { display: flex; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 34, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 26px 24px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3);
+      animation: modalPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-card.wide {
+      max-width: 730px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-emoji { font-size: 3.3rem; margin-bottom: 10px; }
+    .modal-title { font-size: 1.35rem; font-weight: 900; color: #1e272e; margin-bottom: 8px; }
+    .modal-desc  { font-size: 0.95rem; color: #57606f; line-height: 1.6; margin-bottom: 18px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .modal-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #e52d27, #ff9f1a);
+      color: #ffffff;
+    }
+    .modal-btn-ghost {
+      background: #f1f2f6;
+      color: #2f3542;
+    }
+
+    .grid-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+      padding-right: 4px;
+    }
+    .grid-item {
+      border: 1.5px solid #e6e9ef;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-item:hover {
+      border-color: var(--accent);
+      background: #fff5f0;
+      transform: translateY(-1px);
+    }
+    .grid-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #57606f;
+    }
+    .grid-item-q {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e272e;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.3rem;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 640px) {
+      .question-text { font-size: 1.12rem; }
+      .answer-text   { font-size: 1.05rem; }
+      .card-face     { padding: 18px 16px; min-height: 395px; }
+      .stage, .card-3d { min-height: 395px; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-theme="qiaofeng">
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="wuxia-toast" id="wuxiaToast">🐉 降龍十八掌發威！</div>
+
+  <main class="app-container">
+    <!-- Header & Theme Switcher -->
+    <section class="glass-panel">
+      <div class="top-row">
+        <div class="brand-title">
+          <div class="wuxia-badge" aria-hidden="true">
+            <!-- Custom Vibrant Wuxia Crossed Swords + Dragon Seal SVG -->
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+              <path d="M14 14L46 46M46 14L14 46" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M41 49L49 41M15 41L23 49" stroke="#ffd43b" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="32" cy="30" r="11" fill="#ffd43b" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="32" y="35" text-anchor="middle" fill="#b31217" font-size="14" font-weight="900">龍</text>
+            </svg>
+          </div>
+          <div>
+            <h1>天龍八部武俠 RPG｜七上國文三段學習卡</h1>
+            <p>L7 兒時記趣 × L8 朋友相交 × L9 音樂家與職籃巨星 × L10 玫瑰淚＆形音義成語</p>
+          </div>
+        </div>
+        <div class="theme-switcher" title="切換 5 款天龍八部鮮豔漸層背景">
+          <button class="theme-dot dot-qiaofeng active" data-set-theme="qiaofeng" aria-label="喬峰降龍烈焰"></button>
+          <button class="theme-dot dot-duanyu" data-set-theme="duanyu" aria-label="段譽六脈翡翠"></button>
+          <button class="theme-dot dot-xuzhu" data-set-theme="xuzhu" aria-label="虛竹靈鷲極光"></button>
+          <button class="theme-dot dot-wangyuyan" data-set-theme="wangyuyan" aria-label="王語嫣曼陀花海"></button>
+          <button class="theme-dot dot-shaolin" data-set-theme="shaolin" aria-label="少林藏經閣琉璃"></button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill-btn active" data-filter="all">全部秘笈 (60)</button>
+          <button class="pill-btn" data-filter="7">L7 兒時記趣 (15)</button>
+          <button class="pill-btn" data-filter="8">L8 朋友相交 (15)</button>
+          <button class="pill-btn" data-filter="9">L9 音樂家巨星 (15)</button>
+          <button class="pill-btn" data-filter="10">L10 玫瑰淚&成語 (15)</button>
+          <button class="pill-btn" data-filter="review">待修練 (<span id="reviewCount">0</span>)</button>
+        </div>
+        <div class="util-group">
+          <button class="pill-btn" id="overviewBtn">🗺️ 江湖總覽</button>
+          <button class="pill-btn" id="shuffleBtn">🔀 洗牌</button>
+          <button class="pill-btn" id="resetBtn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RPG Wuxia HUD -->
+    <section class="glass-panel">
+      <div class="rpg-hud">
+        <div class="hero-box">
+          <div class="hero-avatar" id="heroAvatar">🥋</div>
+          <div>
+            <div class="hero-level" id="heroTitle">Lv.1 江湖初出小蝦米</div>
+            <div class="hero-sub" id="heroExp">內力 EXP 0 / 600</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progressText">已練成 0 / 60 招</span>
+            <span id="indexText">第 1 / 60 招</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="hud-badges">
+          <div class="scroll-badge" title="練成題目收集武功秘笈">
+            <span>📜</span>
+            <span id="scrollCount">0</span>
+          </div>
+          <div class="combo-badge" id="comboBadge" title="連續練成觸發天龍絕學">
+            <span>🔥</span>
+            <span>連擊 <span id="comboCount">0</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flashcard -->
+    <section class="stage" id="cardStage">
+      <div class="card-3d" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-7" id="frontUnit">L7 兒時記趣</span>
+              <span class="card-num-badge" id="frontNum">第 01 招</span>
+            </div>
+            <span class="status-pill" id="frontStatus">📌 尚未修練</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-quest">⚔️ 江湖試煉：少俠請接招！</div>
+            <div class="card-emoji" id="frontEmoji">📖</div>
+            <div class="question-text" id="questionText">載入中...</div>
+          </div>
+
+          <div class="flip-hint">🐉 點擊卡片或按空白鍵，翻開琅嬛玉洞絕學秘笈！</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-top-meta">
+            <div class="meta-left">
+              <span class="unit-tag unit-7" id="backUnit">L7 兒時記趣</span>
+              <span class="card-num-badge" id="backNum">第 01 招</span>
+              <span class="skill-chip" id="backSkill">絕學：段譽・六脈神劍 ⚔️</span>
+            </div>
+            <span class="status-pill" id="backStatus">📌 尚未修練</span>
+          </div>
+
+          <div class="card-body">
+            <div class="rpg-speaker speaker-master">📜 琅嬛玉洞秘笈・心法詳解</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+
+          <div class="flip-hint">🔄 再點一次回到江湖試煉題目</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div style="font-size: 3.4rem;">🐉🏆</div>
+      <h2 style="font-size: 1.3rem; font-weight: 900;">「待修練」的招式全部練成啦！</h2>
+      <p style="color: #57606f; font-weight: 500;">喬峰與段譽舉杯慶賀！可以切回「全部秘笈 (60)」繼續切磋或洗牌複習。</p>
+      <button class="modal-btn modal-btn-primary" id="backToAllBtn">回到全部秘笈</button>
+    </section>
+
+    <section class="controls-grid" id="controlsGrid">
+      <button class="action-btn btn-nav" id="prevBtn">⬅️ 上一招</button>
+      <button class="action-btn btn-review" id="reviewBtn">🔁 待修練</button>
+      <button class="action-btn btn-master" id="masterBtn">📜 練成了 (+10 內力)</button>
+      <button class="action-btn btn-nav" id="nextBtn">下一招 ➡️</button>
+    </section>
+
+    <div class="shortcut-note">⌨️ 快捷鍵：空白鍵翻面｜← → 切換卡片｜1 待修練｜2 練成了收秘笈</div>
+  </main>
+
+  <!-- Custom Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🏆</div>
+      <div class="modal-title" id="modalTitle">標題</div>
+      <div class="modal-desc" id="modalDesc">說明文字</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- 60 Cards Martial Arts Overview Modal -->
+  <div class="modal-backdrop" id="overviewBackdrop">
+    <div class="modal-card wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="modal-title" style="margin:0;">🗺️ 天龍江湖總覽（全部 60 招快速跳轉）</div>
+        <button class="modal-btn modal-btn-ghost" id="closeOverviewBtn" style="padding:6px 14px;">關閉</button>
+      </div>
+      <div class="grid-list" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+  {
+    "id": 1,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "📖",
+    "skill": "段譽・六脈神劍 ⚔️",
+    "q": "《兒時記趣》的作者是誰？選自哪一部清代自傳體散文名著？全文的核心主旨為何？",
+    "a": "作者：清代 沈復；選自《浮生六記》\n主旨：敘述作者童年以敏銳的觀察力與豐富的想像力，把尋常事物幻想成新奇景象，從中獲得「物外之趣」",
+    "tip": "天龍俠客筆記：沈復與妻子芸娘生活恬淡、能文善畫，全文結構為「總說（物外之趣）→ 分說三件趣事」！"
+  },
+  {
+    "id": 2,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "👁️",
+    "skill": "王語嫣・琅嬛玉洞 📚",
+    "q": "解釋課文詞語：「明察秋毫」、「藐小微物」、「物外之趣」。",
+    "a": "1. 明察秋毫：形容視力敏銳，能清楚看見極細微的東西（秋毫＝鳥獸秋天新生的細毛）\n2. 藐小微物：極細小的東西（藐，音ㄇㄧㄠˇ，細小）\n3. 物外之趣：事物本身以外的樂趣",
+    "tip": "天龍俠客筆記：第一段「能張目對日，明察秋毫」展現作者超強觀察力，點出全文中心「物外之趣」！"
+  },
+  {
+    "id": 3,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🦟",
+    "skill": "喬峰・降龍十八掌 🐉",
+    "q": "「夏蚊成雷，私擬作群鶴舞空」中，作者運用了哪兩種修辭法？「私擬」是什麼意思？",
+    "a": "修辭：「夏蚊成雷」為誇飾兼譬喻；「私擬作群鶴舞空」為譬喻\n私擬：私自比擬",
+    "tip": "天龍俠客筆記：把嗡嗡蚊聲誇大成雷鳴，再把蚊群比擬成白鶴在空中飛舞，想像力滿分！"
+  },
+  {
+    "id": 4,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🦢",
+    "skill": "虛竹・北冥神功 🌀",
+    "q": "翻譯並解析：「昂首觀之，項為之強。」其中「項」、「為」、「強」的字音與字義為何？",
+    "a": "翻譯：抬頭看蚊子，脖子因此僵硬了。\n項：脖子後面；為：音ㄨㄟˋ，因為；強：音ㄐㄧㄤˋ，僵硬（通「僵」）",
+    "tip": "天龍俠客筆記：段考必考字音！「項為之強」的「強」念ㄐㄧㄤˋ，千萬別念成ㄑㄧㄤˊ！"
+  },
+  {
+    "id": 5,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "💨",
+    "skill": "段譽・凌波微步 👣",
+    "q": "「又留蚊於素帳中，徐噴以煙，使之沖煙飛鳴，作青雲白鶴觀，果如鶴唳雲端，為之怡然稱快。」中，「素」、「徐」、「唳」、「怡然稱快」各是什麼意思？",
+    "a": "素：白色的；徐：緩慢地；唳：音ㄌㄧˋ，鳥類高聲鳴叫；怡然稱快：高興叫好（怡然＝喜悅的樣子）",
+    "tip": "天龍俠客筆記：「徐噴以煙」是倒裝句，意思是「以煙徐噴（用煙慢慢地噴）」！"
+  },
+  {
+    "id": 6,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🌿",
+    "skill": "阿朱・易容妙術 🎭",
+    "q": "第三段「以叢草為林，蟲蟻為獸；以土礫凸者為丘，凹者為壑。神遊其中，怡然自得。」中的「礫」、「壑」、「神遊」怎麼解釋？",
+    "a": "礫：音ㄌㄧˋ，小石子\n壑：音ㄏㄨㄛˋ，山谷\n神遊：足跡未到，而心神已遊歷該處",
+    "tip": "天龍俠客筆記：作者「蹲其身，使與臺齊」，用跟花臺一樣高的視角觀察，才能把小草看成大森林！"
+  },
+  {
+    "id": 7,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🐸",
+    "skill": "喬峰・擒龍功 ✋",
+    "q": "第四段「忽有龐然大物，拔山倒樹而來，蓋一癩蝦蟆也。」中，「龐然」、「蓋」的意思為何？運用了什麼修辭？",
+    "a": "龐然：巨大的樣子；蓋：原來是（表推測或揭曉原因）\n修辭：「拔山倒樹」為誇飾法（極力形容癩蝦蟆在微小世界中的巨大威勢）",
+    "tip": "天龍俠客筆記：「蓋」字在此當「原來是」，和「大概」不同喔！"
+  },
+  {
+    "id": 8,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "😱",
+    "skill": "虛竹・天山折梅手 🌸",
+    "q": "解釋「舌一吐而二蟲盡為所吞」與「不覺呀然驚恐」中的「盡」、「為」、「呀然」。",
+    "a": "盡：全部；為：音ㄨㄟˊ，被（全部被癩蝦蟆吞食）\n呀然：吃驚的樣子（呀，音ㄒㄧㄚ，張口的樣子）",
+    "tip": "天龍俠客筆記：「呀然」的「呀」念ㄒㄧㄚ，表示嚇到張大嘴巴的樣子！"
+  },
+  {
+    "id": 9,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🎋",
+    "skill": "段譽・一陽指 👉",
+    "q": "作者最後「神定，捉蝦蟆，鞭數十，驅之別院」，這段舉動反映出作者童年怎樣的性格？「鞭」字詞性為何？",
+    "a": "反映出作者富有童真、正義感（懲罰欺負小蟲的蝦蟆）卻又不失仁慈憐憫之心（只驅趕不殺生）\n鞭：名詞轉動詞（轉品修辭），意為「用鞭子抽打」",
+    "tip": "天龍俠客筆記：「鞭數十」的「鞭」當動詞用，是必考的轉品修辭！"
+  },
+  {
+    "id": 10,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "⚖️",
+    "skill": "王語嫣・武學全典 📜",
+    "q": "一字多義大考驗：比較《兒時記趣》中四個「為」字的讀音與字義：\n(1)項為之強 (2)為之怡然稱快 (3)以叢草為林 (4)二蟲盡為所吞",
+    "a": "(1) ㄨㄟˋ，因為\n(2) ㄨㄟˋ，因為\n(3) ㄨㄟˊ，當作\n(4) ㄨㄟˊ，被",
+    "tip": "天龍俠客筆記：這四個「為」字幾乎每場段考必出！務必把讀音和解釋背到滾瓜爛熟！"
+  },
+  {
+    "id": 11,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🔍",
+    "skill": "喬峰・降龍十八掌 🐉",
+    "q": "比較《兒時記趣》與《朋友相交》中的「之」字意義：\n(1)物外之趣 (2)昂首觀之 (3)心之所向 (4)驅之別院 (5)送孟浩然之廣陵",
+    "a": "(1) 的（介詞）\n(2) 代名詞，指蚊子\n(3) 助詞，無義\n(4) 代名詞，指癩蝦蟆\n(5) 動詞，往、去、到",
+    "tip": "天龍俠客筆記：看到「之」字先看前後文：接地點（廣陵）＝去/到；放動詞後（觀之、驅之）＝代名詞！"
+  },
+  {
+    "id": 12,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🎨",
+    "skill": "阿紫・星宿奇門 🟣",
+    "q": "《兒時記趣》全文共記敘了哪「三件」童年趣事？",
+    "a": "1. 觀蚊如鶴（夏蚊成雷、素帳噴煙）\n2. 神遊山林（草叢為林、蟲蟻為獸、土礫為丘壑）\n3. 鞭打蝦蟆（二蟲鬥草間、蝦蟆吞蟲、鞭數十驅之別院）",
+    "tip": "天龍俠客筆記：三件趣事都緊扣第一段的「細察其紋理」與「物外之趣」！"
+  },
+  {
+    "id": 13,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🐜",
+    "skill": "虛竹・生死符 ❄️",
+    "q": "成語辨析（動物篇）：「蚍蜉撼樹」、「螳臂當車」、「蜀犬吠日」、「螳螂捕蟬」各自比喻什麼？",
+    "a": "1. 蚍蜉撼樹（ㄆㄧˊ ㄈㄨˊ）／螳臂當車：皆比喻「不自量力」\n2. 蜀犬吠日：比喻「少見多怪」\n3. 螳螂捕蟬：比喻眼光短淺，只貪眼前利益而忽略背後危險",
+    "tip": "天龍俠客筆記：蚍蜉是大螞蟻，大螞蟻想搖動大樹＝不自量力！"
+  },
+  {
+    "id": 14,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "🐍",
+    "skill": "慕容復・斗轉星移 🌌",
+    "q": "成語辨析（動物篇）：「杯弓蛇影」、「打草驚蛇」、「巴蛇吞象」、「畫蛇添足」各是什麼意思？",
+    "a": "1. 杯弓蛇影：比喻為不存在的事枉自驚惶\n2. 打草驚蛇：行事不密，使對方察覺防備\n3. 巴蛇吞象：比喻人心貪婪無度\n4. 畫蛇添足：比喻多此一舉而於事無補",
+    "tip": "天龍俠客筆記：同樣都有「蛇」，意思天差地遠，千萬別混用喔！"
+  },
+  {
+    "id": 15,
+    "unit": "7",
+    "unitLabel": "L7 兒時記趣",
+    "emoji": "👶",
+    "skill": "段譽・凌波微步 👣",
+    "q": "與「童年」有關的成語：「兩小無猜」、「童心未泯」、「童言無忌」、「童叟無欺」各指什麼？",
+    "a": "1. 兩小無猜：年幼男女天真無邪、無所猜忌\n2. 童心未泯：年紀大了仍保有孩童般純真的心\n3. 童言無忌：小孩說話口無遮攔，不必計較\n4. 童叟無欺：買賣誠實，連小孩與老人都絕不欺騙",
+    "tip": "天龍俠客筆記：形容爺爺愛看漫畫用「童心未泯」，形容商店誠信用「童叟無欺」！"
+  },
+  {
+    "id": 16,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🤝",
+    "skill": "喬峰・打狗棒法 🎋",
+    "q": "《朋友相交》的作者是誰？作者認為朋友相交最重要、最核心的原則是什麼？",
+    "a": "作者：琹涵（ㄑㄧㄣˊ ㄏㄢˊ）\n核心原則：「朋友相交，貴在誠信。」（以誠信相待，不論哪一階段交友都當以本質為重）",
+    "tip": "天龍俠客筆記：喬峰、段譽、虛竹義結金蘭，靠的就是肝膽相照、貴在誠信！"
+  },
+  {
+    "id": 17,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "⛵",
+    "skill": "段譽・六脈神劍 ⚔️",
+    "q": "《朋友相交》首段引用唐代李白哪一首七言絕句來作為朋友深厚情誼的寫照？請背出全詩！",
+    "a": "《黃鶴樓送孟浩然之廣陵》：\n「故人西辭黃鶴樓，煙花三月下揚州。孤帆遠影碧山盡，唯見長江天際流。」",
+    "tip": "天龍俠客筆記：這首詩沒寫一個「愁」字，卻透過凝望孤帆遠去、長江東流，展現無盡的不捨深情！"
+  },
+  {
+    "id": 18,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🌊",
+    "skill": "王語嫣・琅嬛玉洞 📚",
+    "q": "解析《黃鶴樓送孟浩然之廣陵》中的「之」、「煙花三月」、「下揚州」以及「唯見長江天際流」的意境。",
+    "a": "之：往、去；煙花三月：春天百花盛開、如煙似霧的農曆三月；下揚州：順長江而東行至揚州\n意境：以浩浩蕩蕩的長江之水，比喻真摯友誼綿延不絕、沒有止盡",
+    "tip": "天龍俠客筆記：從「孤帆遠影碧山盡」可以看出詩人佇立江邊目送好友直到船影消失的依依不捨！"
+  },
+  {
+    "id": 19,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "💛",
+    "skill": "虛竹・小無相功 💠",
+    "q": "解釋課文重要詞語：「殷殷」、「點頭之交」、「憂戚與共」、「莫逆於心」。",
+    "a": "1. 殷殷：情意深厚的樣子\n2. 點頭之交：見面只點頭打招呼，交情平淡疏離\n3. 憂戚與共：共同分擔憂傷苦難（戚＝憂傷）\n4. 莫逆於心：心意相投，毫無違逆（指知己）",
+    "tip": "天龍俠客筆記：能「憂戚與共、莫逆於心」的才稱得上是真正的「知己」！"
+  },
+  {
+    "id": 20,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "💧",
+    "skill": "喬峰・降龍十八掌 🐉",
+    "q": "課文引用俗諺「君子之交淡如水」是什麼意思？是說君子間感情很淺薄嗎？",
+    "a": "不是情淺意淡！而是指君子間的交往雖平淡自然、不求利益，卻坦誠無偽、情意長久（小人之交甜如蜜，反而虛偽短暫）",
+    "tip": "天龍俠客筆記：段考最常考的錯誤選項就是把「淡如水」誤解成「感情冷淡淺薄」，千萬別上當！"
+  },
+  {
+    "id": 21,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🌗",
+    "skill": "掃地僧・無形氣牆 🛡️",
+    "q": "課文引用《論語》「君子之過，如日月之食（蝕）……」，用來說明君子的什麼風範？「逾」字怎麼念？",
+    "a": "說明君子言行坦蕩光明、不逾規矩；若有過錯就像日蝕月蝕一樣，眾人皆能清楚看見，絕不遮掩偽飾，且勇於改過\n逾：音ㄩˊ，越過",
+    "tip": "天龍俠客筆記：對比小人則「遮掩偽飾，無所不用其極，誠信俱可拋」！"
+  },
+  {
+    "id": 22,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🍯",
+    "skill": "阿紫・星宿奇門 🟣",
+    "q": "解釋課文形容小人的詞語：「綢繆甜蜜」、「無所不用其極」。",
+    "a": "1. 綢繆甜蜜：指小人對待朋友表面親密熱情、甜言蜜語（綢繆，音ㄔㄡˊ ㄇㄡˊ，原指緊密纏繞）\n2. 無所不用其極：用盡一切手段以達到目的（負面詞語）",
+    "tip": "天龍俠客筆記：作者用「對比手法」強烈呈現君子（淡如水、坦誠）與小人（甜如蜜、偽飾）的差異！"
+  },
+  {
+    "id": 23,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🤐",
+    "skill": "段譽・凌波微步 👣",
+    "q": "作者說「和朋友來往，我喜歡簡單，談得來便多談，談不來則緘默。」其中「緘默」怎麼念？是什麼意思？",
+    "a": "緘默：音ㄐㄧㄢ ㄇㄛˋ，閉口不說話（緘＝封閉，如「三緘其口」）",
+    "tip": "天龍俠客筆記：注意讀音陷阱！「三緘其口」的「緘」念ㄐㄧㄢ，「老少咸宜」的「咸」念ㄒㄧㄢˊ，讀音不同！"
+  },
+  {
+    "id": 24,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🌟",
+    "skill": "王語嫣・武學全典 📜",
+    "q": "《論語‧季氏篇》中的「益者三友」：「友直、友諒、友多聞」，分別指結交哪三種朋友？",
+    "a": "1. 友直：結交「正直」的朋友\n2. 友諒：結交「誠信」的朋友\n3. 友多聞：結交「博學多聞」的朋友（友＝動詞，結交）",
+    "tip": "天龍俠客筆記：作者對這三類益友「傾心以交」，希望能受到他們的「潛移默化」！"
+  },
+  {
+    "id": 25,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "🌱",
+    "skill": "虛竹・天山六陽掌 ☀️",
+    "q": "解釋課文詞語：「傾心」與「潛移默化」，並注意兩者的正確讀音！",
+    "a": "1. 傾心：音ㄑㄧㄥ ㄒㄧㄣ，盡心、誠心\n2. 潛移默化：音ㄑㄧㄢˊ ㄧˊ ㄇㄛˋ ㄏㄨㄚˋ，指人的思想、性格或習慣受各種因素影響，在無形中起了變化",
+    "tip": "天龍俠客筆記：「潛」念二聲ㄑㄧㄢˊ，「傾」念一聲ㄑㄧㄥ，別念錯聲調喔！"
+  },
+  {
+    "id": 26,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "✍️",
+    "skill": "慕容復・斗轉星移 🌌",
+    "q": "關於《朋友相交》的寫作特色，下列哪項正確？(A)舉出許多古今名人事例說理 (B)靈活引用詩文名句並以對比手法說理",
+    "a": "(B) 正確！本文並未使用大量歷史事例，而是靈活引用李白詩、《論語》名言、俗諺，並以溫婉抒懷語調與對比手法來談交友之道",
+    "tip": "天龍俠客筆記：區分 L8 與 L9 寫作手法：L8 善用「引用名言詩句與對比」，L9 善用「舉出名人事例（夾敘夾議）」！"
+  },
+  {
+    "id": 27,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "⏳",
+    "skill": "喬峰・擒龍功 ✋",
+    "q": "作者對於「學生時代結交的朋友最單純」及「故友多年不見重逢」抱持什麼看法？",
+    "a": "1. 認為學生時代交友最單純「雖有幾分真實，卻也不是定論」（無論哪個階段都應以本質為重）\n2. 認為好友多年不見，可能因際遇差距成為全然不了解的人，故更顯知己難得",
+    "tip": "天龍俠客筆記：做閱讀測驗時，要注意作者客觀中肯的態度，不要選太絕對的敘述！"
+  },
+  {
+    "id": 28,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "💞",
+    "skill": "段譽・一陽指 👉",
+    "q": "與「交友」有關的成語大點名：「忘年之交」、「管鮑之交」、「莫逆之交」、「總角之交」各指什麼？",
+    "a": "1. 忘年之交：不拘年齡輩分差距而結交的好友\n2. 管鮑之交：管仲與鮑叔牙，比喻彼此深知信任的摯友\n3. 莫逆之交：心意相投、非常要好的朋友\n4. 總角之交：童年時期就結交的老朋友",
+    "tip": "天龍俠客筆記：總角是古代小孩頭上紮的兩個髮髻，所以「總角之交」＝從小玩到大的死黨！"
+  },
+  {
+    "id": 29,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "⚔️",
+    "skill": "阿朱・易容妙術 🎭",
+    "q": "成語辨析：「刎頸之交」、「竹馬之交」、「金蘭之交」、「泛泛之交」哪一個與「點頭之交」意思最相近？",
+    "a": "「泛泛之交」（指普通的、交情不深的朋友）\n其餘皆為深厚友誼：刎頸（生死與共）、竹馬（兒時玩伴）、金蘭（結拜義兄弟姊妹）",
+    "tip": "天龍俠客筆記：喬峰、段譽、虛竹三兄弟義結金蘭，就是「金蘭之交」與「刎頸之交」！"
+  },
+  {
+    "id": 30,
+    "unit": "8",
+    "unitLabel": "L8 朋友相交",
+    "emoji": "📜",
+    "skill": "王語嫣・琅嬛玉洞 📚",
+    "q": "俗諺「相交滿天下，知心有幾人？」表現出什麼感慨？作者最後的期許為何？",
+    "a": "感慨：認識的人雖遍布天下，但真正能交心的知己卻極少難得\n期許：但願今生能多結好緣，彼此以誠信交往，共此有情天地",
+    "tip": "天龍俠客筆記：得一知己，此生無憾！這句俗諺呼應了全文珍惜知音的主題。"
+  },
+  {
+    "id": 31,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🎹",
+    "skill": "王語嫣・武學全典 📜",
+    "q": "《音樂家與職籃巨星》的作者是誰？選自哪一本書？書中「W」與「M」分別代表誰？",
+    "a": "作者：王溢嘉（臺大醫學系畢業，棄醫從文）；選自《蟲洞書簡》\n「W」代表現在的作者王溢嘉，「M」代表穿越時光隧道寫信給過去年輕時代的自己",
+    "tip": "天龍俠客筆記：《蟲洞書簡》以書信體分享生命感悟，全文主旨為「無論資質如何，勤學苦練才是成功的不二法門」！"
+  },
+  {
+    "id": 32,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🏀",
+    "skill": "喬峰・降龍十八掌 🐉",
+    "q": "課文舉了哪兩位名人作為正反對照（先天條件不同）的例證？他們成功的共通點是什麼？",
+    "a": "1. 鋼琴大師 魯賓斯坦（天生音樂神童，先天條件極佳）\n2. 籃球大帝 麥可‧喬丹（高中時身高僅五呎八吋，曾被貶入二軍，先天條件原本不優）\n共通點：兩人都憑藉「勤奮不懈、持之以恆的苦練」獲得成功",
+    "tip": "天龍俠客筆記：就算像喬峰一樣天賦異稟，還是要天天苦練降龍十八掌才能稱霸武林！"
+  },
+  {
+    "id": 33,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🎵",
+    "skill": "段譽・六脈神劍 ⚔️",
+    "q": "魯賓斯坦在受訪時，面對記者問及成功祕訣，說了什麼名言來凸顯天天練琴的重要？",
+    "a": "「一天不練琴，我自己知道；兩天不練琴，樂評家知道；三天不練琴，聽眾都知道。」（意指天分再高也絕不可荒廢練習）",
+    "tip": "天龍俠客筆記：這段話由當事人現身說法，用層遞手法強烈證明苦練的重要！"
+  },
+  {
+    "id": 34,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🔥",
+    "skill": "虛竹・北冥神功 🌀",
+    "q": "麥可‧喬丹在高中被編入「二軍」後，他是如何面對挫折的？最後為何被北卡羅萊納大學籃球隊網羅？",
+    "a": "他躲在房間飲泣後並未放棄，反而拚命苦練練就精湛球技；後來身高「暴漲」，如虎添翼！但教練真正看上的是他「多年培養出來的勤奮苦練精神」，而非只是身高或天分",
+    "tip": "天龍俠客筆記：喬丹把練習視同比賽，每天重複練幾千次基本動作，機會來臨時才能一飛沖天！"
+  },
+  {
+    "id": 35,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🔗",
+    "skill": "掃地僧・無形氣牆 🛡️",
+    "q": "第四段寫道：「苦練沒有什麼指望的事情，到頭來也許只是白費心血。這當然有部分的真實性，不過世事往往有出人意表者。」這段在結構上有何作用？",
+    "a": "「承上啟下」的作用！先回應並消除讀者對「苦練投資報酬率」的疑慮，接著自然引出下文麥可‧喬丹「勤能補拙」的逆襲事例",
+    "tip": "天龍俠客筆記：先退一步承認疑慮，再用「不過」轉折拉回主旨，這是議論文超強的說服技巧！"
+  },
+  {
+    "id": 36,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "📝",
+    "skill": "王語嫣・琅嬛玉洞 📚",
+    "q": "本文在安排魯賓斯坦與麥可‧喬丹兩個例證的篇幅上有何巧思？",
+    "a": "「一簡述、一詳述」：天分高的魯賓斯坦簡述（記錄對話即可）；先天條件不足的喬丹則詳述其受挫與奮鬥歷程，更能凸顯「後天努力、勤能補拙」的感染力",
+    "tip": "天龍俠客筆記：本文寫作結構為「夾敘夾議」（舉例→說明→再舉例→再說明→總結），層次分明！"
+  },
+  {
+    "id": 37,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "💎",
+    "skill": "段譽・一陽指 👉",
+    "q": "課文說：「即使你的資質再好，若沒有經過琢磨，也是一塊沒有什麼價值的璞玉。」其中的「璞」字怎麼念？是什麼意思？",
+    "a": "璞：音ㄆㄨˊ，未經雕琢的玉石（比喻有潛力但尚未經過鍛鍊磨鍊的資質）",
+    "tip": "天龍俠客筆記：「玉不琢，不成器」，再好的資質也要靠後天琢磨才能發光！"
+  },
+  {
+    "id": 38,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🐯",
+    "skill": "喬峰・擒龍功 ✋",
+    "q": "解釋課文重要成語：「嘆為觀止」、「如虎添翼」、「精湛」、「飲泣」。",
+    "a": "1. 嘆為觀止：讚嘆所見事物盡善盡美\n2. 如虎添翼：比喻強者增添助力而更加強盛\n3. 精湛：音ㄐㄧㄥ ㄓㄢˋ，技藝精深\n4. 飲泣：眼淚往肚子裡吞，形容極度傷心",
+    "tip": "天龍俠客筆記：注意讀音：「精湛」的「湛」念ㄓㄢˋ，和「欺人太甚（ㄕㄣˋ）」讀音不同！"
+  },
+  {
+    "id": 39,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "⚔️",
+    "skill": "慕容復・斗轉星移 🌌",
+    "q": "課文說「磨鍊，絕不是臨陣磨鎗、臨渴掘井。」這兩個成語的意思是什麼？「鎗」字怎麼念？",
+    "a": "皆比喻「事到臨頭才倉促想辦法補救」（為時已晚）\n鎗：音ㄑㄧㄤ，古代長柄金屬尖頭兵器（亦作「臨陣磨槍」）",
+    "tip": "天龍俠客筆記：近義成語還有「江心補漏」、「亡羊補牢（猶未晚矣則偏正面）」、「臨時抱佛腳」！"
+  },
+  {
+    "id": 40,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "✨",
+    "skill": "虛竹・天山折梅手 🌸",
+    "q": "解釋「物換星移」、「勤能補拙」、「脫穎而出」，並小心「脫穎而出」的常見誤用！",
+    "a": "1. 物換星移：比喻時間流轉、世事變遷\n2. 勤能補拙：勤奮努力可以彌補天資的不足（拙，音ㄓㄨㄛˊ）\n3. 脫穎而出：比喻顯露才能、超越眾人（穎＝尖端）",
+    "tip": "天龍俠客筆記：段考大陷阱！形容不經思考就把話說出來是「脫口而出」，千萬別誤寫成「脫穎而出」！"
+  },
+  {
+    "id": 41,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "✍️",
+    "skill": "阿朱・易容妙術 🎭",
+    "q": "形音義快篩：分辨「勤能補『拙』」與「成長『茁』壯」的字形與讀音！",
+    "a": "勤能補「拙」：手部，音ㄓㄨㄛˊ（笨拙）\n成長「茁」壯：艸部，音ㄓㄨㄛˊ（植物初生茂盛的樣子）",
+    "tip": "天龍俠客筆記：兩字讀音相同都是ㄓㄨㄛˊ，但部首完全不同，寫國字題必考！"
+  },
+  {
+    "id": 42,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "💪",
+    "skill": "喬峰・打狗棒法 🎋",
+    "q": "注意字音與字形：課文「『拚』命」的正確讀音是什麼？與「『拼』圖」有何不同？",
+    "a": "「拚」命：音ㄆㄢˋ（不計一切、豁出去盡力去做）\n「拼」圖：音ㄆㄧㄣ（合在一起、拼湊）",
+    "tip": "天龍俠客筆記：超級常念錯的字！「拚命」標準音念ㄆㄢˋ ㄇㄧㄥˋ，不是ㄆㄧㄣ ㄇㄧㄥˋ喔！"
+  },
+  {
+    "id": 43,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🏆",
+    "skill": "段譽・凌波微步 👣",
+    "q": "與「勤學苦練、持之以恆」有關的成語有哪些？請舉出四個代表成語。",
+    "a": "韋編三絕、懸梁刺股、鑿壁偷光、囊螢映雪、水滴石穿、鐵杵磨針、鍥而不捨",
+    "tip": "天龍俠客筆記：相反詞則是一曝十寒、半途而廢、三天打魚兩天曬網！"
+  },
+  {
+    "id": 44,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "🎯",
+    "skill": "虛竹・小無相功 💠",
+    "q": "依《音樂家與職籃巨星》全文，無論資質如何，人要贏得成功必須具備哪三大要素？",
+    "a": "1. 勤奮苦練（養成良好習慣）\n2. 不輕言放棄（面對挫折如被貶二軍仍堅持）\n3. 心無旁騖、全力以赴（把每次練習視同比賽）",
+    "tip": "天龍俠客筆記：把苦練變成習慣，當物換星移、機會降臨時就能脫穎而出！"
+  },
+  {
+    "id": 45,
+    "unit": "9",
+    "unitLabel": "L9 音樂家與職籃巨星",
+    "emoji": "📏",
+    "skill": "阿紫・星宿奇門 🟣",
+    "q": "課文補充常識：喬丹高二時身高「五呎八吋」，約相當於現代公分多少？他帶領哪一支球隊六度稱霸 NBA 總冠軍？",
+    "a": "五呎八吋約相當於 173 公分；率領芝加哥「公牛隊」六度奪得 NBA 總冠軍，外號「飛人」、「籃球大帝」",
+    "tip": "天龍俠客筆記：173 公分在 NBA 算很矮，但他硬是靠苦練和後來身高暴漲改寫歷史！"
+  },
+  {
+    "id": 46,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🌹",
+    "skill": "王語嫣・琅嬛玉洞 📚",
+    "q": "《玫瑰淚》的原作者與譯者分別是誰？故事發生在什麼節日前夕的哪個場所？",
+    "a": "原作者：威廉斯‧科貝爾（William C. Kober）；譯者：張子樟\n時空背景：耶誕節前夕的百貨公司玩具部",
+    "tip": "天龍俠客筆記：這是一篇感人至深的翻譯記敘文，善用「埋伏筆」手法讓讀者最後恍然大悟、熱淚盈眶！"
+  },
+  {
+    "id": 47,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "👧",
+    "skill": "段譽・六脈神劍 ⚔️",
+    "q": "《玫瑰淚》中，小男孩為什麼站在玩具部櫃檯前抱著洋娃娃不肯離開？他想買洋娃娃送給誰？",
+    "a": "因為他的錢不夠買洋娃娃，正在祈求上帝給他足夠的錢；他想買來請即將離世的「媽媽」帶給已經過世的「妹妹」",
+    "tip": "天龍俠客筆記：小男孩一句「耶誕老人不能去我妹妹待的地方……她已經跟上帝在一起了」，是令人心碎的重要伏筆！"
+  },
+  {
+    "id": 48,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🧸",
+    "skill": "阿朱・易容妙術 🎭",
+    "q": "解析《玫瑰淚》中「洋娃娃」、「照片」與「白玫瑰」三樣物品各自代表的深刻涵義！",
+    "a": "1. 洋娃娃：哥哥對已故妹妹的疼惜與思念\n2. 照片（小男孩的照片）：小男孩希望媽媽帶著它永遠不忘記自己，表達對母親的孺慕之情與追念\n3. 白玫瑰：媽媽最喜歡的花，代表小男孩對媽媽的摯愛與追思",
+    "tip": "天龍俠客筆記：段考必考陷阱！照片裡「只有小男孩」，沒有媽媽；白玫瑰是「媽媽」喜歡的花，不是妹妹！"
+  },
+  {
+    "id": 49,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "💝",
+    "skill": "喬峰・降龍十八掌 🐉",
+    "q": "故事中的主角（奶奶）做了哪兩件事，展現她「悲憫的胸襟」與溫柔的善意？",
+    "a": "1. 悄悄把自己的錢混進小男孩的錢裡一起數，讓他既能買到洋娃娃與白玫瑰，又保有孩子的自尊心\n2. 事後看到報紙報導確認遭遇，特地買了一束白玫瑰前往教堂參加小男孩母親的追思禮拜",
+    "tip": "天龍俠客筆記：主角一開始覺得玩具太廉價，遇見小男孩後心境徹底轉變，深刻體會到愛與珍惜的無價！"
+  },
+  {
+    "id": 50,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "📰",
+    "skill": "虛竹・天山六陽掌 ☀️",
+    "q": "《玫瑰淚》中，作者如何運用「埋伏筆」的寫作手法？小男孩的母親與妹妹究竟遭遇了什麼不幸？",
+    "a": "伏筆手法：先透過小男孩天真又悲傷的話語埋下線索，直到最後主角回想起報紙報導才揭曉真相，產生前後映照、恍然大悟的震撼\n真相：一名「酒駕司機」開車撞到過馬路的母女，導致妹妹當場身亡、母親傷勢危急終告不治",
+    "tip": "天龍俠客筆記：記住不是媽媽酒駕，而是「被酒駕司機撞到」喔！"
+  },
+  {
+    "id": 51,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "😢",
+    "skill": "掃地僧・無形氣牆 🛡️",
+    "q": "為什麼文章題目取名為《玫瑰淚》？主角最後「含著熱淚離開，並知道從此生活將會改變」有何深意？",
+    "a": "「玫瑰」象徵純潔深摯的親情與愛，「淚」則是為這段無私親情感動而落的淚水；主角被小男孩的愛深深觸動，體悟到世間最珍貴的不是昂貴物質，而是對家人的愛與關懷",
+    "tip": "天龍俠客筆記：題目「玫瑰淚」一語雙關，既指獻給母親的白玫瑰，也象徵令人動容的淚水！"
+  },
+  {
+    "id": 52,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🔤",
+    "skill": "王語嫣・武學全典 📜",
+    "q": "段考形音義快篩（字形篇）：請寫出括號中的正確國字：\n(1)「ㄏㄨㄛˋ」然開朗／群山萬「ㄏㄨㄛˋ」\n(2)暴「ㄌㄧˋ」之氣／風聲鶴「ㄌㄧˋ」",
+    "a": "(1)「豁」然開朗（開闊）／群山萬「壑」（山谷）\n(2)暴「戾」之氣（凶暴）／風聲鶴「唳」（鳥鳴）",
+    "tip": "天龍俠客筆記：有山谷的意思找土部的「壑」，鳥鳴叫找口部的「唳」！"
+  },
+  {
+    "id": 53,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🗣️",
+    "skill": "段譽・一陽指 👉",
+    "q": "段考形音義快篩（字音篇）：請辨別下列四組讀音是否相同：\n(1)「逾」時不候／至死不「渝」\n(2)星光閃「爍」／瓦「礫」堆下",
+    "a": "(1) 相同！皆念 ㄩˊ\n(2) 不同！閃「爍」念 ㄕㄨㄛˋ；瓦「礫」念 ㄌㄧˋ",
+    "tip": "天龍俠客筆記：「瓦礫」的「礫」念ㄌㄧˋ，出自《兒時記趣》「以土礫凸者為丘」！"
+  },
+  {
+    "id": 54,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🔍",
+    "skill": "喬峰・擒龍功 ✋",
+    "q": "段考形音義快篩（字義篇）：比較以下詞語中「毫」字的意思是否相同：\n(1)「毫」髮無傷 (2)明察秋「毫」 (3)「毫」無章法",
+    "a": "(1)與(2)相同：皆指「細毛」\n(3)不同：指「一點點」（完全沒有章法）",
+    "tip": "天龍俠客筆記：字義題要代回詞語裡檢查，「毫無」的「毫」是副詞「絲毫、一點點」！"
+  },
+  {
+    "id": 55,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "⚖️",
+    "skill": "虛竹・北冥神功 🌀",
+    "q": "段考形音義快篩（字形篇）：「差距『ㄒㄩㄢˊ』殊」與「『ㄒㄩㄢˊ』崖勒馬」的國字相同嗎？各是什麼意思？",
+    "a": "相同！都是「懸」字。\n差距懸殊：相差極遠；懸崖勒馬：比喻臨近危險邊緣及時醒悟回頭",
+    "tip": "天龍俠客筆記：這兩組都是「懸」，是習作快篩題的經典正確選項！"
+  },
+  {
+    "id": 56,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "👁️",
+    "skill": "慕容復・斗轉星移 🌌",
+    "q": "與「觀察力」有關的成語大集合：「明察秋毫」、「察言觀色」、「洞察機先」、「洞燭入微」、「大處著眼」各是什麼意思？",
+    "a": "1. 明察秋毫／洞燭入微：觀察極為細微透徹\n2. 察言觀色：觀察他人言語神情以推測心意\n3. 洞察機先：在事情剛有徵兆時便事先看清契機\n4. 大處著眼（ㄓㄨㄛˊ）：從重要的大方向考量",
+    "tip": "天龍俠客筆記：注意「大處著眼」的「著」念ㄓㄨㄛˊ！"
+  },
+  {
+    "id": 57,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🚢",
+    "skill": "阿紫・星宿奇門 🟣",
+    "q": "成語辨析：「江心補漏」是什麼意思？與第九課的哪兩個成語意思最相近？",
+    "a": "江心補漏：船到了江中央才補漏洞，比喻事前不預防，臨時才補救已為時太晚\n近義成語：臨陣磨鎗、臨渴掘井",
+    "tip": "天龍俠客筆記：準備段考要平日累積，千萬別等到考前一天才「江心補漏、臨渴掘井」！"
+  },
+  {
+    "id": 58,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "📚",
+    "skill": "阿朱・易容妙術 🎭",
+    "q": "自學選文（古代神話與寓言選）複習：什麼是「神話」？什麼是「寓言」？兩者最大差別是什麼？",
+    "a": "神話：先民對自然現象、宇宙起源的想像解釋（如女媧補天、夸父追日、精衛填海）\n寓言：藉簡短虛構的故事（常以動物或人物為主角）寄託人生道理與諷刺教訓（如揠苗助長、塞翁失馬、守株待兔）",
+    "tip": "天龍俠客筆記：神話多講天地起源與英雄奇蹟；寓言重在「借故事講道理」！"
+  },
+  {
+    "id": 59,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🌊",
+    "skill": "段譽・凌波微步 👣",
+    "q": "神話與寓言成語快問快答：「精衛填海」、「夸父追日」、「揠苗助長」、「守株待兔」各自比喻什麼？",
+    "a": "1. 精衛填海：意志堅定、不畏艱難\n2. 夸父追日：不自量力，或有宏大志向勇往直前\n3. 揠苗助長：急於求成反而弄巧成拙\n4. 守株待兔：墨守成規不知變通，妄想不勞而獲",
+    "tip": "天龍俠客筆記：寓言成語超常考出處與寓意，把故事畫面記在腦海就絕不會忘！"
+  },
+  {
+    "id": 60,
+    "unit": "10",
+    "unitLabel": "L10 玫瑰淚＆形音義",
+    "emoji": "🏆",
+    "skill": "天龍三兄弟全體 🐉",
+    "q": "七上國文三段終極大統整：用一句話歸納 L7～L10 四課的核心生命智慧！",
+    "a": "L7 兒時記趣：細心觀察＋想像力＝物外之趣\nL8 朋友相交：貴在誠信，結交益友（直、諒、多聞）\nL9 音樂家與職籃巨星：無論天分，勤學苦練必能脫穎而出\nL10 玫瑰淚：珍惜親情與純真大愛，以悲憫溫暖世界",
+    "tip": "天龍俠客筆記：恭喜大俠練成 60 招文武絕學！晉升掃地神僧，第三次國文段考必定名列前茅！"
+  }
+];
+
+    const STORAGE_KEY = "chinese_7a_exam3_tianlong_rpg_60cards_v1";
+
+    const RANKS = [
+      { min: 0,  lv: "Lv.1", title: "江湖初出小蝦米", avatar: "🥋" },
+      { min: 12, lv: "Lv.2", title: "大理凌波微步客", avatar: "👣" },
+      { min: 25, lv: "Lv.3", title: "靈鷲宮逍遙掌門", avatar: "🌀" },
+      { min: 40, lv: "Lv.4", title: "丐幫降龍大幫主", avatar: "🐉" },
+      { min: 55, lv: "Lv.5", title: "掃地神僧・文武雙全", avatar: "🏆" }
+    ];
+
+    const COMBO_MESSAGES = [
+      "🐉 喬峰使出【降龍十八掌】！段考難題一掌擊破！",
+      "⚔️ 段譽發動【六脈神劍】！字音字形百發百中！",
+      "👣 施展【凌波微步】！成語修辭輕鬆閃過所有陷阱！",
+      "🌀 虛竹運起【北冥神功】！60 招國文內力源源不絕！",
+      "📚 王語嫣翻開【琅嬛玉洞】！所有課文重點瞭若指掌！"
+    ];
+
+    let state = {
+      theme: "qiaofeng",
+      filter: "all",
+      statuses: {},
+      combo: 0,
+      order: CARDS_DATA.map(c => c.id),
+      currentIdx: 0,
+      celebratedAll: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.order) && saved.order.length === CARDS_DATA.length) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const flashcard = document.getElementById("flashcard");
+    const cardStage = document.getElementById("cardStage");
+    const emptyState = document.getElementById("emptyState");
+    const controlsGrid = document.getElementById("controlsGrid");
+    const frontUnit = document.getElementById("frontUnit");
+    const backUnit = document.getElementById("backUnit");
+    const frontNum = document.getElementById("frontNum");
+    const backNum = document.getElementById("backNum");
+    const backSkill = document.getElementById("backSkill");
+    const frontStatus = document.getElementById("frontStatus");
+    const backStatus = document.getElementById("backStatus");
+    const frontEmoji = document.getElementById("frontEmoji");
+    const questionText = document.getElementById("questionText");
+    const answerText = document.getElementById("answerText");
+    const tipBox = document.getElementById("tipBox");
+    const progressText = document.getElementById("progressText");
+    const indexText = document.getElementById("indexText");
+    const progressFill = document.getElementById("progressFill");
+    const comboCount = document.getElementById("comboCount");
+    const comboBadge = document.getElementById("comboBadge");
+    const scrollCount = document.getElementById("scrollCount");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroAvatar = document.getElementById("heroAvatar");
+    const heroExp = document.getElementById("heroExp");
+    const reviewCount = document.getElementById("reviewCount");
+    const wuxiaToast = document.getElementById("wuxiaToast");
+
+    let toastTimer = null;
+    function showWuxiaToast(msg) {
+      wuxiaToast.textContent = msg;
+      wuxiaToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => wuxiaToast.classList.remove("show"), 2300);
+    }
+
+    function getFilteredCards() {
+      const ordered = state.order.map(id => CARDS_DATA.find(c => c.id === id)).filter(Boolean);
+      if (state.filter === "7") return ordered.filter(c => c.unit === "7");
+      if (state.filter === "8") return ordered.filter(c => c.unit === "8");
+      if (state.filter === "9") return ordered.filter(c => c.unit === "9");
+      if (state.filter === "10") return ordered.filter(c => c.unit === "10");
+      if (state.filter === "review") return ordered.filter(c => state.statuses[c.id] === "review");
+      return ordered;
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.setTheme === theme);
+      });
+      saveState();
+    }
+
+    function updateRpgHud(masteredTotal) {
+      let rank = RANKS[0];
+      for (const r of RANKS) {
+        if (masteredTotal >= r.min) rank = r;
+      }
+      heroAvatar.textContent = rank.avatar;
+      heroTitle.textContent = `${rank.lv} ${rank.title}`;
+      heroExp.textContent = `內力 EXP ${masteredTotal * 10} / ${CARDS_DATA.length * 10}`;
+      scrollCount.textContent = masteredTotal;
+    }
+
+    function render() {
+      const list = getFilteredCards();
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      const reviewTotal = Object.values(state.statuses).filter(v => v === "review").length;
+
+      updateRpgHud(masteredTotal);
+      reviewCount.textContent = reviewTotal;
+      progressText.textContent = `已練成 ${masteredTotal} / ${CARDS_DATA.length} 招`;
+      progressFill.style.width = `${(masteredTotal / CARDS_DATA.length) * 100}%`;
+      comboCount.textContent = state.combo;
+
+      document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      if (list.length === 0) {
+        cardStage.style.display = "none";
+        controlsGrid.style.display = "none";
+        emptyState.classList.add("show");
+        indexText.textContent = "第 0 / 0 招";
+        return;
+      }
+
+      cardStage.style.display = "block";
+      controlsGrid.style.display = "grid";
+      emptyState.classList.remove("show");
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = list.length - 1;
+
+      const card = list[state.currentIdx];
+      indexText.textContent = `第 ${state.currentIdx + 1} / ${list.length} 招`;
+
+      const unitClass = `unit-tag unit-${card.unit}`;
+      frontUnit.className = unitClass;
+      backUnit.className = unitClass;
+      frontUnit.textContent = card.unitLabel;
+      backUnit.textContent = card.unitLabel;
+
+      const numStr = `第 ${String(card.id).padStart(2, "0")} 招`;
+      frontNum.textContent = numStr;
+      backNum.textContent = numStr;
+      backSkill.textContent = `絕學：${card.skill}`;
+
+      const st = state.statuses[card.id];
+      const stLabel = st === "mastered" ? "📜 已練成" : st === "review" ? "🔁 待修練" : "📌 尚未修練";
+      const stClass = st === "mastered" ? "status-pill mastered" : st === "review" ? "status-pill review" : "status-pill";
+      frontStatus.className = stClass;
+      backStatus.className = stClass;
+      frontStatus.textContent = stLabel;
+      backStatus.textContent = stLabel;
+
+      frontEmoji.textContent = card.emoji;
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      tipBox.textContent = card.tip;
+
+      flashcard.classList.remove("is-flipped");
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["🐉", "📜", "⚔️", "🔥", "✨", "🏆"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 65 + Math.random() * 90;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 42;
+
+        el.animate([
+          { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25) rotate(${(Math.random()-0.5)*180}deg)`, opacity: 0 }
+        ], { duration: 760 + Math.random() * 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .onfinish = () => el.remove();
+      }
+    }
+
+    function openModal({ emoji, title, desc, buttons }) {
+      document.getElementById("modalEmoji").textContent = emoji;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = `modal-btn ${b.primary ? "modal-btn-primary" : "modal-btn-ghost"}`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openOverview() {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = "";
+      const list = getFilteredCards();
+      const targetList = list.length ? list : CARDS_DATA;
+
+      targetList.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.className = "grid-item";
+        const st = state.statuses[c.id];
+        const badge = st === "mastered" ? "📜 已練成" : st === "review" ? "🔁 待修練" : "📌 未修練";
+        item.innerHTML = `
+          <div class="grid-item-head">
+            <span>${c.emoji} #${String(c.id).padStart(2, "0")}・${c.unitLabel}</span>
+            <span>${badge}</span>
+          </div>
+          <div class="grid-item-q">${c.q}</div>
+        `;
+        item.onclick = () => {
+          if (!list.length) state.filter = "all";
+          state.currentIdx = idx;
+          saveState();
+          render();
+          document.getElementById("overviewBackdrop").classList.remove("open");
+        };
+        grid.appendChild(item);
+      });
+      document.getElementById("overviewBackdrop").classList.add("open");
+    }
+
+    function markCard(status, evt) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.currentIdx];
+      state.statuses[card.id] = status;
+
+      if (status === "mastered") {
+        state.combo += 1;
+        comboBadge.classList.add("pop");
+        setTimeout(() => comboBadge.classList.remove("pop"), 260);
+        const rect = evt && evt.currentTarget
+          ? evt.currentTarget.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+        if (state.combo > 0 && state.combo % 3 === 0) {
+          const msg = COMBO_MESSAGES[Math.floor(Math.random() * COMBO_MESSAGES.length)];
+          showWuxiaToast(`${state.combo} 連擊！${msg}`);
+        }
+      } else {
+        state.combo = 0;
+      }
+
+      const masteredTotal = Object.values(state.statuses).filter(v => v === "mastered").length;
+      if (!(state.filter === "review" && status === "mastered")) {
+        state.currentIdx = (state.currentIdx + 1) % list.length;
+      }
+
+      saveState();
+      render();
+
+      if (masteredTotal === CARDS_DATA.length && !state.celebratedAll) {
+        state.celebratedAll = true;
+        saveState();
+        openModal({
+          emoji: "🏆🐉",
+          title: "絕世神功大成！60 招全數練成 🎉",
+          desc: "恭喜少俠集滿 60 本武功秘笈並晉升「Lv.5 掃地神僧・文武雙全」，天龍三兄弟齊聲喝采，第三次國文段考必定滿分奪魁！",
+          buttons: [{ label: "多謝大俠！稱霸段考！", primary: true }]
+        });
+      }
+    }
+
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("is-flipped"));
+
+    document.querySelectorAll(".theme-dot").forEach(dot => {
+      dot.addEventListener("click", () => applyTheme(dot.dataset.setTheme));
+    });
+
+    document.querySelectorAll("#filterGroup .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIdx = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("backToAllBtn").addEventListener("click", () => {
+      state.filter = "all";
+      state.currentIdx = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reviewBtn").addEventListener("click", e => markCard("review", e));
+    document.getElementById("masterBtn").addEventListener("click", e => markCard("mastered", e));
+    document.getElementById("overviewBtn").addEventListener("click", openOverview);
+    document.getElementById("closeOverviewBtn").addEventListener("click", () => {
+      document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.currentIdx = 0;
+      saveState();
+      render();
+      showWuxiaToast("🔀 慕容復以斗轉星移把 60 招重新洗牌囉！");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openModal({
+        emoji: "🌀",
+        title: "要散功重修所有秘笈嗎？",
+        desc: "這會清除目前的江湖境界、秘笈數與已練成紀錄，讓你從 Lv.1 重新修練 60 招國文絕學！",
+        buttons: [
+          { label: "先不要", primary: false },
+          {
+            label: "確定重修",
+            primary: true,
+            onClick: () => {
+              state.statuses = {};
+              state.combo = 0;
+              state.currentIdx = 0;
+              state.celebratedAll = false;
+              state.order = CARDS_DATA.map(c => c.id);
+              saveState();
+              render();
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("overviewBackdrop").addEventListener("click", e => {
+      if (e.target.id === "overviewBackdrop") document.getElementById("overviewBackdrop").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("modalBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (document.getElementById("overviewBackdrop").classList.contains("open")) {
+        if (e.key === "Escape") document.getElementById("overviewBackdrop").classList.remove("open");
+        return;
+      }
+      if (e.code === "Space" || e.key === "Enter") {
+        e.preventDefault();
+        flashcard.classList.toggle("is-flipped");
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("prevBtn").click();
+      } else if (e.key === "1") {
+        document.getElementById("reviewBtn").click();
+      } else if (e.key === "2") {
+        document.getElementById("masterBtn").click();
+      }
+    });
+
+    applyTheme(state.theme);
+    render();
+  </script>
+</body>
+</html>
