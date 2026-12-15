@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新泰數學大冒險：小叮鈴校長的等量與移項魔法教室</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Nunito for rounded friendly math typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #dff3ff 0%, #bae6fd 50%, #dbeafe 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.96);
+      --primary: #0284c7;
+      --accent: #f59e0b;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+    }
+
+    body.theme-sky {
+      --bg-gradient: linear-gradient(135deg, #dff3ff 0%, #bae6fd 50%, #dbeafe 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #0f172a;
+    }
+
+    body.theme-dorami {
+      --bg-gradient: linear-gradient(135deg, #fef9c3 0%, #fde68a 50%, #ffedd5 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --text-main: #451a03;
+    }
+
+    body.theme-sakura {
+      --bg-gradient: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f3e8ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --text-main: #4c0519;
+    }
+
+    body.theme-mint {
+      --bg-gradient: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #e0f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --text-main: #064e3b;
+    }
+
+    body.theme-lavender {
+      --bg-gradient: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 50%, #e0e7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --text-main: #1e1b4b;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Nunito', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.5s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Taiwanese Junior High Textbook Math Typography */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .math-var {
+      font-style: italic;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    .math-op {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.25rem;
+      font-weight: 900;
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+      line-height: 1.15;
+      font-size: 0.9em;
+    }
+
+    .math-frac > .num {
+      padding: 0 0.4rem 0.14rem 0.4rem;
+      border-bottom: 2.5px solid currentColor;
+      text-align: center;
+      width: 100%;
+    }
+
+    .math-frac > .den {
+      padding: 0.14rem 0.4rem 0 0.4rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Balance Scale Smooth Animations */
+    #scale-beam-group {
+      transform-origin: 310px 118px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes weightDropIn {
+      0% { transform: translateY(-55px) scale(0.7); opacity: 0; }
+      70% { transform: translateY(4px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0px) scale(1); opacity: 1; }
+    }
+    .anim-weight-drop {
+      animation: weightDropIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes weightCancelOut {
+      0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+      45% { transform: scale(1.16); opacity: 1; filter: brightness(1.45); }
+      100% { transform: translateY(-28px) scale(0.3); opacity: 0; }
+    }
+    .anim-weight-cancel {
+      animation: weightCancelOut 0.8s ease-in-out forwards;
+    }
+
+    @keyframes weightFlyAway {
+      0% { transform: translateY(0px) scale(1); opacity: 1; }
+      100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+    }
+    .anim-weight-fly-away {
+      animation: weightFlyAway 0.7s ease-in forwards;
+    }
+
+    /* Dokodemo Door Portal Glow & Flight Animations */
+    @keyframes doorPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(236, 72, 153, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.75); }
+      50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.95), inset 0 0 22px rgba(255, 255, 255, 0.95); }
+    }
+    .dokodemo-door {
+      animation: doorPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes doorBurst {
+      0% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.14); filter: brightness(1.45); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .dokodemo-burst {
+      animation: doorBurst 0.55s ease-out;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes arcDashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .trajectory-arc {
+      stroke-dasharray: 8 6;
+      animation: arcDashFlow 0.9s linear infinite;
+    }
+
+    .term-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 1rem;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .term-movable {
+      cursor: pointer;
+      user-select: none;
+    }
+    .term-movable:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.38);
+    }
+    .term-movable:active {
+      transform: scale(0.96);
+    }
+
+    /* Ghost slot left behind when a term flies away */
+    .term-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.9rem;
+      border: 2.5px dashed #f472b6;
+      background: rgba(253, 242, 248, 0.7);
+      color: #db2777;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.55);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="theme-sky selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- Confetti & Fireworks Canvas Overlay -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main App Wrapper -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-6">
+
+    <!-- Top RPG Status & Theme Bar -->
+    <header class="glass-panel rounded-3xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & School Crest -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg border-2 border-white shrink-0 relative">
+          <!-- Bell Icon -->
+          <svg viewBox="0 0 64 64" class="w-9 h-9">
+            <circle cx="32" cy="32" r="26" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+            <path d="M10 26 Q32 20 54 26" stroke="#b45309" stroke-width="3" fill="none"/>
+            <path d="M10 32 Q32 26 54 32" stroke="#b45309" stroke-width="3" fill="none"/>
+            <circle cx="32" cy="40" r="4.5" fill="#78350f"/>
+            <line x1="32" y1="44" x2="32" y2="54" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <span class="absolute -bottom-1 -right-1 bg-rose-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">3-2</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/90 text-amber-950 shadow-sm">新泰國中 115學年度 七上數學</span>
+            <span id="player-rank-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-500 text-white shadow-sm">Lv.1 數學見習生</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-black tracking-tight mt-0.5 leading-tight">
+            新泰數學大冒險：<span class="text-sky-600">小叮鈴校長的等量與移項魔法教室</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- RPG Stats & Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap ml-auto">
+        <!-- Dorayaki Score Counter -->
+        <div class="flex items-center gap-2 bg-amber-100/95 border-2 border-amber-300 px-3 py-1.5 rounded-2xl shadow-sm text-amber-950">
+          <svg viewBox="0 0 36 36" class="w-6 h-6 shrink-0">
+            <ellipse cx="18" cy="21" rx="14" ry="7" fill="#b45309"/>
+            <ellipse cx="18" cy="18" rx="14" ry="6" fill="#451a03"/>
+            <ellipse cx="18" cy="15" rx="14" ry="7" fill="#d97706"/>
+            <ellipse cx="15" cy="13" rx="6" ry="2.5" fill="#fbbf24" opacity="0.6"/>
+          </svg>
+          <div class="leading-none">
+            <div class="text-[10px] font-bold text-amber-800">銅鑼燒積分</div>
+            <div class="text-base font-black"><span id="dorayaki-count">0</span> <span class="text-xs font-bold">個</span></div>
+          </div>
+        </div>
+
+        <!-- 5-Theme Switcher -->
+        <div class="flex items-center gap-1.5 bg-white/80 p-1.5 rounded-2xl border border-slate-300/70" title="切換魔法教室主題背景">
+          <button onclick="setTheme('theme-sky', this)" class="theme-btn w-7 h-7 rounded-xl bg-sky-400 border-2 border-white shadow ring-2 ring-sky-500 transition-transform hover:scale-110" title="哆啦晴空藍"></button>
+          <button onclick="setTheme('theme-dorami', this)" class="theme-btn w-7 h-7 rounded-xl bg-amber-300 border-2 border-white shadow transition-transform hover:scale-110" title="小叮鈴暖陽黃"></button>
+          <button onclick="setTheme('theme-sakura', this)" class="theme-btn w-7 h-7 rounded-xl bg-pink-400 border-2 border-white shadow transition-transform hover:scale-110" title="校園櫻花粉"></button>
+          <button onclick="setTheme('theme-mint', this)" class="theme-btn w-7 h-7 rounded-xl bg-emerald-400 border-2 border-white shadow transition-transform hover:scale-110" title="新泰薄荷綠"></button>
+          <button onclick="setTheme('theme-lavender', this)" class="theme-btn w-7 h-7 rounded-xl bg-purple-400 border-2 border-white shadow transition-transform hover:scale-110" title="夢幻薰衣草"></button>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-2xl bg-white/90 border-2 border-sky-300 text-sky-700 font-bold text-sm flex items-center gap-1.5 shadow-sm hover:bg-sky-50 transition active:scale-95">
+          <span id="sound-icon" class="text-lg">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">音效開</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- RPG Character Stage & Dialogue Box -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        
+        <!-- Left: Principal Huang (Dorami Teacher) Portrait -->
+        <div class="lg:col-span-4 flex items-center gap-3 sm:gap-4 bg-gradient-to-r from-amber-50/95 to-sky-50/95 p-3 rounded-2xl border-2 border-amber-200/90 shadow-inner">
+          <div id="principal-svg-container" class="w-24 h-28 sm:w-28 sm:h-32 shrink-0 animate-float">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="inline-block w-fit text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-500 text-white shadow-sm">
+              🎀 小叮鈴數學導師
+            </span>
+            <h2 class="text-base sm:text-lg font-black text-slate-800">新泰國中 黃美娟校長</h2>
+            <p class="text-xs font-bold text-amber-700">「行三好，新泰更美好！Dream Big！」</p>
+            <div class="flex gap-1.5 mt-1">
+              <button onclick="setPrincipalMood('smile'); speak('各位新泰的小勇士大家好！今天我們要把每一個解題步驟都看得清清楚楚喔！')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white hover:bg-amber-100 text-slate-700 border border-slate-200 transition">😊 微笑講解</button>
+              <button onclick="setPrincipalMood('cheer'); speak('太棒了！一步一步把式子化簡到最後的 x = 答案，這就是數學最迷人的地方！')" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white hover:bg-amber-100 text-slate-700 border border-slate-200 transition">👍 比讚鼓勵</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: RPG Typewriter Dialogue Box -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white/95 rounded-2xl p-4 border-2 border-sky-400 shadow-md min-h-[132px] relative">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="speaker-tag" class="text-xs font-black px-3 py-0.5 rounded-full bg-sky-600 text-white">小叮鈴校長</span>
+            <span class="text-[11px] font-bold text-slate-400">▼ 魔法教室即時指導</span>
+          </div>
+          <p id="rpg-dialogue-text" class="text-sm sm:text-base font-bold leading-relaxed text-slate-800">
+            歡迎來到新泰魔法數學教室！我是化身小叮鈴的黃美娟校長。快選擇下方關卡，陪大雄（小新）和胖虎（小泰）一起觀看完整的「等量公理」與「移項法則」動態解題過程吧！
+          </p>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500 font-bold">
+            <span>💡 提示：每題都會完整算到最後的 x = 答案 並附上驗算！</span>
+            <button onclick="replayDialogue()" class="text-sky-600 hover:underline">🔊 重聽指導</button>
+          </div>
+        </div>
+
+        <!-- Right: Student Companions (Nobita/Xiaoxin & Gian/Xiaotai) -->
+        <div class="lg:col-span-3 grid grid-cols-2 gap-2.5">
+          <!-- Student A: Nobita / Xiaoxin -->
+          <div class="bg-yellow-50/95 rounded-2xl p-2.5 border-2 border-yellow-300 flex flex-col items-center text-center shadow-sm">
+            <div id="xiaoxin-svg-container" class="w-16 h-16 sm:w-20 sm:h-20"></div>
+            <span class="text-xs font-black mt-1 text-amber-900">大雄（小新）</span>
+            <span id="xiaoxin-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-yellow-200 text-yellow-900 mt-0.5">準備學習中</span>
+          </div>
+          <!-- Student B: Gian / Xiaotai -->
+          <div class="bg-orange-50/95 rounded-2xl p-2.5 border-2 border-orange-300 flex flex-col items-center text-center shadow-sm">
+            <div id="xiaotai-svg-container" class="w-16 h-16 sm:w-20 sm:h-20"></div>
+            <span class="text-xs font-black mt-1 text-orange-950">胖虎（小泰）</span>
+            <span id="xiaotai-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-200 text-orange-900 mt-0.5">幹勁十足！</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4 Core RPG Stage Navigation Tabs -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <button onclick="switchStage(1)" id="tab-stage-1" class="stage-tab glass-panel rounded-2xl p-3 sm:p-4 text-left border-2 border-sky-500 bg-sky-500/15 transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">⚖️</span>
+        <div>
+          <div class="text-[11px] font-black text-sky-600">第一關 • 秘密道具</div>
+          <div class="text-sm sm:text-base font-black">平衡天平：等量公理</div>
+        </div>
+      </button>
+
+      <button onclick="switchStage(2)" id="tab-stage-2" class="stage-tab glass-panel rounded-2xl p-3 sm:p-4 text-left transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">🚪</span>
+        <div>
+          <div class="text-[11px] font-black text-pink-600">第二關 • 秘密道具</div>
+          <div class="text-sm sm:text-base font-black">任意門：移項法則</div>
+        </div>
+      </button>
+
+      <button onclick="switchStage(3)" id="tab-stage-3" class="stage-tab glass-panel rounded-2xl p-3 sm:p-4 text-left transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">⚡</span>
+        <div>
+          <div class="text-[11px] font-black text-amber-600">第三關 • 進階修練</div>
+          <div class="text-sm sm:text-base font-black">去括號與去分母</div>
+        </div>
+      </button>
+
+      <button onclick="switchStage(4)" id="tab-stage-4" class="stage-tab glass-panel rounded-2xl p-3 sm:p-4 text-left transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl">🏆</span>
+        <div>
+          <div class="text-[11px] font-black text-emerald-600">第四關 • 實戰道館</div>
+          <div class="text-sm sm:text-base font-black">闖關挑戰＆挑錯抓雷</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: BALANCE SCALE LAB (COMPLETE MULTI-STEP SOLVING)  -->
+    <!-- ========================================================= -->
+    <main id="stage-1" class="stage-panel glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/60 pb-4">
+        <div>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-sky-100 text-sky-800">課本 P.190 ~ P.196 完整多步驟天平實驗</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">⚖️ 秘密道具「平衡天平」：等量公理完整解題實驗室</h3>
+        </div>
+        <!-- 7 Complete Textbook Presets (1-step & 2-step) -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button onclick="loadScalePreset(0)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow">例2：x - 7 = 15</button>
+          <button onclick="loadScalePreset(1)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">例3：23 = x + 17</button>
+          <button onclick="loadScalePreset(2)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">例4：x/7 = -3</button>
+          <button onclick="loadScalePreset(3)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">例5：3x = 12</button>
+          <button onclick="loadScalePreset(4)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">兩步題1：3x + 5 = 14</button>
+          <button onclick="loadScalePreset(5)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">兩步題2：2x - 5 = 9</button>
+          <button onclick="loadScalePreset(6)" class="scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100">例6：5x = 2x + 6</button>
+        </div>
+      </div>
+
+      <!-- Interactive Scale Visual & Step-by-Step Solution Board -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left 7 Cols: Dynamic SVG Balance Scale + Full Vertical Equation Log -->
+        <div class="lg:col-span-7 bg-gradient-to-b from-sky-50/95 to-white rounded-3xl p-4 sm:p-5 border-2 border-sky-200 flex flex-col items-center relative shadow-inner">
+          <div class="w-full flex flex-wrap justify-between items-center gap-2 px-1 mb-2">
+            <span id="scale-axiom-badge" class="text-xs font-black px-3 py-1 rounded-full bg-amber-400 text-amber-950">等量加法公理</span>
+            <span id="scale-step-progress" class="text-xs font-black px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">步驟進度：準備開始</span>
+            <span id="scale-status-pill" class="text-xs font-black px-3 py-1 rounded-full bg-emerald-500 text-white">⚖️ 天平平衡中</span>
+          </div>
+
+          <!-- Current Active Equation Banner -->
+          <div id="scale-equation-display" class="w-full my-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xl sm:text-2xl font-black shadow-lg flex items-center justify-center flex-wrap gap-3 min-h-[64px]">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- SVG Equal-Arm Balance Scale -->
+          <svg viewBox="0 0 620 275" class="w-full max-w-[560px] h-auto select-none">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="50%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#a16207"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Pedestal -->
+            <path d="M220 262 L400 262 L375 238 L245 238 Z" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5"/>
+            <rect x="298" y="118" width="24" height="122" rx="6" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5"/>
+            <!-- Pointer Triangle -->
+            <polygon points="310,92 300,114 320,114" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+
+            <!-- Rotating Beam Group -->
+            <g id="scale-beam-group">
+              <rect x="105" y="111" width="410" height="14" rx="7" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5"/>
+              <circle cx="310" cy="118" r="14" fill="#fef08a" stroke="#78350f" stroke-width="3"/>
+              <circle cx="310" cy="118" r="5" fill="#78350f"/>
+
+              <!-- Left Pan Hanger (Center X = 140) -->
+              <g id="scale-left-pan">
+                <line x1="140" y1="118" x2="95" y2="196" stroke="#64748b" stroke-width="2.5"/>
+                <line x1="140" y1="118" x2="185" y2="196" stroke="#64748b" stroke-width="2.5"/>
+                <path d="M60 196 Q140 218 220 196 L210 207 Q140 227 70 207 Z" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2"/>
+                <!-- Dynamic Weights Container Left -->
+                <g id="scale-left-items"></g>
+              </g>
+
+              <!-- Right Pan Hanger (Center X = 480) -->
+              <g id="scale-right-pan">
+                <line x1="480" y1="118" x2="435" y2="196" stroke="#64748b" stroke-width="2.5"/>
+                <line x1="480" y1="118" x2="525" y2="196" stroke="#64748b" stroke-width="2.5"/>
+                <path d="M400 196 Q480 218 560 196 L550 207 Q480 227 410 207 Z" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2"/>
+                <!-- Dynamic Weights Container Right -->
+                <g id="scale-right-items"></g>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Complete Step-by-Step Solution Notebook (All Intermediate Lines + Verification) -->
+          <div class="w-full mt-2 bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2 border-b border-slate-200 pb-1.5">
+              <span class="text-xs sm:text-sm font-black text-sky-800">📓 完整解題過程紀錄（從原式算到最終解 & 驗算）</span>
+              <span class="text-[11px] font-bold text-slate-400">國中標準直式寫法</span>
+            </div>
+            <div id="scale-history-box" class="space-y-2 text-sm sm:text-base font-extrabold text-slate-800">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Multi-Step Interactive Control Panel -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="bg-amber-50/95 rounded-2xl p-4 border-2 border-amber-300">
+            <div class="flex items-center justify-between">
+              <h4 class="font-black text-base text-amber-900 flex items-center gap-1.5">
+                <span>🎯</span> 目前步驟目標
+              </h4>
+              <span id="scale-substep-badge" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950">第 1 步</span>
+            </div>
+            <p id="scale-goal-text" class="text-sm sm:text-base font-black text-slate-800 mt-1.5">
+              讓等號左邊只剩下 x
+            </p>
+            <p id="scale-hint-text" class="text-xs sm:text-sm font-bold text-slate-600 mt-1 leading-relaxed">
+              先試試只按單邊按鈕觀察天平傾斜，或直接按下「執行這一步（兩邊同時運算）」！
+            </p>
+          </div>
+
+          <!-- Left & Right Independent Experiment Buttons -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-sky-50/95 rounded-2xl p-3 border-2 border-sky-300 flex flex-col gap-2">
+              <div class="text-center font-black text-xs sm:text-sm text-sky-800 border-b border-sky-200 pb-1">
+                ⬅️ 只操作等號「左邊」
+              </div>
+              <div id="scale-left-buttons" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="bg-indigo-50/95 rounded-2xl p-3 border-2 border-indigo-300 flex flex-col gap-2">
+              <div class="text-center font-black text-xs sm:text-sm text-indigo-800 border-b border-indigo-200 pb-1">
+                ➡️ 只操作等號「右邊」
+              </div>
+              <div id="scale-right-buttons" class="flex flex-col gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Primary Multi-Step Action Buttons -->
+          <div class="flex flex-col gap-2">
+            <button id="scale-both-btn" onclick="executeCurrentScaleStep()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-base shadow-lg hover:brightness-110 active:scale-95 transition">
+              ✨ 執行這一步（兩邊同時運算）
+            </button>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button id="scale-auto-btn" onclick="autoPlayAllScaleSteps()" class="py-2.5 px-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-xs sm:text-sm shadow transition active:scale-95">
+                ▶ 自動演示全部步驟
+              </button>
+              <button onclick="replayCurrentScaleAnim()" class="py-2.5 px-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-xs sm:text-sm shadow transition active:scale-95">
+                ↺ 重播本步動畫
+              </button>
+              <button onclick="resetCurrentScale()" class="py-2.5 px-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm transition active:scale-95">
+                🔄 重置本題
+              </button>
+            </div>
+          </div>
+
+          <!-- Textbook Key Point Card -->
+          <div class="bg-white/90 rounded-2xl p-3.5 border border-slate-300 text-xs sm:text-sm font-bold leading-relaxed">
+            <span class="inline-block px-2 py-0.5 rounded bg-rose-500 text-white text-xs font-black mr-1">課本重點</span>
+            解一元一次方程式時，通常先用<strong>等量加（減）法公理</strong>消去常數項，再用<strong>等量除（乘）法公理</strong>將未知數係數化為 1，最後算出 <span class="math-var">x</span> 的值並驗算！
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: DOKODEMO DOOR (FULL MULTI-STEP FLIGHT THEATER)    -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-panel hidden glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/60 pb-4">
+        <div>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-pink-100 text-pink-800">課本 P.195 ~ P.197 完整移項動態飛行劇場</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">🚪 秘密道具「任意門」：移項法則完整飛越變號劇場</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Speed Toggle: Normal vs Slow Motion -->
+          <div class="flex items-center bg-pink-100/90 p-1 rounded-xl border border-pink-300">
+            <button id="speed-normal-btn" onclick="setFlightSpeed('normal')" class="px-3 py-1 rounded-lg text-xs font-black bg-pink-600 text-white shadow transition">
+              ⚡ 正常速度
+            </button>
+            <button id="speed-slow-btn" onclick="setFlightSpeed('slow')" class="px-3 py-1 rounded-lg text-xs font-black text-pink-800 hover:bg-white/70 transition">
+              🐢 慢動作教學
+            </button>
+          </div>
+
+          <button onclick="toggleComparisonModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black text-xs sm:text-sm shadow-md hover:brightness-110 active:scale-95 transition">
+            🔍 等量 vs 移項同台對照
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 Complete Textbook Problem Presets (1-step, 2-step, 3-step) -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="loadDoorProblem(0)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-pink-600 text-white shadow">例2：x - 7 = 15</button>
+        <button onclick="loadDoorProblem(1)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">例3：23 = x + 17</button>
+        <button onclick="loadDoorProblem(2)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">例4：x ÷ 7 = -3</button>
+        <button onclick="loadDoorProblem(3)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">例5：x × 3 = 12</button>
+        <button onclick="loadDoorProblem(4)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">例6：5x = 2x + 6</button>
+        <button onclick="loadDoorProblem(5)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">隨堂：-6x = 3x + 9</button>
+        <button onclick="loadDoorProblem(6)" class="door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100">例7：4x + 5 = 7x + 17</button>
+      </div>
+
+      <!-- Dokodemo Door Interactive Flight Stage -->
+      <div id="door-stage-wrapper" class="bg-gradient-to-br from-pink-50/95 via-white to-purple-50/95 rounded-3xl p-4 sm:p-7 border-2 border-pink-300 relative overflow-hidden">
+        <!-- SVG Trajectory Arc Overlay (Draws dashed glowing arc during flight!) -->
+        <svg id="door-trajectory-svg" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+
+        <!-- Top Status & Action Bar inside Stage -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
+          <span id="door-step-badge" class="px-3.5 py-1 rounded-full bg-pink-600 text-white text-xs sm:text-sm font-black shadow">
+            第 1 步 / 共 1 步
+          </span>
+          <span id="door-instruction-banner" class="px-4 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs sm:text-sm font-black">
+            👆 點擊發光方塊或下方按鈕，觀看它飛越任意門變號！
+          </span>
+        </div>
+
+        <!-- Equation Flight Arena with Generous Spacing (No Overlap!) -->
+        <div id="door-arena" class="flex flex-wrap items-center justify-center gap-4 sm:gap-7 my-6 py-4 px-2 min-h-[160px] relative z-10">
+          <!-- Left Expression Container -->
+          <div id="door-left-side" class="flex items-center flex-wrap justify-center gap-3 sm:gap-4 text-xl sm:text-3xl font-black"></div>
+
+          <!-- Center Dokodemo Door + Equals Sign -->
+          <div id="door-portal-center" class="flex flex-col items-center mx-2 sm:mx-4 shrink-0">
+            <div id="door-portal-box" class="dokodemo-door w-16 h-24 sm:w-20 sm:h-28 rounded-t-2xl bg-gradient-to-b from-pink-400 to-pink-600 border-4 border-pink-200 flex flex-col items-center justify-center relative shadow-xl">
+              <div class="w-11 h-18 sm:w-14 sm:h-22 rounded-t-xl bg-gradient-to-tr from-sky-200 via-white to-pink-100 flex items-center justify-center border border-pink-300">
+                <span class="text-2xl sm:text-3xl font-black text-pink-600">=</span>
+              </div>
+              <div class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-amber-600 absolute right-1.5 top-1/2"></div>
+            </div>
+            <span class="text-[11px] font-black text-pink-700 mt-1.5 bg-white/80 px-2 py-0.5 rounded-full border border-pink-200">任意門等號</span>
+          </div>
+
+          <!-- Right Expression Container -->
+          <div id="door-right-side" class="flex items-center flex-wrap justify-center gap-3 sm:gap-4 text-xl sm:text-3xl font-black"></div>
+        </div>
+
+        <!-- Action Controls Row -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5 relative z-10">
+          <button id="door-play-step-btn" onclick="triggerCurrentDoorStep()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-black text-sm sm:text-base shadow-lg hover:brightness-110 active:scale-95 transition">
+            ✨ 播放本步移動動畫
+          </button>
+          <button id="door-auto-all-btn" onclick="autoPlayAllDoorSteps()" class="px-4 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs sm:text-sm shadow-md active:scale-95 transition">
+            ▶ 自動演示全部步驟
+          </button>
+          <button onclick="replayCurrentDoorStep()" class="px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-xs sm:text-sm shadow-md active:scale-95 transition">
+            ↺ 重播本步移動
+          </button>
+          <button onclick="resetDoorProblem()" class="px-4 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm transition active:scale-95">
+            🔄 重置本題
+          </button>
+        </div>
+
+        <!-- Rule Banner & Complete Multi-Step Solution Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-2 relative z-10">
+          <!-- Left 5 Cols: Transposition Rule Reference -->
+          <div class="lg:col-span-5 bg-white/95 rounded-2xl p-4 border-2 border-pink-200 flex flex-col justify-between">
+            <div>
+              <div class="text-xs sm:text-sm font-black text-pink-600 mb-2">📜 移項法則魔法口訣（穿越等號就變號）</div>
+              <div class="grid grid-cols-2 gap-2.5 text-center font-black text-sm sm:text-base">
+                <div class="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">➕ 加 ➔ ➖ 減</div>
+                <div class="p-2.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200">➖ 減 ➔ ➕ 加</div>
+                <div class="p-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">✖️ 乘 ➔ ➗ 除</div>
+                <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">➗ 除 ➔ ✖️ 乘</div>
+              </div>
+            </div>
+            <div class="mt-3 text-xs font-bold text-slate-600 bg-pink-50/80 p-2.5 rounded-xl border border-pink-100">
+              💡 <strong>小叮鈴校長提醒：</strong>注意看每個「＋、－、×、÷」運算符號都跟在數字前面一起移動，絕對不會被遮住或遺漏喔！
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Complete Multi-Step Solution Notebook (NO strikethrough!) -->
+          <div class="lg:col-span-7 bg-white/95 rounded-2xl p-4 border-2 border-purple-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2 border-b border-slate-200 pb-1.5">
+                <span class="text-xs sm:text-sm font-black text-purple-700">📝 完整解題步驟紀錄（每一步移項＋化簡＋最終解）</span>
+                <span class="text-[11px] font-bold text-slate-400">清晰無遮擋排版</span>
+              </div>
+              <div id="door-steps-log" class="space-y-2 text-sm sm:text-base font-extrabold text-slate-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Mode Side-by-Side Comparison (Textbook P.196 & P.200) -->
+      <div id="dual-comparison-box" class="bg-white/95 rounded-3xl p-5 border-2 border-purple-400 shadow-lg">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h4 class="text-base sm:text-lg font-black text-purple-800">
+            📖 課本重點同台對照：完整解 <span class="math-expr">5<span class="math-var">x</span> = 2<span class="math-var">x</span> + 6</span>
+          </h4>
+          <span class="text-xs font-bold text-slate-500">移項法則其實就是等量公理的精簡版！</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Left: Equality Axiom -->
+          <div class="rounded-2xl p-4 bg-sky-50/90 border-2 border-sky-300">
+            <div class="text-center font-black text-sky-700 text-base mb-2">【等量公理】兩邊同步運算</div>
+            <div class="space-y-2 text-center font-extrabold text-base sm:text-lg">
+              <div>5<span class="math-var">x</span> = 2<span class="math-var">x</span> + 6</div>
+              <div class="text-xs text-rose-600 font-black">⬇ 等號兩邊同減 2<span class="math-var">x</span></div>
+              <div>5<span class="math-var">x</span> <span class="bg-rose-200 text-rose-900 px-1.5 rounded">− 2<span class="math-var">x</span></span> = 2<span class="math-var">x</span> + 6 <span class="bg-rose-200 text-rose-900 px-1.5 rounded">− 2<span class="math-var">x</span></span></div>
+              <div class="text-xs text-slate-500">⬇ 化簡</div>
+              <div>3<span class="math-var">x</span> = 6</div>
+              <div class="text-xs text-rose-600 font-black">⬇ 等號兩邊同除以 3</div>
+              <div class="flex justify-center items-center gap-2">
+                <span class="math-frac"><span class="num">3<span class="math-var">x</span></span><span class="den bg-rose-200 text-rose-900">3</span></span>
+                <span>=</span>
+                <span class="math-frac"><span class="num">6</span><span class="den bg-rose-200 text-rose-900">3</span></span>
+              </div>
+              <div class="text-emerald-600 font-black text-xl"><span class="math-var">x</span> = 2</div>
+            </div>
+          </div>
+
+          <!-- Right: Transposition Rule -->
+          <div class="rounded-2xl p-4 bg-pink-50/90 border-2 border-pink-300">
+            <div class="text-center font-black text-pink-700 text-base mb-2">【移項法則】穿越任意門變號</div>
+            <div class="space-y-2 text-center font-extrabold text-base sm:text-lg">
+              <div>5<span class="math-var">x</span> = <span class="bg-pink-200 text-pink-900 px-1.5 rounded">+ 2<span class="math-var">x</span></span> + 6</div>
+              <div class="text-xs text-pink-600 font-black">⬇ + 2<span class="math-var">x</span> 移到左邊變成 − 2<span class="math-var">x</span></div>
+              <div>5<span class="math-var">x</span> <span class="bg-pink-200 text-pink-900 px-1.5 rounded">− 2<span class="math-var">x</span></span> = 6</div>
+              <div class="text-xs text-slate-500">⬇ 化簡</div>
+              <div><span class="bg-pink-200 text-pink-900 px-1.5 rounded">3</span> × <span class="math-var">x</span> = 6</div>
+              <div class="text-xs text-pink-600 font-black">⬇ × 3 移到右邊變成 ÷ 3</div>
+              <div class="flex justify-center items-center gap-2">
+                <span class="math-var">x</span> <span>=</span>
+                <span class="math-frac"><span class="num">6</span><span class="den bg-pink-200 text-pink-900">3</span></span>
+              </div>
+              <div class="text-emerald-600 font-black text-xl"><span class="math-var">x</span> = 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: ADVANCED TRAINING (PARENTHESES & FRACTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-panel hidden glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/60 pb-4">
+        <div>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-800">課本 P.197 ~ P.199 例7、例8、例9</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">⚡ 進階修練場：去括號與去分母大作戰</h3>
+        </div>
+      </div>
+
+      <!-- 4 Classic Advanced Cases -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button onclick="loadAdvCase(0)" class="adv-case-btn p-3 rounded-2xl text-left border-2 border-amber-500 bg-amber-500/15 transition">
+          <div class="text-xs font-black text-amber-700">關卡 3-1 • 例7</div>
+          <div class="text-sm font-black mt-0.5">兩邊都有未知數</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">4<span class="math-var">x</span> + 5 = 7<span class="math-var">x</span> + 17</div>
+        </button>
+        <button onclick="loadAdvCase(1)" class="adv-case-btn p-3 rounded-2xl text-left border-2 border-transparent bg-white/80 hover:border-amber-300 transition">
+          <div class="text-xs font-black text-rose-600">關卡 3-2 • 例8(1)</div>
+          <div class="text-sm font-black mt-0.5">去括號與負號變號</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">4(<span class="math-var">x</span> − 1) = 4 − 3(<span class="math-var">x</span> − 2)</div>
+        </button>
+        <button onclick="loadAdvCase(2)" class="adv-case-btn p-3 rounded-2xl text-left border-2 border-transparent bg-white/80 hover:border-amber-300 transition">
+          <div class="text-xs font-black text-sky-600">關卡 3-3 • 例9(1)</div>
+          <div class="text-sm font-black mt-0.5">去分母（同乘最小公倍數）</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">1/3 <span class="math-var">x</span> = 7/6 − 1/4 <span class="math-var">x</span></div>
+        </button>
+        <button onclick="loadAdvCase(3)" class="adv-case-btn p-3 rounded-2xl text-left border-2 border-transparent bg-white/80 hover:border-amber-300 transition">
+          <div class="text-xs font-black text-purple-600">關卡 3-4 • 例9(2)大魔王</div>
+          <div class="text-sm font-black mt-0.5">分子多項式括號陷阱</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">7<span class="math-var">x</span>/5 − (4<span class="math-var">x</span> − 5)/3 = 1</div>
+        </button>
+      </div>
+
+      <!-- Step-by-Step Interactive Walkthrough Card -->
+      <div class="bg-white/95 rounded-3xl p-5 sm:p-7 border-2 border-amber-300 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="adv-badge" class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-black">TRAP ALERT 易錯陷阱解析</span>
+          <div class="text-xs font-black text-slate-500">
+            進度：<span id="adv-step-indicator" class="text-amber-600 text-base">1 / 5</span>
+          </div>
+        </div>
+
+        <!-- Steps Container -->
+        <div id="adv-steps-container" class="space-y-3 my-3"></div>
+
+        <!-- Step Controls -->
+        <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="adv-prev-btn" onclick="advPrevStep()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm disabled:opacity-40 transition">
+            ⬅️ 上一步
+          </button>
+          <div id="adv-tip-banner" class="flex-1 text-center text-xs sm:text-sm font-black text-amber-800 bg-amber-100/90 px-4 py-2 rounded-xl">
+            點擊「下一步魔法拆解」觀看小叮鈴校長逐步解析！
+          </div>
+          <button id="adv-next-btn" onclick="advNextStep()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-black text-sm sm:text-base shadow-md hover:brightness-110 active:scale-95 transition">
+            ✨ 下一步魔法拆解 ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: RPG ARENA & TEXTBOOK ERROR-DETECTION CHALLENGE   -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="stage-panel hidden glass-panel rounded-3xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/60 pb-4">
+        <div>
+          <span class="text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">課本 P.200 ~ P.202 自我評量＆挑錯題</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">🏆 新泰 RPG 實戰道館：組隊闖關＆挑錯題抓地雷</h3>
+        </div>
+        <!-- Sub-mode toggle -->
+        <div class="flex gap-2 bg-slate-200/80 p-1.5 rounded-2xl">
+          <button onclick="switchArenaMode('quiz')" id="arena-btn-quiz" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow transition">
+            ⚔️ RPG 闖關挑戰
+          </button>
+          <button onclick="switchArenaMode('bug')" id="arena-btn-bug" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white/60 transition">
+            💣 課本「挑錯題」抓地雷
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-MODE A: RPG TEAM QUIZ BATTLE -->
+      <div id="arena-quiz-panel" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-emerald-50/95 p-4 rounded-2xl border-2 border-emerald-300">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-black text-emerald-900">選擇組隊夥伴：</span>
+            <button onclick="selectPartner('xiaoxin')" id="partner-xiaoxin" class="px-3 py-1.5 rounded-xl text-xs font-black bg-yellow-400 text-yellow-950 border-2 border-yellow-600 shadow">👦 大雄(小新)</button>
+            <button onclick="selectPartner('xiaotai')" id="partner-xiaotai" class="px-3 py-1.5 rounded-xl text-xs font-black bg-white text-slate-700 border border-slate-300">🐯 胖虎(小泰)</button>
+          </div>
+          <div class="text-center font-black text-sm text-emerald-900">
+            關卡進度：第 <span id="quiz-q-num" class="text-lg text-rose-600">1</span> / <span id="quiz-q-total">6</span> 題
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <span class="text-xs font-bold text-slate-600">連勝獎勵：</span>
+            <span id="quiz-streak" class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-black">🔥 0 連勝</span>
+          </div>
+        </div>
+
+        <div id="quiz-card" class="bg-white/95 rounded-3xl p-5 sm:p-7 border-2 border-emerald-400 shadow-lg">
+          <div class="flex items-center justify-between mb-3">
+            <span id="quiz-category-tag" class="text-xs font-black px-3 py-1 rounded-full bg-sky-100 text-sky-800">觀念檢核</span>
+            <span class="text-xs font-bold text-emerald-600">+2 個銅鑼燒 🥞</span>
+          </div>
+          <div id="quiz-question-html" class="text-lg sm:text-2xl font-black leading-relaxed my-3 text-slate-900"></div>
+          <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5"></div>
+          <div id="quiz-feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 font-bold text-sm sm:text-base"></div>
+          <div class="mt-4 flex justify-end">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base shadow-md transition">
+              下一題挑戰 ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-MODE B: TEXTBOOK P.202 ERROR-DETECTION CHALLENGE -->
+      <div id="arena-bug-panel" class="hidden flex flex-col gap-4">
+        <div class="bg-rose-50/95 rounded-2xl p-4 border-2 border-rose-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-black text-rose-800">
+              💣 課本 P.202 經典挑錯題：小翊和小妍解一元一次方程式
+            </h4>
+            <span class="text-xs font-black px-3 py-1 rounded-full bg-rose-600 text-white">點擊「開始發生錯誤的那一步」！</span>
+          </div>
+          <div class="mt-2 text-base sm:text-xl font-black flex items-center gap-2 flex-wrap">
+            <span>題目：解方程式</span>
+            <span class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-rose-200">
+              <span class="math-frac"><span class="num"><span class="math-var">x</span> + 3</span><span class="den">2</span></span>
+              <span>=</span>
+              <span class="math-frac"><span class="num"><span class="math-var">x</span> − 1</span><span class="den">3</span></span>
+              <span>+ 2</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Xiao-Yi's Solution (Has Bug!) -->
+          <div class="bg-white/95 rounded-3xl p-5 border-2 border-amber-400 shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-base font-black text-amber-800">👦 小翊的解法（請點擊抓出錯誤步驟！）</span>
+              <span id="xiaoyi-badge" class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">偵查中...</span>
+            </div>
+            <div class="space-y-2.5">
+              <button onclick="checkBugStep(1)" class="bug-step-btn w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-rose-400 transition flex items-center justify-between font-extrabold text-sm sm:text-base">
+                <span>第 1 步：兩邊同乘以 6 ➔ 3(<span class="math-var">x</span> + 3) = 2(<span class="math-var">x</span> − 1) + 2</span>
+                <span class="text-xs text-slate-400">點我檢查</span>
+              </button>
+              <button onclick="checkBugStep(2)" class="bug-step-btn w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-rose-400 transition flex items-center justify-between font-extrabold text-sm sm:text-base">
+                <span>第 2 步：去括號 ➔ 3<span class="math-var">x</span> + 9 = 2<span class="math-var">x</span> − 2 + 2</span>
+                <span class="text-xs text-slate-400">點我檢查</span>
+              </button>
+              <button onclick="checkBugStep(3)" class="bug-step-btn w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-rose-400 transition flex items-center justify-between font-extrabold text-sm sm:text-base">
+                <span>第 3 步：移項 ➔ 3<span class="math-var">x</span> − 2<span class="math-var">x</span> = −2 + 2 − 9</span>
+                <span class="text-xs text-slate-400">點我檢查</span>
+              </button>
+              <button onclick="checkBugStep(4)" class="bug-step-btn w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-rose-400 transition flex items-center justify-between font-extrabold text-sm sm:text-base">
+                <span>第 4 步：化簡得 ➔ <span class="math-var">x</span> = −9</span>
+                <span class="text-xs text-slate-400">點我檢查</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Xiao-Yan's Solution & Principal's Correct Breakdown -->
+          <div class="bg-white/95 rounded-3xl p-5 border-2 border-emerald-400 shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-base font-black text-emerald-700">👧 小妍的解法（通分法對照）</span>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">完全正確 ✓</span>
+              </div>
+              <div class="space-y-2 text-sm sm:text-base font-extrabold bg-emerald-50/80 p-4 rounded-2xl">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="math-frac"><span class="num">3<span class="math-var">x</span> + 9</span><span class="den">6</span></span>
+                  <span>=</span>
+                  <span class="math-frac"><span class="num">2<span class="math-var">x</span> − 2</span><span class="den">6</span></span>
+                  <span>+</span>
+                  <span class="math-frac"><span class="num text-rose-600 font-black">12</span><span class="den">6</span></span>
+                </div>
+                <div>3<span class="math-var">x</span> + 9 = 2<span class="math-var">x</span> − 2 + <span class="text-rose-600 font-black">12</span></div>
+                <div>3<span class="math-var">x</span> + 9 = 2<span class="math-var">x</span> + 10</div>
+                <div class="text-emerald-700 text-lg font-black"><span class="math-var">x</span> = 1</div>
+              </div>
+            </div>
+
+            <div id="bug-explanation-box" class="hidden mt-4 p-4 rounded-2xl bg-amber-100/95 border-2 border-amber-400 text-amber-950 font-bold text-sm leading-relaxed animate-pop"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs font-bold text-slate-600 pb-4">
+      新泰國中 115學年度 數學領域數位教學教材 • 黃美娟校長（小叮鈴數學導師）陪伴每一位新泰學子快樂學數學！
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? '音效開' : '靜音中';
+      if (soundEnabled) playTone(523.25, 0.12, 'sine');
+    }
+
+    function playTone(freq, duration = 0.15, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playSoundEffect(kind) {
+      if (!soundEnabled) return;
+      if (kind === 'tilt') {
+        playTone(220, 0.2, 'sawtooth', 0);
+        playTone(185, 0.25, 'sawtooth', 0.12);
+      } else if (kind === 'door') {
+        playTone(440, 0.12, 'triangle', 0);
+        playTone(587.33, 0.12, 'triangle', 0.08);
+        playTone(880, 0.22, 'sine', 0.16);
+      } else if (kind === 'step') {
+        playTone(493.88, 0.11, 'sine', 0);
+        playTone(659.25, 0.15, 'sine', 0.09);
+      } else if (kind === 'correct') {
+        playTone(523.25, 0.12, 'sine', 0);
+        playTone(659.25, 0.12, 'sine', 0.1);
+        playTone(783.99, 0.14, 'sine', 0.2);
+        playTone(1046.5, 0.3, 'sine', 0.3);
+      } else if (kind === 'wrong') {
+        playTone(240, 0.18, 'square', 0);
+        playTone(190, 0.26, 'square', 0.15);
+      }
+    }
+
+    // =========================================================================
+    // 2. CONFETTI / FIREWORKS CELEBRATION ENGINE
+    // =========================================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function launchConfetti() {
+      const colors = ['#facc15', '#38bdf8', '#f472b6', '#34d399', '#fb923c', '#a78bfa'];
+      for (let i = 0; i < 75; i++) {
+        particles.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.8) * 14,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 80 + Math.random() * 40
+        });
+      }
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.rot += p.vrot;
+        p.life--;
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate((p.rot * Math.PI) / 180);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        fxCtx.restore();
+      }
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+    // =========================================================================
+    // 3. ORIGINAL CHIBI CHARACTER SVG PORTRAITS & DIALOGUE ENGINE
+    // =========================================================================
+    function renderPrincipalSVG(mood = 'smile') {
+      const mouthSVG = mood === 'cheer'
+        ? `<path d="M52 66 Q60 76 68 66 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="1.5"/>`
+        : mood === 'remind'
+        ? `<ellipse cx="60" cy="68" rx="4.5" ry="5" fill="#fb7185" stroke="#9f1239" stroke-width="1.5"/>`
+        : `<path d="M51 66 Q60 74 69 66" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round"/>`;
+
+      const thumbSVG = mood === 'cheer'
+        ? `<g transform="translate(14, 78)">
+             <circle cx="10" cy="14" r="7" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>
+             <rect x="7" y="2" width="6" height="10" rx="3" fill="#fde6d8" stroke="#d97706" stroke-width="1.5"/>
+           </g>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 120 145" class="w-full h-full drop-shadow-md">
+          <!-- Dorami Yellow Ribbon Ears on Top -->
+          <path d="M46 18 C34 4, 24 14, 38 25 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+          <path d="M74 18 C86 4, 96 14, 82 25 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+          <circle cx="60" cy="18" r="5" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+
+          <!-- Back Hair -->
+          <path d="M26 52 C24 22, 96 22, 94 52 C96 72, 86 80, 78 78 L42 78 C34 80, 24 72, 26 52 Z" fill="#5c3a21"/>
+
+          <!-- Navy Pleated Dress & Cream Blazer -->
+          <path d="M36 86 L84 86 L92 132 L28 132 Z" fill="#1e3a8a"/>
+          <line x1="48" y1="106" x2="44" y2="132" stroke="#172554" stroke-width="1.5"/>
+          <line x1="60" y1="106" x2="60" y2="132" stroke="#172554" stroke-width="1.5"/>
+          <line x1="72" y1="106" x2="76" y2="132" stroke="#172554" stroke-width="1.5"/>
+          <polygon points="60,88 51,83 51,93" fill="#1d4ed8"/>
+          <polygon points="60,88 69,83 69,93" fill="#1d4ed8"/>
+          <circle cx="60" cy="88" r="2.5" fill="#93c5fd"/>
+
+          <!-- Cream Blazer Panels -->
+          <path d="M35 84 L52 84 L50 114 L30 112 Z" fill="#fef9c3" stroke="#d6d3d1" stroke-width="1.5"/>
+          <path d="M85 84 L68 84 L70 114 L90 112 Z" fill="#fef9c3" stroke="#d6d3d1" stroke-width="1.5"/>
+
+          <!-- Gold Flower Brooch & Dorami Bell -->
+          <circle cx="42" cy="94" r="4.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+          <circle cx="42" cy="94" r="1.8" fill="#fffbeb"/>
+          <circle cx="77" cy="94" r="4" fill="#facc15" stroke="#b45309" stroke-width="1.2"/>
+
+          <!-- Blue "Dream Big" Book -->
+          <g transform="translate(72, 92) rotate(10)">
+            <rect x="0" y="0" width="24" height="30" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="12" y="12" font-size="5.5" font-weight="900" fill="#ffffff" text-anchor="middle">Dream</text>
+            <text x="12" y="19" font-size="5.5" font-weight="900" fill="#fef08a" text-anchor="middle">Big</text>
+            <path d="M12 25 C9 22, 9 20, 12 22 C15 20, 15 22, 12 25 Z" fill="#f43f5e"/>
+          </g>
+
+          ${thumbSVG}
+
+          <!-- Face & Side Bangs -->
+          <ellipse cx="60" cy="54" rx="27" ry="25" fill="#fde6d8"/>
+          <ellipse cx="42" cy="60" rx="5" ry="3" fill="#fda4af" opacity="0.65"/>
+          <ellipse cx="78" cy="60" rx="5" ry="3" fill="#fda4af" opacity="0.65"/>
+          <path d="M32 48 C34 24, 86 24, 88 48 C80 36, 68 35, 58 43 C48 35, 38 38, 32 48 Z" fill="#6b4423"/>
+
+          <!-- Eyes & Round Silver Glasses -->
+          <circle cx="48" cy="53" r="3.5" fill="#3b2314"/>
+          <circle cx="49" cy="52" r="1.2" fill="#ffffff"/>
+          <circle cx="72" cy="53" r="3.5" fill="#3b2314"/>
+          <circle cx="73" cy="52" r="1.2" fill="#ffffff"/>
+          <circle cx="48" cy="53" r="9.5" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+          <circle cx="72" cy="53" r="9.5" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+          <line x1="57.5" y1="53" x2="62.5" y2="53" stroke="#94a3b8" stroke-width="1.8"/>
+
+          ${mouthSVG}
+        </svg>
+      `;
+    }
+
+    function renderXiaoxinSVG(state = 'normal') {
+      const eyes = state === 'dizzy'
+        ? `<text x="31" y="42" font-size="10" font-weight="900" fill="#1e293b">@</text>
+           <text x="49" y="42" font-size="10" font-weight="900" fill="#1e293b">@</text>
+           <path d="M66 26 Q70 33 66 36 Q62 33 66 26 Z" fill="#38bdf8"/>`
+        : state === 'happy'
+        ? `<text x="30" y="43" font-size="11" fill="#eab308">★</text>
+           <text x="48" y="43" font-size="11" fill="#eab308">★</text>`
+        : `<circle cx="35" cy="39" r="2.8" fill="#1e293b"/>
+           <circle cx="53" cy="39" r="2.8" fill="#1e293b"/>`;
+
+      const mouth = state === 'dizzy'
+        ? `<path d="M38 53 Q44 48 50 53" fill="none" stroke="#1e293b" stroke-width="2"/>`
+        : `<path d="M37 50 Q44 58 51 50 Z" fill="#f43f5e"/>`;
+
+      return `
+        <svg viewBox="0 0 88 88" class="w-full h-full">
+          <path d="M22 64 L66 64 L72 84 L16 84 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+          <polygon points="44,64 34,64 38,72" fill="#ffffff"/>
+          <polygon points="44,64 54,64 50,72" fill="#ffffff"/>
+          <circle cx="44" cy="40" r="22" fill="#fde6d8"/>
+          <path d="M22 36 C22 16, 66 16, 66 36 C58 26, 30 26, 22 36 Z" fill="#1e293b"/>
+          <circle cx="35" cy="39" r="7.5" fill="rgba(255,255,255,0.4)" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="53" cy="39" r="7.5" fill="rgba(255,255,255,0.4)" stroke="#1e293b" stroke-width="2"/>
+          <line x1="42.5" y1="39" x2="45.5" y2="39" stroke="#1e293b" stroke-width="2"/>
+          ${eyes}
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    function renderXiaotaiSVG(state = 'normal') {
+      const brow = state === 'confused'
+        ? `<line x1="28" y1="31" x2="39" y2="34" stroke="#1e293b" stroke-width="2.5"/>
+           <line x1="60" y1="31" x2="49" y2="34" stroke="#1e293b" stroke-width="2.5"/>`
+        : `<line x1="28" y1="34" x2="39" y2="32" stroke="#1e293b" stroke-width="2.5"/>
+           <line x1="60" y1="34" x2="49" y2="32" stroke="#1e293b" stroke-width="2.5"/>`;
+
+      const mouth = state === 'confused'
+        ? `<path d="M36 53 Q44 49 52 54" fill="none" stroke="#1e293b" stroke-width="2.5"/>`
+        : `<path d="M35 49 Q44 59 53 49 Z" fill="#ef4444" stroke="#1e293b" stroke-width="1.5"/>`;
+
+      return `
+        <svg viewBox="0 0 88 88" class="w-full h-full">
+          <path d="M18 62 L70 62 L76 84 L12 84 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+          <polyline points="20,73 30,68 38,76 46,68 54,76 62,68 68,73" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="44" cy="40" r="23" fill="#fed7aa"/>
+          <path d="M21 35 L25 20 L33 26 L44 17 L55 26 L63 20 L67 35 C56 27, 32 27, 21 35 Z" fill="#1e293b"/>
+          ${brow}
+          <circle cx="35" cy="39" r="3" fill="#1e293b"/>
+          <circle cx="53" cy="39" r="3" fill="#1e293b"/>
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    function setPrincipalMood(mood) {
+      document.getElementById('principal-svg-container').innerHTML = renderPrincipalSVG(mood);
+    }
+
+    function setStudentsMood(xiaoxinState, xiaoxinLabel, xiaotaiState, xiaotaiLabel) {
+      document.getElementById('xiaoxin-svg-container').innerHTML = renderXiaoxinSVG(xiaoxinState);
+      document.getElementById('xiaoxin-status').textContent = xiaoxinLabel;
+      document.getElementById('xiaotai-svg-container').innerHTML = renderXiaotaiSVG(xiaotaiState);
+      document.getElementById('xiaotai-status').textContent = xiaotaiLabel;
+    }
+
+    let lastDialogue = '';
+    let typewriterTimer = null;
+
+    function speak(text, speaker = '小叮鈴校長') {
+      lastDialogue = text;
+      document.getElementById('speaker-tag').textContent = speaker;
+      const el = document.getElementById('rpg-dialogue-text');
+      clearInterval(typewriterTimer);
+      el.textContent = '';
+      let idx = 0;
+      typewriterTimer = setInterval(() => {
+        el.textContent += text.charAt(idx);
+        idx++;
+        if (idx >= text.length) clearInterval(typewriterTimer);
+      }, 20);
+    }
+
+    function replayDialogue() {
+      if (lastDialogue) speak(lastDialogue);
+    }
+
+    // =========================================================================
+    // 4. DORAYAKI SCORE & RANK PROGRESSION SYSTEM
+    // =========================================================================
+    let dorayakiScore = 0;
+
+    function addDorayaki(points) {
+      dorayakiScore += points;
+      document.getElementById('dorayaki-count').textContent = dorayakiScore;
+      const badge = document.getElementById('player-rank-badge');
+      if (dorayakiScore >= 24) {
+        badge.textContent = 'Lv.4 新泰方程式大師 👑';
+        badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow';
+      } else if (dorayakiScore >= 14) {
+        badge.textContent = 'Lv.3 任意門魔法師 ✨';
+      } else if (dorayakiScore >= 6) {
+        badge.textContent = 'Lv.2 天平平衡達人 ⚖️';
+      }
+    }
+
+    // =========================================================================
+    // 5. THEME & STAGE NAVIGATION
+    // =========================================================================
+    function setTheme(themeClass, btn) {
+      document.body.className = `${themeClass} selection:bg-amber-300 selection:text-slate-900`;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('ring-2', 'ring-sky-500', 'scale-110'));
+      if (btn) btn.classList.add('ring-2', 'ring-sky-500', 'scale-110');
+      playTone(660, 0.1, 'sine');
+    }
+
+    function switchStage(stageNum) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`stage-${stageNum}`).classList.remove('hidden');
+
+      document.querySelectorAll('.stage-tab').forEach(t => {
+        t.classList.remove('border-sky-500', 'bg-sky-500/15', 'ring-2', 'ring-sky-400');
+      });
+      const activeTab = document.getElementById(`tab-stage-${stageNum}`);
+      activeTab.classList.add('border-sky-500', 'bg-sky-500/15', 'ring-2', 'ring-sky-400');
+
+      playTone(587.33, 0.12, 'triangle');
+
+      if (stageNum === 1) {
+        speak('歡迎來到第一關！這裡有單步驟與多步驟天平實驗，我們會把每一步操作、化簡與最後的 x = 答案 完整寫出來喔！');
+      } else if (stageNum === 2) {
+        speak('來到第二關「任意門劇場」！點擊發光方塊，就能看見它沿著虛線弧線飛越任意門並自動變號，一路算到最後答案！');
+      } else if (stageNum === 3) {
+        speak('第三關是進階修練場！特別小心「括號前面有負號」以及「去分母時每一項都要同乘」的陷阱喔！');
+      } else if (stageNum === 4) {
+        speak('歡迎來到新泰實戰道館！選出你的組隊夥伴挑戰自我評量，還能幫小翊抓出算式裡的計算地雷！');
+      }
+    }
+
+    // =========================================================================
+    // 6. STAGE 1: COMPLETE MULTI-STEP BALANCE SCALE LAB (EQUALITY AXIOMS)
+    // =========================================================================
+    const scalePresets = [
+      {
+        title: '例2：x − 7 = 15',
+        axiom: '等量加法公理（一步完成）',
+        initLeftHTML: `<span class="math-var">x</span> <span class="math-op">−</span> 7`,
+        initRightHTML: `15`,
+        initLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: '-7', color: '#e11d48' }],
+        initRightBlocks: [{ label: '15', color: '#ea580c' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 22 代入原式，左邊 = 22 − 7 = 15 = 右邊，等式成立 ✓`,
+        steps: [
+          {
+            goal: '消去左邊的 − 7，讓左邊只剩下 x',
+            hint: '等號兩邊「同時加 7」，讓 − 7 + 7 抵消為 0！',
+            opLabel: '同加 7 (+ 7)',
+            leftOpText: '左邊 + 7',
+            rightOpText: '右邊 + 7',
+            opLeftHTML: `<span class="math-var">x</span> − 7 <span class="text-emerald-400 font-black">+ 7</span>`,
+            opRightHTML: `15 <span class="text-emerald-400 font-black">+ 7</span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `22`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: '-7', color: '#e11d48', anim: 'cancel' },
+              { label: '+7', color: '#10b981', anim: 'drop-cancel' }
+            ],
+            opRightBlocks: [
+              { label: '15', color: '#ea580c' },
+              { label: '+7', color: '#10b981', anim: 'drop' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '22', color: '#16a34a' }],
+            narrate: '兩邊同時加上 7，左邊 −7 與 +7 互相抵消，右邊 15 + 7 = 22，求出最終解 x = 22！'
+          }
+        ]
+      },
+      {
+        title: '例3：23 = x + 17',
+        axiom: '等量減法公理（一步完成）',
+        initLeftHTML: `23`,
+        initRightHTML: `<span class="math-var">x</span> <span class="math-op">+</span> 17`,
+        initLeftBlocks: [{ label: '23', color: '#ea580c' }],
+        initRightBlocks: [{ label: 'x', color: '#0284c7' }, { label: '+17', color: '#f59e0b' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 6 代入原式，右邊 = 6 + 17 = 23 = 左邊，等式成立 ✓`,
+        steps: [
+          {
+            goal: '消去右邊的 + 17，讓右邊只剩下 x',
+            hint: '等號兩邊「同時減 17」，拿走多餘的 17！',
+            opLabel: '同減 17 (− 17)',
+            leftOpText: '左邊 − 17',
+            rightOpText: '右邊 − 17',
+            opLeftHTML: `23 <span class="text-amber-400 font-black">− 17</span>`,
+            opRightHTML: `<span class="math-var">x</span> + 17 <span class="text-amber-400 font-black">− 17</span>`,
+            resLeftHTML: `6`,
+            resRightHTML: `<span class="math-var">x</span>（即 <span class="math-var">x</span> = 6）`,
+            opLeftBlocks: [
+              { label: '23', color: '#ea580c' },
+              { label: '-17', color: '#f43f5e', anim: 'drop' }
+            ],
+            opRightBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: '+17', color: '#f59e0b', anim: 'cancel' },
+              { label: '-17', color: '#f43f5e', anim: 'drop-cancel' }
+            ],
+            resLeftBlocks: [{ label: '6', color: '#16a34a' }],
+            resRightBlocks: [{ label: 'x', color: '#0284c7' }],
+            narrate: '兩邊同時減去 17，右邊 +17 與 −17 抵消，左邊 23 − 17 = 6，得到 6 = x，習慣寫成 x = 6！'
+          }
+        ]
+      },
+      {
+        title: '例4：x/7 = −3',
+        axiom: '等量乘法公理（一步完成）',
+        initLeftHTML: `<span class="math-frac"><span class="num"><span class="math-var">x</span></span><span class="den">7</span></span>`,
+        initRightHTML: `−3`,
+        initLeftBlocks: [{ label: 'x/7', color: '#0284c7' }],
+        initRightBlocks: [{ label: '-3', color: '#e11d48' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = −21 代入原式，左邊 = (−21) ÷ 7 = −3 = 右邊 ✓`,
+        steps: [
+          {
+            goal: '消去分母 7，讓左邊變成完整的 1 個 x',
+            hint: 'x/7 就是 x ÷ 7，所以等號兩邊「同時乘以 7」！',
+            opLabel: '同乘以 7 (× 7)',
+            leftOpText: '左邊 × 7',
+            rightOpText: '右邊 × 7',
+            opLeftHTML: `<span class="math-frac"><span class="num"><span class="math-var">x</span></span><span class="den">7</span></span> <span class="text-sky-400 font-black">× 7</span>`,
+            opRightHTML: `(−3) <span class="text-sky-400 font-black">× 7</span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `−21`,
+            opLeftBlocks: [
+              { label: 'x/7', color: '#0284c7' },
+              { label: '×7', color: '#38bdf8', anim: 'drop' }
+            ],
+            opRightBlocks: [
+              { label: '-3', color: '#e11d48' },
+              { label: '×7', color: '#38bdf8', anim: 'drop' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '-21', color: '#16a34a' }],
+            narrate: '兩邊同時乘以 7，左邊約分後變成完整的 x，右邊 (−3) × 7 = −21，求出最終解 x = −21！'
+          }
+        ]
+      },
+      {
+        title: '例5：3x = 12',
+        axiom: '等量除法公理（一步完成）',
+        initLeftHTML: `3<span class="math-var">x</span>`,
+        initRightHTML: `12`,
+        initLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }],
+        initRightBlocks: [{ label: '4', color: '#ea580c' }, { label: '4', color: '#ea580c' }, { label: '4', color: '#ea580c' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 4 代入原式，左邊 = 3 × 4 = 12 = 右邊 ✓`,
+        steps: [
+          {
+            goal: '將 3 個 x 平分成 3 等分，求出 1 個 x',
+            hint: '等號兩邊「同時除以 3」，各留下 1 份！',
+            opLabel: '同除以 3 (÷ 3)',
+            leftOpText: '左邊 ÷ 3',
+            rightOpText: '右邊 ÷ 3',
+            opLeftHTML: `<span class="math-frac"><span class="num">3<span class="math-var">x</span></span><span class="den text-amber-400">3</span></span>`,
+            opRightHTML: `<span class="math-frac"><span class="num">12</span><span class="den text-amber-400">3</span></span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `4`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: 'x', color: '#0284c7', anim: 'fly' },
+              { label: 'x', color: '#0284c7', anim: 'fly' }
+            ],
+            opRightBlocks: [
+              { label: '4', color: '#ea580c' },
+              { label: '4', color: '#ea580c', anim: 'fly' },
+              { label: '4', color: '#ea580c', anim: 'fly' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '4', color: '#16a34a' }],
+            narrate: '兩邊同時除以 3，各只留下 1 等分，立刻求出最終解 x = 4！'
+          }
+        ]
+      },
+      {
+        title: '兩步題1：3x + 5 = 14',
+        axiom: '等量減法 ＋ 等量除法（完整兩步）',
+        initLeftHTML: `3<span class="math-var">x</span> <span class="math-op">+</span> 5`,
+        initRightHTML: `14`,
+        initLeftBlocks: [
+          { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' },
+          { label: '+5', color: '#f59e0b' }
+        ],
+        initRightBlocks: [{ label: '14', color: '#ea580c' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 3 代入原式，左邊 = 3 × 3 + 5 = 14 = 右邊 ✓`,
+        steps: [
+          {
+            goal: '【第 1 步】先消去左邊的 + 5，讓左邊只剩下 3x',
+            hint: '使用等量減法公理：等號兩邊「同時減 5」！',
+            opLabel: '同減 5 (− 5)',
+            leftOpText: '左邊 − 5',
+            rightOpText: '右邊 − 5',
+            opLeftHTML: `3<span class="math-var">x</span> + 5 <span class="text-amber-400 font-black">− 5</span>`,
+            opRightHTML: `14 <span class="text-amber-400 font-black">− 5</span>`,
+            resLeftHTML: `3<span class="math-var">x</span>`,
+            resRightHTML: `9`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' },
+              { label: '+5', color: '#f59e0b', anim: 'cancel' },
+              { label: '-5', color: '#f43f5e', anim: 'drop-cancel' }
+            ],
+            opRightBlocks: [
+              { label: '14', color: '#ea580c' },
+              { label: '-5', color: '#f43f5e', anim: 'drop' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '3', color: '#ea580c' }, { label: '3', color: '#ea580c' }, { label: '3', color: '#ea580c' }],
+            narrate: '第 1 步完成！兩邊同減 5，+5 與 −5 抵消，化簡得到 3x = 9。接著進行第 2 步求出 1 個 x！'
+          },
+          {
+            goal: '【第 2 步】將 3x = 9 平分成 3 份，求出最終解 x',
+            hint: '使用等量除法公理：等號兩邊「同時除以 3」！',
+            opLabel: '同除以 3 (÷ 3)',
+            leftOpText: '左邊 ÷ 3',
+            rightOpText: '右邊 ÷ 3',
+            opLeftHTML: `<span class="math-frac"><span class="num">3<span class="math-var">x</span></span><span class="den text-sky-400">3</span></span>`,
+            opRightHTML: `<span class="math-frac"><span class="num">9</span><span class="den text-sky-400">3</span></span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `3`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: 'x', color: '#0284c7', anim: 'fly' },
+              { label: 'x', color: '#0284c7', anim: 'fly' }
+            ],
+            opRightBlocks: [
+              { label: '3', color: '#ea580c' },
+              { label: '3', color: '#ea580c', anim: 'fly' },
+              { label: '3', color: '#ea580c', anim: 'fly' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '3', color: '#16a34a' }],
+            narrate: '第 2 步完成！兩邊同除以 3，9 ÷ 3 = 3，順利算出最終解答 x = 3！'
+          }
+        ]
+      },
+      {
+        title: '兩步題2：2x − 5 = 9',
+        axiom: '等量加法 ＋ 等量除法（完整兩步）',
+        initLeftHTML: `2<span class="math-var">x</span> <span class="math-op">−</span> 5`,
+        initRightHTML: `9`,
+        initLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: '-5', color: '#e11d48' }],
+        initRightBlocks: [{ label: '9', color: '#ea580c' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 7 代入原式，左邊 = 2 × 7 − 5 = 9 = 右邊 ✓`,
+        steps: [
+          {
+            goal: '【第 1 步】先消去左邊的 − 5，讓左邊只剩下 2x',
+            hint: '使用等量加法公理：等號兩邊「同時加 5」！',
+            opLabel: '同加 5 (+ 5)',
+            leftOpText: '左邊 + 5',
+            rightOpText: '右邊 + 5',
+            opLeftHTML: `2<span class="math-var">x</span> − 5 <span class="text-emerald-400 font-black">+ 5</span>`,
+            opRightHTML: `9 <span class="text-emerald-400 font-black">+ 5</span>`,
+            resLeftHTML: `2<span class="math-var">x</span>`,
+            resRightHTML: `14`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' },
+              { label: '-5', color: '#e11d48', anim: 'cancel' },
+              { label: '+5', color: '#10b981', anim: 'drop-cancel' }
+            ],
+            opRightBlocks: [
+              { label: '9', color: '#ea580c' },
+              { label: '+5', color: '#10b981', anim: 'drop' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '7', color: '#ea580c' }, { label: '7', color: '#ea580c' }],
+            narrate: '第 1 步完成！兩邊同加 5，−5 與 +5 抵消，化簡得到 2x = 14。接著進行第 2 步！'
+          },
+          {
+            goal: '【第 2 步】將 2x = 14 平分成 2 份，求出最終解 x',
+            hint: '使用等量除法公理：等號兩邊「同時除以 2」！',
+            opLabel: '同除以 2 (÷ 2)',
+            leftOpText: '左邊 ÷ 2',
+            rightOpText: '右邊 ÷ 2',
+            opLeftHTML: `<span class="math-frac"><span class="num">2<span class="math-var">x</span></span><span class="den text-sky-400">2</span></span>`,
+            opRightHTML: `<span class="math-frac"><span class="num">14</span><span class="den text-sky-400">2</span></span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `7`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: 'x', color: '#0284c7', anim: 'fly' }
+            ],
+            opRightBlocks: [
+              { label: '7', color: '#ea580c' },
+              { label: '7', color: '#ea580c', anim: 'fly' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '7', color: '#16a34a' }],
+            narrate: '第 2 步完成！兩邊同除以 2，14 ÷ 2 = 7，順利算出最終解答 x = 7！'
+          }
+        ]
+      },
+      {
+        title: '例6：5x = 2x + 6',
+        axiom: '等量減法(含x項) ＋ 等量除法（完整兩步）',
+        initLeftHTML: `5<span class="math-var">x</span>`,
+        initRightHTML: `2<span class="math-var">x</span> <span class="math-op">+</span> 6`,
+        initLeftBlocks: [
+          { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' },
+          { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }
+        ],
+        initRightBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: '+6', color: '#ea580c' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 2 代入原式，左邊 = 5×2 = 10，右邊 = 2×2 + 6 = 10 ✓`,
+        steps: [
+          {
+            goal: '【第 1 步】消去右邊的 2x，讓未知數集中到左邊',
+            hint: '等號兩邊「同時減 2x」，右邊的 2x − 2x 就會抵消！',
+            opLabel: '同減 2x (− 2x)',
+            leftOpText: '左邊 − 2x',
+            rightOpText: '右邊 − 2x',
+            opLeftHTML: `5<span class="math-var">x</span> <span class="text-rose-400 font-black">− 2<span class="math-var">x</span></span>`,
+            opRightHTML: `2<span class="math-var">x</span> + 6 <span class="text-rose-400 font-black">− 2<span class="math-var">x</span></span>`,
+            resLeftHTML: `3<span class="math-var">x</span>`,
+            resRightHTML: `6`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' },
+              { label: 'x', color: '#0284c7', anim: 'cancel' }, { label: 'x', color: '#0284c7', anim: 'cancel' }
+            ],
+            opRightBlocks: [
+              { label: 'x', color: '#0284c7', anim: 'cancel' }, { label: 'x', color: '#0284c7', anim: 'cancel' },
+              { label: '+6', color: '#ea580c' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }, { label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '2', color: '#ea580c' }, { label: '2', color: '#ea580c' }, { label: '2', color: '#ea580c' }],
+            narrate: '第 1 步完成！兩邊同減 2x，化簡得到 3x = 6。接著進行第 2 步求出 1 個 x！'
+          },
+          {
+            goal: '【第 2 步】將 3x = 6 平分成 3 份，求出最終解 x',
+            hint: '使用等量除法公理：等號兩邊「同時除以 3」！',
+            opLabel: '同除以 3 (÷ 3)',
+            leftOpText: '左邊 ÷ 3',
+            rightOpText: '右邊 ÷ 3',
+            opLeftHTML: `<span class="math-frac"><span class="num">3<span class="math-var">x</span></span><span class="den text-sky-400">3</span></span>`,
+            opRightHTML: `<span class="math-frac"><span class="num">6</span><span class="den text-sky-400">3</span></span>`,
+            resLeftHTML: `<span class="math-var">x</span>`,
+            resRightHTML: `2`,
+            opLeftBlocks: [
+              { label: 'x', color: '#0284c7' },
+              { label: 'x', color: '#0284c7', anim: 'fly' },
+              { label: 'x', color: '#0284c7', anim: 'fly' }
+            ],
+            opRightBlocks: [
+              { label: '2', color: '#ea580c' },
+              { label: '2', color: '#ea580c', anim: 'fly' },
+              { label: '2', color: '#ea580c', anim: 'fly' }
+            ],
+            resLeftBlocks: [{ label: 'x', color: '#0284c7' }],
+            resRightBlocks: [{ label: '2', color: '#16a34a' }],
+            narrate: '第 2 步完成！兩邊同除以 3，6 ÷ 3 = 2，求出最終解 x = 2！'
+          }
+        ]
+      }
+    ];
+
+    let currentScaleIdx = 0;
+    let currentScaleStepIdx = 0;
+    let scaleLeftDone = false;
+    let scaleRightDone = false;
+    let scaleCompletedLines = []; // stores { opLine, resLine } for each finished step
+    let scaleProblemFinished = false;
+    let scaleAutoTimer = null;
+
+    function drawPanBlocks(containerId, centerX, blocks) {
+      const container = document.getElementById(containerId);
+      const itemW = blocks.length >= 5 ? 34 : 40;
+      const gap = blocks.length >= 5 ? 3 : 5;
+      const totalWidth = blocks.length * itemW + (blocks.length - 1) * gap;
+      let startX = centerX - totalWidth / 2;
+      let svg = '';
+      blocks.forEach((b, i) => {
+        const x = startX + i * (itemW + gap);
+        let animClass = '';
+        if (b.anim === 'drop') animClass = 'anim-weight-drop';
+        else if (b.anim === 'cancel' || b.anim === 'drop-cancel') animClass = 'anim-weight-cancel';
+        else if (b.anim === 'fly') animClass = 'anim-weight-fly-away';
+
+        svg += `
+          <g class="${animClass}">
+            <rect x="${x}" y="155" width="${itemW}" height="36" rx="8" fill="${b.color}" stroke="#ffffff" stroke-width="2"/>
+            <text x="${x + itemW / 2}" y="178" font-size="${blocks.length >= 5 ? 12 : 14}" font-weight="900" fill="#ffffff" text-anchor="middle">${b.label}</text>
+          </g>
+        `;
+      });
+      container.innerHTML = svg;
+    }
+
+    function renderScaleHistory() {
+      const preset = scalePresets[currentScaleIdx];
+      const box = document.getElementById('scale-history-box');
+      let html = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black px-2 py-0.5 rounded bg-slate-200 text-slate-700">原式</span>
+          <span class="math-expr">${preset.initLeftHTML} <span class="math-op">=</span> ${preset.initRightHTML}</span>
+        </div>
+      `;
+
+      scaleCompletedLines.forEach((line, idx) => {
+        const isLast = idx === preset.steps.length - 1;
+        html += `
+          <div class="pl-3 border-l-4 border-sky-400 space-y-1 animate-pop">
+            <div class="text-xs font-black text-sky-700">⬇ 第 ${idx + 1} 步操作（${line.opLabel}）：</div>
+            <div class="math-expr text-slate-700">${line.opLeftHTML} <span class="math-op">=</span> ${line.opRightHTML}</div>
+            <div class="text-xs font-black text-slate-500">⬇ 化簡得：</div>
+            <div class="math-expr ${isLast ? 'text-emerald-700 text-lg sm:text-xl font-black bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-300' : 'text-indigo-700 font-black'}">
+              ${line.resLeftHTML} <span class="math-op">=</span> ${line.resRightHTML}
+              ${isLast ? '<span class="ml-2 text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">最終解答</span>' : ''}
+            </div>
+          </div>
+        `;
+      });
+
+      if (scaleProblemFinished) {
+        html += `
+          <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-black text-amber-950 animate-pop">
+            🔍 ${preset.verificationHTML}
+          </div>
+        `;
+      } else {
+        const stepObj = preset.steps[currentScaleStepIdx];
+        html += `
+          <div class="text-xs font-bold text-pink-600 pt-1">
+            👉 待執行：第 ${currentScaleStepIdx + 1} 步（${stepObj.opLabel}）
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function updateScaleStepControls() {
+      const preset = scalePresets[currentScaleIdx];
+      const totalSteps = preset.steps.length;
+      const progressEl = document.getElementById('scale-step-progress');
+      const subBadge = document.getElementById('scale-substep-badge');
+      const goalEl = document.getElementById('scale-goal-text');
+      const hintEl = document.getElementById('scale-hint-text');
+      const bothBtn = document.getElementById('scale-both-btn');
+
+      if (scaleProblemFinished) {
+        progressEl.textContent = `步驟進度：全部 ${totalSteps} 步完成 ✓`;
+        subBadge.textContent = '🎉 求解完成';
+        goalEl.textContent = '已完整求出未知數 x 的解並完成驗算！';
+        hintEl.textContent = '你可以點擊「重播本步動畫」或切換上方其他例題繼續練習！';
+        bothBtn.textContent = '🎉 本題已全部解完！';
+        bothBtn.disabled = true;
+        bothBtn.classList.add('opacity-60');
+        document.getElementById('scale-left-buttons').innerHTML = `<div class="text-xs text-center font-bold text-emerald-700 py-2">已完成</div>`;
+        document.getElementById('scale-right-buttons').innerHTML = `<div class="text-xs text-center font-bold text-emerald-700 py-2">已完成</div>`;
+      } else {
+        const stepObj = preset.steps[currentScaleStepIdx];
+        progressEl.textContent = `步驟進度：第 ${currentScaleStepIdx + 1} / ${totalSteps} 步`;
+        subBadge.textContent = `第 ${currentScaleStepIdx + 1} / ${totalSteps} 步`;
+        goalEl.textContent = stepObj.goal;
+        hintEl.textContent = stepObj.hint;
+        bothBtn.disabled = false;
+        bothBtn.classList.remove('opacity-60');
+        bothBtn.textContent = `✨ 執行第 ${currentScaleStepIdx + 1} 步：兩邊${stepObj.opLabel}`;
+
+        document.getElementById('scale-left-buttons').innerHTML = `
+          <button onclick="applySingleScaleSide('left')" class="w-full py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow transition active:scale-95">
+            ${stepObj.leftOpText}
+          </button>
+        `;
+        document.getElementById('scale-right-buttons').innerHTML = `
+          <button onclick="applySingleScaleSide('right')" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow transition active:scale-95">
+            ${stepObj.rightOpText}
+          </button>
+        `;
+      }
+    }
+
+    function evaluateScaleState(isReplay = false) {
+      const preset = scalePresets[currentScaleIdx];
+      const beam = document.getElementById('scale-beam-group');
+      const statusPill = document.getElementById('scale-status-pill');
+      const eqDisplay = document.getElementById('scale-equation-display');
+
+      if (scaleProblemFinished && !isReplay) {
+        beam.style.transform = 'rotate(0deg)';
+        const lastLine = scaleCompletedLines[scaleCompletedLines.length - 1];
+        eqDisplay.innerHTML = `
+          <span class="math-expr">${lastLine.resLeftHTML}</span>
+          <span class="text-amber-400">=</span>
+          <span class="math-expr text-emerald-400">${lastLine.resRightHTML}</span>
+        `;
+        renderScaleHistory();
+        updateScaleStepControls();
+        return;
+      }
+
+      const stepObj = preset.steps[currentScaleStepIdx];
+      const prevLeftHTML = currentScaleStepIdx === 0 ? preset.initLeftHTML : scaleCompletedLines[currentScaleStepIdx - 1].resLeftHTML;
+      const prevRightHTML = currentScaleStepIdx === 0 ? preset.initRightHTML : scaleCompletedLines[currentScaleStepIdx - 1].resRightHTML;
+      const prevLeftBlocks = currentScaleStepIdx === 0 ? preset.initLeftBlocks : scaleCompletedLines[currentScaleStepIdx - 1].resLeftBlocks;
+      const prevRightBlocks = currentScaleStepIdx === 0 ? preset.initRightBlocks : scaleCompletedLines[currentScaleStepIdx - 1].resRightBlocks;
+
+      if (scaleLeftDone && scaleRightDone) {
+        // Both sides applied! Show flying/canceling weights first, then settle to simplified state
+        beam.style.transform = 'rotate(0deg)';
+        statusPill.textContent = `✨ 第 ${currentScaleStepIdx + 1} 步兩邊同步操作中...`;
+        statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-sky-500 text-white';
+
+        eqDisplay.innerHTML = `
+          <span class="math-expr">${stepObj.opLeftHTML}</span>
+          <span class="text-amber-400">=</span>
+          <span class="math-expr">${stepObj.opRightHTML}</span>
+        `;
+        drawPanBlocks('scale-left-items', 140, stepObj.opLeftBlocks);
+        drawPanBlocks('scale-right-items', 480, stepObj.opRightBlocks);
+        playSoundEffect('step');
+
+        setTimeout(() => {
+          eqDisplay.innerHTML = `
+            <span class="math-expr">${stepObj.resLeftHTML}</span>
+            <span class="text-amber-400">=</span>
+            <span class="math-expr text-emerald-400">${stepObj.resRightHTML}</span>
+          `;
+          drawPanBlocks('scale-left-items', 140, stepObj.resLeftBlocks);
+          drawPanBlocks('scale-right-items', 480, stepObj.resRightBlocks);
+
+          if (!isReplay) {
+            scaleCompletedLines.push({
+              opLabel: stepObj.opLabel,
+              opLeftHTML: stepObj.opLeftHTML,
+              opRightHTML: stepObj.opRightHTML,
+              resLeftHTML: stepObj.resLeftHTML,
+              resRightHTML: stepObj.resRightHTML,
+              resLeftBlocks: stepObj.resLeftBlocks,
+              resRightBlocks: stepObj.resRightBlocks
+            });
+
+            speak(stepObj.narrate);
+
+            if (currentScaleStepIdx < preset.steps.length - 1) {
+              currentScaleStepIdx++;
+              scaleLeftDone = false;
+              scaleRightDone = false;
+              statusPill.textContent = '⚖️ 平衡化簡完成！請繼續下一步';
+              statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-indigo-600 text-white';
+              setStudentsMood('normal', '進入下一步！', 'normal', '繼續加油！');
+            } else {
+              scaleProblemFinished = true;
+              statusPill.textContent = '🎉 全部步驟完成！求出最終解！';
+              statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-500 text-white animate-bounce';
+              playSoundEffect('correct');
+              launchConfetti();
+              addDorayaki(2);
+              setPrincipalMood('cheer');
+              setStudentsMood('happy', '算出最終答案啦！', 'normal', '步驟超清楚！');
+            }
+          } else {
+            statusPill.textContent = '⚖️ 本步動畫重播完畢';
+            statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-500 text-white';
+          }
+
+          renderScaleHistory();
+          updateScaleStepControls();
+        }, 850);
+
+      } else if (scaleLeftDone && !scaleRightDone) {
+        beam.style.transform = 'rotate(-11deg)';
+        statusPill.textContent = '⚠️ 只動左邊，天平傾斜了！快按右邊操作';
+        statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-rose-500 text-white animate-pulse';
+        eqDisplay.innerHTML = `
+          <span class="math-expr">${stepObj.opLeftHTML}</span>
+          <span class="text-rose-500">≠</span>
+          <span class="math-expr">${prevRightHTML}</span>
+        `;
+        drawPanBlocks('scale-left-items', 140, stepObj.opLeftBlocks);
+        playSoundEffect('tilt');
+        setPrincipalMood('remind');
+        setStudentsMood('dizzy', '哇啊！天平傾斜了！', 'confused', '快按右邊操作！');
+        speak('小心！你只對等號左邊做運算，天平傾斜啦！快點擊「只操作等號右邊」讓兩邊維持相等！');
+      } else if (!scaleLeftDone && scaleRightDone) {
+        beam.style.transform = 'rotate(11deg)';
+        statusPill.textContent = '⚠️ 只動右邊，天平傾斜了！快按左邊操作';
+        statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-rose-500 text-white animate-pulse';
+        eqDisplay.innerHTML = `
+          <span class="math-expr">${prevLeftHTML}</span>
+          <span class="text-rose-500">≠</span>
+          <span class="math-expr">${stepObj.opRightHTML}</span>
+        `;
+        drawPanBlocks('scale-right-items', 480, stepObj.opRightBlocks);
+        playSoundEffect('tilt');
+        setPrincipalMood('remind');
+        setStudentsMood('dizzy', '救命啊！傾斜了！', 'confused', '快按左邊操作！');
+        speak('等號右邊已經改變了，左邊也要做一模一樣的運算，等式才會成立喔！');
+      } else {
+        beam.style.transform = 'rotate(0deg)';
+        statusPill.textContent = '⚖️ 天平平衡中';
+        statusPill.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-500 text-white';
+        eqDisplay.innerHTML = `
+          <span class="math-expr">${prevLeftHTML}</span>
+          <span class="text-amber-400">=</span>
+          <span class="math-expr">${prevRightHTML}</span>
+        `;
+        drawPanBlocks('scale-left-items', 140, prevLeftBlocks);
+        drawPanBlocks('scale-right-items', 480, prevRightBlocks);
+        renderScaleHistory();
+        updateScaleStepControls();
+      }
+    }
+
+    function loadScalePreset(idx) {
+      clearInterval(scaleAutoTimer);
+      currentScaleIdx = idx;
+      currentScaleStepIdx = 0;
+      scaleLeftDone = false;
+      scaleRightDone = false;
+      scaleCompletedLines = [];
+      scaleProblemFinished = false;
+
+      document.querySelectorAll('.scale-preset-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-sky-600 text-white shadow'
+          : 'scale-preset-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-sky-100';
+      });
+
+      const preset = scalePresets[idx];
+      document.getElementById('scale-axiom-badge').textContent = preset.axiom;
+      setPrincipalMood('smile');
+      setStudentsMood('normal', '觀察天平中', 'normal', '準備操作！');
+      evaluateScaleState(false);
+    }
+
+    function applySingleScaleSide(side) {
+      if (scaleProblemFinished) return;
+      if (side === 'left') scaleLeftDone = true;
+      if (side === 'right') scaleRightDone = true;
+      evaluateScaleState(false);
+    }
+
+    function executeCurrentScaleStep() {
+      if (scaleProblemFinished) return;
+      scaleLeftDone = true;
+      scaleRightDone = true;
+      evaluateScaleState(false);
+    }
+
+    function autoPlayAllScaleSteps() {
+      clearInterval(scaleAutoTimer);
+      if (scaleProblemFinished) {
+        loadScalePreset(currentScaleIdx);
+      }
+      executeCurrentScaleStep();
+      scaleAutoTimer = setInterval(() => {
+        if (scaleProblemFinished) {
+          clearInterval(scaleAutoTimer);
+        } else {
+          executeCurrentScaleStep();
+        }
+      }, 1750);
+    }
+
+    function replayCurrentScaleAnim() {
+      const targetIdx = scaleCompletedLines.length > 0
+        ? (scaleProblemFinished ? scaleCompletedLines.length - 1 : currentScaleStepIdx - 1)
+        : 0;
+      if (scaleCompletedLines.length === 0) {
+        executeCurrentScaleStep();
+        return;
+      }
+      const savedCurrentIdx = currentScaleStepIdx;
+      const savedFinished = scaleProblemFinished;
+      currentScaleStepIdx = targetIdx;
+      scaleLeftDone = true;
+      scaleRightDone = true;
+      evaluateScaleState(true);
+      setTimeout(() => {
+        currentScaleStepIdx = savedCurrentIdx;
+        scaleProblemFinished = savedFinished;
+        scaleLeftDone = false;
+        scaleRightDone = false;
+      }, 900);
+    }
+
+    function resetCurrentScale() {
+      loadScalePreset(currentScaleIdx);
+    }
+
+    // =========================================================================
+    // 7. STAGE 2: DOKODEMO DOOR VISIBLE FLIGHT & MULTI-STEP THEATER
+    // =========================================================================
+    // Each problem defines complete multi-step transpositions + simplifications!
+    const doorProblems = [
+      {
+        title: '例2：x − 7 = 15',
+        initLeft: [{ text: '<span class="math-var">x</span>', type: 'var' }],
+        initRight: [{ text: '15', type: 'const' }],
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 22 代入原式，左邊 = 22 − 7 = 15 = 右邊，等式成立 ✓`,
+        steps: [
+          {
+            // Before flight: left has [x] and movable [- 7]; right has [15]
+            beforeLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' },
+              { id: 'move-token', text: '− 7', role: 'movable' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '15', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '− 7',
+            toLabel: '+ 7',
+            ruleBadge: '穿越等號！－ 變 ＋',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't2', text: '15', role: 'static' },
+              { id: 'landed-token', text: '+ 7', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 15 <span class="text-pink-600 font-black">+ 7</span>`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 22`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '22', role: 'final' }],
+            narrate: '− 7 沿著弧線穿越任意門移到右邊，減號變加號成為 + 7，化簡 15 + 7 = 22，求出最終解 x = 22！'
+          }
+        ]
+      },
+      {
+        title: '例3：23 = x + 17',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 6 代入原式，右邊 = 6 + 17 = 23 = 左邊，等式成立 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '23', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '<span class="math-var">x</span>', role: 'static' },
+              { id: 'move-token', text: '+ 17', role: 'movable' }
+            ],
+            fromSide: 'right',
+            toSide: 'left',
+            fromLabel: '+ 17',
+            toLabel: '− 17',
+            ruleBadge: '穿越等號！＋ 變 －',
+            afterLeft: [
+              { id: 't1', text: '23', role: 'static' },
+              { id: 'landed-token', text: '− 17', role: 'landed' }
+            ],
+            afterRight: [
+              { id: 't2', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            eqAfterMoveHTML: `23 <span class="text-pink-600 font-black">− 17</span> <span class="math-op">=</span> <span class="math-var">x</span>`,
+            eqSimplifiedHTML: `6 <span class="math-op">=</span> <span class="math-var">x</span>（習慣寫成 <span class="math-var">x</span> <span class="math-op">=</span> 6）`,
+            simplifiedLeft: [{ id: 't1', text: '6', role: 'final' }],
+            simplifiedRight: [{ id: 't2', text: '<span class="math-var">x</span>', role: 'static' }],
+            narrate: '+ 17 穿越任意門移到左邊，加號變減號成為 − 17，化簡 23 − 17 = 6，得到 6 = x，習慣寫成 x = 6！'
+          }
+        ]
+      },
+      {
+        title: '例4：x ÷ 7 = −3',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = −21 代入原式，左邊 = (−21) ÷ 7 = −3 = 右邊 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' },
+              { id: 'move-token', text: '÷ 7', role: 'movable' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '−3', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '÷ 7',
+            toLabel: '× 7',
+            ruleBadge: '穿越等號！÷ 變 ×',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't2', text: '(−3)', role: 'static' },
+              { id: 'landed-token', text: '× 7', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> (−3) <span class="text-pink-600 font-black">× 7</span>`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> −21`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '−21', role: 'final' }],
+            narrate: '÷ 7 穿越任意門移到右邊，除號變乘號成為 × 7，化簡 (−3) × 7 = −21，求出最終解 x = −21！'
+          }
+        ]
+      },
+      {
+        title: '例5：x × 3 = 12',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 4 代入原式，左邊 = 4 × 3 = 12 = 右邊 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' },
+              { id: 'move-token', text: '× 3', role: 'movable' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '12', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '× 3',
+            toLabel: '÷ 3',
+            ruleBadge: '穿越等號！× 變 ÷',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't2', text: '12', role: 'static' },
+              { id: 'landed-token', text: '÷ 3', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 12 <span class="text-pink-600 font-black">÷ 3</span>（即 <span class="math-frac"><span class="num">12</span><span class="den">3</span></span>）`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 4`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '4', role: 'final' }],
+            narrate: '× 3 穿越任意門移到右邊，乘號變除號成為 ÷ 3，化簡 12 ÷ 3 = 4，求出最終解 x = 4！'
+          }
+        ]
+      },
+      {
+        title: '例6：5x = 2x + 6',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = 2 代入原式，左邊 = 5×2 = 10，右邊 = 2×2 + 6 = 10 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '5<span class="math-var">x</span>', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 'move-token', text: '+ 2<span class="math-var">x</span>', role: 'movable' },
+              { id: 't2', text: '+ 6', role: 'static' }
+            ],
+            fromSide: 'right',
+            toSide: 'left',
+            fromLabel: '+ 2x',
+            toLabel: '− 2x',
+            ruleBadge: '第1步：＋2x 變 －2x',
+            afterLeft: [
+              { id: 't1', text: '5<span class="math-var">x</span>', role: 'static' },
+              { id: 'landed-token', text: '− 2<span class="math-var">x</span>', role: 'landed' }
+            ],
+            afterRight: [
+              { id: 't2', text: '6', role: 'static' }
+            ],
+            eqAfterMoveHTML: `5<span class="math-var">x</span> <span class="text-pink-600 font-black">− 2<span class="math-var">x</span></span> <span class="math-op">=</span> 6`,
+            eqSimplifiedHTML: `3<span class="math-var">x</span> <span class="math-op">=</span> 6`,
+            simplifiedLeft: [{ id: 't1', text: '3<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '6', role: 'static' }],
+            narrate: '第 1 步：把右邊的 + 2x 移到左邊變成 − 2x，同類項合併化簡得 3x = 6！接著繼續第 2 步！'
+          },
+          {
+            beforeLeft: [
+              { id: 'move-token', text: '3 ×', role: 'movable' },
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '6', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '× 3',
+            toLabel: '÷ 3',
+            ruleBadge: '第2步：× 3 變 ÷ 3',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't2', text: '6', role: 'static' },
+              { id: 'landed-token', text: '÷ 3', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 6 <span class="text-pink-600 font-black">÷ 3</span>（即 <span class="math-frac"><span class="num">6</span><span class="den">3</span></span>）`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 2`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '2', role: 'final' }],
+            narrate: '第 2 步：係數 × 3 穿越任意門移到右邊變成 ÷ 3，6 ÷ 3 = 2，求出最終解答 x = 2！'
+          }
+        ]
+      },
+      {
+        title: '隨堂：−6x = 3x + 9',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = −1 代入原式，左邊 = (−6)×(−1) = 6，右邊 = 3×(−1) + 9 = 6 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '−6<span class="math-var">x</span>', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 'move-token', text: '+ 3<span class="math-var">x</span>', role: 'movable' },
+              { id: 't2', text: '+ 9', role: 'static' }
+            ],
+            fromSide: 'right',
+            toSide: 'left',
+            fromLabel: '+ 3x',
+            toLabel: '− 3x',
+            ruleBadge: '第1步：＋3x 變 －3x',
+            afterLeft: [
+              { id: 't1', text: '−6<span class="math-var">x</span>', role: 'static' },
+              { id: 'landed-token', text: '− 3<span class="math-var">x</span>', role: 'landed' }
+            ],
+            afterRight: [
+              { id: 't2', text: '9', role: 'static' }
+            ],
+            eqAfterMoveHTML: `−6<span class="math-var">x</span> <span class="text-pink-600 font-black">− 3<span class="math-var">x</span></span> <span class="math-op">=</span> 9`,
+            eqSimplifiedHTML: `−9<span class="math-var">x</span> <span class="math-op">=</span> 9`,
+            simplifiedLeft: [{ id: 't1', text: '−9<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '9', role: 'static' }],
+            narrate: '第 1 步：把右邊的 + 3x 移到左邊變成 − 3x，合併同類項得到 −9x = 9！接著進行第 2 步！'
+          },
+          {
+            beforeLeft: [
+              { id: 'move-token', text: '(−9) ×', role: 'movable' },
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 't2', text: '9', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '× (−9)',
+            toLabel: '÷ (−9)',
+            ruleBadge: '第2步：×(−9) 變 ÷(−9)',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't2', text: '9', role: 'static' },
+              { id: 'landed-token', text: '÷ (−9)', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 9 <span class="text-pink-600 font-black">÷ (−9)</span>（即 <span class="math-frac"><span class="num">9</span><span class="den">−9</span></span>）`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> −1`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't2', text: '−1', role: 'final' }],
+            narrate: '第 2 步：係數 × (−9) 移到右邊變成 ÷ (−9)，9 ÷ (−9) = −1，求出最終解答 x = −1！'
+          }
+        ]
+      },
+      {
+        title: '例7：4x + 5 = 7x + 17',
+        verificationHTML: `驗算：將 <span class="math-var">x</span> = −4 代入原式，左邊 = 4×(−4)+5 = −11，右邊 = 7×(−4)+17 = −11 ✓`,
+        steps: [
+          {
+            beforeLeft: [
+              { id: 't1', text: '4<span class="math-var">x</span>', role: 'static' },
+              { id: 't2', text: '+ 5', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 'move-token', text: '+ 7<span class="math-var">x</span>', role: 'movable' },
+              { id: 't3', text: '+ 17', role: 'static' }
+            ],
+            fromSide: 'right',
+            toSide: 'left',
+            fromLabel: '+ 7x',
+            toLabel: '− 7x',
+            ruleBadge: '第1步：＋7x 變 －7x',
+            afterLeft: [
+              { id: 't1', text: '4<span class="math-var">x</span>', role: 'static' },
+              { id: 'landed-token', text: '− 7<span class="math-var">x</span>', role: 'landed' },
+              { id: 't2', text: '+ 5', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't3', text: '17', role: 'static' }
+            ],
+            eqAfterMoveHTML: `4<span class="math-var">x</span> <span class="text-pink-600 font-black">− 7<span class="math-var">x</span></span> + 5 <span class="math-op">=</span> 17`,
+            eqSimplifiedHTML: `−3<span class="math-var">x</span> + 5 <span class="math-op">=</span> 17`,
+            simplifiedLeft: [
+              { id: 't1', text: '−3<span class="math-var">x</span>', role: 'static' },
+              { id: 't2', text: '+ 5', role: 'static' }
+            ],
+            simplifiedRight: [
+              { id: 't3', text: '17', role: 'static' }
+            ],
+            narrate: '第 1 步：把右邊的 + 7x 移到左邊變成 − 7x，左邊 4x − 7x 合併為 −3x！接著第 2 步移常數項！'
+          },
+          {
+            beforeLeft: [
+              { id: 't1', text: '−3<span class="math-var">x</span>', role: 'static' },
+              { id: 'move-token', text: '+ 5', role: 'movable' }
+            ],
+            beforeRight: [
+              { id: 't3', text: '17', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '+ 5',
+            toLabel: '− 5',
+            ruleBadge: '第2步：＋ 5 變 － 5',
+            afterLeft: [
+              { id: 't1', text: '−3<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't3', text: '17', role: 'static' },
+              { id: 'landed-token', text: '− 5', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `−3<span class="math-var">x</span> <span class="math-op">=</span> 17 <span class="text-pink-600 font-black">− 5</span>`,
+            eqSimplifiedHTML: `−3<span class="math-var">x</span> <span class="math-op">=</span> 12`,
+            simplifiedLeft: [{ id: 't1', text: '−3<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't3', text: '12', role: 'static' }],
+            narrate: '第 2 步：把左邊的 + 5 移到右邊變成 − 5，化簡 17 − 5 = 12，得到 −3x = 12！最後第 3 步求 x！'
+          },
+          {
+            beforeLeft: [
+              { id: 'move-token', text: '(−3) ×', role: 'movable' },
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            beforeRight: [
+              { id: 't3', text: '12', role: 'static' }
+            ],
+            fromSide: 'left',
+            toSide: 'right',
+            fromLabel: '× (−3)',
+            toLabel: '÷ (−3)',
+            ruleBadge: '第3步：×(−3) 變 ÷(−3)',
+            afterLeft: [
+              { id: 't1', text: '<span class="math-var">x</span>', role: 'static' }
+            ],
+            afterRight: [
+              { id: 't3', text: '12', role: 'static' },
+              { id: 'landed-token', text: '÷ (−3)', role: 'landed' }
+            ],
+            eqAfterMoveHTML: `<span class="math-var">x</span> <span class="math-op">=</span> 12 <span class="text-pink-600 font-black">÷ (−3)</span>（即 <span class="math-frac"><span class="num">12</span><span class="den">−3</span></span>）`,
+            eqSimplifiedHTML: `<span class="math-var">x</span> <span class="math-op">=</span> −4`,
+            simplifiedLeft: [{ id: 't1', text: '<span class="math-var">x</span>', role: 'static' }],
+            simplifiedRight: [{ id: 't3', text: '−4', role: 'final' }],
+            narrate: '第 3 步：係數 × (−3) 移到右邊變成 ÷ (−3)，12 ÷ (−3) = −4，順利算出最終解答 x = −4！'
+          }
+        ]
+      }
+    ];
+
+    let currentDoorIdx = 0;
+    let currentDoorStepIdx = 0;
+    let doorCompletedSteps = [];
+    let doorProblemFinished = false;
+    let doorAnimating = false;
+    let flightSpeed = 'normal'; // 'normal' (1050ms) or 'slow' (2100ms)
+    let doorAutoTimer = null;
+
+    function setFlightSpeed(mode) {
+      flightSpeed = mode;
+      const normBtn = document.getElementById('speed-normal-btn');
+      const slowBtn = document.getElementById('speed-slow-btn');
+      if (mode === 'normal') {
+        normBtn.className = 'px-3 py-1 rounded-lg text-xs font-black bg-pink-600 text-white shadow transition';
+        slowBtn.className = 'px-3 py-1 rounded-lg text-xs font-black text-pink-800 hover:bg-white/70 transition';
+        speak('已切換為正常飛行速度！');
+      } else {
+        slowBtn.className = 'px-3 py-1 rounded-lg text-xs font-black bg-pink-600 text-white shadow transition';
+        normBtn.className = 'px-3 py-1 rounded-lg text-xs font-black text-pink-800 hover:bg-white/70 transition';
+        speak('已切換為慢動作教學模式！你可以仔細看清楚方塊飛越任意門並變號的每一個瞬間！');
+      }
+    }
+
+    function renderTokenPill(tok) {
+      if (tok.role === 'movable') {
+        return `
+          <button id="${tok.id}" onclick="triggerCurrentDoorStep()" class="term-pill term-movable bg-gradient-to-r from-amber-400 to-pink-500 text-white border-2 border-white shadow-lg" title="點擊讓我飛越任意門！">
+            <span>${tok.text}</span>
+            <span class="text-[11px] bg-white/30 px-2 py-0.5 rounded-full">點我飛越</span>
+          </button>
+        `;
+      }
+      if (tok.role === 'landed') {
+        return `
+          <span id="${tok.id}" class="term-pill animate-pop bg-emerald-500 text-white border-2 border-emerald-200 shadow-lg">
+            ${tok.text}
+          </span>
+        `;
+      }
+      if (tok.role === 'final') {
+        return `
+          <span id="${tok.id}" class="term-pill animate-pop bg-gradient-to-r from-emerald-500 to-teal-600 text-white border-2 border-white shadow-lg">
+            ${tok.text}
+          </span>
+        `;
+      }
+      return `
+        <span id="${tok.id}" class="term-pill bg-white text-slate-900 border-2 border-slate-200 shadow-sm">
+          ${tok.text}
+        </span>
+      `;
+    }
+
+    function renderDoorLog() {
+      const p = doorProblems[currentDoorIdx];
+      const logBox = document.getElementById('door-steps-log');
+      let html = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-black px-2 py-0.5 rounded bg-slate-200 text-slate-700">原式</span>
+          <span class="math-expr">${p.title.split('：')[1]}</span>
+        </div>
+      `;
+
+      doorCompletedSteps.forEach((st, idx) => {
+        const isLast = idx === p.steps.length - 1;
+        html += `
+          <div class="pl-3 border-l-4 border-pink-400 space-y-1 animate-pop">
+            <div class="text-xs font-black text-pink-600">✨ ${st.ruleBadge}（${st.fromLabel} 飛越等號 ➔ ${st.toLabel}）：</div>
+            <div class="math-expr text-slate-800">${st.eqAfterMoveHTML}</div>
+            <div class="text-xs font-black text-slate-500">⬇ 化簡得：</div>
+            <div class="math-expr ${isLast ? 'text-emerald-700 text-lg sm:text-xl font-black bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-300' : 'text-purple-700 font-black'}">
+              ${st.eqSimplifiedHTML}
+              ${isLast ? '<span class="ml-2 text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-full">最終解答</span>' : ''}
+            </div>
+          </div>
+        `;
+      });
+
+      if (doorProblemFinished) {
+        html += `
+          <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-black text-amber-950 animate-pop">
+            🔍 ${p.verificationHTML}
+          </div>
+        `;
+      } else {
+        const curStep = p.steps[currentDoorStepIdx];
+        html += `
+          <div class="text-xs font-bold text-pink-600 pt-1">
+            👉 待執行第 ${currentDoorStepIdx + 1} 步：點擊 <span class="bg-pink-100 px-1.5 py-0.5 rounded">${curStep.fromLabel}</span> 讓它穿越任意門變成 <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">${curStep.toLabel}</span>
+          </div>
+        `;
+      }
+
+      logBox.innerHTML = html;
+    }
+
+    function renderDoorArena() {
+      const p = doorProblems[currentDoorIdx];
+      const leftBox = document.getElementById('door-left-side');
+      const rightBox = document.getElementById('door-right-side');
+      const stepBadge = document.getElementById('door-step-badge');
+      const instBanner = document.getElementById('door-instruction-banner');
+      const playBtn = document.getElementById('door-play-step-btn');
+
+      document.getElementById('door-trajectory-svg').innerHTML = '';
+
+      if (doorProblemFinished) {
+        const lastStep = p.steps[p.steps.length - 1];
+        leftBox.innerHTML = lastStep.simplifiedLeft.map(renderTokenPill).join('');
+        rightBox.innerHTML = lastStep.simplifiedRight.map(renderTokenPill).join('');
+        stepBadge.textContent = `全部 ${p.steps.length} 步完成 ✓`;
+        instBanner.textContent = `🎉 恭喜完成！已算出最終解並完成驗算！`;
+        playBtn.textContent = `🎉 本題已全部解完！`;
+        playBtn.disabled = true;
+        playBtn.classList.add('opacity-60');
+      } else {
+        const stepObj = p.steps[currentDoorStepIdx];
+        leftBox.innerHTML = stepObj.beforeLeft.map(renderTokenPill).join('');
+        rightBox.innerHTML = stepObj.beforeRight.map(renderTokenPill).join('');
+        stepBadge.textContent = `第 ${currentDoorStepIdx + 1} 步 / 共 ${p.steps.length} 步`;
+        instBanner.textContent = `👆 點擊發光方塊「${stepObj.fromLabel}」，觀看它沿弧線飛越任意門變成「${stepObj.toLabel}」！`;
+        playBtn.disabled = false;
+        playBtn.classList.remove('opacity-60');
+        playBtn.textContent = `✨ 播放第 ${currentDoorStepIdx + 1} 步移動動畫（${stepObj.fromLabel} ➔ ${stepObj.toLabel}）`;
+      }
+
+      renderDoorLog();
+    }
+
+    function animateFlightAcrossDoor(stepObj, onComplete) {
+      const wrapper = document.getElementById('door-stage-wrapper');
+      const trajSvg = document.getElementById('door-trajectory-svg');
+      const doorBox = document.getElementById('door-portal-box');
+      const sourceEl = document.getElementById('move-token');
+
+      if (!sourceEl) {
+        onComplete();
+        return;
+      }
+
+      const wrapRect = wrapper.getBoundingClientRect();
+      const srcRect = sourceEl.getBoundingClientRect();
+      const doorRect = doorBox.getBoundingClientRect();
+
+      const startX = srcRect.left - wrapRect.left + srcRect.width / 2;
+      const startY = srcRect.top - wrapRect.top + srcRect.height / 2;
+      const midX = doorRect.left - wrapRect.left + doorRect.width / 2;
+      const midY = doorRect.top - wrapRect.top + doorRect.height / 2;
+
+      // Target X on the opposite side of the Dokodemo Door
+      const targetOffset = stepObj.toSide === 'right' ? 115 : -115;
+      const endX = Math.max(60, Math.min(wrapRect.width - 60, midX + targetOffset));
+      const endY = startY;
+
+      // Control point high above the door for a clear, dramatic arc
+      const arcPeakY = Math.min(startY, midY) - 75;
+
+      // Replace original token with a dashed ghost placeholder showing where it came from
+      sourceEl.outerHTML = `<span class="term-ghost">原位 (${stepObj.fromLabel})</span>`;
+
+      // Draw dashed SVG trajectory arc + midpoint starburst + floating rule badge
+      trajSvg.innerHTML = `
+        <path d="M ${startX} ${startY} Q ${midX} ${arcPeakY} ${endX} ${endY}"
+              fill="none" stroke="#ec4899" stroke-width="4" class="trajectory-arc" />
+        <circle cx="${startX}" cy="${startY}" r="6" fill="#f59e0b" />
+        <circle cx="${endX}" cy="${endY}" r="7" fill="#10b981" />
+        <g transform="translate(${midX}, ${arcPeakY - 12})">
+          <rect x="-78" y="-16" width="156" height="30" rx="15" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+          <text x="0" y="4" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">${stepObj.ruleBadge}</text>
+        </g>
+      `;
+
+      // Create flying card element
+      const flyer = document.createElement('div');
+      flyer.className = 'fixed z-40 pointer-events-none term-pill bg-gradient-to-r from-amber-400 to-pink-500 text-white border-2 border-white shadow-2xl text-xl sm:text-2xl';
+      flyer.innerHTML = stepObj.fromLabel;
+      document.body.appendChild(flyer);
+
+      const duration = flightSpeed === 'slow' ? 2000 : 1000;
+      const startTime = performance.now();
+      let signFlipped = false;
+
+      doorBox.classList.add('dokodemo-burst');
+      playSoundEffect('door');
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        // Smooth ease-in-out
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+        // Quadratic Bezier point in wrapper coordinates
+        const inv = 1 - ease;
+        const curX = inv * inv * startX + 2 * inv * ease * midX + ease * ease * endX;
+        const curY = inv * inv * startY + 2 * inv * ease * arcPeakY + ease * ease * endY;
+
+        // Flip sign/operator right as it crosses the Dokodemo Door midpoint (t >= 0.5)
+        if (t >= 0.5 && !signFlipped) {
+          signFlipped = true;
+          flyer.innerHTML = stepObj.toLabel;
+          flyer.className = 'fixed z-40 pointer-events-none term-pill bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-2 border-white shadow-2xl text-xl sm:text-2xl';
+        }
+
+        // Convert wrapper coordinates back to viewport coordinates for fixed positioning
+        const curWrapRect = wrapper.getBoundingClientRect();
+        const scalePop = 1 + 0.22 * Math.sin(Math.PI * t);
+        flyer.style.left = `${curWrapRect.left + curX - flyer.offsetWidth / 2}px`;
+        flyer.style.top = `${curWrapRect.top + curY - flyer.offsetHeight / 2}px`;
+        flyer.style.transform = `scale(${scalePop})`;
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          flyer.remove();
+          doorBox.classList.remove('dokodemo-burst');
+          onComplete();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function triggerCurrentDoorStep(isReplay = false) {
+      if (doorAnimating) return;
+      if (doorProblemFinished && !isReplay) return;
+
+      const p = doorProblems[currentDoorIdx];
+      const stepIdx = isReplay
+        ? (doorProblemFinished ? p.steps.length - 1 : Math.max(0, currentDoorStepIdx - 1))
+        : currentDoorStepIdx;
+
+      const stepObj = p.steps[stepIdx];
+      doorAnimating = true;
+
+      // Ensure stage shows the pre-flight state for this step
+      const leftBox = document.getElementById('door-left-side');
+      const rightBox = document.getElementById('door-right-side');
+      leftBox.innerHTML = stepObj.beforeLeft.map(renderTokenPill).join('');
+      rightBox.innerHTML = stepObj.beforeRight.map(renderTokenPill).join('');
+
+      animateFlightAcrossDoor(stepObj, () => {
+        // Show landed state right after crossing door
+        leftBox.innerHTML = stepObj.afterLeft.map(renderTokenPill).join('');
+        rightBox.innerHTML = stepObj.afterRight.map(renderTokenPill).join('');
+
+        // Pause briefly so student sees the landed equation before simplifying
+        const pauseMs = flightSpeed === 'slow' ? 950 : 550;
+        setTimeout(() => {
+          leftBox.innerHTML = stepObj.simplifiedLeft.map(renderTokenPill).join('');
+          rightBox.innerHTML = stepObj.simplifiedRight.map(renderTokenPill).join('');
+          document.getElementById('door-trajectory-svg').innerHTML = '';
+
+          if (!isReplay) {
+            doorCompletedSteps.push(stepObj);
+            speak(stepObj.narrate);
+
+            if (currentDoorStepIdx < p.steps.length - 1) {
+              currentDoorStepIdx++;
+              setStudentsMood('normal', '變號成功！下一步', 'normal', '繼續移項！');
+            } else {
+              doorProblemFinished = true;
+              playSoundEffect('correct');
+              launchConfetti();
+              addDorayaki(2);
+              setPrincipalMood('cheer');
+              setStudentsMood('happy', '全步驟通關啦！', 'normal', '移項法則超簡單！');
+            }
+          }
+
+          doorAnimating = false;
+          renderDoorArena();
+        }, pauseMs);
+      });
+    }
+
+    function autoPlayAllDoorSteps() {
+      clearInterval(doorAutoTimer);
+      if (doorProblemFinished) {
+        loadDoorProblem(currentDoorIdx);
+      }
+      triggerCurrentDoorStep(false);
+      const intervalMs = flightSpeed === 'slow' ? 3300 : 1900;
+      doorAutoTimer = setInterval(() => {
+        if (doorProblemFinished) {
+          clearInterval(doorAutoTimer);
+        } else if (!doorAnimating) {
+          triggerCurrentDoorStep(false);
+        }
+      }, intervalMs);
+    }
+
+    function replayCurrentDoorStep() {
+      if (doorAnimating) return;
+      if (doorCompletedSteps.length === 0) {
+        triggerCurrentDoorStep(false);
+      } else {
+        triggerCurrentDoorStep(true);
+      }
+    }
+
+    function loadDoorProblem(idx) {
+      clearInterval(doorAutoTimer);
+      currentDoorIdx = idx;
+      currentDoorStepIdx = 0;
+      doorCompletedSteps = [];
+      doorProblemFinished = false;
+      doorAnimating = false;
+
+      document.querySelectorAll('.door-preset-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-pink-600 text-white shadow'
+          : 'door-preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-white/90 text-slate-700 hover:bg-pink-100';
+      });
+
+      setPrincipalMood('smile');
+      setStudentsMood('normal', '準備看任意門！', 'normal', '點擊方塊起飛！');
+      renderDoorArena();
+    }
+
+    function resetDoorProblem() {
+      loadDoorProblem(currentDoorIdx);
+    }
+
+    function toggleComparisonModal() {
+      const box = document.getElementById('dual-comparison-box');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.classList.add('ring-4', 'ring-pink-400');
+      setTimeout(() => box.classList.remove('ring-4', 'ring-pink-400'), 1400);
+      speak('看看下方的同台對照表！移項法則其實就是把等量公理中間消掉的步驟省略，直接跨過等號變號喔！');
+    }
+
+    // =========================================================================
+    // 8. STAGE 3: ADVANCED STEP-BY-STEP (PARENTHESES & FRACTIONS)
+    // =========================================================================
+    const advCases = [
+      {
+        badge: '例7 • 兩邊都有未知數',
+        steps: [
+          {
+            math: `4<span class="math-var">x</span> + 5 = 7<span class="math-var">x</span> + 17`,
+            note: '題目原式：等號左、右兩邊都有 x 與常數項。',
+            tip: '口訣：把含 x 的項集中到一邊，常數項集中到另一邊！'
+          },
+          {
+            math: `4<span class="math-var">x</span> <span class="bg-pink-200 text-pink-900 px-1.5 rounded">− 7<span class="math-var">x</span></span> = 17 <span class="bg-sky-200 text-sky-900 px-1.5 rounded">− 5</span>`,
+            note: '7x 移到左邊變 −7x；+5 移到右邊變 −5。',
+            tip: '移項時只要跨越等號，加號變減號、減號變加號！'
+          },
+          {
+            math: `−3<span class="math-var">x</span> = 12`,
+            note: '同類項合併化簡：4x − 7x = −3x，17 − 5 = 12。',
+            tip: '注意 4 − 7 = −3，負號千萬別漏掉！'
+          },
+          {
+            math: `<span class="math-var">x</span> = <span class="math-frac"><span class="num">12</span><span class="den">−3</span></span> = <span class="text-emerald-600 font-black">−4</span>`,
+            note: '×(−3) 移到右邊變成 ÷(−3)，求得 x = −4。',
+            tip: '太棒了！正數除以負數得負數，x = −4！'
+          }
+        ]
+      },
+      {
+        badge: '例8(1) • 去括號與負號分配律',
+        steps: [
+          {
+            math: `4(<span class="math-var">x</span> − 1) = 4 − 3(<span class="math-var">x</span> − 2)`,
+            note: '題目原式：右邊括號前面有「−3」，這是頭號大陷阱！',
+            tip: '先用分配律去括號，特別小心 −3 × (−2) 會負負得正！'
+          },
+          {
+            math: `4<span class="math-var">x</span> − 4 = 4 − 3<span class="math-var">x</span> <span class="bg-rose-200 text-rose-900 px-1.5 rounded font-black">+ 6</span>`,
+            note: '左邊 4×x − 4×1 = 4x − 4；右邊 −3×x − 3×(−2) = −3x + 6！',
+            tip: '胖虎常在這裡寫成 −6！記住負負得正，是 +6 喔！'
+          },
+          {
+            math: `4<span class="math-var">x</span> <span class="bg-pink-200 text-pink-900 px-1.5 rounded">+ 3<span class="math-var">x</span></span> = 4 + 6 <span class="bg-sky-200 text-sky-900 px-1.5 rounded">+ 4</span>`,
+            note: '將 −3x 移項到左邊變 +3x，−4 移項到右邊變 +4。',
+            tip: '整理同類項，準備合併計算！'
+          },
+          {
+            math: `7<span class="math-var">x</span> = 14 ➔ <span class="math-var">x</span> = <span class="text-emerald-600 font-black">2</span>`,
+            note: '化簡得 7x = 14，兩邊同除以 7，解為 x = 2！',
+            tip: '完美避開負號地雷，小新跟小泰都學會了！'
+          }
+        ]
+      },
+      {
+        badge: '例9(1) • 分數方程式去分母',
+        steps: [
+          {
+            math: `<span class="math-frac"><span class="num">1</span><span class="den">3</span></span><span class="math-var">x</span> = <span class="math-frac"><span class="num">7</span><span class="den">6</span></span> − <span class="math-frac"><span class="num">1</span><span class="den">4</span></span><span class="math-var">x</span>`,
+            note: '分母有 3、6、4，它們的最小公倍數是 12！',
+            tip: '利用等量乘法公理，等號兩邊「每一項」都同乘以 12！'
+          },
+          {
+            math: `<span class="math-frac"><span class="num">1</span><span class="den">3</span></span><span class="math-var">x</span> <span class="text-sky-600">× 12</span> = <span class="math-frac"><span class="num">7</span><span class="den">6</span></span> <span class="text-sky-600">× 12</span> − <span class="math-frac"><span class="num">1</span><span class="den">4</span></span><span class="math-var">x</span> <span class="text-sky-600">× 12</span>`,
+            note: '約分後：12÷3 = 4，12÷6 = 2，12÷4 = 3。',
+            tip: '每一項都要乘到 12，才不會失衡喔！'
+          },
+          {
+            math: `4<span class="math-var">x</span> = 14 − 3<span class="math-var">x</span>`,
+            note: '順利變成整數方程式啦！接著把 −3x 移到左邊。',
+            tip: '−3x 穿越任意門移到左邊變成 +3x！'
+          },
+          {
+            math: `4<span class="math-var">x</span> + 3<span class="math-var">x</span> = 14 ➔ 7<span class="math-var">x</span> = 14 ➔ <span class="math-var">x</span> = <span class="text-emerald-600 font-black">2</span>`,
+            note: '合併得 7x = 14，同除以 7 得到 x = 2！',
+            tip: '先去分母再移項，分數方程式瞬間變超簡單！'
+          }
+        ]
+      },
+      {
+        badge: '例9(2) • 分子多項式加括號大魔王',
+        steps: [
+          {
+            math: `<span class="math-frac"><span class="num">7<span class="math-var">x</span></span><span class="den">5</span></span> − <span class="math-frac"><span class="num">4<span class="math-var">x</span> − 5</span><span class="den">3</span></span> = 1`,
+            note: '分母 5 和 3 的最小公倍數是 15。注意中間是減號，分子 4x − 5 是一個整體！',
+            tip: '超級關鍵：去分母前，先把分子多項式 (4x − 5) 加上括號！'
+          },
+          {
+            math: `(<span class="math-frac"><span class="num">7<span class="math-var">x</span></span><span class="den">5</span></span> − <span class="math-frac"><span class="num">4<span class="math-var">x</span> − 5</span><span class="den">3</span></span>) <span class="text-sky-600">× 15</span> = 1 <span class="text-sky-600">× 15</span>`,
+            note: '右邊的常數 1 也要記得乘以 15！約分後左邊第二項是 −5(4x − 5)。',
+            tip: '右邊 1 × 15 = 15，千萬別忘記乘！'
+          },
+          {
+            math: `21<span class="math-var">x</span> − 5(4<span class="math-var">x</span> − 5) = 15`,
+            note: '展開 −5(4x − 5)：−5 × 4x = −20x，−5 × (−5) = +25！',
+            tip: '睜大眼睛！負負得正，括號展開後會變成 +25！'
+          },
+          {
+            math: `21<span class="math-var">x</span> − 20<span class="math-var">x</span> <span class="bg-rose-200 text-rose-900 px-1.5 rounded font-black">+ 25</span> = 15`,
+            note: '化簡左邊：21x − 20x = x，得到 x + 25 = 15。',
+            tip: '最後一步，把 +25 移項到右邊變成 −25！'
+          },
+          {
+            math: `<span class="math-var">x</span> = 15 − 25 = <span class="text-emerald-600 font-black">−10</span>`,
+            note: '解為 x = −10！你已經征服課本 3-2 最難的大魔王題型了！',
+            tip: '恭喜通關！這題是段考必考題，記得「分子加括號」的秘訣！'
+          }
+        ]
+      }
+    ];
+
+    let currentAdvIdx = 0;
+    let currentAdvStep = 1;
+
+    function loadAdvCase(idx) {
+      currentAdvIdx = idx;
+      currentAdvStep = 1;
+      document.querySelectorAll('.adv-case-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'adv-case-btn p-3 rounded-2xl text-left border-2 border-amber-500 bg-amber-500/15 transition'
+          : 'adv-case-btn p-3 rounded-2xl text-left border-2 border-transparent bg-white/80 hover:border-amber-300 transition';
+      });
+      renderAdvSteps();
+    }
+
+    function renderAdvSteps() {
+      const data = advCases[currentAdvIdx];
+      document.getElementById('adv-badge').textContent = data.badge;
+      document.getElementById('adv-step-indicator').textContent = `${currentAdvStep} / ${data.steps.length}`;
+
+      const container = document.getElementById('adv-steps-container');
+      let html = '';
+      for (let i = 0; i < currentAdvStep; i++) {
+        const s = data.steps[i];
+        const isLatest = i === currentAdvStep - 1;
+        html += `
+          <div class="${isLatest ? 'animate-pop border-amber-400 bg-amber-50/90' : 'border-slate-200 bg-slate-50/80 opacity-90'} p-4 rounded-2xl border-2 transition">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${isLatest ? 'bg-amber-500 text-white' : 'bg-slate-300 text-slate-700'}">步驟 ${i + 1}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">${s.note}</span>
+            </div>
+            <div class="mt-2 text-xl sm:text-2xl font-black text-slate-900 math-expr">
+              ${s.math}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+
+      const latestTip = data.steps[currentAdvStep - 1].tip;
+      document.getElementById('adv-tip-banner').textContent = `💡 小叮鈴校長提示：${latestTip}`;
+      document.getElementById('adv-prev-btn').disabled = currentAdvStep <= 1;
+
+      const nextBtn = document.getElementById('adv-next-btn');
+      nextBtn.textContent = currentAdvStep >= data.steps.length ? '🎉 本題修練完成！' : '✨ 下一步魔法拆解 ➡️';
+    }
+
+    function advNextStep() {
+      const data = advCases[currentAdvIdx];
+      if (currentAdvStep < data.steps.length) {
+        currentAdvStep++;
+        playSoundEffect('door');
+        renderAdvSteps();
+        speak(data.steps[currentAdvStep - 1].tip);
+        if (currentAdvStep === data.steps.length) {
+          playSoundEffect('correct');
+          launchConfetti();
+          addDorayaki(2);
+          setPrincipalMood('cheer');
+        }
+      }
+    }
+
+    function advPrevStep() {
+      if (currentAdvStep > 1) {
+        currentAdvStep--;
+        playTone(440, 0.1, 'sine');
+        renderAdvSteps();
+      }
+    }
+
+    // =========================================================================
+    // 9. STAGE 4: RPG ARENA QUIZ & TEXTBOOK P.202 BUG HUNTER
+    // =========================================================================
+    const quizQuestions = [
+      {
+        category: '課本 P.200 自我檢核',
+        html: `判斷下列敘述是否正確：<br/>「<span class="text-sky-600">4 − <span class="math-var">x</span></span> 是一元一次方程式」`,
+        options: ['⭕ 正確', '❌ 錯誤（它沒有等號，只是一元一次式）'],
+        answerIdx: 1,
+        explain: '方程式一定要有「=」等號！4 − x 沒有等號，所以只是一元一次多項式（代數式），不是方程式喔！'
+      },
+      {
+        category: '課本 P.200 自我檢核',
+        html: `判斷下列敘述是否正確：<br/>「若 <span class="math-var">a</span> × <span class="math-var">c</span> = <span class="math-var">b</span> × <span class="math-var">c</span>，則 <span class="math-var">a</span> = <span class="math-var">b</span>」`,
+        options: ['⭕ 正確', '❌ 錯誤（若 c = 0 時，a 不一定等於 b）'],
+        answerIdx: 1,
+        explain: '等量除法公理規定「除數不可為 0」！當 c = 0 時，3 × 0 = 5 × 0，但 3 ≠ 5！'
+      },
+      {
+        category: '課本 P.201 應用問題列式',
+        html: `媽媽今年 36 歲，意紋今年 <span class="math-var">x</span> 歲，若三年前，媽媽的年齡是意紋的 3 倍，則依題意可列出一元一次方程式為何？`,
+        options: [
+          '36 = 3<span class="math-var">x</span>',
+          '36 + 3 = 3<span class="math-var">x</span> + 3',
+          '36 − 3 = 3<span class="math-var">x</span> − 3',
+          '36 − 3 = 3(<span class="math-var">x</span> − 3)'
+        ],
+        answerIdx: 3,
+        explain: '三年前，媽媽是 (36 − 3) 歲，意紋是 (x − 3) 歲，意紋年齡的 3 倍要整個加括號寫成 3(x − 3)！'
+      },
+      {
+        category: '課本 P.201 自我評量',
+        html: `解一元一次方程式：<span class="text-indigo-600">4<span class="math-var">x</span> − 7 = 5 − 2<span class="math-var">x</span></span>，則 <span class="math-var">x</span> = ？`,
+        options: ['<span class="math-var">x</span> = 2', '<span class="math-var">x</span> = −2', '<span class="math-var">x</span> = 6', '<span class="math-var">x</span> = −1'],
+        answerIdx: 0,
+        explain: '移項得 4x + 2x = 5 + 7 ➔ 6x = 12 ➔ x = 2！'
+      },
+      {
+        category: '課本 P.201 自我評量',
+        html: `解一元一次方程式：<span class="text-indigo-600">4(−<span class="math-var">x</span> + 2) = 2(3<span class="math-var">x</span> − 1)</span>，則 <span class="math-var">x</span> = ？`,
+        options: ['<span class="math-var">x</span> = −1', '<span class="math-var">x</span> = 1', '<span class="math-var">x</span> = 5', '<span class="math-var">x</span> = 0'],
+        answerIdx: 1,
+        explain: '去括號得 −4x + 8 = 6x − 2 ➔ 8 + 2 = 6x + 4x ➔ 10 = 10x ➔ x = 1！'
+      },
+      {
+        category: '課本 P.202 自我評量',
+        html: `解一元一次方程式：<span class="inline-flex items-center gap-1.5 text-indigo-600"><span class="math-var">x</span> − 7 = <span class="math-frac"><span class="num">3<span class="math-var">x</span> − 14</span><span class="den">2</span></span></span>，則 <span class="math-var">x</span> = ？`,
+        options: ['<span class="math-var">x</span> = 7', '<span class="math-var">x</span> = −7', '<span class="math-var">x</span> = 0', '<span class="math-var">x</span> = 14'],
+        answerIdx: 2,
+        explain: '兩邊同乘以 2 得 2x − 14 = 3x − 14 ➔ 2x − 3x = −14 + 14 ➔ −x = 0 ➔ x = 0！'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizAnswered = false;
+    let quizStreak = 0;
+    let selectedPartner = 'xiaoxin';
+
+    function switchArenaMode(mode) {
+      const quizPanel = document.getElementById('arena-quiz-panel');
+      const bugPanel = document.getElementById('arena-bug-panel');
+      const btnQuiz = document.getElementById('arena-btn-quiz');
+      const btnBug = document.getElementById('arena-btn-bug');
+
+      if (mode === 'quiz') {
+        quizPanel.classList.remove('hidden');
+        bugPanel.classList.add('hidden');
+        btnQuiz.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow transition';
+        btnBug.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white/60 transition';
+      } else {
+        quizPanel.classList.add('hidden');
+        bugPanel.classList.remove('hidden');
+        btnBug.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-600 text-white shadow transition';
+        btnQuiz.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black text-slate-700 hover:bg-white/60 transition';
+        speak('來挑戰課本第 202 頁的經典挑錯題！仔細檢查小翊的每一個步驟，點擊抓出他開始算錯的地方吧！');
+      }
+    }
+
+    function selectPartner(who) {
+      selectedPartner = who;
+      document.getElementById('partner-xiaoxin').className = who === 'xiaoxin'
+        ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-yellow-400 text-yellow-950 border-2 border-yellow-600 shadow'
+        : 'px-3 py-1.5 rounded-xl text-xs font-black bg-white text-slate-700 border border-slate-300';
+      document.getElementById('partner-xiaotai').className = who === 'xiaotai'
+        ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-orange-400 text-orange-950 border-2 border-orange-600 shadow'
+        : 'px-3 py-1.5 rounded-xl text-xs font-black bg-white text-slate-700 border border-slate-300';
+
+      const name = who === 'xiaoxin' ? '大雄（小新）' : '胖虎（小泰）';
+      speak(`你選擇了與${name}並肩作戰！一起拿下滿分銅鑼燒吧！`);
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIdx];
+      document.getElementById('quiz-q-num').textContent = currentQuizIdx + 1;
+      document.getElementById('quiz-q-total').textContent = quizQuestions.length;
+      document.getElementById('quiz-category-tag').textContent = q.category;
+      document.getElementById('quiz-question-html').innerHTML = q.html;
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = q.options.map((opt, i) => `
+        <button onclick="submitQuizAnswer(${i})" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/90 hover:border-emerald-500 hover:bg-emerald-50/80 text-left font-extrabold text-base sm:text-lg transition active:scale-95 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white text-sm font-black flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+    }
+
+    function submitQuizAnswer(chosenIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[currentQuizIdx];
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const partnerName = selectedPartner === 'xiaoxin' ? '小新' : '小泰';
+
+      btns.forEach((b, i) => {
+        if (i === q.answerIdx) {
+          b.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-950');
+        } else if (i === chosenIdx) {
+          b.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-950');
+        }
+      });
+
+      fbBox.classList.remove('hidden');
+      if (chosenIdx === q.answerIdx) {
+        quizStreak++;
+        playSoundEffect('correct');
+        launchConfetti();
+        addDorayaki(2);
+        fbBox.className = 'mt-5 p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 font-bold text-sm sm:text-base animate-pop';
+        fbBox.innerHTML = `🎉 <strong>太棒了！答對囉！</strong>（與${partnerName}擊掌歡呼！）<br/>💡 解析：${q.explain}`;
+        setPrincipalMood('cheer');
+        setStudentsMood('happy', '答對啦！好耶！', 'normal', '我們真厲害！');
+        speak(`恭喜答對！${q.explain}`);
+      } else {
+        quizStreak = 0;
+        playSoundEffect('wrong');
+        fbBox.className = 'mt-5 p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 font-bold text-sm sm:text-base animate-pop';
+        fbBox.innerHTML = `💪 <strong>差一點點！別氣餒，小叮鈴校長幫你解析：</strong><br/>💡 解析：${q.explain}`;
+        setPrincipalMood('remind');
+        setStudentsMood('dizzy', '啊～原來是這樣！', 'confused', '下次一定不會錯！');
+        speak(`沒關係，再看仔細一點喔！${q.explain}`);
+      }
+
+      document.getElementById('quiz-streak').textContent = `🔥 ${quizStreak} 連勝`;
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = currentQuizIdx < quizQuestions.length - 1 ? '下一題挑戰 ➡️' : '🔄 重新一輪挑戰';
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIdx = (currentQuizIdx + 1) % quizQuestions.length;
+      renderQuizQuestion();
+    }
+
+    // Textbook P.202 Bug Hunter Logic
+    let bugFound = false;
+
+    function checkBugStep(stepNum) {
+      const btns = document.querySelectorAll('.bug-step-btn');
+      const expBox = document.getElementById('bug-explanation-box');
+      const badge = document.getElementById('xiaoyi-badge');
+
+      btns.forEach((b, i) => {
+        b.classList.remove('border-rose-500', 'bg-rose-100', 'border-amber-400', 'bg-amber-50');
+        if (i + 1 === stepNum) {
+          if (stepNum === 1) {
+            b.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-950');
+          } else {
+            b.classList.add('border-amber-400', 'bg-amber-50');
+          }
+        }
+      });
+
+      expBox.classList.remove('hidden');
+      if (stepNum === 1) {
+        playSoundEffect('correct');
+        launchConfetti();
+        if (!bugFound) {
+          bugFound = true;
+          addDorayaki(3);
+        }
+        badge.textContent = '💣 地雷已找出！';
+        badge.className = 'text-xs font-black px-2.5 py-1 rounded-full bg-rose-600 text-white';
+        expBox.innerHTML = `
+          🎯 <strong>神準抓出地雷！第 1 步就開始出錯了！</strong><br/>
+          小翊在等號兩邊同乘以 6 去分母時，右邊的常數項 <strong>+ 2</strong> 忘記乘以 6（應該要變成 <strong>2 × 6 = 12</strong>）！<br/>
+          ✅ <strong>正確第 1 步：</strong> 3(<span class="math-var">x</span> + 3) = 2(<span class="math-var">x</span> − 1) + <span class="text-rose-600 font-black">12</span> ➔ 展開得 3<span class="math-var">x</span> + 9 = 2<span class="math-var">x</span> + 10 ➔ <span class="text-emerald-700 font-black"><span class="math-var">x</span> = 1</span>！
+        `;
+        setPrincipalMood('cheer');
+        setStudentsMood('happy', '抓到地雷了！', 'normal', '常數項也要同乘 6！');
+        speak('太厲害了！你一眼就抓出小翊在第一步的錯誤：去分母同乘以 6 時，每一項包含常數 2 都要同乘以 6 變成 12 喔！獎勵 3 個銅鑼燒！');
+      } else {
+        playSoundEffect('wrong');
+        expBox.innerHTML = `
+          🔍 <strong>第 ${stepNum} 步只是延續前面的算式喔！</strong><br/>
+          錯誤其實在<strong>更前面的步驟</strong>就發生了！提示：檢查去分母「兩邊同乘以 6」時，是不是有哪一項漏乘了？
+        `;
+        setPrincipalMood('remind');
+        speak(`第 ${stepNum} 步只是照著前面往下算而已，再往上檢查第 1 步去分母的時候喔！`);
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setPrincipalMood('smile');
+      setStudentsMood('normal', '準備學習中', 'normal', '幹勁十足！');
+      loadScalePreset(0);
+      loadDoorProblem(0);
+      loadAdvCase(0);
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
