@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOJO 飆馬野郎：跨科學習群島大冒險 | STEEL BALL RUN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sbr-purple: #2d1458;
+      --sbr-purple-dark: #16092e;
+      --sbr-gold: #ffd700;
+      --sbr-amber: #ff9900;
+      --sbr-turquoise: #00e5ff;
+      --sbr-emerald: #10b981;
+      --sbr-magenta: #ff2a85;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #14082b;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(255, 215, 0, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 42, 133, 0.16) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 10px);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-jojo {
+      font-family: 'Bangers', 'Orbitron', 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* 漫畫粗黑外框與硬陰影 */
+    .manga-panel {
+      border: 3px solid #090314;
+      box-shadow: 6px 6px 0px #090314;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .manga-panel:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 9px 9px 0px #090314;
+    }
+
+    .manga-btn {
+      border: 3px solid #090314;
+      box-shadow: 4px 4px 0px #090314;
+      transition: all 0.15s ease;
+    }
+    .manga-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #090314;
+    }
+    .manga-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #090314;
+    }
+
+    /* 黃金迴轉螺旋動畫 */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .golden-spin {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes floatMenacing {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(3deg) scale(1.06); }
+    }
+    .menacing-text {
+      animation: floatMenacing 2.8s ease-in-out infinite;
+      text-shadow: 3px 3px 0px #090314, -1px -1px 0px #ff2a85;
+    }
+
+    /* 證照金屬光澤 */
+    .cert-foil {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 35%, #fde68a 65%, #fffbeb 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-foil::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+      transform: rotate(25deg);
+      animation: shineSweep 4.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      45%, 100% { left: 140%; }
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #14082b; }
+    ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 9999px; border: 2px solid #14082b; }
+  </style>
+</head>
+<body class="selection:bg-yellow-400 selection:text-purple-950">
+
+  <!-- 背景黃金長方形螺旋裝飾 -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+    <svg class="golden-spin absolute -top-28 -right-28 w-[460px] h-[460px]" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="92" stroke="#FFD700" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <path d="M100 100 C100 88, 114 88, 114 100 C114 120, 82 120, 82 100 C82 70, 132 70, 132 100 C132 142, 62 142, 62 100 C62 48, 154 48, 154 100 C154 166, 38 166, 38 100" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="100,14 106,30 123,30 109,40 114,56 100,46 86,56 91,40 77,30 94,30" fill="#FFD700"/>
+    </svg>
+  </div>
+
+  <!-- 頂部導航狀態列 -->
+  <header class="sticky top-0 z-40 bg-[#1c0b3b]/95 backdrop-blur-md border-b-4 border-black shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 品牌標題 -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('map')">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 border-3 border-black flex items-center justify-center shadow-md shrink-0">
+          <span class="text-2xl font-black text-purple-950">★</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-jojo text-yellow-400 text-sm sm:text-base tracking-widest">STEEL BALL RUN</span>
+            <span class="hidden md:inline-block px-2 py-0.5 text-[11px] font-black bg-cyan-400 text-slate-950 rounded border border-black">LESSON 5</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black text-white leading-tight tracking-wide">
+            JOJO 飆馬野郎：跨科學習群島大冒險
+          </h1>
+        </div>
+      </div>
+
+      <!-- 導航分頁與總管按鈕 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button onclick="syncFromGAS(true)" id="nav-sync" class="manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-cyan-400 text-slate-950 hover:bg-cyan-300 flex items-center gap-1.5">
+          <span>🔄</span><span>同步試算表</span>
+        </button>
+        <button onclick="switchView('map')" id="nav-map" class="manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-yellow-400 text-slate-950 flex items-center gap-1.5">
+          <span>🗺️</span><span>群島地圖</span>
+        </button>
+        <button onclick="switchView('certs')" id="nav-certs" class="manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-purple-800 text-white hover:bg-purple-700 flex items-center gap-1.5">
+          <span>📜</span><span>證照圖鑑</span>
+          <span id="header-cert-count" class="px-1.5 py-0.2 bg-emerald-400 text-slate-950 rounded-full text-xs font-black">0</span>
+        </button>
+        <button onclick="openAdminModal()" class="manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-rose-600 text-white hover:bg-rose-500 flex items-center gap-1.5">
+          <span>🔑</span><span>賽會總管</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 探險者狀態橫幅 -->
+    <div id="explorer-status-bar" class="bg-gradient-to-r from-indigo-950 via-purple-900 to-indigo-950 border-t-2 border-purple-700/60 px-3 sm:px-6 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <span id="status-avatar" class="text-xl bg-black/40 px-2 py-0.5 rounded-lg border border-yellow-400/50">🏇</span>
+          <div>
+            <span class="text-cyan-300 font-bold">目前騎手：</span>
+            <span id="status-name" class="font-black text-yellow-300 text-sm sm:text-base">尚未登錄探險者</span>
+            <span id="status-stand" class="ml-2 px-2 py-0.5 rounded-md bg-purple-950 border border-cyan-400/60 text-cyan-300 text-xs font-bold">替身：未覺醒</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2">
+            <span class="text-slate-300 font-bold">總制霸進度：</span>
+            <div class="w-32 h-3 bg-slate-950 rounded-full border border-black overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-yellow-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="global-progress-text" class="font-black text-yellow-400">0/27 (0%)</span>
+          </div>
+          <span id="sync-badge" class="px-2.5 py-0.5 rounded text-[11px] font-black bg-amber-950/90 text-amber-300 border border-amber-500/50">🟡 GAS 連線初始化中...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+    <!-- 探險者登錄與快速接關區 -->
+    <section id="login-panel" class="manga-panel rounded-2xl bg-gradient-to-br from-[#281252]/95 via-[#1e0d3d]/95 to-[#132247]/95 p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row gap-6 justify-between">
+        <!-- 左側：登錄表單 -->
+        <div class="flex-1 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 bg-yellow-400 text-slate-950 font-black text-xs rounded-lg border-2 border-black">ENTRY REGISTRATION</span>
+              <h2 class="text-lg sm:text-xl font-black text-white">賽會騎手登錄・進度自動接續</h2>
+            </div>
+            <span class="menacing-text font-jojo text-pink-400 text-lg tracking-widest select-none">ゴゴゴゴゴ</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            賽會總管「史蒂芬・史提爾」歡迎你！輸入你的<strong class="text-yellow-300">「班級座號姓名」</strong>即可自動載入前一次的探險進度、已領取證照與替身能力值。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-black text-cyan-300 mb-1">探險者代號 / 班級座號姓名</label>
+              <input id="explorer-input" type="text" placeholder="例：70101 王小明"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border-2 border-cyan-400 text-white font-bold placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-black text-yellow-300 mb-1">覺醒替身屬性</label>
+              <select id="stand-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border-2 border-yellow-400 text-white font-bold focus:outline-none">
+                <option value="牙 ACT1 (Tusk)｜黃金迴轉">💅 牙 ACT1 (黃金迴轉)</option>
+                <option value="鐵球破壞者 (Ball Breaker)｜突破次元">🟢 鐵球破壞者 (突破次元)</option>
+                <option value="駭人惡獸 (Scary Monsters)｜演化霸主">🦖 駭人惡獸 (演化霸主)</option>
+                <option value="D4C｜平行時空穿梭">🐰 D4C (平行時空穿梭)</option>
+                <option value="黃金體驗 (Gold Experience)｜生命賦予">🐞 黃金體驗 (生命賦予)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 flex items-end">
+              <button onclick="loginExplorer()" class="manga-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-black text-sm flex items-center justify-center gap-1.5">
+                <span>🐎</span><span>出發 / 接續進度</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 一鍵直達上次進度提示列 -->
+          <div id="resume-banner" class="hidden p-3 rounded-xl bg-emerald-950/80 border-2 border-emerald-400 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="text-lg">🧭</span>
+              <span class="text-emerald-200 font-bold">偵測到歷史探險紀錄！上次停留在：<strong id="last-island-label" class="text-yellow-300">國文・文豪替身島</strong></span>
+            </div>
+            <button onclick="resumeLastIsland()" class="manga-btn px-3.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm">
+              ▶️ 接續上次進度繼續探險
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側：最近探險者快速接關卡片 & 替身六維雷達 -->
+        <div class="lg:w-[400px] bg-slate-950/75 rounded-xl border-2 border-purple-500/50 p-3.5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black text-yellow-300">⚡ 最近探險者快速接關</span>
+              <span class="text-[11px] text-slate-400">點擊頭像直接無縫接關</span>
+            </div>
+            <div id="recent-explorers-list" class="flex flex-wrap gap-2">
+              <span class="text-xs text-slate-400 italic">尚無歷史騎手紀錄，登錄後自動建立存檔！</span>
+            </div>
+          </div>
+
+          <!-- 替身六維能力值儀表 -->
+          <div class="pt-2 border-t border-slate-800">
+            <div class="text-[11px] font-black text-cyan-300 mb-1.5 flex justify-between">
+              <span>★ 替身六維能力參數 (STAND STATS)</span>
+              <span id="stand-rank-badge" class="text-yellow-400">RANK: E</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]" id="stand-stats-grid">
+              <!-- JS 動態渲染 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 1：跨科學習群島航海地圖 -->
+    <section id="view-map" class="space-y-5">
+      <!-- 導師對話框 -->
+      <div class="manga-panel rounded-2xl bg-gradient-to-r from-cyan-950/90 via-slate-900/95 to-purple-950/90 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-cyan-400 border-3 border-black flex items-center justify-center text-2xl shrink-0 shadow">🤠</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-cyan-300 text-xs sm:text-sm">導師「傑洛・齊貝林」的黃金迴轉指引</span>
+              <span class="text-xs font-jojo text-yellow-400">NYO-HO!</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+              「聽好了喬尼！這六座學習島嶼蘊含著段考的終極黃金長方形。選擇一座島嶼登陸，完成挑戰並領取你的替身探險證照吧！」
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+          <span class="font-jojo text-yellow-400 text-base tracking-wider">TO BE CONTINUED ➔</span>
+        </div>
+      </div>
+
+      <!-- 六大學習島嶼卡片網格 -->
+      <div id="islands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 動態渲染 6 座島嶼 -->
+      </div>
+    </section>
+
+    <!-- 視圖 2：單一島嶼探險關卡路線圖 -->
+    <section id="view-island" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="switchView('map')" class="manga-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm flex items-center gap-2">
+          <span>⬅️</span><span>返回群島航海地圖</span>
+        </button>
+        <div id="island-header-badge" class="px-4 py-1.5 rounded-xl border-2 border-black font-black text-sm bg-yellow-400 text-slate-950 shadow">
+          島嶼探索中
+        </div>
+      </div>
+
+      <!-- 島嶼主視覺橫幅 -->
+      <div id="island-hero" class="manga-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <!-- JS 動態填充 -->
+      </div>
+
+      <!-- 探險目標清單 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg sm:text-xl font-black text-yellow-300 flex items-center gap-2">
+            <span>🧭</span><span>本島探險目標與段考關卡清單</span>
+          </h3>
+          <span class="text-xs text-slate-300 font-bold">先點擊「出發探險」學習，完成後點擊「領取證照」！</span>
+        </div>
+        <div id="quests-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- JS 動態填充目標卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖 3：證照圖鑑 (Certificate Vault) -->
+    <section id="view-certs" class="hidden space-y-5">
+      <div class="manga-panel rounded-2xl bg-gradient-to-r from-amber-950/90 via-purple-950/95 to-slate-900/95 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 bg-yellow-400 text-slate-950 text-xs font-black rounded border border-black">CERTIFICATE VAULT</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mt-1">📜 飆馬野郎・替身探險證照圖鑑</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">每完成一項探險目標即可獲頒專屬證照；制霸整座島嶼更可解鎖「👑 島嶼制霸大總統證照」！</p>
+        </div>
+        <button onclick="switchView('map')" class="manga-btn px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-black text-sm">
+          🗺️ 繼續前往島嶼冒險
+        </button>
+      </div>
+
+      <!-- 島嶼制霸大總統證照區 -->
+      <div class="space-y-3">
+        <h3 class="text-base sm:text-lg font-black text-yellow-400 flex items-center gap-2">
+          <span>👑</span><span>六大島嶼制霸・大總統特別證照</span>
+        </h3>
+        <div id="master-certs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JS 動態生成 6 張大總統證照狀態 -->
+        </div>
+      </div>
+
+      <!-- 單一目標探險證照區 -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-base sm:text-lg font-black text-cyan-300 flex items-center gap-2">
+          <span>🏅</span><span>已取得之任務探險證照 (<span id="vault-earned-count">0</span>)</span>
+        </h3>
+        <div id="earned-certs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JS 動態生成已獲證照 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1：探險證照頒發與下載視窗 ==================== -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="max-w-xl w-full space-y-4 my-auto">
+      <!-- 證照本體卡片 -->
+      <div id="cert-printable-card" class="cert-foil manga-panel rounded-2xl p-5 sm:p-7 text-slate-950 border-4 border-black relative">
+        <!-- 角落裝飾 -->
+        <div class="flex items-center justify-between border-b-2 border-amber-700/40 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🐎</span>
+            <div>
+              <div class="font-jojo text-xs tracking-widest text-amber-800">STEEL BALL RUN ACADEMY</div>
+              <div class="font-black text-base sm:text-lg text-purple-950 leading-none">飆馬野郎・跨科探險認證書</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] font-black text-amber-800">證照編號 CERT NO.</div>
+            <div id="modal-cert-id" class="font-mono font-black text-xs text-slate-900">SBR-2026-001</div>
+          </div>
+        </div>
+
+        <div class="py-5 text-center space-y-2.5">
+          <div class="inline-block px-3 py-0.5 rounded-full bg-purple-900 text-yellow-300 text-xs font-black tracking-wider">
+            ★ GOLDEN SPIN APPROVED ★
+          </div>
+          <p class="text-xs font-bold text-slate-700">茲證明跨科探險騎手</p>
+          <div id="modal-cert-explorer" class="text-2xl sm:text-3xl font-black text-purple-950 underline decoration-amber-500 decoration-4 underline-offset-4">
+            70101 王小明
+          </div>
+          <div id="modal-cert-stand" class="text-xs font-black text-amber-900 bg-amber-200/80 inline-block px-3 py-1 rounded-lg border border-amber-600/40">
+            替身：牙 ACT1 (Tusk)
+          </div>
+          <p class="text-xs font-bold text-slate-700 pt-1">成功突破學習島嶼試煉，圓滿達成探險目標：</p>
+          <div id="modal-cert-quest" class="p-3 rounded-xl bg-white/85 border-2 border-amber-600/50 font-black text-sm sm:text-base text-slate-900 shadow-inner">
+            七上國文三段_天龍八部RPG_60張活潑互動學習卡
+          </div>
+          <div id="modal-cert-island" class="text-xs font-black text-emerald-800">
+            所屬領域：📖 國文・文豪替身島
+          </div>
+        </div>
+
+        <div class="pt-3 border-t-2 border-amber-700/40 flex items-center justify-between text-xs">
+          <div>
+            <div class="text-[10px] text-slate-600 font-bold">頒發日期 ISSUED DATE</div>
+            <div id="modal-cert-date" class="font-black text-slate-900">2026/12/16 14:08</div>
+          </div>
+          <!-- 黃金馬蹄鐵鋼印 -->
+          <div class="flex items-center gap-2">
+            <div class="w-14 h-14 rounded-full border-4 border-amber-600 bg-gradient-to-br from-yellow-300 to-amber-500 flex flex-col items-center justify-center shadow-md rotate-[-10deg]">
+              <span class="text-lg leading-none">🧲</span>
+              <span class="text-[8px] font-black text-purple-950 leading-tight text-center">賽會總管<br>鋼印認證</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕 -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="downloadCertificatePNG()" class="manga-btn px-5 py-2.5 rounded-xl bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-2">
+          <span>📥</span><span>下載證照圖檔 (PNG)</span>
+        </button>
+        <button onclick="closeCertModal()" class="manga-btn px-5 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-black text-sm">
+          ✔ 收下證照・繼續冒險
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2：賽會總管後台 (密碼 xtjh) ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="manga-panel rounded-2xl bg-[#1d0c3d] border-4 border-black max-w-3xl w-full p-5 sm:p-6 space-y-5 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-purple-700 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🎩</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-yellow-400">賽會總管指揮部（史蒂芬・史提爾）</h2>
+            <p class="text-xs text-slate-300">管理跨科學習島嶼探險目標・支援貼上連結極速一鍵新增</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="manga-btn px-3 py-1 rounded-lg bg-slate-800 text-white font-black text-sm">✕ 關閉</button>
+      </div>
+
+      <!-- 密碼驗證區塊 -->
+      <div id="admin-auth-box" class="py-6 text-center space-y-4">
+        <div class="inline-block px-3 py-1 rounded-full bg-rose-600/30 border border-rose-500 text-rose-300 text-xs font-black">
+          RESTRICTED AREA • ADMIN ACCESS
+        </div>
+        <p class="text-sm text-slate-200 font-bold">請輸入賽會總管通關密碼以解鎖目標新增與管理權限：</p>
+        <div class="max-w-xs mx-auto flex gap-2">
+          <input id="admin-password-input" type="password" placeholder="請輸入密碼..."
+            onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border-2 border-yellow-400 text-white font-bold text-center focus:outline-none" />
+          <button onclick="verifyAdminPassword()" class="manga-btn px-4 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-black text-sm">
+            解鎖
+          </button>
+        </div>
+        <p id="admin-auth-error" class="text-xs text-rose-400 font-bold hidden">❌ 密碼錯誤，請重新輸入！</p>
+      </div>
+
+      <!-- 已解鎖管理內容 -->
+      <div id="admin-dashboard-box" class="hidden space-y-6">
+        <!-- GAS 試算表串接設定檢視 -->
+        <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-cyan-500/50 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-black text-cyan-300">🔗 Google Apps Script (GAS) 試算表串接端點</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyGasBackendCode()" class="px-2.5 py-1 rounded-lg bg-purple-800 hover:bg-purple-700 text-[11px] font-black text-yellow-300 border border-yellow-400/40">
+                📋 複製 GAS 後端程式碼 (Code.gs)
+              </button>
+              <button onclick="saveCustomGasUrl()" class="px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[11px] font-black text-slate-950">
+                儲存網址並測試同步
+              </button>
+            </div>
+          </div>
+          <input id="admin-gas-url-input" type="url"
+            class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-emerald-300 focus:outline-none focus:border-cyan-400" />
+          <p class="text-[11px] text-slate-400">
+            支援雙模式自動偵測（內部 <code class="text-cyan-300">google.script.run</code> 或外部 <code class="text-cyan-300">fetch</code>），新增目標將直接寫入試算表 <code class="text-yellow-300">Resources</code> 工作表。
+          </p>
+        </div>
+
+        <!-- 極速一鍵新增區塊（只要輸入連結即可新增） -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-900/90 to-indigo-950/90 border-2 border-yellow-400 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 bg-yellow-400 text-slate-950 font-black text-xs rounded">⚡ 極速一鍵新增模式</span>
+            <span class="text-xs text-cyan-300 font-bold">只要貼上網址連結並按 Enter 或按鈕即可自動分類寫入試算表！</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-black text-yellow-300 mb-1">🔗 學習資源網址連結 (必填，貼上即可新增)</label>
+              <input id="quick-url-input" type="url" placeholder="https://..."
+                oninput="autoDetectFromUrl(this.value)"
+                onkeydown="if(event.key==='Enter') quickAddQuest()"
+                class="w-full px-3.5 py-3 rounded-xl bg-slate-950 border-2 border-cyan-400 text-white font-bold placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-7">
+                <label class="block text-xs font-bold text-slate-300 mb-1">📝 探險目標標題 (選填，留空則自動從網址解碼生成)</label>
+                <input id="quick-title-input" type="text" placeholder="自動辨識網址檔名，亦可手動微調..."
+                  onkeydown="if(event.key==='Enter') quickAddQuest()"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-600 text-white text-sm font-bold focus:outline-none focus:border-yellow-400" />
+              </div>
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold text-slate-300 mb-1">🏝️ 歸屬學習島嶼 (智慧自動偵測)</label>
+                <select id="quick-subject-select" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-600 text-yellow-300 text-sm font-black focus:outline-none">
+                  <option value="auto">✨ 智慧自動歸類 (依網址關鍵字)</option>
+                  <option value="chinese">📖 國文・文豪替身島</option>
+                  <option value="english">🔤 英語・跨洋疾走島</option>
+                  <option value="math">🧮 數學・黃金迴轉島</option>
+                  <option value="science">🔬 自然・生物演化島</option>
+                  <option value="social">🌍 社會・時空聖遺島</option>
+                  <option value="it">💻 資訊・跨科遠征島</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="auto-detect-preview" class="text-xs text-emerald-300 font-bold hidden">
+              <!-- 即時預覽自動解析結果 -->
+            </div>
+
+            <button id="quick-add-btn" onclick="quickAddQuest()" class="manga-btn w-full py-3 px-5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-emerald-400 text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-2">
+              <span>⚡</span><span>只要輸入連結・立即新增並寫入試算表</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 現有探險目標管理清單 -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-white">📋 現有探險目標總覽 (<span id="admin-total-quests">27</span> 項)</h3>
+            <div class="flex items-center gap-2">
+              <select id="admin-filter-subject" onchange="renderAdminQuests()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-xs font-bold text-white">
+                <option value="all">全部島嶼</option>
+                <option value="chinese">📖 國文島</option>
+                <option value="english">🔤 英語島</option>
+                <option value="math">🧮 數學島</option>
+                <option value="science">🔬 自然島</option>
+                <option value="social">🌍 社會島</option>
+                <option value="it">💻 資訊跨科島</option>
+              </select>
+              <button onclick="resetDefaultQuests()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-amber-500/40">
+                🔄 還原預設 27 題
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-quests-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- JS 動態渲染管理清單 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示吐司 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- 隱藏畫布用於生成高清 PNG 證照下載 -->
+  <canvas id="cert-export-canvas" width="1000" height="660" class="hidden"></canvas>
+
+  <!-- 隱藏文字區存放 GAS 後端範本，方便總管一鍵複製貼上至 Code.gs -->
+  <textarea id="gas-backend-template" class="hidden" readonly>
+/**
+ * 《新泰國中數資班_跨科別學習資源資料庫》GAS 雙向串接後端 (Code.gs)
+ * 自動管理 Resources (9欄位) 與 Explorers (探險者進度) 工作表
+ */
+const ADMIN_PASSWORD = 'xtjh';
+const SHEET_RESOURCES = 'Resources';
+const SHEET_EXPLORERS = 'Explorers';
+
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : '';
+  if (!action) {
+    // 若直接開啟網址且無 action 參數，可回傳網頁或 JSON
+    return jsonResponse({ status: 'ok', message: 'SBR Learning Archipelago GAS API Ready' });
+  }
+  if (action === 'list') {
+    return jsonResponse({ status: 'ok', items: getResourcesList() });
+  }
+  if (action === 'getProgress') {
+    const name = e.parameter.name || '';
+    return jsonResponse({ status: 'ok', profile: getExplorerProgress(name) });
+  }
+  return jsonResponse({ status: 'error', message: 'Unknown GET action' });
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const data = JSON.parse(raw);
+    const action = data.action || '';
+
+    if (action === 'add') {
+      if (data.password !== ADMIN_PASSWORD) {
+        return jsonResponse({ status: 'error', message: '總管密碼錯誤' });
+      }
+      const added = addResourceRow(data);
+      return jsonResponse({ status: 'ok', item: added });
+    }
+
+    if (action === 'delete') {
+      if (data.password !== ADMIN_PASSWORD) {
+        return jsonResponse({ status: 'error', message: '總管密碼錯誤' });
+      }
+      deleteResourceRow(data.id);
+      return jsonResponse({ status: 'ok' });
+    }
+
+    if (action === 'saveProgress') {
+      saveExplorerProgress(data.profile);
+      return jsonResponse({ status: 'ok' });
+    }
+
+    return jsonResponse({ status: 'error', message: 'Unknown POST action' });
+  } catch (err) {
+    return jsonResponse({ status: 'error', message: err.toString() });
+  }
+}
+
+// 支援內部 google.script.run 呼叫
+function apiListResources() { return { status: 'ok', items: getResourcesList() }; }
+function apiAddResource(data) {
+  if (data.password !== ADMIN_PASSWORD) return { status: 'error', message: '總管密碼錯誤' };
+  return { status: 'ok', item: addResourceRow(data) };
+}
+function apiDeleteResource(data) {
+  if (data.password !== ADMIN_PASSWORD) return { status: 'error', message: '總管密碼錯誤' };
+  deleteResourceRow(data.id);
+  return { status: 'ok' };
+}
+function apiSaveProgress(profile) {
+  saveExplorerProgress(profile);
+  return { status: 'ok' };
+}
+function apiGetProgress(name) {
+  return { status: 'ok', profile: getExplorerProgress(name) };
+}
+
+function getOrCreateSheet(sheetName, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function getResourcesList() {
+  const headers = ['id', 'title', 'url', 'subject', 'icon', 'tags', 'desc', 'isSample', 'createdAt'];
+  const sheet = getOrCreateSheet(SHEET_RESOURCES, headers);
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length <= 1) return [];
+  const list = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[2]) continue; // 必須有 url
+    list.push({
+      id: String(r[0] || ('q_sheet_' + i)),
+      title: String(r[1] || '未命名學習任務'),
+      url: String(r[2]),
+      subject: String(r[3] || 'it'),
+      icon: String(r[4] || '🏝️'),
+      tags: String(r[5] || ''),
+      desc: String(r[6] || ''),
+      isSample: r[7] === true || String(r[7]).toLowerCase() === 'true',
+      createdAt: String(r[8] || '')
+    });
+  }
+  return list;
+}
+
+function addResourceRow(data) {
+  const headers = ['id', 'title', 'url', 'subject', 'icon', 'tags', 'desc', 'isSample', 'createdAt'];
+  const sheet = getOrCreateSheet(SHEET_RESOURCES, headers);
+  const id = data.id || ('q_gas_' + new Date().getTime());
+  const createdAt = data.createdAt || Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy/MM/dd HH:mm:ss');
+  const row = [
+    id,
+    data.title || '新探險目標',
+    data.url,
+    data.subject || 'it',
+    data.icon || '🏝️',
+    data.tags || '段考精選',
+    data.desc || '',
+    false,
+    createdAt
+  ];
+  sheet.appendRow(row);
+  return { id, title: row[1], url: row[2], subject: row[3], icon: row[4], tags: row[5], desc: row[6], isSample: false, createdAt };
+}
+
+function deleteResourceRow(targetId) {
+  if (!targetId) return;
+  const sheet = getOrCreateSheet(SHEET_RESOURCES, ['id', 'title', 'url', 'subject', 'icon', 'tags', 'desc', 'isSample', 'createdAt']);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = rows.length - 1; i >= 1; i--) {
+    if (String(rows[i][0]) === String(targetId)) {
+      sheet.deleteRow(i + 1);
+    }
+  }
+}
+
+function saveExplorerProgress(profile) {
+  if (!profile || !profile.name) return;
+  const headers = ['name', 'stand', 'lastIsland', 'completedJson', 'visitedJson', 'updatedAt'];
+  const sheet = getOrCreateSheet(SHEET_EXPLORERS, headers);
+  const rows = sheet.getDataRange().getValues();
+  const rowData = [
+    profile.name,
+    profile.stand || '',
+    profile.lastIsland || 'chinese',
+    JSON.stringify(profile.completed || {}),
+    JSON.stringify(profile.visited || []),
+    profile.updatedAt || Date.now()
+  ];
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === String(profile.name).trim()) {
+      sheet.getRange(i + 1, 1, 1, headers.length).setValues([rowData]);
+      return;
+    }
+  }
+  sheet.appendRow(rowData);
+}
+
+function getExplorerProgress(name) {
+  if (!name) return null;
+  const headers = ['name', 'stand', 'lastIsland', 'completedJson', 'visitedJson', 'updatedAt'];
+  const sheet = getOrCreateSheet(SHEET_EXPLORERS, headers);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === String(name).trim()) {
+      return {
+        name: String(rows[i][0]),
+        stand: String(rows[i][1]),
+        lastIsland: String(rows[i][2] || 'chinese'),
+        completed: JSON.parse(rows[i][3] || '{}'),
+        visited: JSON.parse(rows[i][4] || '[]'),
+        updatedAt: Number(rows[i][5] || 0)
+      };
+    }
+  }
+  return null;
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+  </textarea>
+
+  <!-- 核心邏輯：雙模式 Google Apps Script (GAS) + Google 試算表雙向串接引擎 -->
+  <script>
+    // ==================== 1. 六大學習島嶼與 27 個預載真實學習連結 ====================
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwVyv5Iz_Pbo4NJh-IYwsSSOVDFQtnQ6StAY3nrSYT8mzPsiNGsorWDO3VcX4iRn_dbFg/exec';
+
+    const ISLANDS = [
+      {
+        id: 'chinese',
+        name: '國文・文豪替身島',
+        enName: 'LITERATURE STAND ISLAND',
+        icon: '📖',
+        statName: '精密度',
+        mentor: '岸邊露伴 × 喬尼',
+        colorFrom: 'from-rose-600',
+        colorTo: 'to-purple-900',
+        accent: 'text-rose-300',
+        badgeBg: 'bg-rose-500',
+        desc: '穿梭武俠江湖與下北澤 Live House，以精準文意與修辭覺醒你的文豪替身！'
+      },
+      {
+        id: 'english',
+        name: '英語・跨洋疾走島',
+        enName: 'TRANS-OCEAN SPRINT ISLAND',
+        icon: '🔤',
+        statName: '速度',
+        mentor: '傑洛・齊貝林',
+        colorFrom: 'from-cyan-600',
+        colorTo: 'to-blue-950',
+        accent: 'text-cyan-300',
+        badgeBg: 'bg-cyan-400',
+        desc: '橫越美洲大陸的疾速英語試煉，與名偵探柯南、吉伊卡哇一同破解單字文法密碼！'
+      },
+      {
+        id: 'math',
+        name: '數學・黃金迴轉島',
+        enName: 'GOLDEN SPIN RATIO ISLAND',
+        icon: '🧮',
+        statName: '破壞力',
+        mentor: '黃金長方形法則',
+        colorFrom: 'from-amber-500',
+        colorTo: 'to-yellow-900',
+        accent: 'text-yellow-300',
+        badgeBg: 'bg-yellow-400',
+        desc: '掌握一元一次式化簡與等量移項的「黃金比例」，釋放無限迴轉的計算破壞力！'
+      },
+      {
+        id: 'science',
+        name: '自然・生物演化島',
+        enName: 'SCARY MONSTERS BIO ISLAND',
+        icon: '🔬',
+        statName: '持續力',
+        mentor: '迪亞哥・布蘭度',
+        colorFrom: 'from-emerald-600',
+        colorTo: 'to-teal-950',
+        accent: 'text-emerald-300',
+        badgeBg: 'bg-emerald-400',
+        desc: '航向生物演化的神秘群島，在寶可夢與偉大航道中探索生命科學的奧秘！'
+      },
+      {
+        id: 'social',
+        name: '社會・時空聖遺島',
+        enName: 'HOLY CORPSE CHRONO ISLAND',
+        icon: '🌍',
+        statName: '射程',
+        mentor: '法尼・瓦倫泰大總統',
+        colorFrom: 'from-indigo-600',
+        colorTo: 'to-purple-950',
+        accent: 'text-indigo-300',
+        badgeBg: 'bg-indigo-400',
+        desc: '跨越歷史長河、地理疆界與公民正義，收集散落於平行時空中的聖遺知識！'
+      },
+      {
+        id: 'it',
+        name: '資訊・跨科遠征島',
+        enName: '3D EXPEDITION NEXUS',
+        icon: '💻',
+        statName: '成長性',
+        mentor: '史蒂芬・史提爾',
+        colorFrom: 'from-fuchsia-600',
+        colorTo: 'to-slate-900',
+        accent: 'text-fuchsia-300',
+        badgeBg: 'bg-fuchsia-400',
+        desc: '進入 3D 臺灣保育島嶼數位遠征，融合資訊科技與五科知識的終極終點站！'
+      }
+    ];
+
+    const DEFAULT_QUESTS = [
+      // 1. 國文・文豪替身島 (2)
+      { id: 'q_ch_1', subject: 'chinese', icon: '📖', tags: '國文,RPG', desc: '天龍八部武俠修辭與文意互動卡', isSample: true, title: '七上國文三段_天龍八部RPG_60張活潑互動學習卡', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115上第三次段考/國文/七上國文三段_天龍八部RPG_60張活潑互動學習卡.html' },
+      { id: 'q_ch_2', subject: 'chinese', icon: '🎸', tags: '國文,孤獨搖滾', desc: '結束樂團 Live House 國文段考挑戰', isSample: true, title: '孤獨搖滾！七上國文三段・結束樂團 Live House 大作戰', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115上第三次段考/國文/live_house.html' },
+
+      // 2. 英語・跨洋疾走島 (3)
+      { id: 'q_en_1', subject: 'english', icon: '🔤', tags: '英語,動物王國', desc: '時光動物王國英語單字文法試煉', isSample: true, title: '七年級--三段英語--時光動物王國', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E8%8B%B1%E8%AA%9E/e3.html' },
+      { id: 'q_en_2', subject: 'english', icon: '🕵️', tags: '英語,柯南RPG', desc: '名偵探柯南英語互動學習卡', isSample: true, title: '七上英語三段_名偵探柯南RPG_60張活潑互動學習卡', url: 'https://drive.google.com/open?id=1amZocRNqjz0N_yLEvvdpvVwDADMB2X2qkmWVmaCDTOg' },
+      { id: 'q_en_3', subject: 'english', icon: '🐹', tags: '英語,吉伊卡哇', desc: '吉伊卡哇英語大討伐關卡', isSample: true, title: '七上三段吉伊卡哇的英語大討伐', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E8%8B%B1%E8%AA%9E/chiikawa_english_rpg.html' },
+
+      // 3. 數學・黃金迴轉島 (9)
+      { id: 'q_ma_1', subject: 'math', icon: '🧮', tags: '數學,代數', desc: '代數式化簡王特訓', isSample: true, title: '七年級--代數式化簡王', url: 'https://sites.google.com/gsuite.ntpc.edu.tw/1213/full-page-embed' },
+      { id: 'q_ma_2', subject: 'math', icon: '⚔️', tags: '數學,一元一次式', desc: '一元一次式化簡大對決', isSample: true, title: '七年級--一元一次式化簡大對決', url: 'https://htmlhoster.com/u/%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E5%BC%8F%E5%8C%96%E7%B0%A1%E5%A4%A7%E5%B0%8D%E6%B1%BA/' },
+      { id: 'q_ma_3', subject: 'math', icon: '📐', tags: '數學,3-1代數', desc: '3-1 代數基礎與進階挑戰', isSample: true, title: '七年級--3-1代數挑戰', url: 'https://htmlhoster.com/p/MK3AWC3V/' },
+      { id: 'q_ma_4', subject: 'math', icon: '🔔', tags: '數學,小叮噹', desc: '小叮噹島嶼數學大冒險', isSample: true, title: '七年級--三段數學--小叮噹島嶼大冒險', url: 'https://htmlhoster.com/p/KRA0M6CD/' },
+      { id: 'q_ma_5', subject: 'math', icon: '🪄', tags: '數學,等量移項', desc: '等量公理與移項法則魔法教室', isSample: true, title: '小叮鈴校長的等量與移項魔法教室', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115上第三次段考/數學/小叮鈴校長的等量與移項魔法教室.html' },
+      { id: 'q_ma_6', subject: 'math', icon: '📝', tags: '數學,CH3沙盒', desc: 'CH3 逐步解析互動練習卷', isSample: true, title: '七上數學CH3沙盒_逐步解析卷', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/CH3沙盒/CH3沙盒_逐步解析卷.html' },
+      { id: 'q_ma_7', subject: 'math', icon: '📊', tags: '數學,CH2', desc: '縱橫天下 CH2 逐步解析卷', isSample: true, title: '七上數學_縱橫天下CH2_逐步解析卷', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/沙盒/七上數學_縱橫天下CH2_逐步解析卷.html' },
+      { id: 'q_ma_8', subject: 'math', icon: '🎯', tags: '數學,線上測驗', desc: '七上數學 CH3 線上測驗', isSample: true, title: '七上數學CH3線上測驗', url: 'https://sites.google.com/view/xtjh-yucc-115-3/' },
+      { id: 'q_ma_9', subject: 'math', icon: '🏆', tags: '跨界競技,數學', desc: '五科跨界知識競技場（紀OO同學更新）', isSample: true, title: '七上制霸第三次段考！五科跨界知識競技場--紀OO同學1151216更新', url: 'https://htmlhoster.com/p/0PG7X0X7/' },
+
+      // 4. 自然・生物演化島 (3)
+      { id: 'q_sc_1', subject: 'science', icon: '🏴‍☠️', tags: '生物,航海王', desc: '航海王島嶼生物大冒險', isSample: true, title: '七年級--三段生物--航海王島嶼大冒險', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E7%94%9F%E7%89%A9/b3.html' },
+      { id: 'q_sc_2', subject: 'science', icon: '🍎', tags: '生物,白雪公主', desc: '白雪公主 RPG 生物互動學習卡', isSample: true, title: '七上生物三段_白雪公主RPG_60張活潑互動學習卡', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E7%94%9F%E7%89%A9/%E4%B8%83%E4%B8%8A%E7%94%9F%E7%89%A9%E4%B8%89%E6%AE%B5_%E7%99%BD%E9%9B%AA%E5%85%AC%E4%B8%BBRPG_60%E5%BC%B5%E6%B4%BB%E6%BD%91%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%8D%A1.html' },
+      { id: 'q_sc_3', subject: 'science', icon: '⚡', tags: '生物,寶可夢', desc: '寶可夢大冒險生物 RPG', isSample: true, title: '七上三段生物：寶可夢大冒險 RPG', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E7%94%9F%E7%89%A9/%E7%94%9F%E7%89%A9.html' },
+
+      // 5. 社會・時空聖遺島 (9)
+      { id: 'q_so_1', subject: 'social', icon: '🎨', tags: '歷史,藍色時期', desc: '藍色時期藝大入試歷史大作戰', isSample: true, title: '七上歷史三段--藍色時期・藝大入試大作戰', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E6%AD%B7%E5%8F%B2/%E8%97%8D%E8%89%B2%E6%99%82%E6%9C%9F--%E4%B8%83%E4%B8%8A%E6%AD%B7%E5%8F%B2%E4%B8%89%E6%AE%B5%E3%83%BB%E8%97%9D%E5%A4%A7%E5%85%A5%E8%A9%A6%E5%A4%A7%E4%BD%9C%E6%88%B0.html' },
+      { id: 'q_so_2', subject: 'social', icon: '🧭', tags: '地理,夢幻島', desc: '約定的夢幻島地理越獄大作戰', isSample: true, title: '七年級--約定的夢幻島--三段地理越獄大作戰', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E5%9C%B0%E7%90%86/%E7%B4%84%E5%AE%9A%E7%9A%84%E5%A4%A2%E5%B9%BB%E5%B3%B6--%E4%B8%89%E6%AE%B5%E5%9C%B0%E7%90%86%E8%B6%8A%E7%8D%84%E5%A4%A7%E4%BD%9C%E6%88%B0.html' },
+      { id: 'q_so_3', subject: 'social', icon: '🏔️', tags: '地理,白雪公主', desc: '白雪公主的地理奇境', isSample: true, title: '七年級--白雪公主的地理奇境--第三次段考地理', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E5%9C%B0%E7%90%86/g3.html' },
+      { id: 'q_so_4', subject: 'social', icon: '⏳', tags: '歷史,哆啦A夢', desc: '哆啦A夢時光機歷史大冒險', isSample: true, title: '三段歷史--哆啦A夢時光機大冒險', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E6%AD%B7%E5%8F%B2/h3.html' },
+      { id: 'q_so_5', subject: 'social', icon: '🦅', tags: '公民,神鵰俠侶', desc: '神鵰俠侶江湖公民道', isSample: true, title: '七年級--神鵰俠侶--江湖公民道(三段公民)', url: 'https://drive.google.com/open?id=1amZocRNqjz0N_yLEvvdpvVwDADMB2X2qkmWVmaCDTO' },
+      { id: 'q_so_6', subject: 'social', icon: '📜', tags: '歷史,學習卡', desc: '歷史三段 56 張互動學習卡', isSample: true, title: '七年級--歷史三段_56張活潑互動學習卡', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E6%AD%B7%E5%8F%B2/%E4%B8%83%E4%B8%8A%E6%AD%B7%E5%8F%B2%E4%B8%89%E6%AE%B5_56%E5%BC%B5%E6%B4%BB%E6%BD%91%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%8D%A1-v3.html' },
+      { id: 'q_so_7', subject: 'social', icon: '🗺️', tags: '地理,學習卡', desc: '地理三段 60 張互動學習卡', isSample: true, title: '七上地理三段_60張活潑互動學習卡', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E5%9C%B0%E7%90%86/%E4%B8%83%E4%B8%8A%E5%9C%B0%E7%90%86%E4%B8%89%E6%AE%B5_60%E5%BC%B5%E6%B4%BB%E6%BD%91%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%8D%A1.html' },
+      { id: 'q_so_8', subject: 'social', icon: '⚖️', tags: '公民,小叮噹', desc: '小叮噹大雄 RPG 公民學習卡', isSample: true, title: '七上公民三段_小叮噹大雄RPG_60張活潑互動學習卡', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115%E4%B8%8A%E7%AC%AC%E4%B8%89%E6%AC%A1%E6%AE%B5%E8%80%83/%E5%85%AC%E6%B0%91/%E4%B8%83%E4%B8%8A%E5%85%AC%E6%B0%91%E4%B8%89%E6%AE%B5_%E5%B0%8F%E5%8F%AE%E5%99%B9%E5%A4%A7%E9%9B%84RPG_60%E5%BC%B5%E6%B4%BB%E6%BD%91%E4%BA%92%E5%8B%95%E5%AD%B8%E7%BF%92%E5%8D%A1.html' },
+      { id: 'q_so_9', subject: 'social', icon: '⚔️', tags: '公民,鬼滅之刃', desc: '鬼滅之刃公民斬鬼錄', isSample: true, title: '七上公民--鬼滅之刃--公民斬鬼錄', url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/115上第三次段考/公民/鬼滅之刃--公民斬鬼錄.html' },
+
+      // 6. 資訊・跨科遠征島 (1)
+      { id: 'q_it_1', subject: 'it', icon: '🏝️', tags: '3D遠征,跨科', desc: '臺灣保育島嶼 3D 跨科段考遠征 2.4', isSample: true, title: '七年級--臺灣保育島嶼大冒險 3D：跨科段考遠征2.4', url: 'https://htmlhoster.com/u/2_4/' }
+    ];
+
+    // ==================== 2. 應用程式狀態與 GAS 雙向串接架構 ====================
+    const STORAGE_KEYS = {
+      QUESTS: 'sbr_archipelago_quests_gas_v2',
+      PROFILES: 'sbr_archipelago_profiles_gas_v2',
+      CURRENT_USER: 'sbr_archipelago_current_user_gas_v2',
+      GAS_URL: 'sbr_archipelago_gas_url_v2'
+    };
+
+    const isInsideGAS = typeof window.google !== 'undefined' && window.google.script && window.google.script.run;
+
+    let state = {
+      gasUrl: DEFAULT_GAS_URL,
+      gasConnected: false,
+      quests: [],
+      profiles: {},
+      currentUser: null,
+      currentView: 'map',
+      activeIslandId: 'chinese',
+      adminUnlocked: false,
+      activeCertModalData: null
+    };
+
+    function updateSyncBadge(text, mode = 'amber') {
+      const el = document.getElementById('sync-badge');
+      if (!el) return;
+      el.textContent = text;
+      if (mode === 'emerald') {
+        el.className = 'px-2.5 py-0.5 rounded text-[11px] font-black bg-emerald-950/90 text-emerald-300 border border-emerald-400/60';
+      } else if (mode === 'cyan') {
+        el.className = 'px-2.5 py-0.5 rounded text-[11px] font-black bg-cyan-950/90 text-cyan-300 border border-cyan-400/60';
+      } else {
+        el.className = 'px-2.5 py-0.5 rounded text-[11px] font-black bg-amber-950/90 text-amber-300 border border-amber-400/60';
+      }
+    }
+
+    // 載入本地快取與設定
+    function loadLocalState() {
+      try {
+        const savedUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL);
+        state.gasUrl = savedUrl && savedUrl.startsWith('http') ? savedUrl : DEFAULT_GAS_URL;
+
+        const savedQuests = localStorage.getItem(STORAGE_KEYS.QUESTS);
+        state.quests = savedQuests ? JSON.parse(savedQuests) : [...DEFAULT_QUESTS];
+        if (!Array.isArray(state.quests) || state.quests.length === 0) {
+          state.quests = [...DEFAULT_QUESTS];
+        }
+
+        const savedProfiles = localStorage.getItem(STORAGE_KEYS.PROFILES);
+        state.profiles = savedProfiles ? JSON.parse(savedProfiles) : {};
+
+        const lastUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+        if (lastUser && state.profiles[lastUser]) {
+          state.currentUser = lastUser;
+          document.getElementById('explorer-input').value = lastUser;
+          document.getElementById('stand-select').value = state.profiles[lastUser].stand || '牙 ACT1 (Tusk)｜黃金迴轉';
+        }
+      } catch (e) {
+        state.quests = [...DEFAULT_QUESTS];
+        state.profiles = {};
+      }
+    }
+
+    function saveLocalQuests() {
+      localStorage.setItem(STORAGE_KEYS.QUESTS, JSON.stringify(state.quests));
+    }
+
+    function saveLocalProfiles() {
+      localStorage.setItem(STORAGE_KEYS.PROFILES, JSON.stringify(state.profiles));
+    }
+
+    // 合併去重預設 27 筆與 Google 試算表 Resources 工作表資料
+    function mergeQuestsWithSheet(sheetItems) {
+      const merged = [...DEFAULT_QUESTS];
+      const urlSet = new Set(merged.map(q => q.url.trim()));
+      const idSet = new Set(merged.map(q => q.id));
+
+      (sheetItems || []).forEach((item, idx) => {
+        if (!item || !item.url) return;
+        const cleanUrl = String(item.url).trim();
+        const cleanId = item.id ? String(item.id) : `q_sheet_${idx}_${Date.now()}`;
+        if (!urlSet.has(cleanUrl) && !idSet.has(cleanId)) {
+          urlSet.add(cleanUrl);
+          idSet.add(cleanId);
+          merged.push({
+            id: cleanId,
+            title: String(item.title || '試算表探險目標'),
+            url: cleanUrl,
+            subject: ISLANDS.some(i => i.id === item.subject) ? item.subject : 'it',
+            icon: item.icon || '🏝️',
+            tags: item.tags || '試算表同步',
+            desc: item.desc || '',
+            isSample: Boolean(item.isSample),
+            createdAt: item.createdAt || ''
+          });
+        }
+      });
+
+      state.quests = merged;
+      saveLocalQuests();
+    }
+
+    // ==================== 3. GAS GET / POST 通訊層 ====================
+    // 讀取試算表 Resources 清單 (GET GAS_URL?action=list 或 google.script.run)
+    window.syncFromGAS = async function(manualToast = false) {
+      updateSyncBadge('🔄 正在同步 Google 試算表...', 'cyan');
+      try {
+        let resData = null;
+
+        if (isInsideGAS) {
+          resData = await new Promise((resolve, reject) => {
+            window.google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .apiListResources();
+          });
+        } else {
+          const sep = state.gasUrl.includes('?') ? '&' : '?';
+          const fetchUrl = `${state.gasUrl}${sep}action=list&t=${Date.now()}`;
+          const resp = await fetch(fetchUrl, { method: 'GET', redirect: 'follow' });
+          const text = await resp.text();
+          resData = JSON.parse(text);
+        }
+
+        if (resData && resData.status === 'ok' && Array.isArray(resData.items)) {
+          mergeQuestsWithSheet(resData.items);
+          state.gasConnected = true;
+          updateSyncBadge('🟢 GAS 雲端已同步', 'emerald');
+          renderAll();
+          if (state.adminUnlocked) renderAdminQuests();
+          if (manualToast) {
+            showToast(`🟢 已成功與 Google 試算表同步！目前共 ${state.quests.length} 項探險目標。`, 'emerald');
+          }
+          return true;
+        } else {
+          throw new Error((resData && resData.message) || 'GAS 回傳格式非預期 JSON');
+        }
+      } catch (err) {
+        console.warn('GAS sync info:', err);
+        state.gasConnected = false;
+        updateSyncBadge('🟡 本機快取模式（尚未更新 GAS 後端）', 'amber');
+        if (manualToast) {
+          showToast('🟡 目前為本機快取模式：請確認 GAS 已貼上 Code.gs 並部署為「任何人」可存取。', 'amber');
+        }
+        return false;
+      }
+    };
+
+    // 發送 POST 至 GAS (使用 text/plain;charset=utf-8 避免 CORS Preflight 阻擋)
+    async function postToGAS(payload) {
+      if (isInsideGAS) {
+        return new Promise((resolve, reject) => {
+          const runner = window.google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+          if (payload.action === 'add') runner.apiAddResource(payload);
+          else if (payload.action === 'delete') runner.apiDeleteResource(payload);
+          else if (payload.action === 'saveProgress') runner.apiSaveProgress(payload.profile);
+          else reject(new Error('Unsupported action'));
+        });
+      } else {
+        const resp = await fetch(state.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const text = await resp.text();
+        return JSON.parse(text);
+      }
+    }
+
+    // 從 GAS 讀取單一探險者的雲端進度
+    async function fetchExplorerProgressFromGAS(explorerName) {
+      try {
+        let resData = null;
+        if (isInsideGAS) {
+          resData = await new Promise((resolve, reject) => {
+            window.google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)
+              .apiGetProgress(explorerName);
+          });
+        } else {
+          const sep = state.gasUrl.includes('?') ? '&' : '?';
+          const fetchUrl = `${state.gasUrl}${sep}action=getProgress&name=${encodeURIComponent(explorerName)}&t=${Date.now()}`;
+          const resp = await fetch(fetchUrl, { method: 'GET', redirect: 'follow' });
+          const text = await resp.text();
+          resData = JSON.parse(text);
+        }
+        if (resData && resData.status === 'ok' && resData.profile && resData.profile.name) {
+          return resData.profile;
+        }
+      } catch (e) {
+        console.warn('GAS explorer progress fetch skipped:', e);
+      }
+      return null;
+    }
+
+    // 保存探險者進度（本機即時保存 + 背景寫入 GAS Explorers 工作表）
+    async function saveProfileToStorage(profile) {
+      if (!profile || !profile.name) return;
+      profile.updatedAt = Date.now();
+      state.profiles[profile.name] = profile;
+      saveLocalProfiles();
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, profile.name);
+
+      try {
+        const res = await postToGAS({ action: 'saveProgress', profile });
+        if (res && res.status === 'ok') {
+          state.gasConnected = true;
+          updateSyncBadge('🟢 GAS 雲端已同步', 'emerald');
+        }
+      } catch (e) {
+        console.warn('Background GAS saveProgress skipped:', e);
+      }
+    }
+
+    // ==================== 4. 探險者登錄與跨裝置雲端接續進度 ====================
+    window.loginExplorer = async function(presetName = null) {
+      const inputEl = document.getElementById('explorer-input');
+      const standEl = document.getElementById('stand-select');
+      const rawName = (presetName || inputEl.value || '').trim();
+
+      if (!rawName) {
+        showToast('⚠️ 請先輸入你的「探險者代號 / 班級座號姓名」再出發！', 'amber');
+        inputEl.focus();
+        return;
+      }
+
+      inputEl.value = rawName;
+      state.currentUser = rawName;
+
+      // 先檢查本機存檔，同時向 GAS 試算表查詢雲端最新進度
+      let localProf = state.profiles[rawName] || null;
+      const cloudProf = await fetchExplorerProgressFromGAS(rawName);
+
+      let activeProf = localProf;
+      if (cloudProf && (!localProf || (cloudProf.updatedAt || 0) >= (localProf.updatedAt || 0))) {
+        activeProf = cloudProf;
+      }
+
+      const isReturning = Boolean(activeProf);
+
+      if (!activeProf) {
+        activeProf = {
+          name: rawName,
+          stand: standEl.value,
+          completed: {},
+          visited: [],
+          lastIsland: 'chinese',
+          updatedAt: Date.now()
+        };
+      } else {
+        if (!presetName && !cloudProf) {
+          activeProf.stand = standEl.value;
+        } else {
+          standEl.value = activeProf.stand || '牙 ACT1 (Tusk)｜黃金迴轉';
+        }
+      }
+
+      await saveProfileToStorage(activeProf);
+      renderAll();
+
+      const doneCount = Object.keys(activeProf.completed || {}).length;
+      if (isReturning) {
+        showToast(`🐎 歡迎回來，騎手【${rawName}】！已接續前次探險進度（已取得 ${doneCount} 張證照）。`, 'emerald');
+      } else {
+        showToast(`★ 騎手【${rawName}】登錄完成！替身「${activeProf.stand.split('｜')[0]}」已覺醒！`, 'cyan');
+      }
+    };
+
+    window.resumeLastIsland = function() {
+      const prof = getCurrentProfile();
+      if (!prof) return;
+      openIsland(prof.lastIsland || 'chinese');
+    };
+
+    function getCurrentProfile() {
+      if (!state.currentUser) return null;
+      return state.profiles[state.currentUser] || null;
+    }
+
+    // ==================== 5. 視圖切換與渲染引擎 ====================
+    window.switchView = function(viewName) {
+      state.currentView = viewName;
+      document.getElementById('view-map').classList.toggle('hidden', viewName !== 'map');
+      document.getElementById('view-island').classList.toggle('hidden', viewName !== 'island');
+      document.getElementById('view-certs').classList.toggle('hidden', viewName !== 'certs');
+
+      const navMap = document.getElementById('nav-map');
+      const navCerts = document.getElementById('nav-certs');
+      if (viewName === 'certs') {
+        navCerts.className = 'manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-yellow-400 text-slate-950 flex items-center gap-1.5';
+        navMap.className = 'manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-purple-800 text-white hover:bg-purple-700 flex items-center gap-1.5';
+      } else {
+        navMap.className = 'manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-yellow-400 text-slate-950 flex items-center gap-1.5';
+        navCerts.className = 'manga-btn px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm bg-purple-800 text-white hover:bg-purple-700 flex items-center gap-1.5';
+      }
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.openIsland = function(islandId) {
+      state.activeIslandId = islandId;
+      const prof = getCurrentProfile();
+      if (prof) {
+        prof.lastIsland = islandId;
+        saveProfileToStorage(prof);
+      }
+      switchView('island');
+    };
+
+    function renderAll() {
+      renderHeaderAndStats();
+      renderRecentExplorers();
+      if (state.currentView === 'map') renderMap();
+      if (state.currentView === 'island') renderIslandDetail();
+      if (state.currentView === 'certs') renderCertVault();
+    }
+
+    function renderHeaderAndStats() {
+      const prof = getCurrentProfile();
+      const totalQuests = state.quests.length;
+      const completedMap = prof ? (prof.completed || {}) : {};
+      const completedCount = state.quests.filter(q => completedMap[q.id]).length;
+      const pct = totalQuests > 0 ? Math.round((completedCount / totalQuests) * 100) : 0;
+
+      document.getElementById('header-cert-count').textContent = completedCount;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+      document.getElementById('global-progress-text').textContent = `${completedCount}/${totalQuests} (${pct}%)`;
+
+      const statusName = document.getElementById('status-name');
+      const statusStand = document.getElementById('status-stand');
+      const resumeBanner = document.getElementById('resume-banner');
+
+      if (prof) {
+        statusName.textContent = prof.name;
+        statusStand.textContent = `替身：${prof.stand.split('｜')[0]}`;
+        const lastIsl = ISLANDS.find(i => i.id === prof.lastIsland) || ISLANDS[0];
+        document.getElementById('last-island-label').textContent = `${lastIsl.icon} ${lastIsl.name}`;
+        resumeBanner.classList.remove('hidden');
+      } else {
+        statusName.textContent = '尚未登錄探險者（請先登錄以保存進度）';
+        statusStand.textContent = '替身：未覺醒';
+        resumeBanner.classList.add('hidden');
+      }
+
+      const statsGrid = document.getElementById('stand-stats-grid');
+      statsGrid.innerHTML = ISLANDS.map(isl => {
+        const islQuests = state.quests.filter(q => q.subject === isl.id);
+        const islDone = islQuests.filter(q => completedMap[q.id]).length;
+        const ratio = islQuests.length > 0 ? islDone / islQuests.length : 0;
+        let grade = 'E';
+        if (ratio === 1 && islQuests.length > 0) grade = 'S';
+        else if (ratio >= 0.75) grade = 'A';
+        else if (ratio >= 0.5) grade = 'B';
+        else if (ratio > 0) grade = 'C';
+
+        const gradeColor = grade === 'S' ? 'text-yellow-300' : (grade === 'A' || grade === 'B' ? 'text-cyan-300' : 'text-slate-400');
+        return `
+          <div class="bg-purple-950/80 border border-purple-700/60 rounded-lg px-2 py-1 flex items-center justify-between">
+            <span class="text-slate-300">${isl.statName}</span>
+            <span class="font-jojo text-sm ${gradeColor}">${grade}</span>
+          </div>
+        `;
+      }).join('');
+
+      const overallRank = pct === 100 ? 'S (黃金迴轉無限)' : pct >= 75 ? 'A' : pct >= 45 ? 'B' : pct >= 15 ? 'C' : 'E';
+      document.getElementById('stand-rank-badge').textContent = `綜合評價: ${overallRank}`;
+    }
+
+    function renderRecentExplorers() {
+      const container = document.getElementById('recent-explorers-list');
+      const list = Object.values(state.profiles).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 6);
+
+      if (list.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400 italic">尚無歷史騎手紀錄，登錄後自動建立存檔！</span>`;
+        return;
+      }
+
+      container.innerHTML = list.map(p => {
+        const doneCount = Object.keys(p.completed || {}).length;
+        const isCurrent = state.currentUser === p.name;
+        return `
+          <button onclick="loginExplorer('${escapeHtml(p.name)}')"
+            class="px-2.5 py-1.5 rounded-xl border-2 ${isCurrent ? 'bg-yellow-400 text-slate-950 border-black' : 'bg-purple-900/90 text-white border-purple-500 hover:border-yellow-400'} text-xs font-black flex items-center gap-1.5 transition">
+            <span>${isCurrent ? '⭐' : '🏇'}</span>
+            <span>${escapeHtml(p.name)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isCurrent ? 'bg-slate-950 text-yellow-300' : 'bg-black/50 text-cyan-300'}">${doneCount}證照</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMap() {
+      const grid = document.getElementById('islands-grid');
+      const prof = getCurrentProfile();
+      const completedMap = prof ? (prof.completed || {}) : {};
+
+      grid.innerHTML = ISLANDS.map((isl, idx) => {
+        const islQuests = state.quests.filter(q => q.subject === isl.id);
+        const doneCount = islQuests.filter(q => completedMap[q.id]).length;
+        const total = islQuests.length;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+        const isMastered = total > 0 && doneCount === total;
+
+        return `
+          <div onclick="openIsland('${isl.id}')"
+            class="manga-panel cursor-pointer rounded-2xl bg-gradient-to-br ${isl.colorFrom} ${isl.colorTo} p-5 flex flex-col justify-between relative overflow-hidden group">
+            ${isMastered ? `
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-yellow-400 text-slate-950 border-2 border-black font-black text-xs shadow-md flex items-center gap-1 animate-bounce">
+                <span>👑</span><span>島嶼制霸</span>
+              </div>
+            ` : `
+              <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/50 text-white/90 border border-white/20 font-jojo text-xs">
+                STAGE 0${idx + 1}
+              </div>
+            `}
+
+            <div class="space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-black/40 border-2 border-white/30 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform">
+                ${isl.icon}
+              </div>
+              <div>
+                <div class="font-jojo text-xs tracking-wider ${isl.accent}">${isl.enName}</div>
+                <h3 class="text-xl font-black text-white mt-0.5">${isl.name}</h3>
+              </div>
+              <p class="text-xs text-white/90 leading-relaxed line-clamp-2">
+                ${isl.desc}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-white/20 space-y-2">
+              <div class="flex items-center justify-between text-xs font-black">
+                <span class="text-white/90">探險進度：${doneCount} / ${total} 目標</span>
+                <span class="text-yellow-300">${pct}%</span>
+              </div>
+              <div class="w-full h-3 bg-black/60 rounded-full border border-black overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-yellow-300 via-amber-400 to-emerald-400 transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <div class="pt-1 flex items-center justify-between">
+                <span class="text-[11px] font-bold text-white/80">導師：${isl.mentor}</span>
+                <span class="px-3 py-1 rounded-lg bg-black/70 group-hover:bg-yellow-400 group-hover:text-slate-950 text-yellow-300 font-black text-xs transition">
+                  登陸探險 ➔
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderIslandDetail() {
+      const isl = ISLANDS.find(i => i.id === state.activeIslandId) || ISLANDS[0];
+      const islQuests = state.quests.filter(q => q.subject === isl.id);
+      const prof = getCurrentProfile();
+      const completedMap = prof ? (prof.completed || {}) : {};
+      const visitedList = prof ? (prof.visited || []) : [];
+      const doneCount = islQuests.filter(q => completedMap[q.id]).length;
+      const pct = islQuests.length > 0 ? Math.round((doneCount / islQuests.length) * 100) : 0;
+
+      document.getElementById('island-header-badge').textContent = `${isl.icon} ${isl.name}｜制霸率 ${pct}%`;
+
+      const hero = document.getElementById('island-hero');
+      hero.className = `manga-panel rounded-2xl bg-gradient-to-r ${isl.colorFrom} ${isl.colorTo} p-5 sm:p-6 relative overflow-hidden`;
+      hero.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black/40 border-3 border-black flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-lg">
+              ${isl.icon}
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-black/60 text-yellow-300 font-jojo text-xs tracking-wider">${isl.enName}</span>
+                <span class="px-2 py-0.5 rounded bg-white/20 text-white text-xs font-black">提升替身【${isl.statName}】</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black text-white">${isl.name}</h2>
+              <p class="text-xs sm:text-sm text-white/90 max-w-2xl">${isl.desc}</p>
+            </div>
+          </div>
+
+          <div class="bg-black/45 rounded-xl p-3.5 border border-white/20 min-w-[200px] space-y-1.5">
+            <div class="flex justify-between text-xs font-black">
+              <span class="text-cyan-300">本島目標達成數</span>
+              <span class="text-yellow-300">${doneCount} / ${islQuests.length}</span>
+            </div>
+            <div class="w-full h-3 bg-slate-950 rounded-full border border-black overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-yellow-400 to-emerald-400" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-[11px] text-white/80 text-right font-bold">
+              ${doneCount === islQuests.length && islQuests.length > 0 ? '👑 已解鎖本島大總統證照！' : '完成全部目標可獲大總統證照'}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const listEl = document.getElementById('quests-list');
+      if (islQuests.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-700 text-center text-slate-300 font-bold">本島目前尚無探險目標，請賽會總管新增連結！</div>`;
+        return;
+      }
+
+      listEl.innerHTML = islQuests.map((q, index) => {
+        const certInfo = completedMap[q.id];
+        const isDone = Boolean(certInfo);
+        const isVisited = visitedList.includes(q.id);
+
+        return `
+          <div class="manga-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 relative ${isDone ? 'bg-gradient-to-br from-emerald-950/95 via-slate-900/95 to-amber-950/80 border-emerald-400' : 'bg-[#1f103d]/95'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-black/70 border border-yellow-400/50 font-jojo text-yellow-300 text-xs">
+                  TARGET #${String(index + 1).padStart(2, '0')}
+                </span>
+                ${!q.isSample ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-fuchsia-600/80 text-white border border-fuchsia-300/50 font-black text-[11px]">
+                    ☁️ 總管新增關卡
+                  </span>
+                ` : ''}
+                ${isDone ? `
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 border-2 border-black font-black text-xs flex items-center gap-1 shadow">
+                    <span>✔</span><span>已制霸・黃金迴轉認證</span>
+                  </span>
+                ` : isVisited ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 font-bold text-xs">
+                    🧭 探險進行中
+                  </span>
+                ` : `
+                  <span class="px-2 py-0.5 rounded-lg bg-purple-800/60 text-purple-200 text-xs font-bold">
+                    ★ 待挑戰目標
+                  </span>
+                `}
+              </div>
+              ${isDone ? `
+                <button onclick="viewExistingCert('${q.id}')" class="text-xs font-black text-yellow-300 underline hover:text-yellow-200 shrink-0">
+                  檢視證照 📜
+                </button>
+              ` : ''}
+            </div>
+
+            <div>
+              <h4 class="text-base sm:text-lg font-black text-white leading-snug">
+                ${escapeHtml(q.title)}
+              </h4>
+              <p class="text-[11px] text-slate-400 truncate mt-1 font-mono">${escapeHtml(q.url)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/10">
+              <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer"
+                onclick="markQuestVisited('${q.id}')"
+                class="manga-btn flex-1 min-w-[140px] py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs sm:text-sm text-center flex items-center justify-center gap-1.5">
+                <span>🚀</span><span>出發探險 (開啟學習)</span>
+              </a>
+
+              <button onclick="completeQuestAndIssueCert('${q.id}')"
+                class="manga-btn flex-1 min-w-[155px] py-2.5 px-3.5 rounded-xl ${isDone ? 'bg-amber-300 text-slate-950' : 'bg-gradient-to-r from-yellow-400 to-emerald-400 text-slate-950'} font-black text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                <span>🏅</span><span>${isDone ? '再次檢視證照' : '完成任務・領取證照'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 6. 任務執行與證照頒發系統 ====================
+    window.markQuestVisited = function(questId) {
+      const prof = getCurrentProfile();
+      if (!prof) {
+        showToast('💡 提示：登錄你的班級座號姓名後，系統才會永久保存你的證照與進度喔！', 'amber');
+        return;
+      }
+      if (!Array.isArray(prof.visited)) prof.visited = [];
+      if (!prof.visited.includes(questId)) {
+        prof.visited.push(questId);
+        saveProfileToStorage(prof);
+      }
+    };
+
+    window.completeQuestAndIssueCert = function(questId) {
+      let prof = getCurrentProfile();
+      if (!prof) {
+        showToast('⚠️ 請先在上方輸入「班級座號姓名」登錄騎手身份，才能領取專屬證照！', 'amber');
+        document.getElementById('login-panel').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('explorer-input').focus();
+        return;
+      }
+
+      const quest = state.quests.find(q => q.id === questId);
+      if (!quest) return;
+      const isl = ISLANDS.find(i => i.id === quest.subject) || ISLANDS[0];
+
+      if (!prof.completed) prof.completed = {};
+      const alreadyDone = Boolean(prof.completed[questId]);
+
+      if (!alreadyDone) {
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const certNo = `SBR-${now.getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        prof.completed[questId] = {
+          completedAt: dateStr,
+          certNo: certNo
+        };
+        prof.lastIsland = quest.subject;
+        saveProfileToStorage(prof);
+
+        const islQuests = state.quests.filter(q => q.subject === quest.subject);
+        const allIslDone = islQuests.length > 0 && islQuests.every(q => prof.completed[q.id]);
+        if (allIslDone) {
+          showToast(`👑 奇蹟般的黃金迴轉！你已制霸【${isl.name}】，解鎖大總統特別證照！`, 'emerald');
+        } else {
+          showToast(`🏅 恭喜完成目標！已頒發《${quest.title}》探險證照！`, 'emerald');
+        }
+      }
+
+      renderAll();
+      openCertModal(prof, quest, isl, prof.completed[questId]);
+    };
+
+    window.viewExistingCert = function(questId) {
+      const prof = getCurrentProfile();
+      const quest = state.quests.find(q => q.id === questId);
+      if (!prof || !quest || !prof.completed[questId]) return;
+      const isl = ISLANDS.find(i => i.id === quest.subject) || ISLANDS[0];
+      openCertModal(prof, quest, isl, prof.completed[questId]);
+    };
+
+    function openCertModal(prof, quest, isl, record) {
+      state.activeCertModalData = { prof, quest, isl, record };
+      document.getElementById('modal-cert-id').textContent = record.certNo;
+      document.getElementById('modal-cert-explorer').textContent = prof.name;
+      document.getElementById('modal-cert-stand').textContent = `覺醒替身：${prof.stand}`;
+      document.getElementById('modal-cert-quest').textContent = quest.title;
+      document.getElementById('modal-cert-island').textContent = `所屬領域：${isl.icon} ${isl.name}（提升：${isl.statName}）`;
+      document.getElementById('modal-cert-date').textContent = record.completedAt;
+
+      document.getElementById('cert-modal').classList.remove('hidden');
+    }
+
+    window.closeCertModal = function() {
+      document.getElementById('cert-modal').classList.add('hidden');
+    };
+
+    window.downloadCertificatePNG = function() {
+      const data = state.activeCertModalData;
+      if (!data) return;
+      const { prof, quest, isl, record } = data;
+      const canvas = document.getElementById('cert-export-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1000, 660);
+      grad.addColorStop(0, '#fffbeb');
+      grad.addColorStop(0.5, '#fef3c7');
+      grad.addColorStop(1, '#fde68a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1000, 660);
+
+      ctx.strokeStyle = '#090314';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(20, 20, 960, 620);
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(42, 42, 916, 576);
+
+      ctx.fillStyle = '#2d1458';
+      ctx.font = '900 32px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('🐎 STEEL BALL RUN・飆馬野郎跨科探險認證書', 70, 105);
+
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 18px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`CERT NO: ${record.certNo}`, 930, 102);
+
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(70, 130);
+      ctx.lineTo(930, 130);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#4c1d95';
+      ctx.font = '900 20px "Noto Sans TC", sans-serif';
+      ctx.fillText('★ GOLDEN SPIN APPROVED • 黃金迴轉認證 ★', 500, 185);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+      ctx.fillText('茲證明跨科探險騎手', 500, 235);
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.font = '900 52px "Noto Sans TC", sans-serif';
+      ctx.fillText(prof.name, 500, 305);
+
+      ctx.fillStyle = '#92400e';
+      ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+      ctx.fillText(`覺醒替身：${prof.stand}`, 500, 355);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+      ctx.fillText('圓滿完成學習島嶼探險目標：', 500, 405);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(110, 425, 780, 74);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(110, 425, 780, 74);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 24px "Noto Sans TC", sans-serif';
+      const displayTitle = quest.title.length > 34 ? quest.title.slice(0, 34) + '...' : quest.title;
+      ctx.fillText(displayTitle, 500, 470);
+
+      ctx.fillStyle = '#065f46';
+      ctx.font = '900 22px "Noto Sans TC", sans-serif';
+      ctx.fillText(`所屬領域：${isl.icon} ${isl.name}`, 500, 540);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+      ctx.fillText(`頒發時間：${record.completedAt}`, 70, 595);
+
+      ctx.beginPath();
+      ctx.arc(860, 565, 46, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#92400e';
+      ctx.stroke();
+
+      ctx.fillStyle = '#2d1458';
+      ctx.textAlign = 'center';
+      ctx.font = '900 15px "Noto Sans TC", sans-serif';
+      ctx.fillText('賽會總管', 860, 562);
+      ctx.fillText('鋼印認證', 860, 582);
+
+      const link = document.createElement('a');
+      link.download = `SBR探險證照_${prof.name}_${quest.title.slice(0, 12)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('📥 證照圖檔已成功匯出下載！', 'emerald');
+    };
+
+    // ==================== 7. 證照圖鑑渲染 ====================
+    function renderCertVault() {
+      const prof = getCurrentProfile();
+      const completedMap = prof ? (prof.completed || {}) : {};
+
+      const masterGrid = document.getElementById('master-certs-grid');
+      masterGrid.innerHTML = ISLANDS.map(isl => {
+        const islQuests = state.quests.filter(q => q.subject === isl.id);
+        const doneCount = islQuests.filter(q => completedMap[q.id]).length;
+        const isUnlocked = islQuests.length > 0 && doneCount === islQuests.length;
+
+        return `
+          <div class="manga-panel rounded-2xl p-4 border-3 border-black ${isUnlocked ? 'cert-foil text-slate-950' : 'bg-slate-900/70 text-slate-400 opacity-75'}">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">${isUnlocked ? '👑' : '🔒'}</span>
+              <span class="px-2 py-0.5 rounded text-xs font-black ${isUnlocked ? 'bg-purple-900 text-yellow-300' : 'bg-slate-800 text-slate-400'}">
+                ${isUnlocked ? '已解鎖大總統證照' : `進度 ${doneCount}/${islQuests.length}`}
+              </span>
+            </div>
+            <div class="mt-3">
+              <div class="text-xs font-black ${isUnlocked ? 'text-amber-800' : 'text-slate-500'}">${isl.icon} ${isl.name}</div>
+              <div class="text-base font-black mt-0.5 ${isUnlocked ? 'text-purple-950' : 'text-slate-300'}">
+                ${isUnlocked ? `${prof.name}・島嶼制霸大總統` : '制霸全島所有目標即可解鎖'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const earnedQuests = state.quests.filter(q => completedMap[q.id]);
+      document.getElementById('vault-earned-count').textContent = earnedQuests.length;
+      const earnedGrid = document.getElementById('earned-certs-grid');
+
+      if (!prof) {
+        earnedGrid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-900/80 border border-slate-700 text-center text-slate-300 font-bold">請先在頂部登錄你的「探險者代號 / 班級座號姓名」，即可檢視專屬證照圖鑑！</div>`;
+        return;
+      }
+
+      if (earnedQuests.length === 0) {
+        earnedGrid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-900/80 border border-slate-700 text-center text-slate-300 font-bold">目前尚未取得任何任務證照，快前往六大學習島嶼挑戰吧！</div>`;
+        return;
+      }
+
+      earnedGrid.innerHTML = earnedQuests.map(q => {
+        const rec = completedMap[q.id];
+        const isl = ISLANDS.find(i => i.id === q.subject) || ISLANDS[0];
+        return `
+          <div onclick="viewExistingCert('${q.id}')"
+            class="cert-foil manga-panel cursor-pointer rounded-2xl p-4 text-slate-950 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between border-b border-amber-700/30 pb-2">
+              <span class="text-xs font-black text-purple-950">${isl.icon} ${isl.name}</span>
+              <span class="font-mono text-[11px] font-bold text-amber-900">${rec.certNo}</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-600">探險騎手：${escapeHtml(prof.name)}</div>
+              <div class="text-sm sm:text-base font-black text-slate-900 mt-1 line-clamp-2">${escapeHtml(q.title)}</div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-amber-700/30 text-xs">
+              <span class="text-slate-700 font-bold">${rec.completedAt}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-purple-900 text-yellow-300 font-black">開啟 / 下載 📥</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 8. 賽會總管後台 (密碼 xtjh，連結一鍵新增並寫入 GAS 試算表) ====================
+    window.openAdminModal = function() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-gas-url-input').value = state.gasUrl;
+      if (state.adminUnlocked) {
+        document.getElementById('admin-auth-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        renderAdminQuests();
+      } else {
+        document.getElementById('admin-auth-box').classList.remove('hidden');
+        document.getElementById('admin-dashboard-box').classList.add('hidden');
+        document.getElementById('admin-auth-error').classList.add('hidden');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      }
+    };
+
+    window.closeAdminModal = function() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    };
+
+    window.verifyAdminPassword = function() {
+      const pw = document.getElementById('admin-password-input').value.trim();
+      if (pw === 'xtjh') {
+        state.adminUnlocked = true;
+        document.getElementById('admin-auth-box').classList.add('hidden');
+        document.getElementById('admin-dashboard-box').classList.remove('hidden');
+        document.getElementById('admin-gas-url-input').value = state.gasUrl;
+        renderAdminQuests();
+        showToast('🔑 賽會總管「史蒂芬・史提爾」權限已解鎖！', 'emerald');
+      } else {
+        document.getElementById('admin-auth-error').classList.remove('hidden');
+      }
+    };
+
+    window.saveCustomGasUrl = async function() {
+      const newUrl = document.getElementById('admin-gas-url-input').value.trim();
+      if (!newUrl || !newUrl.startsWith('http')) {
+        showToast('⚠️ 請輸入有效的 https://script.google.com/... 網址！', 'amber');
+        return;
+      }
+      state.gasUrl = newUrl;
+      localStorage.setItem(STORAGE_KEYS.GAS_URL, newUrl);
+      await syncFromGAS(true);
+    };
+
+    window.copyGasBackendCode = function() {
+      const textarea = document.getElementById('gas-backend-template');
+      textarea.classList.remove('hidden');
+      textarea.select();
+      document.execCommand('copy');
+      textarea.classList.add('hidden');
+      showToast('📋 已複製 GAS 後端程式碼 (Code.gs)！請貼上至試算表擴充功能 Apps Script 並重新部署。', 'emerald');
+    };
+
+    function parseQuestFromUrl(rawUrl) {
+      let decoded = rawUrl;
+      try { decoded = decodeURIComponent(rawUrl); } catch (e) {}
+
+      let extractedTitle = '';
+      try {
+        const urlObj = new URL(rawUrl);
+        const pathParts = urlObj.pathname.split('/').filter(Boolean);
+        if (pathParts.length > 0) {
+          let lastPart = decodeURIComponent(pathParts[pathParts.length - 1]);
+          lastPart = lastPart.replace(/\.(html|htm|php|aspx)$/i, '');
+          if (lastPart && !['open', 'view', 'full-page-embed', 'index'].includes(lastPart.toLowerCase())) {
+            extractedTitle = lastPart;
+          } else if (pathParts.length > 1) {
+            extractedTitle = decodeURIComponent(pathParts[pathParts.length - 2]);
+          }
+        }
+        if (!extractedTitle) {
+          extractedTitle = `新探險學習關卡 (${urlObj.hostname})`;
+        }
+      } catch (e) {
+        extractedTitle = '新跨科探險學習任務';
+      }
+
+      const textToMatch = `${decoded} ${extractedTitle}`.toLowerCase();
+      let detectedSubject = 'it';
+
+      if (/國文|chinese|天龍八部|live_house|文言|成語|詩詞/.test(textToMatch)) {
+        detectedSubject = 'chinese';
+      } else if (/英語|英文|english|\/e3|chiikawa|柯南/.test(textToMatch)) {
+        detectedSubject = 'english';
+      } else if (/數學|math|代數|一元一次|等量|移項|ch2|ch3|幾何|分數/.test(textToMatch)) {
+        detectedSubject = 'math';
+      } else if (/生物|自然|science|\/b3|白雪公主rpg|寶可夢|演化|細胞/.test(textToMatch)) {
+        detectedSubject = 'science';
+      } else if (/歷史|地理|公民|social|\/h3|\/g3|夢幻島|藍色時期|神鵰|鬼滅/.test(textToMatch)) {
+        detectedSubject = 'social';
+      }
+
+      return { title: extractedTitle, subject: detectedSubject };
+    }
+
+    window.autoDetectFromUrl = function(val) {
+      const preview = document.getElementById('auto-detect-preview');
+      const trimmed = val.trim();
+      if (!trimmed) {
+        preview.classList.add('hidden');
+        return;
+      }
+      const parsed = parseQuestFromUrl(trimmed);
+      const isl = ISLANDS.find(i => i.id === parsed.subject) || ISLANDS[5];
+      preview.classList.remove('hidden');
+      preview.textContent = `✨ 自動解析預覽：標題「${parsed.title}」➔ 自動歸類至【${isl.icon} ${isl.name}】`;
+    };
+
+    window.quickAddQuest = async function() {
+      const urlInput = document.getElementById('quick-url-input');
+      const titleInput = document.getElementById('quick-title-input');
+      const subjectSelect = document.getElementById('quick-subject-select');
+      const addBtn = document.getElementById('quick-add-btn');
+
+      let rawUrl = urlInput.value.trim();
+      if (!rawUrl) {
+        showToast('⚠️ 請先貼上或輸入網址連結！', 'amber');
+        urlInput.focus();
+        return;
+      }
+      if (!/^https?:\/\//i.test(rawUrl)) {
+        rawUrl = 'https://' + rawUrl;
+      }
+
+      const parsed = parseQuestFromUrl(rawUrl);
+      const finalTitle = titleInput.value.trim() || parsed.title;
+      const finalSubject = subjectSelect.value === 'auto' ? parsed.subject : subjectSelect.value;
+      const isl = ISLANDS.find(i => i.id === finalSubject) || ISLANDS[5];
+
+      const now = new Date();
+      const createdAt = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newQuest = {
+        id: 'q_gas_' + Date.now(),
+        title: finalTitle,
+        url: rawUrl,
+        subject: finalSubject,
+        icon: isl.icon,
+        tags: `${isl.name.split('・')[0]},總管新增`,
+        desc: '賽會總管透過連結一鍵新增之學習資源',
+        isSample: false,
+        createdAt: createdAt
+      };
+
+      // 先更新本機與畫面，確保零延遲體驗
+      state.quests.push(newQuest);
+      saveLocalQuests();
+      renderAdminQuests();
+      renderAll();
+
+      urlInput.value = '';
+      titleInput.value = '';
+      subjectSelect.value = 'auto';
+      document.getElementById('auto-detect-preview').classList.add('hidden');
+
+      // 發送 POST 至 GAS 寫入 Google 試算表 Resources 工作表
+      addBtn.disabled = true;
+      addBtn.innerHTML = '<span>⏳</span><span>正在寫入 Google 試算表...</span>';
+
+      try {
+        const res = await postToGAS({
+          action: 'add',
+          password: 'xtjh',
+          ...newQuest
+        });
+
+        if (res && res.status === 'ok') {
+          state.gasConnected = true;
+          updateSyncBadge('🟢 GAS 雲端已同步', 'emerald');
+          showToast(`✅ 已寫入 Google 試算表，全班裝置同步生效！【${finalTitle}】`, 'emerald');
+        } else {
+          throw new Error((res && res.message) || 'GAS 尚未更新 doPost');
+        }
+      } catch (err) {
+        console.warn('GAS POST fallback:', err);
+        updateSyncBadge('🟡 本機快取模式（尚未更新 GAS 後端）', 'amber');
+        showToast(`⚠️ 已新增至本機畫面，但寫入試算表失敗（請點上方「複製 GAS 後端程式碼」更新 Code.gs）。`, 'amber');
+      } finally {
+        addBtn.disabled = false;
+        addBtn.innerHTML = '<span>⚡</span><span>只要輸入連結・立即新增並寫入試算表</span>';
+      }
+    };
+
+    window.deleteQuestById = async function(questId) {
+      state.quests = state.quests.filter(q => q.id !== questId);
+      saveLocalQuests();
+      renderAdminQuests();
+      renderAll();
+
+      try {
+        const res = await postToGAS({ action: 'delete', password: 'xtjh', id: questId });
+        if (res && res.status === 'ok') {
+          showToast('🗑️ 已從 Google 試算表與畫面移除該探險目標！', 'cyan');
+          return;
+        }
+      } catch (e) {}
+      showToast('🗑️ 已從本機畫面移除該探險目標！', 'cyan');
+    };
+
+    window.resetDefaultQuests = function() {
+      state.quests = [...DEFAULT_QUESTS];
+      saveLocalQuests();
+      renderAdminQuests();
+      renderAll();
+      syncFromGAS(true);
+    };
+
+    function renderAdminQuests() {
+      const filter = document.getElementById('admin-filter-subject').value;
+      const listEl = document.getElementById('admin-quests-list');
+      document.getElementById('admin-total-quests').textContent = state.quests.length;
+
+      const filtered = filter === 'all' ? state.quests : state.quests.filter(q => q.subject === filter);
+      listEl.innerHTML = filtered.map(q => {
+        const isl = ISLANDS.find(i => i.id === q.subject) || ISLANDS[5];
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-700 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-purple-900 text-yellow-300 font-black text-[10px] shrink-0">${isl.icon} ${isl.name.split('・')[0]}</span>
+                ${!q.isSample ? '<span class="px-1.5 py-0.5 rounded bg-emerald-900 text-emerald-300 font-black text-[10px] shrink-0">試算表新增</span>' : ''}
+                <span class="font-black text-white truncate">${escapeHtml(q.title)}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 truncate font-mono mt-0.5">${escapeHtml(q.url)}</div>
+            </div>
+            <button onclick="deleteQuestById('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-black shrink-0">
+              刪除
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 9. 工具函式與啟動 ====================
+    function showToast(message, type = 'cyan') {
+      const box = document.getElementById('toast-box');
+      const toast = document.createElement('div');
+      const bgClass = type === 'emerald'
+        ? 'bg-emerald-950 border-emerald-400 text-emerald-100'
+        : type === 'amber'
+          ? 'bg-amber-950 border-amber-400 text-amber-100'
+          : 'bg-purple-950 border-cyan-400 text-cyan-100';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-2 shadow-2xl font-bold text-xs sm:text-sm ${bgClass} transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      box.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      renderAll();
+      syncFromGAS(false);
+    });
+  </script>
+</body>
+</html>
