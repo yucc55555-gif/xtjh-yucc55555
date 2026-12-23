@@ -4,7 +4,7 @@
  */
 window.APP_CONFIG = {
   // ★ 請將您的 Google Apps Script 部署網址貼於下方引號內（留空則自動啟用本機離線模式）
-  GAS_WEB_APP_URL: "",
+  GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbzAnK2pVTBGbDB1a6FDhAZZ6Kp2McerWIwuXIrzK-CVubGqVNBpOnO8KhyTXf_-cUTU/exec",
 
   // 教師後台帳密
   TEACHER_USER: "xtjh",
