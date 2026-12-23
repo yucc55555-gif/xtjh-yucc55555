@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮克敏會考數學 RPG — 21主題探險測驗系統</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 漂浮蒲公英光點裝飾 -->
+  <div class="bg-spores" aria-hidden="true">
+    <span class="spore" style="left:8%;top:72%;animation-delay:0s;"></span>
+    <span class="spore" style="left:22%;top:40%;animation-delay:2.5s;"></span>
+    <span class="spore" style="left:45%;top:80%;animation-delay:4s;"></span>
+    <span class="spore" style="left:68%;top:28%;animation-delay:1.2s;"></span>
+    <span class="spore" style="left:86%;top:64%;animation-delay:3.3s;"></span>
+    <span class="spore" style="left:92%;top:22%;animation-delay:5.1s;"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- 頂部導覽列 -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div id="brandPikminIcon"></div>
+        <div>
+          <div class="brand-title">🌱 皮克敏會考數學 RPG</div>
+          <div class="brand-sub">106～115年會考 21 主題全攻略 × 救援隊逐步解析</div>
+        </div>
+      </div>
+      <div class="user-hud">
+        <span id="syncStatusPill" class="sync-pill local">💾 本機儲存模式</span>
+        <span id="userIdentityChip" class="hud-chip hidden"></span>
+        <span id="sparkliumChip" class="hud-chip gold hidden">✨ 0 閃閃能量</span>
+        <button id="btnLogout" class="pk-btn pk-btn-soft pk-btn-sm hidden" type="button">登出</button>
+      </div>
+    </header>
+
+    <!-- ==================== 畫面 1：登入大廳 ==================== -->
+    <section id="viewLogin" class="pk-card login-wrap">
+      <div class="login-hero">
+        <div id="loginSquadArt" class="login-squad-row"></div>
+        <h1>歡迎來到皮克敏數學探險營地！</h1>
+        <p>跟著歐利瑪隊長、歐慶與皮克敏小隊，一步步破解 21 個會考數學關卡</p>
+      </div>
+
+      <div class="role-tabs">
+        <button id="tabRoleStudent" class="role-tab active" type="button">🌱 學生探險登入</button>
+        <button id="tabRoleTeacher" class="role-tab" type="button">🎓 老師後台登入</button>
+      </div>
+
+      <!-- 學生登入表單 -->
+      <form id="formStudentLogin" class="form-grid">
+        <div class="field">
+          <label for="inpSchool">🏫 學校名稱</label>
+          <input id="inpSchool" type="text" placeholder="例如：新泰國中" list="schoolSuggestions" required />
+          <datalist id="schoolSuggestions">
+            <option value="新泰國中"></option>
+          </datalist>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="inpClass">🏷️ 班級</label>
+            <input id="inpClass" type="text" placeholder="例如：901" required />
+          </div>
+          <div class="field">
+            <label for="inpSeat">🔢 座號</label>
+            <input id="inpSeat" type="text" placeholder="例如：12" required />
+          </div>
+        </div>
+        <div id="studentLoginErr" class="error-msg"></div>
+        <button class="pk-btn pk-btn-green" type="submit" style="width:100%;font-size:16px;padding:13px;">
+          🌿 吹響哨子，出發探險！
+        </button>
+      </form>
+
+      <!-- 老師登入表單 -->
+      <form id="formTeacherLogin" class="form-grid hidden">
+        <div class="field">
+          <label for="inpTeacherUser">👤 老師帳號</label>
+          <input id="inpTeacherUser" type="text" placeholder="請輸入教師帳號" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="inpTeacherPass">🔑 老師密碼</label>
+          <input id="inpTeacherPass" type="password" placeholder="請輸入教師密碼" autocomplete="current-password" required />
+        </div>
+        <div id="teacherLoginErr" class="error-msg"></div>
+        <button class="pk-btn pk-btn-gold" type="submit" style="width:100%;font-size:16px;padding:13px;">
+          📊 進入教師成績管理中心
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== 畫面 2：學生探險主畫面 ==================== -->
+    <section id="viewStudent" class="hidden">
+      <div class="nav-pills">
+        <button id="navMap" class="nav-pill active" type="button">🗺️ 21主題探險地圖</button>
+        <button id="navHistory" class="nav-pill" type="button">📜 歷史成績與完整卷</button>
+        <button id="navWrongs" class="nav-pill" type="button">
+          🔁 歐慶錯題複習 <span id="wrongBadge" class="badge-count">0</span>
+        </button>
+      </div>
+
+      <!-- 子頁 2A：21 主題地圖 -->
+      <div id="studentTabMap">
+        <div class="pk-card map-banner">
+          <div>
+            <h2 style="margin:0 0 4px;color:#1f4d2b;font-size:20px;">🌼 歡迎回來，<span id="welcomeStudentName"></span>！</h2>
+            <div style="font-size:13.5px;color:#556b5d;">全 21 個會考數學主題共收錄 295 題（不足題數均已補足類似題並加註標示）</div>
+          </div>
+          <div class="map-stats">
+            <div class="stat-box">
+              <div id="statClearedTopics" class="num">0 / 21</div>
+              <div class="lbl">已通關主題</div>
+            </div>
+            <div class="stat-box">
+              <div id="statTotalAttempts" class="num">0</div>
+              <div class="lbl">累計探險次數</div>
+            </div>
+            <div class="stat-box">
+              <div id="statAvgScore" class="num">--</div>
+              <div class="lbl">平均得分</div>
+            </div>
+          </div>
+        </div>
+        <div id="topicGrid" class="topic-grid"></div>
+      </div>
+
+      <!-- 子頁 2B：歷史成績與完整作答卷 -->
+      <div id="studentTabHistory" class="hidden">
+        <div class="pk-card section-card">
+          <div class="section-title">
+            <span>📜 我的探險歷史成績</span>
+            <button id="btnRefreshStudent" class="pk-btn pk-btn-soft pk-btn-sm" type="button">🔄 同步最新紀錄</button>
+          </div>
+          <div id="studentHistoryContainer"></div>
+        </div>
+      </div>
+
+      <!-- 子頁 2C：錯題複習 -->
+      <div id="studentTabWrongs" class="hidden">
+        <div class="pk-card section-card">
+          <div class="section-title">
+            <span>🐾 歐慶錯題救援特訓</span>
+            <button id="btnStartAllWrongs" class="pk-btn pk-btn-red pk-btn-sm" type="button">🔥 一次挑戰全部待複習錯題</button>
+          </div>
+          <p style="margin:0 0 14px;font-size:14px;color:#556b5d;">
+            在測驗中答錯的題目會自動收錄到這裡！只要在錯題複習中重新答對，歐慶就會幫你標記為「✅ 已征服」並同步更新！
+          </p>
+          <div id="studentWrongsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 3：RPG 戰鬥測驗畫面 ==================== -->
+    <section id="viewQuiz" class="hidden">
+      <div class="pk-card battle-header">
+        <button id="btnQuitQuiz" class="pk-btn pk-btn-soft pk-btn-sm" type="button">← 返回營地</button>
+        <div style="font-weight:900;color:#1f4d2b;font-size:16px;" id="quizTopicTitle">主題 01 數的運算</div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="quizProgressText">第 1 / 25 題</span>
+            <span id="quizTimerText">⏱️ 00:00</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressFill" class="progress-fill" style="width:4%"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="quizComboChip" class="meta-tag" style="background:#fef3c7;color:#b45309;font-size:13px;">🔥 Combo 0</span>
+          <span id="quizScoreChip" class="meta-tag" style="background:#dcfce7;color:#166534;font-size:13px;">🎯 答對 0</span>
+        </div>
+      </div>
+
+      <!-- 皮克敏戰鬥舞台 -->
+      <div class="battle-stage">
+        <div class="stage-side">
+          <div id="battleSquad" class="squad-group"></div>
+          <div class="monster-tag" style="background:rgba(21,128,61,0.88);color:#fff;">🌱 皮克敏探險隊</div>
+        </div>
+        <div id="stageCallout" class="stage-callout">歐利瑪：請先仔細觀察題目線索！</div>
+        <div class="stage-side">
+          <div id="battleMonsterBox" class="monster-box">
+            <div id="battleMonsterArt"></div>
+            <div id="battleMonsterName" class="monster-tag">紅點恰比</div>
+            <div class="hp-bar"><div id="battleMonsterHp" class="hp-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 題目卡片 -->
+      <div class="pk-card question-card">
+        <div id="qBadges" class="q-badges"></div>
+        <div id="qStemBox" class="stem-box hidden">
+          <div class="stem-box-title">📖 題組共用選文（請先閱讀以下資訊作答）</div>
+          <div class="q-img-wrap" style="margin-bottom:0;"><img id="qStemImg" alt="題組選文" /></div>
+        </div>
+        <div id="qImageBox" class="q-img-wrap hidden">
+          <img id="qImg" alt="會考試題" />
+        </div>
+        <div id="qTextBox" class="q-text-box hidden"></div>
+
+        <div id="optionsGrid" class="options-grid"></div>
+
+        <!-- 即時逐步皮克敏解說回饋區 -->
+        <div id="feedbackPanel" class="feedback-panel hidden">
+          <div id="fbBanner" class="fb-banner"></div>
+          <div id="stepList" class="step-list"></div>
+          <div id="solImgBox" class="sol-img-box hidden">
+            <div style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:6px;">📐 原卷官方完整圖解對照</div>
+            <img id="solImg" alt="官方圖解" />
+          </div>
+          <div class="fb-actions">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button id="btnNextStep" class="pk-btn pk-btn-blue pk-btn-sm" type="button">👉 下一步解析</button>
+              <button id="btnRevealAllSteps" class="pk-btn pk-btn-soft pk-btn-sm" type="button">📖 展開全部步驟</button>
+              <button id="btnToggleSolImg" class="pk-btn pk-btn-soft pk-btn-sm hidden" type="button">🖼️ 查看原卷圖解</button>
+            </div>
+            <button id="btnNextQuestion" class="pk-btn pk-btn-green" type="button">🌱 前進下一題 ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 4：探險結算畫面 ==================== -->
+    <section id="viewResult" class="hidden">
+      <div class="pk-card result-card">
+        <div id="resRankCircle" class="rank-circle">S</div>
+        <h2 id="resTitle" style="margin:0 0 6px;color:#1f4d2b;">探險任務完成！</h2>
+        <div id="resSubtitle" style="font-size:14.5px;color:#556b5d;margin-bottom:6px;"></div>
+        <div id="resSyncNote" style="font-size:13px;font-weight:700;color:#15803d;"></div>
+
+        <div class="result-metrics">
+          <div class="stat-box">
+            <div id="resScore" class="num">100</div>
+            <div class="lbl">測驗得分</div>
+          </div>
+          <div class="stat-box">
+            <div id="resCorrect" class="num">10 / 10</div>
+            <div class="lbl">答對題數</div>
+          </div>
+          <div class="stat-box">
+            <div id="resTime" class="num">02:15</div>
+            <div class="lbl">探險耗時</div>
+          </div>
+        </div>
+
+        <div id="resPikminQuote" style="background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:12px 16px;margin-bottom:20px;font-size:14.5px;color:#14532d;font-weight:700;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <button id="btnResViewSheet" class="pk-btn pk-btn-blue" type="button">📄 查看本次作答完整卷</button>
+          <button id="btnResReviewWrongs" class="pk-btn pk-btn-red hidden" type="button">🔁 立即複習本次錯題</button>
+          <button id="btnResBackMap" class="pk-btn pk-btn-green" type="button">🗺️ 返回探險地圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面 5：老師成績管理中心 ==================== -->
+    <section id="viewTeacher" class="hidden">
+      <div class="pk-card section-card">
+        <div class="section-title">
+          <span>🎓 老師成績查詢後台（帳號：xtjh）</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="btnTeacherRefresh" class="pk-btn pk-btn-soft pk-btn-sm" type="button">🔄 重新同步</button>
+            <button id="btnExportCsv" class="pk-btn pk-btn-green pk-btn-sm" type="button">📥 匯出 CSV 成績單</button>
+            <button id="btnOpenGasModal" class="pk-btn pk-btn-gold pk-btn-sm" type="button">⚙️ Google 試算表設定</button>
+          </div>
+        </div>
+
+        <!-- 班級快速切換卡片 -->
+        <div style="font-size:13px;font-weight:800;color:#1f4d2b;margin-bottom:6px;">🏫 快速依班級查詢（點擊班級篩選）：</div>
+        <div id="teacherClassChips" class="class-chips"></div>
+
+        <!-- 篩選列 -->
+        <div class="filter-bar">
+          <div class="field">
+            <label for="tFilterSchool">學校</label>
+            <select id="tFilterSchool"><option value="">全部學校</option></select>
+          </div>
+          <div class="field">
+            <label for="tFilterClass">班級</label>
+            <select id="tFilterClass"><option value="">全部班級</option></select>
+          </div>
+          <div class="field">
+            <label for="tFilterTopic">主題</label>
+            <select id="tFilterTopic"><option value="">全部 21 主題</option></select>
+          </div>
+          <div class="field">
+            <label for="tFilterKw">搜尋座號／關鍵字</label>
+            <input id="tFilterKw" type="text" placeholder="輸入座號或班級..." />
+          </div>
+          <div class="field">
+            <label for="tSortBy">排序方式</label>
+            <select id="tSortBy">
+              <option value="time_desc">最新提交優先</option>
+              <option value="seat_asc">座號由小到大</option>
+              <option value="score_desc">分數由高到低</option>
+              <option value="score_asc">分數由低到高</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 班級統計數字 -->
+        <div class="map-stats" style="margin-bottom:16px;">
+          <div class="stat-box"><div id="tStatCount" class="num">0</div><div class="lbl">符合筆數</div></div>
+          <div class="stat-box"><div id="tStatAvg" class="num">--</div><div class="lbl">平均分數</div></div>
+          <div class="stat-box"><div id="tStatPass" class="num">--</div><div class="lbl">及格率 (≥60)</div></div>
+          <div class="stat-box"><div id="tStatMax" class="num">--</div><div class="lbl">最高分數</div></div>
+        </div>
+
+        <div id="teacherTableContainer" class="table-scroll"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 模態窗：完整作答卷 ==================== -->
+  <div id="modalSheet" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div id="sheetModalTitle" style="font-size:17px;font-weight:900;">📄 作答完整卷</div>
+          <div id="sheetModalSub" style="font-size:12.5px;color:#bbf7d0;"></div>
+        </div>
+        <button id="btnCloseSheet" class="pk-btn pk-btn-soft pk-btn-sm" type="button">✕ 關閉</button>
+      </div>
+      <div id="sheetModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 模態窗：GAS Google 試算表設定 ==================== -->
+  <div id="modalGas" class="modal-backdrop hidden">
+    <div class="modal-dialog" style="max-width:620px;">
+      <div class="modal-head">
+        <div style="font-size:17px;font-weight:900;">⚙️ Google 試算表 (GAS) 雲端連線設定</div>
+        <button id="btnCloseGas" class="pk-btn pk-btn-soft pk-btn-sm" type="button">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;font-size:14px;line-height:1.65;color:#334155;">
+          請先將本資料夾中的 <code>gas/Code.gs</code> 貼入 Google 試算表的 Apps Script 並部署為「網頁應用程式（誰可以存取：所有人）」，再把產生的 <code>/exec</code> 網址貼在下方：
+        </p>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="inpGasUrl">GAS 網頁應用程式網址</label>
+          <input id="inpGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div id="gasTestResult" style="font-size:13.5px;font-weight:700;margin-bottom:14px;min-height:20px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button id="btnTestSaveGas" class="pk-btn pk-btn-green pk-btn-sm" type="button">☁️ 測試連線並儲存</button>
+          <button id="btnClearGas" class="pk-btn pk-btn-soft pk-btn-sm" type="button">切換回本機離線模式</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 載入設定、題庫與應用程式腳本（完全支援雙擊開啟與靜態部署） -->
+  <script src="js/config.js"></script>
+  <script src="js/questions_part1.js"></script>
+  <script src="js/questions_part2.js"></script>
+  <script src="js/questions_part3.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
