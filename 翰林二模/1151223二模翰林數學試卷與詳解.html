@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115 國中教育會考模擬測驗｜翰林數學（1～4冊）試卷與逐步詳解</title>
+<style>
+:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --emerald: #047857;
+    --emerald-hover: #065f46;
+    --emerald-soft: #ecfdf5;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-ink: #92400e;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --sticky-top: 120px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--sticky-top);
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16.5px;
+}
+
+/* --- Header --- */
+.exam-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(30, 58, 138, 0.18);
+}
+
+.exam-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+}
+
+.exam-header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.exam-subtitle {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.92;
+}
+
+.exam-meta {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.meta-chip {
+    background: rgba(255,255,255,0.14);
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+}
+
+/* --- Sticky Toolbar --- */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    padding: 10px 16px;
+}
+
+.toolbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toolbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolbar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.global-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.nav-pill {
+    text-decoration: none;
+    color: var(--ink-soft);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    min-width: 30px;
+    text-align: center;
+}
+
+.nav-pill:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.nav-pill-nc {
+    background: #fef3c7;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.nav-pill-ref {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+/* --- Main Container --- */
+.container {
+    max-width: 1120px;
+    margin: 24px auto 60px;
+    padding: 0 16px;
+}
+
+.section-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 28px 0 14px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border-left: 5px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+    box-shadow: var(--shadow);
+}
+
+/* --- Question Card --- */
+.q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.q-card:hover {
+    border-color: #cbd5e1;
+}
+
+.q-card-inner {
+    display: grid;
+    grid-template-columns: 1fr 196px;
+    gap: 20px;
+    padding: 22px 24px;
+    align-items: start;
+}
+
+.q-left-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.q-main {
+    min-width: 0;
+}
+
+.q-stem {
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+.q-stem u {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+}
+
+.q-num {
+    display: inline-block;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-right: 4px;
+}
+
+.q-sub-list {
+    margin: 10px 0 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Side-by-side image layout */
+.q-body-side {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.q-text-col {
+    flex: 1 1 55%;
+    min-width: 0;
+}
+
+.q-fig-col {
+    flex: 0 0 auto;
+    max-width: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.q-fig-block {
+    margin: 12px 0 14px;
+    text-align: center;
+}
+
+.q-fig-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 14px 0 16px;
+}
+
+.q-img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    padding: 4px;
+    cursor: zoom-in;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.q-img:hover {
+    transform: scale(1.015);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* Options */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-left: 8px;
+}
+
+.options-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding-left: 8px;
+}
+
+.option-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    border: 1.5px solid transparent;
+}
+
+.opt-label {
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.q-card.answer-revealed .option-item[data-correct="true"] {
+    background: var(--emerald-soft);
+    border-color: #6ee7b7;
+    color: #064e3b;
+    font-weight: 700;
+}
+
+.q-card.answer-revealed .option-item[data-correct="true"]::after {
+    content: "✓ 正解";
+    margin-left: auto;
+    font-size: 12.5px;
+    background: var(--emerald);
+    color: #fff;
+    padding: 1px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Formula Box in Q24 */
+.formula-box {
+    margin: 12px 0 14px;
+    padding: 14px 18px;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 16px;
+}
+
+/* Non-choice subquestions */
+.nc-intro {
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 10px 0 8px;
+}
+
+.nc-subqs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 4px;
+}
+
+.nc-subq {
+    font-size: 16.5px;
+    text-align: justify;
+}
+
+/* Reading Passage Card */
+.passage-card {
+    background: #fff;
+    border: 2px solid #93c5fd;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 22px 0 18px;
+    box-shadow: var(--shadow);
+}
+
+.passage-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.passage-box {
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    padding: 16px 20px;
+    background: #fcfdff;
+}
+
+.passage-box p {
+    margin: 0 0 12px;
+    text-align: justify;
+}
+
+/* --- Side Controls Column (Sticky right next to question & expanding steps) --- */
+.q-controls {
+    position: sticky;
+    top: var(--sticky-top);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 16px;
+    border-left: 1px dashed var(--border);
+}
+
+.btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    line-height: 1.3;
+}
+
+.btn-step {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+}
+
+.btn-step:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-step:disabled {
+    background: #94a3b8;
+    cursor: default;
+    box-shadow: none;
+}
+
+.step-counter {
+    background: rgba(255,255,255,0.22);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.btn-all {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1.5px solid #a7f3d0;
+}
+
+.btn-all:hover {
+    background: var(--emerald);
+    color: #fff;
+    border-color: var(--emerald);
+}
+
+.btn-all.is-expanded {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+.btn-all.is-expanded:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.btn-reset {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.btn-reset:hover {
+    background: #f8fafc;
+    color: var(--ink);
+}
+
+.btn-global {
+    padding: 6px 12px;
+    font-size: 13.5px;
+    border-radius: 8px;
+}
+
+.btn-global-expand {
+    background: var(--emerald);
+    color: #fff;
+}
+
+.btn-global-expand:hover { background: var(--emerald-hover); }
+
+.btn-global-collapse {
+    background: #f1f5f9;
+    color: var(--ink-soft);
+    border: 1px solid #cbd5e1;
+}
+
+.btn-global-collapse:hover { background: #e2e8f0; }
+
+.btn-global-print {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+}
+
+.btn-global-print:hover { background: #dbeafe; }
+
+/* --- Step-by-Step Solution Panel --- */
+.sol-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 18px;
+    padding: 16px 20px 18px;
+}
+
+.sol-panel.has-steps {
+    display: block;
+}
+
+.sol-inline-actions {
+    display: none;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.sol-inline-actions.visible {
+    display: flex;
+}
+
+.sol-inline-actions .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.sol-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.sol-progress {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.sol-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sol-step {
+    display: none;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 12px 16px;
+    animation: fadeSlide 0.25s ease-out;
+}
+
+.sol-step.visible {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-badge {
+    flex: 0 0 auto;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-top: 2px;
+}
+
+.step-content {
+    flex: 1;
+    font-size: 15.8px;
+    color: var(--ink);
+    line-height: 1.85;
+}
+
+.sol-svg-wrap {
+    margin: 10px 0 4px;
+    padding: 8px;
+    background: #fcfdff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: block;
+    width: fit-content;
+}
+
+.sol-answer-box {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 16px;
+    background: var(--emerald-soft);
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    align-items: center;
+    gap: 12px;
+    animation: fadeSlide 0.25s ease-out;
+}
+
+.sol-answer-box.visible {
+    display: flex;
+}
+
+.ans-tag {
+    background: var(--emerald);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.ans-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: #064e3b;
+}
+
+/* --- Reference Formulas --- */
+.ref-section {
+    margin-top: 32px;
+}
+
+.ref-box {
+    background: #fff;
+    border: 1.5px solid #334155;
+    border-radius: var(--radius);
+    padding: 20px 26px;
+    box-shadow: var(--shadow);
+}
+
+.ref-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 16.5px;
+}
+
+.exam-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+/* --- Offline Math Typography --- */
+.math {
+    font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+    font-size: 1.06em;
+    white-space: nowrap;
+}
+
+.var {
+    font-style: italic;
+    padding-right: 1px;
+}
+
+.seg {
+    display: inline-block;
+    font-style: italic;
+    border-top: 1.4px solid currentColor;
+    line-height: 1.1;
+    padding-top: 1px;
+    margin: 0 1px;
+}
+
+.frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.88em;
+    line-height: 1.15;
+}
+
+.frac .num {
+    border-bottom: 1.3px solid currentColor;
+    padding: 0 4px 1px;
+    text-align: center;
+}
+
+.frac .den {
+    padding: 1px 4px 0;
+    text-align: center;
+}
+
+.mixed {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.sqrt {
+    display: inline-flex;
+    align-items: baseline;
+    margin: 0 1px;
+}
+
+.sqrt .rad {
+    font-size: 1.08em;
+    line-height: 1;
+    margin-right: -1px;
+}
+
+.sqrt .radicand {
+    border-top: 1.35px solid currentColor;
+    padding: 0 3px 0 2px;
+    line-height: 1.15;
+}
+
+.sys {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+}
+
+.sys .brace {
+    font-size: 2.3em;
+    font-weight: 300;
+    line-height: 1;
+    margin-right: 3px;
+}
+
+.sys-lines {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.35;
+    font-size: 0.94em;
+}
+
+/* --- Lightbox Modal --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 92vw;
+    max-height: 90vh;
+    background: #fff;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    cursor: default;
+}
+
+.lightbox-content img {
+    max-width: 86vw;
+    max-height: 78vh;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.lightbox-caption {
+    margin-top: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+/* --- Responsive --- */
+@media (max-width: 820px) {
+    .q-card-inner {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px;
+    }
+    .q-controls {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-left: none;
+        border-top: 1px dashed var(--border);
+        padding-left: 0;
+        padding-top: 14px;
+    }
+    .q-controls .btn-step,
+    .q-controls .btn-all {
+        flex: 1 1 150px;
+    }
+    .q-body-side {
+        flex-direction: column;
+    }
+    .q-fig-col {
+        max-width: 100%;
+        width: 100%;
+    }
+    .options-grid2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .toolbar, .q-controls, .sol-inline-actions, .lightbox { display: none !important; }
+    body { background: #fff; }
+    .q-card { box-shadow: none; break-inside: avoid; }
+    .q-card-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="exam-header">
+    <div class="exam-badge">翰林試務中心・1151223 二模</div>
+    <h1>115 國中教育會考模擬測驗　數學科試題本（1～4 冊）</h1>
+    <p class="exam-subtitle">原版試題完整收錄・附原稿圖表與逐步互動解析</p>
+    <div class="exam-meta">
+        <span class="meta-chip">第一部分：選擇題（1～25 題）</span>
+        <span class="meta-chip">第二部分：非選擇題（1～2 題）</span>
+        <span class="meta-chip">測驗時間：80 分鐘</span>
+    </div>
+</header>
+
+<nav class="toolbar" aria-label="題目導覽與全域控制">
+    <div class="toolbar-inner">
+        <div class="toolbar-top">
+            <div class="toolbar-title">快速跳題（點擊圖片可放大檢視）</div>
+            <div class="global-actions">
+                <button type="button" class="btn btn-global btn-global-expand" onclick="expandAllQuestions()">全部展開解析</button>
+                <button type="button" class="btn btn-global btn-global-collapse" onclick="collapseAllQuestions()">全部收合解析</button>
+                <button type="button" class="btn btn-global btn-global-print" onclick="window.print()">列印頁面</button>
+            </div>
+        </div>
+        <div class="nav-pills">
+            <a class="nav-pill" href="#q1">1</a><a class="nav-pill" href="#q2">2</a><a class="nav-pill" href="#q3">3</a><a class="nav-pill" href="#q4">4</a><a class="nav-pill" href="#q5">5</a><a class="nav-pill" href="#q6">6</a><a class="nav-pill" href="#q7">7</a><a class="nav-pill" href="#q8">8</a><a class="nav-pill" href="#q9">9</a><a class="nav-pill" href="#q10">10</a><a class="nav-pill" href="#q11">11</a><a class="nav-pill" href="#q12">12</a><a class="nav-pill" href="#q13">13</a><a class="nav-pill" href="#q14">14</a><a class="nav-pill" href="#q15">15</a><a class="nav-pill" href="#q16">16</a><a class="nav-pill" href="#q17">17</a><a class="nav-pill" href="#q18">18</a><a class="nav-pill" href="#q19">19</a><a class="nav-pill" href="#q20">20</a><a class="nav-pill" href="#q21">21</a><a class="nav-pill" href="#q22">22</a><a class="nav-pill" href="#q23">23</a><a class="nav-pill" href="#q24">24</a><a class="nav-pill" href="#q25">25</a><a class="nav-pill nav-pill-nc" href="#nc1">非選1</a><a class="nav-pill nav-pill-nc" href="#nc2">非選2</a><a class="nav-pill nav-pill-ref" href="#ref-formulas">公式</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <h2 class="section-heading">第一部分：選擇題（1～25 題）</h2>
+    
+    <article class="q-card" id="q1" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">1.</span> 算式 <span class="math">23 &times; 38 + 23 &times; 62</span> 之值為何？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">2200</span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text">2300</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">2400</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">2500</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q1">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">觀察算式 <span class="math">23 &times; 38 + 23 &times; 62</span>，發現兩項都有共同的因數 <span class="math">23</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">利用乘法對加法的分配律，將共同因數 <span class="math">23</span> 提出來：<br><span class="math">23 &times; 38 + 23 &times; 62 = 23 &times; (38 + 62)</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">先計算括號內的加法：<span class="math">38 + 62 = 100</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">最後相乘得：<span class="math">23 &times; 100 = 2300</span>，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q1')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q1')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 1 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q1')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q1')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q1')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q2" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">2.</span> 下列各算式的值，何者大於 <span class="math">1</span>？</div>
+        <div class="options-grid2"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">3</span></span> &divide; <span class="frac"><span class="num">5</span><span class="den">2</span></span></span></span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">5</span></span> &divide; <span class="frac"><span class="num">2</span><span class="den">3</span></span></span></span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">13</span><span class="den">12</span></span> &divide; <span class="frac"><span class="num">3</span><span class="den">2</span></span> &divide; <span class="frac"><span class="num">5</span><span class="den">4</span></span></span></span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">13</span><span class="den">12</span></span> &divide; <span class="frac"><span class="num">5</span><span class="den">4</span></span> &divide; <span class="frac"><span class="num">4</span><span class="den">3</span></span></span></span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q2">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">將各選項中的「除以分數」改寫為「乘以該分數的倒數」，再逐一計算並與 <span class="math">1</span> 比較大小。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">計算 <strong>(A)</strong>：<span class="math"><span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">3</span></span> &divide; <span class="frac"><span class="num">5</span><span class="den">2</span></span> = <span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">3</span></span> &times; <span class="frac"><span class="num">2</span><span class="den">5</span></span> = <span class="frac"><span class="num">96</span><span class="den">195</span></span> = <span class="frac"><span class="num">32</span><span class="den">65</span></span> &lt; 1</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">計算 <strong>(B)</strong>：<span class="math"><span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">5</span></span> &divide; <span class="frac"><span class="num">2</span><span class="den">3</span></span> = <span class="frac"><span class="num">12</span><span class="den">13</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">5</span></span> &times; <span class="frac"><span class="num">3</span><span class="den">2</span></span> = <span class="frac"><span class="num">144</span><span class="den">130</span></span> = <span class="frac"><span class="num">72</span><span class="den">65</span></span> &gt; 1</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">驗算 <strong>(C)</strong>：<span class="math"><span class="frac"><span class="num">13</span><span class="den">12</span></span> &times; <span class="frac"><span class="num">2</span><span class="den">3</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">5</span></span> = <span class="frac"><span class="num">104</span><span class="den">180</span></span> = <span class="frac"><span class="num">26</span><span class="den">45</span></span> &lt; 1</span>；<br>驗算 <strong>(D)</strong>：<span class="math"><span class="frac"><span class="num">13</span><span class="den">12</span></span> &times; <span class="frac"><span class="num">4</span><span class="den">5</span></span> &times; <span class="frac"><span class="num">3</span><span class="den">4</span></span> = <span class="frac"><span class="num">13</span><span class="den">20</span></span> &lt; 1</span>。<br>因此只有 <strong>(B)</strong> 的值大於 <span class="math">1</span>，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q2')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q2')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 2 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q2')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q2')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q2')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q3" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">3.</span> 若二元一次聯立方程式 <span class="math"><span class="sys"><span class="brace">{</span><span class="sys-lines"><span><i class="var">x</i> = 4<i class="var">y</i> &minus; 5</span><span><i class="var">y</i> + 2 = <i class="var">x</i> &minus; 2</span></span></span></span> 的解為 <span class="math"><i class="var">x</i> = <i class="var">a</i></span>，<span class="math"><i class="var">y</i> = <i class="var">b</i></span>，則 <span class="math"><i class="var">a</i> + <i class="var">b</i></span> 之值為何？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math">&minus;<span class="frac"><span class="num">10</span><span class="den">3</span></span></span></span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">4</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">8</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">10</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q3">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">第一式已寫成 <span class="math"><i class="var">x</i> = 4<i class="var">y</i> &minus; 5</span>，適合使用「代入消去法」，將第一式代入第二式 <span class="math"><i class="var">y</i> + 2 = <i class="var">x</i> &minus; 2</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">代入整理得：<br><span class="math"><i class="var">y</i> + 2 = (4<i class="var">y</i> &minus; 5) &minus; 2</span><br><span class="math"><i class="var">y</i> + 2 = 4<i class="var">y</i> &minus; 7</span></div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">移項求解 <span class="math"><i class="var">y</i></span>：<br><span class="math">2 + 7 = 4<i class="var">y</i> &minus; <i class="var">y</i> &rArr; 9 = 3<i class="var">y</i> &rArr; <i class="var">y</i> = 3</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">將 <span class="math"><i class="var">y</i> = 3</span> 代回第一式求 <span class="math"><i class="var">x</i></span>：<br><span class="math"><i class="var">x</i> = 4 &times; 3 &minus; 5 = 12 &minus; 5 = 7</span>。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">因此 <span class="math"><i class="var">a</i> = 7</span>、<span class="math"><i class="var">b</i> = 3</span>，所求 <span class="math"><i class="var">a</i> + <i class="var">b</i> = 7 + 3 = 10</span>，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q3')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q3')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 3 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q3')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q3')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q3')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q4" data-total-steps="3" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">4.</span> 下列何者為多項式 <span class="math">9<i class="var">x</i><sup>2</sup> &minus; 36</span> 的因式？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math">3<i class="var">x</i> + 2</span></span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text"><span class="math">3<i class="var">x</i> &minus; 2</span></span></div><div class="option-item" data-correct="true"><span class="opt-label">(C)</span><span class="opt-text"><span class="math"><i class="var">x</i> + 2</span></span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text"><span class="math"><i class="var">x</i> &minus; 4</span></span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q4">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 3 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先觀察多項式 <span class="math">9<i class="var">x</i><sup>2</sup> &minus; 36</span> 的兩項係數，可先提出公因數 <span class="math">9</span>：<br><span class="math">9<i class="var">x</i><sup>2</sup> &minus; 36 = 9(<i class="var">x</i><sup>2</sup> &minus; 4)</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">再利用平方差公式 <span class="math"><i class="var">a</i><sup>2</sup> &minus; <i class="var">b</i><sup>2</sup> = (<i class="var">a</i> + <i class="var">b</i>)(<i class="var">a</i> &minus; <i class="var">b</i>)</span> 進行因式分解：<br><span class="math">9(<i class="var">x</i><sup>2</sup> &minus; 2<sup>2</sup>) = 9(<i class="var">x</i> + 2)(<i class="var">x</i> &minus; 2)</span>。<br>（亦可直接寫成 <span class="math">(3<i class="var">x</i>)<sup>2</sup> &minus; 6<sup>2</sup> = (3<i class="var">x</i> + 6)(3<i class="var">x</i> &minus; 6) = 3(<i class="var">x</i> + 2) &middot; 3(<i class="var">x</i> &minus; 2) = 9(<i class="var">x</i> + 2)(<i class="var">x</i> &minus; 2)</span>）</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">比對四個選項，<span class="math"><i class="var">x</i> + 2</span> 為多項式 <span class="math">9<i class="var">x</i><sup>2</sup> &minus; 36</span> 的一次因式，故選 <strong>(C)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q4')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/3</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q4')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(C)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 4 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q4')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/3</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q4')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q4')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q5" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">5.</span> 數線上有 <span class="math"><i class="var">A</i></span>、<span class="math"><i class="var">B</i></span>、<span class="math"><i class="var">C</i></span>、<span class="math"><i class="var">D</i></span> 四點，各點位置與各點所表示的數如圖(一)所示。若 <span class="math"><span class="seg">AD</span> = <span class="seg">BC</span></span>，則 <span class="math"><i class="var">a</i> + <i class="var">b</i></span> 之值為何？</div>
+                <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">2</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">3</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">4</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">6</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q05_fig1.png" alt="圖(一)" class="q-img" style="max-width:270px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q5">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">由圖(一)數線上各點的左右順序可知：<span class="math">&minus;7 &lt; <i class="var">b</i> &lt; <i class="var">a</i> &lt; 9</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">數線上兩點間的距離為「右邊的數減去左邊的數」，因此：<br><span class="math"><span class="seg">AD</span> = <i class="var">a</i> &minus; (&minus;7) = <i class="var">a</i> + 7</span><br><span class="math"><span class="seg">BC</span> = 9 &minus; <i class="var">b</i></span></div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">因為題目已知 <span class="math"><span class="seg">AD</span> = <span class="seg">BC</span></span>，所以列出等式：<br><span class="math"><i class="var">a</i> + 7 = 9 &minus; <i class="var">b</i></span></div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">將 <span class="math">&minus;<i class="var">b</i></span> 移到等號左邊、<span class="math">+7</span> 移到等號右邊：<br><span class="math"><i class="var">a</i> + <i class="var">b</i> = 9 &minus; 7 = 2</span>，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q5')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q5')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 5 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q5')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q5')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q5')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q6" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">6.</span> 已知一次函數 <span class="math"><i class="var">y</i> = <i class="var">a</i><i class="var">x</i> + <i class="var">b</i></span> 的圖形通過 <span class="math">(100, 2000)</span>、<span class="math">(2000, 100)</span> 兩點，判斷下列四個選項的 <span class="math"><i class="var">x</i></span> 值，哪一個對應的函數值 <span class="math"><i class="var">y</i></span> 最大？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math"><i class="var">x</i> = 5000</span></span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text"><span class="math"><i class="var">x</i> = 500</span></span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text"><span class="math"><i class="var">x</i> = 5</span></span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text"><span class="math"><i class="var">x</i> = <span class="frac"><span class="num">1</span><span class="den">50</span></span></span></span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q6">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">在坐標平面上標出兩點 <span class="math">(100, 2000)</span> 與 <span class="math">(2000, 100)</span>，觀察當 <span class="math"><i class="var">x</i></span> 從 <span class="math">100</span> 增加到 <span class="math">2000</span> 時，<span class="math"><i class="var">y</i></span> 反而從 <span class="math">2000</span> 減少到 <span class="math">100</span>。
+<div class="sol-svg-wrap">
+<svg viewBox="0 0 280 155" width="260" height="144" xmlns="http://www.w3.org/2000/svg" aria-label="一次函數圖形示意圖">
+  <defs>
+    <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <!-- axes -->
+  <line x1="36" y1="130" x2="262" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <line x1="48" y1="142" x2="48" y2="14" stroke="#475569" stroke-width="1.5" marker-end="url(#arr6)"/>
+  <text x="266" y="134" font-size="12" font-style="italic" fill="#334155">x</text>
+  <text x="44" y="10" font-size="12" font-style="italic" fill="#334155">y</text>
+  <text x="36" y="142" font-size="11" fill="#64748b">O</text>
+  <!-- line passing through (100,2000) -> (65, 32) and (2000,100) -> (215, 118) -->
+  <line x1="35" y1="15" x2="245" y2="135" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="65" cy="32" r="4" fill="#dc2626"/>
+  <circle cx="215" cy="118" r="4" fill="#dc2626"/>
+  <text x="73" y="34" font-size="11" fill="#dc2626" font-weight="600">(100, 2000)</text>
+  <text x="165" y="108" font-size="11" fill="#dc2626" font-weight="600">(2000, 100)</text>
+  <!-- dashed guides -->
+  <line x1="65" y1="32" x2="65" y2="130" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <line x1="215" y1="118" x2="215" y2="130" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <text x="130" y="64" font-size="11.5" fill="#1d4ed8" font-weight="600">由左上往右下傾斜</text>
+  <text x="130" y="79" font-size="11" fill="#1d4ed8">x 越小，y 越大</text>
+</svg>
+</div>
+</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">也可直接代入求出一次函數：<br>由 <span class="math">2000 = 100a + b</span> 與 <span class="math">100 = 2000a + b</span> 相減得 <span class="math">1900 = &minus;1900a &rArr; a = &minus;1</span>，代回得 <span class="math">b = 2100</span>，故函數為 <span class="math"><i class="var">y</i> = &minus;<i class="var">x</i> + 2100</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">因為斜率（<span class="math"><i class="var">x</i></span> 項係數）<span class="math"><i class="var">a</i> = &minus;1 &lt; 0</span>，直線由左上向右下傾斜，代表「<strong><span class="math"><i class="var">x</i></span> 越小，對應的 <span class="math"><i class="var">y</i></span> 值越大</strong>」。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">比較四個選項的 <span class="math"><i class="var">x</i></span> 值：<span class="math"><span class="frac"><span class="num">1</span><span class="den">50</span></span> &lt; 5 &lt; 500 &lt; 5000</span>。<br>最小的 <span class="math"><i class="var">x</i></span> 值為 <span class="math"><span class="frac"><span class="num">1</span><span class="den">50</span></span></span>，對應的 <span class="math"><i class="var">y</i></span> 值最大，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q6')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q6')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 6 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q6')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q6')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q6')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q7" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">7.</span> <u>來一杯咖啡店</u>自 2019 年開幕以來，每年皆會增加新的門市店，圖(二)為 2019 年到 2025 年期間每年門市展店數占 2025 年底總店數的百分比。若開幕第 1 家店計入 2019 年展店數中，且累積至 2025 年底總店數為 400 家，判斷下列敘述何者<u>錯誤</u>？</div>
+                <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">2020 年這年展店數量最少</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">2023 年這年展店數量最多</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">2019 年到 2021 年這三年共展店 76 家門市</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">2024 年到 2025 年這兩年共展店 138 家門市</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q07_fig2.png" alt="圖(二)" class="q-img" style="max-width:380px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q7">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">由圖(二)讀取各年展店數占總店數（<span class="math">400</span> 家）的百分比：<br>2019 年：<span class="math">5%</span>、2020 年：<span class="math">3%</span>、2021 年：<span class="math">11%</span>、2022 年：<span class="math">24%</span>、2023 年：<span class="math">25%</span>、2024 年：<span class="math">18%</span>、2025 年：<span class="math">14%</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">檢查 <strong>(A)</strong> 與 <strong>(B)</strong>：<br>百分比最小的是 2020 年（<span class="math">3%</span>），展店數量最少，<strong>(A) 正確</strong>；<br>百分比最大的是 2023 年（<span class="math">25%</span>），展店數量最多，<strong>(B) 正確</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">檢查 <strong>(C)</strong>：2019 年到 2021 年這三年合計占比為 <span class="math">5% + 3% + 11% = 19%</span>。<br>共展店 <span class="math">400 &times; <span class="frac"><span class="num">19</span><span class="den">100</span></span> = 76</span> 家門市，<strong>(C) 正確</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">檢查 <strong>(D)</strong>：2024 年到 2025 年這兩年合計占比為 <span class="math">18% + 14% = 32%</span>。<br>共展店 <span class="math">400 &times; <span class="frac"><span class="num">32</span><span class="den">100</span></span> = 128</span> 家門市，並非 138 家，<strong>(D) 錯誤</strong>！故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q7')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q7')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 7 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q7')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q7')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q7')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q8" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">8.</span> 已知某影集最後一集完結篇的片長為 1 小時 48 分鐘，<u>小湘</u>隔天要早起上班，但沒追完劇實在捨不得睡，所以決定在晚上 12 點前看完最後一集。若<u>小湘</u>從晚上 10 點 20 分開始看最後一集，則她要選用多少倍的播放速度，才能剛好在晚上 11 點 50 分看完最後一集？</div>
+        <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">1.2</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">1.5</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">1.8</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">2.0</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q8">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先將片長換算成分鐘：<br><span class="math">1</span> 小時 <span class="math">48</span> 分鐘 <span class="math">= 60 + 48 = 108</span> 分鐘。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">再計算<u>小湘</u>實際可觀看的時間長度：<br>從晚上 10 點 20 分到晚上 11 點 50 分，共 <span class="math">1</span> 小時 <span class="math">30</span> 分鐘 <span class="math">= 90</span> 分鐘。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">設選用的播放速度為 <span class="math"><i class="var">x</i></span> 倍，因為「原片長 &divide; 播放倍數 = 實際觀看時間」，列式：<br><span class="math"><span class="frac"><span class="num">108</span><span class="den"><i class="var">x</i></span></span> = 90</span></div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">求解 <span class="math"><i class="var">x</i></span>：<br><span class="math"><i class="var">x</i> = <span class="frac"><span class="num">108</span><span class="den">90</span></span> = <span class="frac"><span class="num">6</span><span class="den">5</span></span> = 1.2</span>（倍），故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q8')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q8')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 8 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q8')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q8')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q8')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q9" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">9.</span> 若 <span class="math">(15 &times; 6 &times; 10)<sup>5</sup> = 4<sup><i class="var">a</i></sup> &times; 15<sup><i class="var">b</i></sup></span>，其中 <span class="math"><i class="var">a</i></span>、<span class="math"><i class="var">b</i></span> 為整數，則 <span class="math"><i class="var">a</i> &minus; <i class="var">b</i></span> 之值為何？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math">&minus;10</span></span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text"><span class="math">&minus;5</span></span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">5</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">10</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q9">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先將括號內的底數 <span class="math">15 &times; 6 &times; 10</span> 做質因數分解：<br><span class="math">15 &times; 6 &times; 10 = (3 &times; 5) &times; (2 &times; 3) &times; (2 &times; 5) = 2<sup>2</sup> &times; 3<sup>2</sup> &times; 5<sup>2</sup></span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">套用指數律 <span class="math">(A &times; B)<sup>n</sup> = A<sup>n</sup> &times; B<sup>n</sup></span> 與 <span class="math">(A<sup>m</sup>)<sup>n</sup> = A<sup>m&times;n</sup></span>：<br><span class="math">(2<sup>2</sup> &times; 3<sup>2</sup> &times; 5<sup>2</sup>)<sup>5</sup> = 2<sup>10</sup> &times; 3<sup>10</sup> &times; 5<sup>10</sup></span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">將右式改寫成以 <span class="math">4</span> 和 <span class="math">15</span> 為底數的形式：<br><span class="math">2<sup>10</sup> = (2<sup>2</sup>)<sup>5</sup> = 4<sup>5</sup></span>，且 <span class="math">3<sup>10</sup> &times; 5<sup>10</sup> = (3 &times; 5)<sup>10</sup> = 15<sup>10</sup></span>。<br>因此原式 <span class="math">= 4<sup>5</sup> &times; 15<sup>10</sup></span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">比較兩邊指數得 <span class="math"><i class="var">a</i> = 5</span>、<span class="math"><i class="var">b</i> = 10</span>，所以 <span class="math"><i class="var">a</i> &minus; <i class="var">b</i> = 5 &minus; 10 = &minus;5</span>，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q9')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q9')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 9 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q9')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q9')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q9')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q10" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">10.</span> 圖(三)為一張正方形紙片 <span class="math"><i class="var">ABCD</i></span>，在 <span class="math"><span class="seg">AB</span></span> 上取一點 <span class="math"><i class="var">P</i></span>，在 <span class="math"><span class="seg">CD</span></span> 上取一點 <span class="math"><i class="var">Q</i></span>，連接 <span class="math"><span class="seg">PQ</span></span>。今將此正方形紙片往左對摺，使得 <span class="math"><i class="var">Q</i></span> 點恰好落在 <span class="math"><i class="var">P</i></span> 點上，如圖(四)所示。將正方形紙片攤開後，摺線 <span class="math"><span class="seg">EF</span></span> 和 <span class="math"><span class="seg">PQ</span></span> 相交於 <span class="math"><i class="var">M</i></span> 點，其中 <span class="math"><i class="var">E</i></span> 點在 <span class="math"><span class="seg">AD</span></span> 上，<span class="math"><i class="var">F</i></span> 點在 <span class="math"><span class="seg">BC</span></span> 上，如圖(五)所示。若 <span class="math"><span class="seg">AP</span> &gt; <span class="seg">CQ</span></span>，判斷四邊形 <span class="math"><i class="var">EPFQ</i></span> 為哪一種圖形？</div>
+        <div class="q-fig-block"><img src="images/q10_fig3_4_5.png" alt="圖(三)、圖(四)、圖(五)" class="q-img" style="max-width:640px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">正方形</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">長方形</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">菱形</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">箏形</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q10">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">由對摺使得 <span class="math"><i class="var">Q</i></span> 點恰好落在 <span class="math"><i class="var">P</i></span> 點上可知：摺線 <span class="math"><span class="seg">EF</span></span> 為 <span class="math"><span class="seg">PQ</span></span> 的<strong>中垂線（垂直平分線）</strong>，即 <span class="math"><span class="seg">EF</span> &perp; <span class="seg">PQ</span></span> 且 <span class="math"><span class="seg">PM</span> = <span class="seg">QM</span></span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">根據中垂線性質，中垂線上任意一點到線段兩端點等距，因此：<br><span class="math"><span class="seg">EP</span> = <span class="seg">EQ</span></span> 且 <span class="math"><span class="seg">FP</span> = <span class="seg">FQ</span></span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">接著判斷 <span class="math"><span class="seg">EM</span></span> 與 <span class="math"><span class="seg">FM</span></span> 是否相等：設正方形邊長為 <span class="math"><i class="var">s</i></span>，因為 <span class="math"><i class="var">M</i></span> 是 <span class="math"><span class="seg">PQ</span></span> 的中點，<span class="math"><i class="var">M</i></span> 到 <span class="math"><span class="seg">AD</span></span> 的垂直距離為 <span class="math"><span class="frac"><span class="num"><span class="seg">AP</span> + <span class="seg">DQ</span></span><span class="den">2</span></span></span>，到 <span class="math"><span class="seg">BC</span></span> 的垂直距離為 <span class="math"><span class="frac"><span class="num"><span class="seg">BP</span> + <span class="seg">CQ</span></span><span class="den">2</span></span></span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">已知 <span class="math"><span class="seg">AP</span> &gt; <span class="seg">CQ</span></span>，而 <span class="math"><span class="seg">AP</span> + <span class="seg">BP</span> = <span class="seg">DQ</span> + <span class="seg">CQ</span> = <i class="var">s</i></span>，因此：<br><span class="math"><span class="seg">AP</span> + <span class="seg">DQ</span> &gt; <span class="seg">CQ</span> + <span class="seg">DQ</span> = <i class="var">s</i></span>，且 <span class="math"><span class="seg">BP</span> + <span class="seg">CQ</span> &lt; <span class="seg">BP</span> + <span class="seg">AP</span> = <i class="var">s</i></span>。<br>可見 <span class="math"><i class="var">M</i></span> 較靠近 <span class="math"><span class="seg">BC</span></span> 而較遠離 <span class="math"><span class="seg">AD</span></span>，故 <span class="math"><span class="seg">EM</span> &gt; <span class="seg">FM</span></span>（亦即 <span class="math"><span class="seg">EM</span> &ne; <span class="seg">FM</span></span>，進而 <span class="math"><span class="seg">EP</span> &ne; <span class="seg">FP</span></span>）。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">四邊形 <span class="math"><i class="var">EPFQ</i></span> 的兩條對角線互相垂直，且僅有一條對角線平分另一條（兩組鄰邊分別相等、四邊不全等），符合<strong>箏形</strong>的定義，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q10')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q10')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 10 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q10')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q10')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q10')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q11" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">11.</span> 表(一)為甲、乙、丙、丁、戊五位學生身高與體重的紀錄表。已知這五人身高的中位數為 175 公分，體重的平均數為 69 公斤，則下列有關這五人身高與體重的敘述，何者正確？</div>
+        <div class="q-fig-block"><img src="images/q11_table1.png" alt="表(一)" class="q-img" style="max-width:580px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">甲的身高比戊高</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">甲的體重比戊重</span></div><div class="option-item" data-correct="true"><span class="opt-label">(C)</span><span class="opt-text">這五人身高的平均數低於 175 公分</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">這五人體重的中位數低於 69 公斤</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q11">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>先求戊的身高</strong>：已知四人的身高由小到大排列為 <span class="math">165, 170, 177, 180</span>。五人資料的中位數為由小到大第 <span class="math">3</span> 個數，題目已知中位數為 <span class="math">175</span>（恰介於 <span class="math">170</span> 與 <span class="math">177</span> 之間），故<strong>戊的身高必為 <span class="math">175</span> 公分</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>再求甲的體重</strong>：五人體重的平均數為 <span class="math">69</span> 公斤，故五人總體重為 <span class="math">69 &times; 5 = 345</span> 公斤。<br>乙、丙、丁、戊四人總重為 <span class="math">65 + 70 + 75 + 70 = 280</span> 公斤，故<strong>甲的體重為 <span class="math">345 &minus; 280 = 65</span> 公斤</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>逐一檢查選項</strong>：<br><strong>(A)</strong> 甲的身高（<span class="math">170</span>）比戊（<span class="math">175</span>）矮，錯誤。<br><strong>(B)</strong> 甲的體重（<span class="math">65</span>）比戊（<span class="math">70</span>）輕，錯誤。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content"><strong>(C)</strong> 五人身高平均數為 <span class="math"><span class="frac"><span class="num">165 + 170 + 175 + 177 + 180</span><span class="den">5</span></span></span> <span class="math">= <span class="frac"><span class="num">867</span><span class="den">5</span></span> = 173.4</span> 公分，低於 <span class="math">175</span> 公分（亦可用離差計算：<span class="math">(&minus;10) + (&minus;5) + 0 + 2 + 5 = &minus;8 &lt; 0</span>），<strong>正確！</strong><br><strong>(D)</strong> 五人體重由小到大為 <span class="math">65, 65, 70, 70, 75</span>，中位數為 <span class="math">70</span> 公斤，高於 <span class="math">69</span> 公斤，錯誤。<br>故選 <strong>(C)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q11')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q11')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(C)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 11 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q11')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q11')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q11')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q12" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">12.</span> 若一元二次方程式 <span class="math"><i class="var">x</i><sup>2</sup> &minus; <i class="var">a</i><i class="var">x</i> + 3 &times; 8 &times; 11 = 0</span> 的兩個解，其中一個為質數，另一個為合數，且 <span class="math"><i class="var">a</i></span> 為正整數，則 <span class="math"><i class="var">a</i></span> 的值可能為下列何者？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">13</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">85</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">130</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">134</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q12">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">設此一元二次方程式的兩個解為 <span class="math"><i class="var">p</i></span>（質數）與 <span class="math"><i class="var">q</i></span>（合數），則方程式可因式分解為：<br><span class="math">(<i class="var">x</i> &minus; <i class="var">p</i>)(<i class="var">x</i> &minus; <i class="var">q</i>) = <i class="var">x</i><sup>2</sup> &minus; (<i class="var">p</i> + <i class="var">q</i>)<i class="var">x</i> + <i class="var">p</i><i class="var">q</i> = 0</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">比較係數可得：<br><span class="math"><i class="var">p</i> &times; <i class="var">q</i> = 3 &times; 8 &times; 11 = 2<sup>3</sup> &times; 3 &times; 11</span>，且 <span class="math"><i class="var">a</i> = <i class="var">p</i> + <i class="var">q</i></span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">因為 <span class="math"><i class="var">p</i></span> 是質數，且是 <span class="math">2<sup>3</sup> &times; 3 &times; 11</span> 的因數，所以 <span class="math"><i class="var">p</i></span> 只有三種可能：<span class="math">2</span>、<span class="math">3</span> 或 <span class="math">11</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">分別討論這三種情況：<br>&bull; 若 <span class="math"><i class="var">p</i> = 2</span>，則 <span class="math"><i class="var">q</i> = 2<sup>2</sup> &times; 3 &times; 11 = 132</span>（合數），得 <span class="math"><i class="var">a</i> = 2 + 132 = 134</span>。<br>&bull; 若 <span class="math"><i class="var">p</i> = 3</span>，則 <span class="math"><i class="var">q</i> = 8 &times; 11 = 88</span>（合數），得 <span class="math"><i class="var">a</i> = 3 + 88 = 91</span>。<br>&bull; 若 <span class="math"><i class="var">p</i> = 11</span>，則 <span class="math"><i class="var">q</i> = 3 &times; 8 = 24</span>（合數），得 <span class="math"><i class="var">a</i> = 11 + 24 = 35</span>。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">對照選項，<span class="math">134</span> 符合條件，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q12')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q12')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 12 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q12')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q12')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q12')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q13" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">13.</span> 學校運動會時，設置在各班加油區的座椅為規格相同的椅子。<u>大雄</u>為了增加班上加油區的辨識度，提議將椅子坐墊側邊的四周以藍色膠帶黏貼一圈進行裝飾，如圖(六)所示。若每張椅子坐墊皆為正方形，且正方形面積為 1500 平方公分，則一捲 30 公尺長的藍色膠帶最多可黏貼好幾張椅子？</div>
+                <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">19</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">20</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">50</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">77</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q13_fig6.png" alt="圖(六)" class="q-img" style="max-width:280px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q13">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先求正方形坐墊的邊長與周長：<br>正方形面積為 <span class="math">1500</span> 平方公分，故邊長為 <span class="math"><span class="sqrt"><span class="rad">&radic;</span><span class="radicand">1500</span></span> = <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">100 &times; 15</span></span> = 10<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span> 公分。<br>黏貼一圈的長度即為正方形周長：<span class="math">4 &times; 10<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span> = 40<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span> 公分。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">將膠帶總長度統一換算為公分：<br><span class="math">30</span> 公尺 <span class="math">= 3000</span> 公分。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">計算膠帶可黏貼的椅子張數（有理化分母）：<br><span class="math"><span class="frac"><span class="num">3000</span><span class="den">40<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span></span> = <span class="frac"><span class="num">75</span><span class="den"><span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span></span> = <span class="frac"><span class="num">75<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span><span class="den">15</span></span> = 5<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span> 張。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">估計 <span class="math">5<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span></span> 的整數部分：<br><span class="math">5<span class="sqrt"><span class="rad">&radic;</span><span class="radicand">15</span></span> = <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">25 &times; 15</span></span> = <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">375</span></span></span>。<br>因為 <span class="math">19<sup>2</sup> = 361</span>、<span class="math">20<sup>2</sup> = 400</span>，且 <span class="math">361 &lt; 375 &lt; 400</span>，所以 <span class="math">19 &lt; <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">375</span></span> &lt; 20</span>。<br>因此最多可完整黏貼好 <strong><span class="math">19</span> 張</strong>椅子，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q13')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q13')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 13 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q13')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q13')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q13')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q14" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">14.</span> 圖(七)為<u>嘉偉</u>使用手機內的通訊軟體跟<u>伸鴻</u>對話的紀錄。根據圖中兩人的對話紀錄，求一號出口到<u>嘉偉</u>家的直線距離約為多少公尺？</div>
+                <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">750</span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text">1000</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">1050</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">1400</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q14_fig7.png" alt="圖(七)" class="q-img" style="max-width:320px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q14">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">建立直角坐標系：設一號出口為原點 <span class="math">(0, 0)</span>，剛出出口的正前方為向上（<span class="math">+<i class="var">y</i></span> 方向），右方為向右（<span class="math">+<i class="var">x</i></span> 方向）。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">依對話內容逐步追蹤移動後的位置：<br>1. 往正前方直走 <span class="math">625</span> 公尺 &rarr; 到達 <span class="math">(0, 625)</span>；<br>2. 接著右轉直走 <span class="math">600</span> 公尺（往右）&rarr; 到達 <span class="math">(600, 625)</span>；<br>3. 然後左轉再直走 <span class="math">175</span> 公尺（方向再次回到向上）&rarr; 到達 <span class="math">(600, 625 + 175) = (600, 800)</span>。
+<div class="sol-svg-wrap">
+<svg viewBox="0 0 280 185" width="260" height="172" xmlns="http://www.w3.org/2000/svg" aria-label="路徑與直角三角形示意圖">
+  <!-- Right triangle dashed -->
+  <line x1="55" y1="155" x2="195" y2="155" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="195" y1="155" x2="195" y2="35" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="185" y="145" width="10" height="10" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Actual walking path -->
+  <polyline points="55,155 55,61 195,61 195,35" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Straight line distance -->
+  <line x1="55" y1="155" x2="195" y2="35" stroke="#dc2626" stroke-width="2.3"/>
+  <!-- Points -->
+  <circle cx="55" cy="155" r="4" fill="#0f172a"/>
+  <circle cx="195" cy="35" r="4" fill="#dc2626"/>
+  <text x="16" y="172" font-size="11.5" fill="#0f172a" font-weight="600">一號出口 (0, 0)</text>
+  <text x="165" y="25" font-size="11.5" fill="#dc2626" font-weight="600">嘉偉家 (600, 800)</text>
+  <text x="20" y="112" font-size="11" fill="#2563eb">625</text>
+  <text x="115" y="54" font-size="11" fill="#2563eb">600</text>
+  <text x="202" y="52" font-size="11" fill="#2563eb">175</text>
+  <text x="115" y="171" font-size="11.5" fill="#475569" font-weight="600">橫向 600 m</text>
+  <text x="202" y="108" font-size="11.5" fill="#475569" font-weight="600">縱向</text>
+  <text x="202" y="123" font-size="11.5" fill="#475569" font-weight="600">800 m</text>
+  <text x="82" y="96" font-size="11.5" fill="#dc2626" font-weight="700" transform="rotate(-40 105 96)">直線距離 1000 m</text>
+</svg>
+</div>
+</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">因此<u>嘉偉</u>家相對於一號出口，橫向距離為 <span class="math">600</span> 公尺，縱向總距離為 <span class="math">625 + 175 = 800</span> 公尺，兩方向互相垂直。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">利用畢氏定理（或 <span class="math">6 : 8 : 10</span> 特別直角三角形比例）求直線距離：<br><span class="math"><span class="sqrt"><span class="rad">&radic;</span><span class="radicand">600<sup>2</sup> + 800<sup>2</sup></span></span> = 100 &times; <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">6<sup>2</sup> + 8<sup>2</sup></span></span> = 100 &times; 10 = 1000</span> 公尺，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q14')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q14')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 14 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q14')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q14')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q14')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q15" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">15.</span> 圖(八)為一個徽章的平面設計圖，其中 <span class="math"><span class="seg">AB</span></span> 與 <span class="math"><span class="seg">CD</span></span> 相交於圓心 <span class="math"><i class="var">O</i></span> 點，且 <span class="math">&ang;<i class="var">AOC</i> = 90&deg;</span>。若 <span class="math">&ang;1 = &ang;2 = 135&deg;</span>，則 <span class="math">&ang;<i class="var">A</i> + &ang;<i class="var">B</i> + &ang;<i class="var">C</i> + &ang;<i class="var">D</i></span> 的度數和為多少度？</div>
+                <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">90</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">120</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">135</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">180</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q15_fig8.png" alt="圖(八)" class="q-img" style="max-width:260px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q15">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">因為 <span class="math"><span class="seg">AB</span></span> 與 <span class="math"><span class="seg">CD</span></span> 相交於 <span class="math"><i class="var">O</i></span> 點且 <span class="math">&ang;<i class="var">AOC</i> = 90&deg;</span>，由平角與對頂角性質可得：<br><span class="math">&ang;<i class="var">AOD</i> = 180&deg; &minus; 90&deg; = 90&deg;</span>，且 <span class="math">&ang;<i class="var">BOC</i> = &ang;<i class="var">AOD</i> = 90&deg;</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">觀察左半邊由 <span class="math"><i class="var">A</i></span>、<span class="math"><i class="var">O</i></span>、<span class="math"><i class="var">D</i></span> 與 <span class="math">&ang;2</span> 所圍成的飛鏢形（凹四邊形），根據飛鏢形角度性質（凹角等於其餘三個內角之和）：<br><span class="math">&ang;<i class="var">A</i> + &ang;<i class="var">D</i> + &ang;<i class="var">AOD</i> = &ang;2 &rArr; &ang;<i class="var">A</i> + &ang;<i class="var">D</i> + 90&deg; = &ang;2</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">同理，觀察右半邊由 <span class="math"><i class="var">C</i></span>、<span class="math"><i class="var">O</i></span>、<span class="math"><i class="var">B</i></span> 與 <span class="math">&ang;1</span> 所圍成的飛鏢形：<br><span class="math">&ang;<i class="var">B</i> + &ang;<i class="var">C</i> + &ang;<i class="var">BOC</i> = &ang;1 &rArr; &ang;<i class="var">B</i> + &ang;<i class="var">C</i> + 90&deg; = &ang;1</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">將上述兩式相加：<br><span class="math">&ang;<i class="var">A</i> + &ang;<i class="var">B</i> + &ang;<i class="var">C</i> + &ang;<i class="var">D</i> + 180&deg; = &ang;1 + &ang;2 = 135&deg; + 135&deg; = 270&deg;</span>。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">移項即得：<br><span class="math">&ang;<i class="var">A</i> + &ang;<i class="var">B</i> + &ang;<i class="var">C</i> + &ang;<i class="var">D</i> = 270&deg; &minus; 180&deg; = 90&deg;</span>，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q15')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q15')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 15 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q15')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q15')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q15')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q16" data-total-steps="3" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">16.</span> 研究單位對市面上兩款人工智慧聊天機器人程式進行測試，對兩者分別提問了相同的問題，各 400 題，機器人程式回應如表(二)所示。經過驗證後，在「直接回答」的問題中發現 ChatAI 有 5% 回答錯誤，ChatBOT 有 20% 回答錯誤，則在此次 400 題的測試中，比較這兩款機器人程式所做的回應為「直接回答」且「回答正確」的百分比，下列敘述何者正確？</div>
+        <div class="q-fig-block"><img src="images/q16_table2.png" alt="表(二)" class="q-img" style="max-width:560px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">ChatBOT 比 ChatAI 高 2%</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">ChatBOT 比 ChatAI 高 14.5%</span></div><div class="option-item" data-correct="true"><span class="opt-label">(C)</span><span class="opt-text">ChatAI 比 ChatBOT 高 2%</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">ChatAI 比 ChatBOT 高 14.5%</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q16">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 3 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>計算 ChatAI「直接回答且正確」的題數與百分比</strong>：<br>由表(二)知 ChatAI 直接回答 <span class="math">320</span> 題，其中 <span class="math">5%</span> 錯誤，即 <span class="math">1 &minus; 5% = 95%</span> 正確。<br>正確題數 <span class="math">= 320 &times; 95% = 320 &times; 0.95 = 304</span> 題。<br>占全部 <span class="math">400</span> 題的百分比為 <span class="math"><span class="frac"><span class="num">304</span><span class="den">400</span></span> = 0.76 = 76%</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>計算 ChatBOT「直接回答且正確」的題數與百分比</strong>：<br>由表(二)知 ChatBOT 直接回答 <span class="math">370</span> 題，其中 <span class="math">20%</span> 錯誤，即 <span class="math">1 &minus; 20% = 80%</span> 正確。<br>正確題數 <span class="math">= 370 &times; 80% = 370 &times; 0.8 = 296</span> 題。<br>占全部 <span class="math">400</span> 題的百分比為 <span class="math"><span class="frac"><span class="num">296</span><span class="den">400</span></span> = 0.74 = 74%</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>比較兩者百分比</strong>：<br>ChatAI（<span class="math">76%</span>）比 ChatBOT（<span class="math">74%</span>）高了 <span class="math">76% &minus; 74% = 2%</span>，故選 <strong>(C)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q16')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/3</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q16')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(C)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 16 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q16')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/3</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q16')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q16')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q17" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">17.</span> <u>小李</u>有一把飛鏢，造型如圖(九)所示，其中 <span class="math"><span class="seg">AB</span></span> 的長度為 11 公分，<span class="math"><span class="seg">BC</span></span> 的長度為 10 公分，<span class="math"><span class="seg">CD</span></span> 的長度為 4 公分，<span class="math"><span class="seg">DA</span></span> 的長度為 7 公分，則 <span class="math"><span class="seg">BD</span></span> 的長度可能為多少公分？</div>
+                <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">15.1</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">14.9</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">14.1</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">13.9</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q17_fig9.png" alt="圖(九)" class="q-img" style="max-width:270px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q17">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">連接 <span class="math"><span class="seg">BD</span></span>，將飛鏢分成 <span class="math">&#9651;<i class="var">ABD</i></span> 與 <span class="math">&#9651;<i class="var">BCD</i></span> 兩個三角形，<span class="math"><span class="seg">BD</span></span> 是兩三角形的共同邊。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">在 <span class="math">&#9651;<i class="var">ABD</i></span> 中，根據「三角形兩邊之差小於第三邊，兩邊之和大於第三邊」：<br><span class="math">11 &minus; 7 &lt; <span class="seg">BD</span> &lt; 11 + 7 &rArr; 4 &lt; <span class="seg">BD</span> &lt; 18</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">在 <span class="math">&#9651;<i class="var">BCD</i></span> 中，同理可得：<br><span class="math">10 &minus; 4 &lt; <span class="seg">BD</span> &lt; 10 + 4 &rArr; 6 &lt; <span class="seg">BD</span> &lt; 14</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content"><span class="math"><span class="seg">BD</span></span> 必須同時滿足上述兩個不等式，取交集得：<span class="math">6 &lt; <span class="seg">BD</span> &lt; 14</span>。<br>檢視四個選項，只有 <strong>(D) <span class="math">13.9</span></strong> 落在 <span class="math">6</span> 與 <span class="math">14</span> 之間，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q17')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q17')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 17 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q17')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q17')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q17')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q18" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">18.</span> 在生活周遭的大街小巷中，有些老房子的鐵窗是有著獨特花樣的「鐵花窗」，不僅具有防盜的功能，更體現了<u>臺灣</u>獨特的生活美學與文化。圖(十)是鐵花窗上的一種花樣圖案，其中灰色部分是由 4 個圖(十一)的多邊形所構成的獨特造型。若圖(十一)的多邊形中，相鄰兩邊所形成的角皆為直角，根據圖中標示的長度計算，則圖(十)中灰色部分的面積為何？</div>
+                <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text"><span class="math">12<i class="var">x</i><sup>2</sup> + 12<i class="var">x</i> + 12</span></span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text"><span class="math">12<i class="var">x</i><sup>2</sup> + 24<i class="var">x</i> + 12</span></span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text"><span class="math">16<i class="var">x</i><sup>2</sup> + 16<i class="var">x</i> + 16</span></span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text"><span class="math">16<i class="var">x</i><sup>2</sup> + 32<i class="var">x</i> + 16</span></span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q18_fig10_11.png" alt="圖(十)與圖(十一)" class="q-img" style="max-width:380px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q18">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">觀察單一個圖(十一)的 L 形多邊形：它可以看成是一個邊長為 <span class="math">(2<i class="var">x</i> + 2)</span> 的大正方形，扣掉右上角一個正方形缺口。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">計算右上角缺口的邊長：<br><span class="math">(2<i class="var">x</i> + 2) &minus; (<i class="var">x</i> + 1) = <i class="var">x</i> + 1</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">求 1 個圖(十一)的面積（利用平方差公式或直接展開）：<br><span class="math">(2<i class="var">x</i> + 2)<sup>2</sup> &minus; (<i class="var">x</i> + 1)<sup>2</sup></span><br><span class="math">= [(2<i class="var">x</i> + 2) + (<i class="var">x</i> + 1)][(2<i class="var">x</i> + 2) &minus; (<i class="var">x</i> + 1)]</span><br><span class="math">= (3<i class="var">x</i> + 3)(<i class="var">x</i> + 1) = 3(<i class="var">x</i> + 1)<sup>2</sup> = 3<i class="var">x</i><sup>2</sup> + 6<i class="var">x</i> + 3</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">圖(十)的灰色部分共有 <span class="math">4</span> 個圖(十一)，故總面積為：<br><span class="math">4(3<i class="var">x</i><sup>2</sup> + 6<i class="var">x</i> + 3) = 12<i class="var">x</i><sup>2</sup> + 24<i class="var">x</i> + 12</span>，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q18')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q18')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 18 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q18')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q18')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q18')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q19" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">19.</span> 某社團在校慶當天舉辦愛心義賣活動，義賣商品有每個 50 元的手工藝品以及每份 40 元的手工餅乾，並在活動結束前 1 個小時，推出打折優惠提升買氣，愛心義賣活動宣傳單如圖(十二)所示。在活動結束後，該社團成員統計義賣商品的販賣總金額，判斷下列何者<u>不可能</u>為當天義賣所得的總金額？</div>
+                <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">4236 元</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">4284 元</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">4308 元</span></div><div class="option-item" data-correct="true"><span class="opt-label">(D)</span><span class="opt-text">4357 元</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q19_fig12.png" alt="圖(十二)" class="q-img" style="max-width:310px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q19">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">由圖(十二)可知，14:00～15:00 原價打 <span class="math">6</span> 折，因此兩種商品在原價與打折時段的售價分別為：<br>&bull; 原價：手工藝品 <span class="math">50</span> 元、手工餅乾 <span class="math">40</span> 元；<br>&bull; 打 6 折：手工藝品 <span class="math">50 &times; 0.6 = 30</span> 元、手工餅乾 <span class="math">40 &times; 0.6 = 24</span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">設原價時段賣出手工藝品 <span class="math"><i class="var">x</i></span> 個、手工餅乾 <span class="math"><i class="var">y</i></span> 份；打折時段賣出手工藝品 <span class="math"><i class="var">a</i></span> 個、手工餅乾 <span class="math"><i class="var">b</i></span> 份（<span class="math"><i class="var">x</i>, <i class="var">y</i>, <i class="var">a</i>, <i class="var">b</i></span> 皆為非負整數）。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">當天義賣總金額為：<br><span class="math">50<i class="var">x</i> + 40<i class="var">y</i> + 30<i class="var">a</i> + 24<i class="var">b</i> = 2(25<i class="var">x</i> + 20<i class="var">y</i> + 15<i class="var">a</i> + 12<i class="var">b</i>)</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">因為各項單價（<span class="math">50, 40, 30, 24</span>）皆為偶數，所以販賣總金額必為 <strong><span class="math">2</span> 的倍數（偶數）</strong>，絕不可能是奇數！<br>四個選項中只有 <strong>(D) 4357 元</strong> 為奇數，不可能為總金額，故選 <strong>(D)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q19')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q19')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(D)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 19 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q19')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q19')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q19')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q20" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">20.</span> 甲、乙、丙、丁四位大學好友合租了一間公寓，為了方便存放食材，四人打算合力出錢購買一臺大容量雙門冰箱，在看到冰箱的售價後，圖(十三)是四人討論如何分攤費用的對話情形。若四人分攤的金額符合圖中的對話內容，且總金額剛好等於冰箱的售價，則此臺冰箱的售價為多少元？</div>
+                <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">16800</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">18600</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">21000</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">26600</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q20_fig13.png" alt="圖(十三)" class="q-img" style="max-width:360px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q20">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">設冰箱的總售價為 <span class="math"><i class="var">x</i></span> 元，甲、乙、丙、丁四人出錢分別為 <span class="math"><i class="var">a</i>, <i class="var">b</i>, <i class="var">c</i>, <i class="var">d</i></span> 元（即 <span class="math"><i class="var">a</i> + <i class="var">b</i> + <i class="var">c</i> + <i class="var">d</i> = <i class="var">x</i></span>）。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">將甲、乙、丙的出錢比例轉換為占「四人總額 <span class="math"><i class="var">x</i></span>」的分數：<br>&bull; 甲出其餘三人的 <span class="math"><span class="frac"><span class="num">1</span><span class="den">3</span></span></span> &rArr; <span class="math">3<i class="var">a</i> = <i class="var">b</i> + <i class="var">c</i> + <i class="var">d</i></span>，兩邊各加 <span class="math"><i class="var">a</i></span> 得 <span class="math">4<i class="var">a</i> = <i class="var">x</i> &rArr; <i class="var">a</i> = <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">4</span></span></span>。<br>&bull; 乙出其餘三人的 <span class="math"><span class="frac"><span class="num">1</span><span class="den">5</span></span></span> &rArr; <span class="math">5<i class="var">b</i> = <i class="var">a</i> + <i class="var">c</i> + <i class="var">d</i></span>，兩邊各加 <span class="math"><i class="var">b</i></span> 得 <span class="math">6<i class="var">b</i> = <i class="var">x</i> &rArr; <i class="var">b</i> = <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">6</span></span></span>。<br>&bull; 丙出其餘三人的 <span class="math"><span class="frac"><span class="num">1</span><span class="den">7</span></span></span> &rArr; <span class="math">7<i class="var">c</i> = <i class="var">a</i> + <i class="var">b</i> + <i class="var">d</i></span>，兩邊各加 <span class="math"><i class="var">c</i></span> 得 <span class="math">8<i class="var">c</i> = <i class="var">x</i> &rArr; <i class="var">c</i> = <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">8</span></span></span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">又丁比丙多出 <span class="math">5600</span> 元，故 <span class="math"><i class="var">d</i> = <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">8</span></span> + 5600</span>。<br>四人總金額等於冰箱售價 <span class="math"><i class="var">x</i></span>，列式：<br><span class="math"><span class="frac"><span class="num"><i class="var">x</i></span><span class="den">4</span></span> + <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">6</span></span> + <span class="frac"><span class="num"><i class="var">x</i></span><span class="den">8</span></span> + (<span class="frac"><span class="num"><i class="var">x</i></span><span class="den">8</span></span> + 5600) = <i class="var">x</i></span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">通分求解（兩邊同乘 <span class="math">24</span> 或合併分數）：<br><span class="math"><span class="frac"><span class="num">6 + 4 + 3 + 3</span><span class="den">24</span></span><i class="var">x</i> + 5600 = <i class="var">x</i> &rArr; <span class="frac"><span class="num">16</span><span class="den">24</span></span><i class="var">x</i> + 5600 = <i class="var">x</i> &rArr; <span class="frac"><span class="num">2</span><span class="den">3</span></span><i class="var">x</i> + 5600 = <i class="var">x</i></span>。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">移項得 <span class="math"><span class="frac"><span class="num">1</span><span class="den">3</span></span><i class="var">x</i> = 5600 &rArr; <i class="var">x</i> = 5600 &times; 3 = 16800</span> 元，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q20')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q20')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 20 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q20')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q20')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q20')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q21" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-body-side">
+            <div class="q-text-col">
+                <div class="q-stem"><span class="q-num">21.</span> 圖(十四)為一張長方形紙片 <span class="math"><i class="var">ABCD</i></span>，今以對角線 <span class="math"><span class="seg">AC</span></span> 為摺線將 <span class="math"><i class="var">B</i></span> 點向上摺，使得 <span class="math"><i class="var">B</i></span> 點恰好落在 <span class="math"><i class="var">E</i></span> 點上，且 <span class="math"><span class="seg">CE</span></span> 與 <span class="math"><span class="seg">AD</span></span> 相交於 <span class="math"><i class="var">F</i></span> 點。若 <span class="math"><i class="var">G</i></span>、<span class="math"><i class="var">H</i></span> 兩點分別為 <span class="math"><span class="seg">AB</span></span>、<span class="math"><span class="seg">CF</span></span> 的中點，且 <span class="math"><span class="seg">AC</span> = 10</span>，<span class="math"><span class="seg">CD</span> = 6</span>，則 <span class="math"><span class="seg">GH</span></span> 的長度為何？</div>
+                <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">57</span><span class="den">8</span></span></span></span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">29</span><span class="den">4</span></span></span></span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text"><span class="math"><span class="frac"><span class="num">15</span><span class="den">2</span></span></span></span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">7</span></div></div>
+            </div>
+            <div class="q-fig-col"><img src="images/q21_fig14.png" alt="圖(十四)" class="q-img" style="max-width:240px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+        </div>
+                </div>
+                <div class="sol-panel" id="sol-q21">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>求長方形邊長</strong>：因為 <span class="math"><i class="var">ABCD</i></span> 為長方形，<span class="math"><span class="seg">AB</span> = <span class="seg">CD</span> = 6</span>，在直角 <span class="math">&#9651;<i class="var">ABC</i></span> 中由畢氏定理得：<br><span class="math"><span class="seg">BC</span> = <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">10<sup>2</sup> &minus; 6<sup>2</sup></span></span> = <span class="sqrt"><span class="rad">&radic;</span><span class="radicand">64</span></span> = 8</span>，故 <span class="math"><span class="seg">AD</span> = <span class="seg">BC</span> = 8</span>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>證明 <span class="math">&#9651;<i class="var">AEF</i> &cong; &#9651;<i class="var">CDF</i></span></strong>：對摺後 <span class="math"><span class="seg">AE</span> = <span class="seg">AB</span> = 6 = <span class="seg">CD</span></span>，<span class="math">&ang;<i class="var">E</i> = &ang;<i class="var">B</i> = 90&deg; = &ang;<i class="var">D</i></span>，且對頂角 <span class="math">&ang;<i class="var">AFE</i> = &ang;<i class="var">CFD</i></span>，故由 <strong>AAS 全等</strong>得 <span class="math">&#9651;<i class="var">AEF</i> &cong; &#9651;<i class="var">CDF</i></span>，因此 <span class="math"><span class="seg">EF</span> = <span class="seg">DF</span></span>、<span class="math"><span class="seg">AF</span> = <span class="seg">CF</span></span>。
+<div class="sol-svg-wrap">
+<svg viewBox="0 0 280 175" width="265" height="165" xmlns="http://www.w3.org/2000/svg" aria-label="長方形對摺輔助線示意圖">
+  <!-- Original rect ABCD: A(40,48), D(220,48), C(220,148), B(40,148) -->
+  <line x1="40" y1="48" x2="40" y2="148" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="40" y1="148" x2="220" y2="148" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="40" y1="48" x2="220" y2="48" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="220" y1="48" x2="220" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Diagonal AC -->
+  <line x1="40" y1="48" x2="220" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Folded point E and CE, AE (F is on AD at x = 40 + 180*(25/32) = 180.6) -->
+  <line x1="40" y1="48" x2="164" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="164" y1="16" x2="220" y2="148" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Midline GH: G(40,98), H(200.3, 98), M(130, 98) -->
+  <line x1="40" y1="98" x2="200.3" y2="98" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="40" cy="98" r="3.2" fill="#1d4ed8"/>
+  <circle cx="130" cy="98" r="3.5" fill="#dc2626"/>
+  <circle cx="200.3" cy="98" r="3.2" fill="#1d4ed8"/>
+  <!-- Labels -->
+  <text x="24" y="52" font-size="12" font-style="italic" font-weight="600">A</text>
+  <text x="24" y="154" font-size="12" font-style="italic" font-weight="600">B</text>
+  <text x="226" y="155" font-size="12" font-style="italic" font-weight="600">C</text>
+  <text x="226" y="52" font-size="12" font-style="italic" font-weight="600">D</text>
+  <text x="163" y="12" font-size="12" font-style="italic" font-weight="600">E</text>
+  <text x="183" y="42" font-size="12" font-style="italic" font-weight="600">F</text>
+  <text x="24" y="102" font-size="12" font-style="italic" fill="#1d4ed8" font-weight="700">G</text>
+  <text x="122" y="114" font-size="12" font-style="italic" fill="#dc2626" font-weight="700">M</text>
+  <text x="186" y="114" font-size="12" font-style="italic" fill="#1d4ed8" font-weight="700">H</text>
+  <!-- Length tags -->
+  <text x="95" y="25" font-size="11" fill="#059669" font-weight="600">6</text>
+  <text x="176" y="27" font-size="11" fill="#059669" font-weight="600">x</text>
+  <text x="108" y="44" font-size="11" fill="#059669" font-weight="600">8 − x</text>
+  <text x="197" y="44" font-size="11" fill="#059669" font-weight="600">x</text>
+  <text x="227" y="102" font-size="11" fill="#059669" font-weight="600">6</text>
+  <text x="125" y="164" font-size="11" fill="#475569">8</text>
+  <text x="68" y="92" font-size="10.5" fill="#1d4ed8" font-weight="700" stroke="#fcfdff" stroke-width="3" paint-order="stroke">GM = 4</text>
+  <text x="139" y="92" font-size="10.5" fill="#1d4ed8" font-weight="700" stroke="#fcfdff" stroke-width="3" paint-order="stroke">MH = 25/8</text>
+</svg>
+</div>
+</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>利用畢氏定理求 <span class="math"><span class="seg">AF</span></span></strong>：設 <span class="math"><span class="seg">EF</span> = <span class="seg">DF</span> = <i class="var">x</i></span>，則 <span class="math"><span class="seg">AF</span> = <span class="seg">AD</span> &minus; <span class="seg">DF</span> = 8 &minus; <i class="var">x</i></span>。<br>在直角 <span class="math">&#9651;<i class="var">AEF</i></span> 中：<span class="math"><i class="var">x</i><sup>2</sup> + 6<sup>2</sup> = (8 &minus; <i class="var">x</i>)<sup>2</sup> &rArr; <i class="var">x</i><sup>2</sup> + 36 = 64 &minus; 16<i class="var">x</i> + <i class="var">x</i><sup>2</sup></span><br><span class="math">&rArr; 16<i class="var">x</i> = 28 &rArr; <i class="var">x</i> = <span class="frac"><span class="num">28</span><span class="den">16</span></span> = <span class="frac"><span class="num">7</span><span class="den">4</span></span></span>。<br>因此 <span class="math"><span class="seg">AF</span> = 8 &minus; <span class="frac"><span class="num">7</span><span class="den">4</span></span> = <span class="frac"><span class="num">25</span><span class="den">4</span></span></span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content"><strong>求 <span class="math"><span class="seg">GH</span></span> 長度</strong>：觀察梯形 <span class="math"><i class="var">ABCF</i></span>（因為 <span class="math"><span class="seg">AF</span> &#x2225; <span class="seg">BC</span></span>），<span class="math"><i class="var">G</i></span>、<span class="math"><i class="var">H</i></span> 分別為兩腰 <span class="math"><span class="seg">AB</span></span>、<span class="math"><span class="seg">CF</span></span> 的中點，故 <span class="math"><span class="seg">GH</span></span> 為梯形中線！<br>（或設 <span class="math"><span class="seg">GH</span></span> 交 <span class="math"><span class="seg">AC</span></span> 於 <span class="math"><i class="var">M</i></span>，由三角形兩邊中點連線性質得 <span class="math"><span class="seg">GM</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="seg">BC</span> = 4</span>、<span class="math"><span class="seg">MH</span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><span class="seg">AF</span> = <span class="frac"><span class="num">25</span><span class="den">8</span></span></span>）</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">計算得：<br><span class="math"><span class="seg">GH</span> = <span class="seg">GM</span> + <span class="seg">MH</span> = 4 + <span class="frac"><span class="num">25</span><span class="den">8</span></span> = <span class="frac"><span class="num">32</span><span class="den">8</span></span> + <span class="frac"><span class="num">25</span><span class="den">8</span></span> = <span class="frac"><span class="num">57</span><span class="den">8</span></span></span>，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q21')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q21')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 21 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q21')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q21')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q21')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q22" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">22.</span> 如圖(十五)，已知一圖形形如「L」，其中相鄰兩邊所形成的角皆為直角。甲、乙兩人想在圖形上畫一條直線，使得此圖形的面積平分成兩等分，其作法如下：<div class="q-fig-block"><img src="images/q22_fig15_16_17.png" alt="圖(十五)、圖(十六)、圖(十七)" class="q-img" style="max-width:680px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div><div class="q-sub-list"><div>（甲）如圖(十六)，將圖形分割成兩個長方形，過兩個長方形的對角線交點 <span class="math"><i class="var">A</i></span>、<span class="math"><i class="var">B</i></span> 作直線 <span class="math"><i class="var">M</i></span>，則 <span class="math"><i class="var">M</i></span> 即為所求</div><div>（乙）如圖(十七)，將圖形補成一個大長方形，過兩個長方形的對角線交點 <span class="math"><i class="var">C</i></span>、<span class="math"><i class="var">D</i></span> 作直線 <span class="math"><i class="var">N</i></span>，則 <span class="math"><i class="var">N</i></span> 即為所求</div></div>對於甲、乙兩人的作法，下列判斷何者正確？</div>
+        <div class="options-list"><div class="option-item" data-correct="true"><span class="opt-label">(A)</span><span class="opt-text">甲、乙皆正確</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">甲、乙皆錯誤</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">甲正確，乙錯誤</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">甲錯誤，乙正確</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q22">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>核心幾何性質</strong>：長方形是中心對稱圖形，<strong>凡是通過長方形對角線交點（中心點）的任意一條直線，必定將該長方形的面積平分成兩等分</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>檢驗（甲）的作法</strong>：L 形可分割為「上方小長方形」與「下方大長方形」之和。直線 <span class="math"><i class="var">M</i></span> 同時通過兩長方形的中心 <span class="math"><i class="var">A</i></span>、<span class="math"><i class="var">B</i></span>，因此直線 <span class="math"><i class="var">M</i></span> 同時將上方與下方兩個長方形各自平分。兩側面積皆為 <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(上長方形) <span class="math">+</span> <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(下長方形) <span class="math">=</span> <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(L 形)，故<strong>甲正確</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>檢驗（乙）的作法</strong>：L 形可視為「整個大長方形」減去「右上角補上的小長方形」。直線 <span class="math"><i class="var">N</i></span> 同時通過大長方形中心 <span class="math"><i class="var">D</i></span> 與右上角小長方形中心 <span class="math"><i class="var">C</i></span>，因此直線 <span class="math"><i class="var">N</i></span> 同時將大長方形與右上角小長方形各自平分。兩側面積皆為 <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(大長方形) <span class="math">&minus;</span> <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(小長方形) <span class="math">=</span> <span class="math"><span class="frac"><span class="num">1</span><span class="den">2</span></span></span>(L 形)，故<strong>乙也正確</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">綜合以上，甲、乙兩人的作法皆正確，故選 <strong>(A)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q22')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q22')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(A)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 22 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q22')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q22')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q22')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+<section class="passage-card" id="passage-23-25">
+    <div class="passage-title">請閱讀下列選文後，回答 23～25 題</div>
+    <div class="passage-box">
+        <p>依據<u>臺灣</u>《勞動基準法》規定，工資由勞雇雙方議定之，但不得低於基本工資，且自 114 年起基本工資改稱為最低工資。表(三)為 110 年～114 年「按月計酬」與「按時計酬」的最低（基本）工資表，且勞工每日正常工作時數不得超過 8 小時，每週正常工作時數不得超過 40 小時。當雇主延長勞工工作時數（即加班時數）時，一日的正常工作時數與加班時數，總時數不得超過 12 小時，且一個月的加班時數不得超過 46 小時。</p>
+        <div class="q-fig-block">
+            <img src="images/q23_25_table3.png" alt="表(三)" class="q-img" style="max-width:680px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片">
+        </div>
+    </div>
+</section>
+
+    <article class="q-card" id="q23" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">23.</span> <u>小尚</u>在 110 年 8 月 1 日進入甲公司上班，其月薪為當年度「按月計酬」的最低工資。已知<u>小尚</u> 8 月的薪資總額（月薪＋加班費）超過 27000 元，若該公司每小時的加班費以當年度「按時計酬」的最低工資計算，且加班時數皆為整數，則他該月至少加班多少個小時？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">17</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text">18</span></div><div class="option-item" data-correct="true"><span class="opt-label">(C)</span><span class="opt-text">19</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">20</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q23">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">查閱表(三)中 <strong>110 年</strong>的最低工資資料：<br>&bull; 按月計酬每月最低工資：<span class="math">24000</span> 元；<br>&bull; 按時計酬每小時最低工資：<span class="math">160</span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">因為 8 月薪資總額（月薪＋加班費）超過 <span class="math">27000</span> 元，所以加班費必須超過：<br><span class="math">27000 &minus; 24000 = 3000</span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">設<u>小尚</u>該月加班 <span class="math"><i class="var">x</i></span> 小時，依題意列出不等式：<br><span class="math">160<i class="var">x</i> &gt; 3000</span></div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">解不等式：<span class="math"><i class="var">x</i> &gt; <span class="frac"><span class="num">3000</span><span class="den">160</span></span> = <span class="frac"><span class="num">75</span><span class="den">4</span></span> = 18.75</span>。<br>因為加班時數 <span class="math"><i class="var">x</i></span> 為整數，所以 <span class="math"><i class="var">x</i></span> 至少為 <strong><span class="math">19</span> 小時</strong>，故選 <strong>(C)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q23')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q23')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(C)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 23 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q23')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q23')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q23')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q24" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">24.</span> 乙公司的員工每月及每日加班時數均符合《勞動基準法》規定，該公司每日加班費的計算方式如下：<div class="formula-box"><div>第 1～2 小時加班時數 <span class="math">&times; <span class="frac"><span class="num">月薪</span><span class="den">240</span></span> &times; <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span> +</span> 第 3～4 小時加班時數 <span class="math">&times; <span class="frac"><span class="num">月薪</span><span class="den">240</span></span> &times; <span class="mixed">1<span class="frac"><span class="num">2</span><span class="den">3</span></span></span></span></div><div>例一：當日加班 1 小時，則當日加班費為 <span class="math">1 &times; <span class="frac"><span class="num">月薪</span><span class="den">240</span></span> &times; <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span></span></div><div>例二：當日加班 3 小時，則當日加班費為 <span class="math">2 &times; <span class="frac"><span class="num">月薪</span><span class="den">240</span></span> &times; <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span> + 1 &times; <span class="frac"><span class="num">月薪</span><span class="den">240</span></span> &times; <span class="mixed">1<span class="frac"><span class="num">2</span><span class="den">3</span></span></span></span></div></div>已知該公司員工<u>星星</u>的月薪為 36000 元，且 6 月的加班費為 10000 元，若他每日「第 1～2 小時」與「第 3～4 小時」的加班時數皆為整數，則<u>星星</u> 6 月的加班時數中，屬於「第 1～2 小時」的部分最多共有多少個小時？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">25</span></div><div class="option-item" data-correct="true"><span class="opt-label">(B)</span><span class="opt-text">30</span></div><div class="option-item"><span class="opt-label">(C)</span><span class="opt-text">35</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text">40</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q24">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先算出<u>星星</u>每小時的平日工資額與兩段加班費率：<br>&bull; 平日每小時工資額 <span class="math">= <span class="frac"><span class="num">36000</span><span class="den">240</span></span> = 150</span> 元；<br>&bull; 「第 1～2 小時」每小時加班費 <span class="math">= 150 &times; <span class="mixed">1<span class="frac"><span class="num">1</span><span class="den">3</span></span></span> = 150 &times; <span class="frac"><span class="num">4</span><span class="den">3</span></span> = 200</span> 元；<br>&bull; 「第 3～4 小時」每小時加班費 <span class="math">= 150 &times; <span class="mixed">1<span class="frac"><span class="num">2</span><span class="den">3</span></span></span> = 150 &times; <span class="frac"><span class="num">5</span><span class="den">3</span></span> = 250</span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">設 6 月份屬於「第 1～2 小時」的加班總時數為 <span class="math"><i class="var">x</i></span> 小時、「第 3～4 小時」為 <span class="math"><i class="var">y</i></span> 小時（<span class="math"><i class="var">x</i>, <i class="var">y</i></span> 為非負整數）。<br>依加班費總額列式：<br><span class="math">200<i class="var">x</i> + 250<i class="var">y</i> = 10000</span><br>兩邊同除以 <span class="math">50</span> 化簡得：<span class="math">4<i class="var">x</i> + 5<i class="var">y</i> = 200</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>關鍵限制條件</strong>：回到選文中的《勞動基準法》規定——「<strong>一個月的加班時數不得超過 46 小時</strong>」，因此必須滿足：<br><span class="math"><i class="var">x</i> + <i class="var">y</i> &le; 46</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">由 <span class="math">4<i class="var">x</i> + 5<i class="var">y</i> = 200</span> 列出正整數解（<span class="math"><i class="var">x</i></span> 須為 <span class="math">5</span> 的倍數），並檢驗總時數 <span class="math"><i class="var">x</i> + <i class="var">y</i></span>：<br>&bull; <span class="math"><i class="var">x</i> = 45, <i class="var">y</i> = 4</span> &rArr; <span class="math"><i class="var">x</i> + <i class="var">y</i> = 49 &gt; 46</span>（不合）<br>&bull; <span class="math"><i class="var">x</i> = 40, <i class="var">y</i> = 8</span> &rArr; <span class="math"><i class="var">x</i> + <i class="var">y</i> = 48 &gt; 46</span>（不合）<br>&bull; <span class="math"><i class="var">x</i> = 35, <i class="var">y</i> = 12</span> &rArr; <span class="math"><i class="var">x</i> + <i class="var">y</i> = 47 &gt; 46</span>（不合）<br>&bull; <span class="math"><i class="var">x</i> = 30, <i class="var">y</i> = 16</span> &rArr; <span class="math"><i class="var">x</i> + <i class="var">y</i> = 46 &le; 46</span>（<strong>符合！</strong>且 <span class="math">30 &ge; 16</span> 可合理分配至每日）<br>（亦可用不等式：<span class="math"><i class="var">y</i> = 40 &minus; <span class="frac"><span class="num">4</span><span class="den">5</span></span><i class="var">x</i></span> 代入 <span class="math"><i class="var">x</i> + <i class="var">y</i> &le; 46 &rArr; <span class="frac"><span class="num">1</span><span class="den">5</span></span><i class="var">x</i> &le; 6 &rArr; <i class="var">x</i> &le; 30</span>）</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content">因此屬於「第 1～2 小時」的部分最多共有 <strong><span class="math">30</span> 小時</strong>，故選 <strong>(B)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q24')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q24')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(B)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 24 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q24')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q24')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q24')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card" id="q25" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    
+        <div class="q-stem"><span class="q-num">25.</span> <u>阿傘</u>、<u>阿潤</u>兩人同時於 112 年 1 月起在丙公司就職，兩人的起薪皆為每月 26400 元，且公司承諾兩人之後的調薪方式分別如下：<div class="q-sub-list"><div>【<u>阿傘</u>】工作滿 3 個月，下個月開始月薪增加 250 元；以後每滿 3 個月皆調高月薪 250 元。</div><div>【<u>阿潤</u>】工作滿 6 個月，下個月開始月薪增加 600 元；以後每滿 6 個月皆調高月薪 600 元。</div></div>關於<u>阿傘</u>、<u>阿潤</u>兩人薪資的敘述，下列何者正確？</div>
+        <div class="options-list"><div class="option-item"><span class="opt-label">(A)</span><span class="opt-text">工作滿 6 個月後，第 7 個月<u>阿傘</u>的月薪比<u>阿潤</u>的月薪高</span></div><div class="option-item"><span class="opt-label">(B)</span><span class="opt-text"><u>阿傘</u>工作滿 8 個月後，第 9 個月的月薪超過 27000 元</span></div><div class="option-item" data-correct="true"><span class="opt-label">(C)</span><span class="opt-text"><u>阿傘</u>工作滿一年後，第 13 個月的月薪違反當年度最低工資</span></div><div class="option-item"><span class="opt-label">(D)</span><span class="opt-text"><u>阿潤</u>工作滿一年後，第 13 個月的月薪違反當年度最低工資</span></div></div>
+                </div>
+                <div class="sol-panel" id="sol-q25">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content">先列出兩人在各時間點的調薪次數與月薪（起薪為 112 年 1 月，第 1 個月皆為 <span class="math">26400</span> 元）：<br>&bull; <strong><u>阿傘</u></strong>（每滿 3 個月調薪 <span class="math">+250</span> 元）：<br>&nbsp;&nbsp;第 4～6 個月：<span class="math">26650</span> 元；第 7～9 個月：<span class="math">26900</span> 元；第 10～12 個月：<span class="math">27150</span> 元；第 13 個月（113 年 1 月）：<span class="math">26400 + 250 &times; 4 = 27400</span> 元。<br>&bull; <strong><u>阿潤</u></strong>（每滿 6 個月調薪 <span class="math">+600</span> 元）：<br>&nbsp;&nbsp;第 7～12 個月：<span class="math">26400 + 600 = 27000</span> 元；第 13 個月（113 年 1 月）：<span class="math">26400 + 600 &times; 2 = 27600</span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content">檢查 <strong>(A)</strong>：工作滿 6 個月後，第 7 個月<u>阿傘</u>月薪為 <span class="math">26900</span> 元，<u>阿潤</u>月薪為 <span class="math">27000</span> 元，<u>阿傘</u>比<u>阿潤</u>低，<strong>(A) 錯誤</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content">檢查 <strong>(B)</strong>：<u>阿傘</u>工作滿 8 個月時尚未滿 9 個月，僅調薪 2 次，故第 9 個月月薪仍為 <span class="math">26900</span> 元，未超過 <span class="math">27000</span> 元，<strong>(B) 錯誤</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content">檢查 <strong>(C)</strong> 與 <strong>(D)</strong>：工作滿一年後的第 13 個月為 <strong>113 年 1 月</strong>，查表(三)知 113 年按月計酬最低工資為 <strong><span class="math">27470</span> 元</strong>。<br>&bull; <u>阿傘</u>第 13 個月月薪為 <span class="math">27400</span> 元 <span class="math">&lt; 27470</span> 元，<strong>違反</strong>當年度最低工資，<strong>(C) 正確</strong>！<br>&bull; <u>阿潤</u>第 13 個月月薪為 <span class="math">27600</span> 元 <span class="math">&gt; 27470</span> 元，<strong>未違反</strong>最低工資，<strong>(D) 錯誤</strong>。<br>故選 <strong>(C)</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('q25')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('q25')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">正確答案</span>
+                        <span class="ans-value">(C)</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="第 25 題解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('q25')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('q25')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('q25')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <h2 class="section-heading">第二部分：非選擇題（1～2 題）</h2>
+    
+    <article class="q-card q-card-nc" id="nc1" data-total-steps="5" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    <div class="q-stem"><span class="q-num">1.</span> <u>小風</u>想購買 <span class="math"><i class="var">A</i></span> 牌衛生紙，在網路上找到了<u>歡樂購物</u>與<u>天天購物</u>兩家電商平臺，皆有 <span class="math"><i class="var">A</i></span> 牌衛生紙的購買優惠，圖(十八)與圖(十九)分別為其優惠的內容。</div>
+                    <div class="q-fig-row"><img src="images/nonchoice1_fig18.png" alt="圖(十八)" class="q-img" style="max-width:275px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"><img src="images/nonchoice1_fig19.png" alt="圖(十九)" class="q-img" style="max-width:275px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+                    <div class="nc-intro">請根據上述資訊回答下列問題，完整寫出你的解題過程並詳細解釋：</div>
+                    <div class="nc-subqs"><div class="nc-subq">(1) 若<u>小風</u>選擇在<u>天天購物</u>購買 2 箱 <span class="math"><i class="var">A</i></span> 牌衛生紙，則每一抽衛生紙的平均價格為多少元？（請以科學記號表示）</div><div class="nc-subq">(2) <u>小風</u>原本預計在<u>歡樂購物</u>購買 12 串 <span class="math"><i class="var">A</i></span> 牌衛生紙，但在<u>歡樂購物</u>購買須加運費，後來經過比價發現，在<u>天天購物</u>購買的總花費比較便宜。若<u>歡樂購物</u>一串 <span class="math"><i class="var">A</i></span> 牌衛生紙的原價為 <span class="math"><i class="var">x</i></span> 元，且 <span class="math"><i class="var">x</i></span> 為整數，則 <span class="math"><i class="var">x</i></span> 的值可能為多少？</div></div>
+                </div>
+                <div class="sol-panel" id="sol-nc1">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 5 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>【第 (1) 題】計算在<u>天天購物</u>購買 2 箱的總花費與總抽數</strong>：<br>由圖(十九)知，一次購買 2 箱免運費，每箱特價 <span class="math">522</span> 元，故總花費為：<br><span class="math">522 &times; 2 = 1044</span> 元。<br>每箱有 <span class="math">6</span> 串，每串 <span class="math">10</span> 包，每包 <span class="math">125</span> 抽，故 2 箱總抽數為：<br><span class="math">2 &times; 6 &times; 10 &times; 125 = 15000</span> 抽。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>【第 (1) 題】求每一抽的平均價格並化為科學記號</strong>：<br>平均每抽價格 <span class="math">= <span class="frac"><span class="num">1044</span><span class="den">15000</span></span> = <span class="frac"><span class="num">1044</span><span class="den">15 &times; 10<sup>3</sup></span></span> = 69.6 &times; 10<sup>&minus;3</sup> = 6.96 &times; 10<sup>&minus;2</sup></span> 元。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>【第 (2) 題】列出「在<u>歡樂購物</u>購買須加運費」的不等式</strong>：<br>購買 <span class="math">12</span> 串原價共 <span class="math">12<i class="var">x</i></span> 元，由圖(十八)全館打 9 折後商品金額為 <span class="math">12<i class="var">x</i> &times; 0.9 = 10.8<i class="var">x</i></span> 元。<br>因為須加運費（未達消費滿 <span class="math">1000</span> 元免運門檻），所以：<br><span class="math">10.8<i class="var">x</i> &lt; 1000 &rArr; <i class="var">x</i> &lt; <span class="frac"><span class="num">1000</span><span class="den">10.8</span></span> = <span class="frac"><span class="num">2500</span><span class="den">27</span></span> &approx; 92.59</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content"><strong>【第 (2) 題】列出「在<u>天天購物</u>購買總花費比較便宜」的不等式</strong>：<br>購買 <span class="math">12</span> 串剛好等同於<u>天天購物</u>的 <span class="math">2</span> 箱，總花費為 <span class="math">1044</span> 元。<br><u>歡樂購物</u>含運費 <span class="math">80</span> 元後的總花費為 <span class="math">10.8<i class="var">x</i> + 80</span> 元，因比<u>天天購物</u>貴，所以：<br><span class="math">10.8<i class="var">x</i> + 80 &gt; 1044 &rArr; 10.8<i class="var">x</i> &gt; 964 &rArr; <i class="var">x</i> &gt; <span class="frac"><span class="num">964</span><span class="den">10.8</span></span> = <span class="frac"><span class="num">2410</span><span class="den">27</span></span> &approx; 89.26</span>。</div>
+        </div>
+        <div class="sol-step" data-step="5">
+            <div class="step-badge">步驟 5</div>
+            <div class="step-content"><strong>【第 (2) 題】綜合範圍求整數解</strong>：<br>由上述兩不等式得 <span class="math">89.26 &lt; <i class="var">x</i> &lt; 92.59</span>，又 <span class="math"><i class="var">x</i></span> 為整數，故 <span class="math"><i class="var">x</i></span> 可能為 <strong><span class="math">90</span>、<span class="math">91</span>、<span class="math">92</span></strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('nc1')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/5</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('nc1')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">參考答案</span>
+                        <span class="ans-value">(1) <span class="math">6.96 &times; 10<sup>&minus;2</sup></span> 元　　(2) <span class="math">90</span>、<span class="math">91</span> 或 <span class="math">92</span></span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="非選 1 解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('nc1')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/5</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('nc1')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('nc1')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    <article class="q-card q-card-nc" id="nc2" data-total-steps="4" data-current-step="0">
+        <div class="q-card-inner">
+            <div class="q-left-col">
+                <div class="q-main">
+                    <div class="q-stem"><span class="q-num">2.</span> <u>SWEET 甜點公司</u>舉辦世界甜點大賞競賽，競賽辦法如圖(二十)所示。</div>
+                    <div class="q-fig-row"><img src="images/nonchoice2_fig20.png" alt="圖(二十)" class="q-img" style="max-width:540px;" onclick="openLightbox(this.src, this.alt)" title="點擊放大圖片"></div>
+                    <div class="nc-intro">請根據上述資訊回答下列問題，完整寫出你的解題過程並詳細解釋：</div>
+                    <div class="nc-subqs"><div class="nc-subq">(1) 若參賽選手有 <span class="math"><i class="var">x</i></span> 人，則評審人數為多少人？（請以 <span class="math"><i class="var">x</i></span> 表示）</div><div class="nc-subq">(2) 承 (1)，已知比賽當天每份甜點均會使用 1 個免洗餐盤盛裝，但有 3 位評審自備環保盤子，因此他們 3 人不需使用免洗餐盤。若比賽結束後，主辦單位統計當天總共使用了 148 個免洗餐盤，則此次競賽的參賽選手有多少人？</div></div>
+                </div>
+                <div class="sol-panel" id="sol-nc2">
+                    <div class="sol-header">
+                        <span>詳細步驟解析</span>
+                        <span class="sol-progress">已顯示 <b class="prog-num">0</b> / 4 步</span>
+                    </div>
+                    <div class="sol-steps">
+                        
+        <div class="sol-step" data-step="1">
+            <div class="step-badge">步驟 1</div>
+            <div class="step-content"><strong>【第 (1) 題】以 <span class="math"><i class="var">x</i></span> 表示評審人數</strong>：<br>設評審有 <span class="math"><i class="var">a</i></span> 人。由圖(二十)「參賽選手的人數為評審人數的 5 倍再多 2 位」，列式：<br><span class="math"><i class="var">x</i> = 5<i class="var">a</i> + 2</span><br>移項解得 <span class="math">5<i class="var">a</i> = <i class="var">x</i> &minus; 2 &rArr; <i class="var">a</i> = <span class="frac"><span class="num"><i class="var">x</i> &minus; 2</span><span class="den">5</span></span></span>。<br>故評審人數為 <strong><span class="math"><span class="frac"><span class="num"><i class="var">x</i> &minus; 2</span><span class="den">5</span></span></span> 人</strong>。</div>
+        </div>
+        <div class="sol-step" data-step="2">
+            <div class="step-badge">步驟 2</div>
+            <div class="step-content"><strong>【第 (2) 題】依免洗餐盤總數列出一元二次方程式</strong>：<br>共有 <span class="math"><i class="var">x</i></span> 位參賽選手，每人製作 1 道甜點，故共有 <span class="math"><i class="var">x</i></span> 道甜點。<br>每道甜點每位評審皆須有一份，但其中 <span class="math">3</span> 位評審自備環保盤子，因此每道甜點需使用的免洗餐盤數為 <span class="math">(<span class="frac"><span class="num"><i class="var">x</i> &minus; 2</span><span class="den">5</span></span> &minus; 3)</span> 個。<br>依當天共使用 <span class="math">148</span> 個免洗餐盤列式：<br><span class="math"><i class="var">x</i>(<span class="frac"><span class="num"><i class="var">x</i> &minus; 2</span><span class="den">5</span></span> &minus; 3) = 148</span>。</div>
+        </div>
+        <div class="sol-step" data-step="3">
+            <div class="step-badge">步驟 3</div>
+            <div class="step-content"><strong>【第 (2) 題】整理並化簡方程式</strong>：<br>將括號內通分：<span class="math"><i class="var">x</i>(<span class="frac"><span class="num"><i class="var">x</i> &minus; 2 &minus; 15</span><span class="den">5</span></span>) = 148 &rArr; <i class="var">x</i>(<span class="frac"><span class="num"><i class="var">x</i> &minus; 17</span><span class="den">5</span></span>) = 148</span>。<br>兩邊同乘 <span class="math">5</span> 得：<span class="math"><i class="var">x</i>(<i class="var">x</i> &minus; 17) = 740</span><br>展開移項：<span class="math"><i class="var">x</i><sup>2</sup> &minus; 17<i class="var">x</i> &minus; 740 = 0</span>。</div>
+        </div>
+        <div class="sol-step" data-step="4">
+            <div class="step-badge">步驟 4</div>
+            <div class="step-content"><strong>【第 (2) 題】十字交乘求解並檢驗合理性</strong>：<br>因 <span class="math">740 = 20 &times; 37</span> 且 <span class="math">20 &minus; 37 = &minus;17</span>，因式分解得：<br><span class="math">(<i class="var">x</i> + 20)(<i class="var">x</i> &minus; 37) = 0</span><br>解得 <span class="math"><i class="var">x</i> = &minus;20</span>（不合，人數不可為負）或 <span class="math"><i class="var">x</i> = 37</span>。<br>（驗算：選手 <span class="math">37</span> 人，評審 <span class="math"><span class="frac"><span class="num">37 &minus; 2</span><span class="den">5</span></span> = 7</span> 人，需餐盤評審 <span class="math">7 &minus; 3 = 4</span> 人，共 <span class="math">37 &times; 4 = 148</span> 個，完全吻合！）<br>故此次競賽的參賽選手有 <strong><span class="math">37</span> 人</strong>。</div>
+        </div>
+                    </div>
+                    <div class="sol-inline-actions">
+                        <button type="button" class="btn btn-step btn-inline-step" onclick="nextStep('nc2')">
+                            <span class="btn-icon">&#9654;</span>
+                            <span class="btn-label">下一步解析</span>
+                            <span class="step-counter">0/4</span>
+                        </button>
+                        <button type="button" class="btn btn-all btn-inline-all" onclick="toggleAllSteps('nc2')">
+                            <span class="btn-icon">&#9776;</span>
+                            <span class="btn-label">顯示全部解析</span>
+                        </button>
+                    </div>
+                    <div class="sol-answer-box">
+                        <span class="ans-tag">參考答案</span>
+                        <span class="ans-value">(1) <span class="math"><span class="frac"><span class="num"><i class="var">x</i> &minus; 2</span><span class="den">5</span></span></span> 人　　(2) <span class="math">37</span> 人</span>
+                    </div>
+                </div>
+            </div>
+            <aside class="q-controls" aria-label="非選 2 解析控制">
+                <button type="button" class="btn btn-step" onclick="nextStep('nc2')">
+                    <span class="btn-icon">&#9654;</span>
+                    <span class="btn-label">逐步解析</span>
+                    <span class="step-counter">0/4</span>
+                </button>
+                <button type="button" class="btn btn-all" onclick="toggleAllSteps('nc2')">
+                    <span class="btn-icon">&#9776;</span>
+                    <span class="btn-label">顯示全部解析</span>
+                </button>
+                <button type="button" class="btn btn-reset" onclick="resetSteps('nc2')" title="收合重新開始" style="display:none;">
+                    &#8634; 重設
+                </button>
+            </aside>
+        </div>
+    </article>
+
+    
+<section class="ref-section" id="ref-formulas">
+    <h2 class="section-heading">參考公式</h2>
+    <div class="ref-box">
+        <ul class="ref-list">
+            <li>
+                和的平方公式：<span class="math">(<i class="var">a</i> + <i class="var">b</i>)<sup>2</sup> = <i class="var">a</i><sup>2</sup> + 2<i class="var">a</i><i class="var">b</i> + <i class="var">b</i><sup>2</sup></span><br>
+                差的平方公式：<span class="math">(<i class="var">a</i> &minus; <i class="var">b</i>)<sup>2</sup> = <i class="var">a</i><sup>2</sup> &minus; 2<i class="var">a</i><i class="var">b</i> + <i class="var">b</i><sup>2</sup></span><br>
+                平方差公式：<span class="math"><i class="var">a</i><sup>2</sup> &minus; <i class="var">b</i><sup>2</sup> = (<i class="var">a</i> + <i class="var">b</i>)(<i class="var">a</i> &minus; <i class="var">b</i>)</span>
+            </li>
+            <li>若直角三角形兩股長為 <span class="math"><i class="var">a</i></span>、<span class="math"><i class="var">b</i></span>，斜邊長為 <span class="math"><i class="var">c</i></span>，則 <span class="math"><i class="var">c</i><sup>2</sup> = <i class="var">a</i><sup>2</sup> + <i class="var">b</i><sup>2</sup></span></li>
+            <li>凸 <span class="math"><i class="var">n</i></span> 邊形的內角和為 <span class="math">(<i class="var">n</i> &minus; 2) &times; 180&deg;</span>，<span class="math"><i class="var">n</i> &ge; 3</span></li>
+            <li>若一個等差數列的首項為 <span class="math"><i class="var">a</i><sub>1</sub></span>，公差為 <span class="math"><i class="var">d</i></span>，第 <span class="math"><i class="var">n</i></span> 項為 <span class="math"><i class="var">a</i><sub><i class="var">n</i></sub></span>，前 <span class="math"><i class="var">n</i></span> 項和為 <span class="math"><i class="var">S</i><sub><i class="var">n</i></sub></span>，<br>則 <span class="math"><i class="var">a</i><sub><i class="var">n</i></sub> = <i class="var">a</i><sub>1</sub> + (<i class="var">n</i> &minus; 1)<i class="var">d</i></span>，<span class="math"><i class="var">S</i><sub><i class="var">n</i></sub> = <span class="frac"><span class="num"><i class="var">n</i>(<i class="var">a</i><sub>1</sub> + <i class="var">a</i><sub><i class="var">n</i></sub>)</span><span class="den">2</span></span></span></li>
+            <li>若一個等比數列的首項為 <span class="math"><i class="var">a</i><sub>1</sub></span>，公比為 <span class="math"><i class="var">r</i></span>，第 <span class="math"><i class="var">n</i></span> 項為 <span class="math"><i class="var">a</i><sub><i class="var">n</i></sub></span>，則 <span class="math"><i class="var">a</i><sub><i class="var">n</i></sub> = <i class="var">a</i><sub>1</sub><i class="var">r</i><sup><i class="var">n</i>&minus;1</sup></span></li>
+            <li>一元二次方程式 <span class="math"><i class="var">a</i><i class="var">x</i><sup>2</sup> + <i class="var">b</i><i class="var">x</i> + <i class="var">c</i> = 0</span> 的解為 <span class="math"><i class="var">x</i> = <span class="frac"><span class="num">&minus;<i class="var">b</i> &plusmn; <span class="sqrt"><span class="rad">&radic;</span><span class="radicand"><i class="var">b</i><sup>2</sup> &minus; 4<i class="var">a</i><i class="var">c</i></span></span></span><span class="den">2<i class="var">a</i></span></span></span></li>
+        </ul>
+    </div>
+</section>
+
+    <footer class="exam-footer">
+        115 國中教育會考模擬測驗 數學科試題本（1～4 冊）｜翰林試務中心｜僅供教學與自我複習使用
+    </footer>
+</main>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+</div>
+
+<script>
+function syncStickyOffset() {
+    const tb = document.querySelector('.toolbar');
+    if (tb) {
+        document.documentElement.style.setProperty('--sticky-top', (tb.offsetHeight + 14) + 'px');
+    }
+}
+window.addEventListener('DOMContentLoaded', syncStickyOffset);
+window.addEventListener('load', syncStickyOffset);
+window.addEventListener('resize', syncStickyOffset);
+
+function updateCardUI(card) {
+    const total = parseInt(card.dataset.totalSteps, 10);
+    const current = parseInt(card.dataset.currentStep, 10);
+    const panel = card.querySelector('.sol-panel');
+    const steps = card.querySelectorAll('.sol-step');
+    const ansBox = card.querySelector('.sol-answer-box');
+    const inlineBar = card.querySelector('.sol-inline-actions');
+    const stepBtns = card.querySelectorAll('.btn-step');
+    const allBtns = card.querySelectorAll('.btn-all');
+    const btnReset = card.querySelector('.btn-reset');
+    const progNum = card.querySelector('.prog-num');
+
+    // Show/hide steps
+    steps.forEach((el, idx) => {
+        if (idx < current) {
+            el.classList.add('visible');
+        } else {
+            el.classList.remove('visible');
+        }
+    });
+
+    // Panel visibility
+    if (current > 0) {
+        panel.classList.add('has-steps');
+        btnReset.style.display = 'inline-flex';
+    } else {
+        panel.classList.remove('has-steps');
+        btnReset.style.display = 'none';
+    }
+
+    // Answer & inline next-bar visibility
+    if (current >= total) {
+        ansBox.classList.add('visible');
+        inlineBar.classList.remove('visible');
+        card.classList.add('answer-revealed');
+        stepBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.querySelector('.btn-label').textContent = '解析已完成';
+            btn.querySelector('.step-counter').textContent = `${current}/${total}`;
+        });
+        allBtns.forEach(btn => {
+            btn.classList.add('is-expanded');
+            btn.querySelector('.btn-label').textContent = '隱藏全部解析';
+        });
+    } else {
+        ansBox.classList.remove('visible');
+        if (current > 0) {
+            inlineBar.classList.add('visible');
+        } else {
+            inlineBar.classList.remove('visible');
+        }
+        card.classList.remove('answer-revealed');
+        stepBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.querySelector('.btn-label').textContent = current === 0 ? '逐步解析' : '下一步解析';
+            btn.querySelector('.step-counter').textContent = `${current}/${total}`;
+        });
+        allBtns.forEach(btn => {
+            btn.classList.remove('is-expanded');
+            btn.querySelector('.btn-label').textContent = '顯示全部解析';
+        });
+    }
+
+    progNum.textContent = String(current);
+}
+
+function nextStep(qid) {
+    const card = document.getElementById(qid);
+    const total = parseInt(card.dataset.totalSteps, 10);
+    let current = parseInt(card.dataset.currentStep, 10);
+    if (current < total) {
+        current += 1;
+        card.dataset.currentStep = String(current);
+        updateCardUI(card);
+        // Smoothly bring the newly revealed step (or bottom button / answer) into view if needed
+        const targetEl = current >= total
+            ? card.querySelector('.sol-answer-box')
+            : card.querySelector('.sol-inline-actions');
+        if (targetEl) {
+            const rect = targetEl.getBoundingClientRect();
+            if (rect.bottom > window.innerHeight - 20) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    }
+}
+
+function toggleAllSteps(qid) {
+    const card = document.getElementById(qid);
+    const total = parseInt(card.dataset.totalSteps, 10);
+    const current = parseInt(card.dataset.currentStep, 10);
+    card.dataset.currentStep = current >= total ? '0' : String(total);
+    updateCardUI(card);
+}
+
+function resetSteps(qid) {
+    const card = document.getElementById(qid);
+    card.dataset.currentStep = '0';
+    updateCardUI(card);
+}
+
+function expandAllQuestions() {
+    document.querySelectorAll('.q-card').forEach(card => {
+        card.dataset.currentStep = card.dataset.totalSteps;
+        updateCardUI(card);
+    });
+}
+
+function collapseAllQuestions() {
+    document.querySelectorAll('.q-card').forEach(card => {
+        card.dataset.currentStep = '0';
+        updateCardUI(card);
+    });
+}
+
+function openLightbox(src, alt) {
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-img').alt = alt;
+    document.getElementById('lightbox-caption').textContent = alt + '（點擊背景或按 Esc 關閉）';
+    lb.classList.add('open');
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>
