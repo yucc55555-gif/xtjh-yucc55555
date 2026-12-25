@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數一上 3-3 應用問題｜互動式破題動畫教室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">3-3</div>
+        <div class="brand-text">
+          <h1>一元一次方程式｜互動式破題動畫教室</h1>
+          <p>七年級上冊・課本自我評量 ＆ 扉選素養 ＆ 習作全收錄（共 17 題）</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="progress-pill" id="globalProgressPill" title="已完成破題進度">
+          <span class="dot"></span>
+          <span>破題進度：<strong id="progressCount">0 / 17</strong></span>
+        </div>
+        <button class="btn-ghost" id="btnTeacherMode" title="切換教師簡報模式：可自由跳轉步驟並展開所有提示">
+          <span class="icon">🎓</span>
+          <span id="teacherModeLabel">學生挑戰模式</span>
+        </button>
+        <button class="btn-ghost mobile-menu-btn" id="btnToggleSidebar">☰ 題目列表</button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Left Sidebar: Unit & Problem Navigator -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">📚 單元題庫導覽</span>
+          <button class="btn-icon-sm" id="btnCloseSidebar" aria-label="關閉選單">✕</button>
+        </div>
+        <div class="unit-tabs" id="unitList">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div class="sidebar-footer">
+          <div class="legend-row">
+            <span class="legend-chip concept">觀念關鍵詞</span>
+            <span class="legend-chip data">關鍵數據卡</span>
+          </div>
+          <p class="sidebar-tip">依序完成 4 步驟破題，也可在右上切換「教師示範模式」直接展示！</p>
+        </div>
+      </aside>
+
+      <!-- Main Interactive Stage -->
+      <main class="main-stage" id="mainStage">
+        <!-- Problem Header Bar -->
+        <section class="problem-banner">
+          <div class="banner-meta">
+            <span class="unit-pill" id="currentUnitBadge">單元載入中...</span>
+            <span class="source-pill" id="currentSourceBadge"></span>
+            <span class="category-pill" id="currentCategoryBadge"></span>
+          </div>
+          <div class="banner-nav">
+            <button class="btn-nav" id="btnPrevProblem">← 上一題</button>
+            <button class="btn-nav primary" id="btnNextProblem">下一題 →</button>
+          </div>
+        </section>
+
+        <!-- 4-Step Progress Stepper -->
+        <nav class="stepper" id="stepper">
+          <button class="step-item active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-info">
+              <strong>抓出關鍵</strong>
+              <small>點擊收集線索卡</small>
+            </span>
+          </button>
+          <div class="step-connector"></div>
+          <button class="step-item" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-info">
+              <strong>動畫圖解</strong>
+              <small>視覺化看懂題意</small>
+            </span>
+          </button>
+          <div class="step-connector"></div>
+          <button class="step-item" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-info">
+              <strong>組裝列式</strong>
+              <small>設 x 與拼出方程式</small>
+            </span>
+          </button>
+          <div class="step-connector"></div>
+          <button class="step-item" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-info">
+              <strong>動畫求解</strong>
+              <small>移項計算與驗算</small>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Always-Visible Interactive Problem Stem Card -->
+        <section class="card stem-card" id="stemCard">
+          <div class="card-top-row">
+            <p class="stem-instruction" id="stemInstruction">
+              點擊題幹中的「<span class="hl-amber">觀念關鍵詞</span>」與「<span class="hl-green">關鍵計算數據</span>」收集資料卡，逐步拆解題目！
+            </p>
+            <div class="stem-controls">
+              <span class="clue-counter" id="clueCounter">已收集 0 / 0</span>
+              <button class="btn-hint-sm" id="btnRevealAllClues">✨ 一鍵標示關鍵</button>
+              <button class="btn-reset-sm" id="btnResetClues" title="重新練習找關鍵">↺ 重置</button>
+            </div>
+          </div>
+
+          <div class="problem-text-box" id="problemTextBox">
+            <!-- Clickable tokens rendered here -->
+          </div>
+
+          <!-- Collected Clue Cards Tray -->
+          <div class="clue-tray" id="clueTray">
+            <div class="clue-tray-header">
+              <span>🃏 已收集的破題資料卡</span>
+              <span class="clue-status-msg" id="clueStatusMsg">請點擊題目中有顏色的關鍵字詞或數字</span>
+            </div>
+            <div class="clue-cards-grid" id="clueCardsGrid">
+              <!-- Collected clue cards appear here -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Step Content Panels -->
+        <!-- Step 2: Interactive SVG Animation Canvas (Always accessible, highlighted on Step 2+) -->
+        <section class="card diagram-card" id="diagramSection">
+          <div class="diagram-header">
+            <div class="diagram-title-wrap">
+              <span class="diagram-icon">📐</span>
+              <h2 id="diagramTitle">互動動畫圖解</h2>
+            </div>
+            <div class="diagram-actions">
+              <button class="btn-indigo" id="btnToggleVisualHint">
+                <span>💡</span> <span id="visualHintBtnText">顯示破題提示</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional concept hint banner inside diagram card -->
+          <div class="visual-hint-banner hidden" id="visualHintBanner"></div>
+
+          <!-- White crisp classroom SVG stage (matching reference image) -->
+          <div class="svg-stage-white" id="svgStageContainer">
+            <!-- Bespoke SVG + interactive animation controls rendered by animations.js -->
+          </div>
+
+          <div class="step-footer-nav" id="step2Footer">
+            <button class="btn-primary-lg" id="btnGoStep3">看懂圖解了！前往步驟 3：組裝方程式 →</button>
+          </div>
+        </section>
+
+        <!-- Step 3: Variable Setup & Equation Assembly -->
+        <section class="card builder-card" id="builderSection">
+          <div class="section-head">
+            <div>
+              <h2>🧩 步驟 3：設未知數 ＆ 組裝一元一次方程式</h2>
+              <p class="section-sub" id="builderSubtitle">先決定未知數 x 代表什麼，再點擊下方資料卡組裝出正確方程式！</p>
+            </div>
+            <div class="method-switcher hidden" id="methodSwitcher">
+              <!-- For multi-solution problem (一題多解) or dual-equation problems -->
+            </div>
+          </div>
+
+          <!-- 3A: Choose Variable x -->
+          <div class="sub-block" id="varChoiceBlock">
+            <div class="sub-block-label">
+              <span class="badge-step">3-1</span> 選擇最適合的未知數設法
+            </div>
+            <div class="var-options-grid" id="varOptionsGrid"></div>
+            <div class="feedback-box hidden" id="varFeedback"></div>
+          </div>
+
+          <!-- 3B: Equation Chip Assembly -->
+          <div class="sub-block" id="eqBuilderBlock">
+            <div class="sub-block-label">
+              <span class="badge-step">3-2</span> 點擊下方卡片組裝方程式（依序點擊即可排入算式欄）
+            </div>
+            <div class="eq-hint-strip" id="eqRelationHint"></div>
+
+            <div class="eq-workspace">
+              <div class="eq-dropzone" id="eqDropzone">
+                <span class="eq-placeholder">點擊下方資料卡與運算符號，組裝方程式...</span>
+              </div>
+              <div class="eq-controls">
+                <button class="btn-chip-ctrl" id="btnEqUndo">⌫ 退回一格</button>
+                <button class="btn-chip-ctrl" id="btnEqClear">🗑 清空</button>
+                <button class="btn-chip-ctrl accent" id="btnEqAutoFill">⚡ 示範正確列式</button>
+                <button class="btn-check-eq" id="btnEqCheck">✓ 檢查方程式</button>
+              </div>
+            </div>
+
+            <div class="eq-palette" id="eqPalette">
+              <!-- Clickable chips -->
+            </div>
+
+            <div class="feedback-box hidden" id="eqFeedback"></div>
+          </div>
+        </section>
+
+        <!-- Step 4: Animated Step-by-Step Algebraic Solver & Verification -->
+        <section class="card solver-card" id="solverSection">
+          <div class="section-head">
+            <div>
+              <h2>🚀 步驟 4：動畫移項求解 ＆ 合理性驗算</h2>
+              <p class="section-sub">點擊下方「顯示下一步」逐步觀看去括號、移項變號與驗算過程！</p>
+            </div>
+            <div class="solver-controls">
+              <button class="btn-ghost-sm" id="btnSolverReset">↺ 重新播放</button>
+              <button class="btn-ghost-sm" id="btnSolverAll">⚡ 展開全部</button>
+            </div>
+          </div>
+
+          <div class="solver-steps-list" id="solverStepsList">
+            <!-- Animated algebra steps appear here -->
+          </div>
+
+          <!-- Action bar directly below the latest step so button follows downward -->
+          <div class="solver-next-bar" id="solverNextBar">
+            <button class="btn-indigo btn-solver-next-main" id="btnSolverNext">▶ 顯示下一步</button>
+          </div>
+
+          <!-- Final Answer & Takeaway -->
+          <div class="answer-celebration hidden" id="answerCard">
+            <div class="answer-badge">🎯 破題成功</div>
+            <div class="answer-main" id="finalAnswerText"></div>
+            <div class="answer-takeaway" id="finalTakeawayText"></div>
+            <div class="answer-actions">
+              <button class="btn-primary-lg" id="btnCompleteNext">完成這題，挑戰下一題 →</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in classic order for 100% offline file:// compatibility -->
+  <script src="js/problems_unit1_2.js"></script>
+  <script src="js/problems_unit3_4.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
