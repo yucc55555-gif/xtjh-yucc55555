@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>航海王學習島嶼｜小一偉大航道冒險地圖</title>
-  <!-- 優先使用 Noto Sans TC / 圓體 / 微軟正黑體，嚴禁標楷體 -->
+  <!-- 優先使用 Noto Sans TC / PingFang TC / Microsoft JhengHei 等圓潤清晰字型，絕不使用標楷體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -14,8 +14,7 @@
       --ocean-deep: #0369a1;
       --ocean-mid: #0284c7;
       --ocean-light: #38bdf8;
-      --gold: #fbbf24;
-      --gold-dark: #d97706;
+      --gold: #facc15;
     }
 
     * {
@@ -24,24 +23,32 @@
     }
 
     html, body {
-      font-family: "Noto Sans TC", "Hiragino Maru Gothic ProN", "Yuanti TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 26%, #7dd3fc 100%);
+      font-family: "Noto Sans TC", "PingFang TC", "Hiragino Maru Gothic ProN", "Yuanti TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #dff3ff 0%, #bae6fd 32%, #7dd3fc 100%);
       min-height: 100vh;
+      margin: 0;
+      color: #0f172a;
       overflow-x: hidden;
-      color: #1e293b;
+    }
+
+    /* Glassmorphism 頂欄 */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     /* 藏寶圖木框質感 */
     .map-frame {
-      background: linear-gradient(145deg, #b45309 0%, #78350f 50%, #92400e 100%);
+      background: linear-gradient(145deg, #b45309 0%, #78350f 52%, #92400e 100%);
       box-shadow:
-        0 18px 40px -10px rgba(12, 74, 110, 0.42),
-        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        0 18px 36px -10px rgba(12, 74, 110, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.32),
         inset 0 -4px 8px rgba(0, 0, 0, 0.35);
     }
 
     .map-inner {
-      background: radial-gradient(circle at 50% 45%, #38bdf8 0%, #0ea5e9 48%, #0284c7 85%, #0369a1 100%);
+      background: radial-gradient(circle at 50% 44%, #38bdf8 0%, #0ea5e9 46%, #0284c7 84%, #0369a1 100%);
       position: relative;
       overflow: hidden;
       touch-action: none;
@@ -58,64 +65,56 @@
       height: auto;
     }
 
-    /* 動態浪花波紋 */
+    /* 海洋裝飾動畫 */
     @keyframes waveDrift {
       0%, 100% { transform: translateX(0px); }
       50% { transform: translateX(12px); }
     }
-    .wave-anim { animation: waveDrift 5.6s ease-in-out infinite; }
+    .wave-anim { animation: waveDrift 5.8s ease-in-out infinite; }
     .wave-anim-slow { animation: waveDrift 7.8s ease-in-out infinite reverse; }
 
-    /* 雲朵飄動 */
     @keyframes cloudFloat {
       0%, 100% { transform: translateX(-8px); }
       50% { transform: translateX(16px); }
     }
-    .cloud-anim { animation: cloudFloat 12s ease-in-out infinite; }
-    .cloud-anim-2 { animation: cloudFloat 15s ease-in-out infinite reverse; }
+    .cloud-anim { animation: cloudFloat 13s ease-in-out infinite; }
+    .cloud-anim-2 { animation: cloudFloat 16s ease-in-out infinite reverse; }
 
-    /* 虛線航道流動 */
+    /* 航道虛線流動 */
     @keyframes dashMove {
       to { stroke-dashoffset: -36; }
     }
-    .route-dash { animation: dashMove 2s linear infinite; }
+    .route-dash { animation: dashMove 2.2s linear infinite; }
 
-    /* 船體內部輕微上下漂浮（不影響外層 drag 座標） */
+    /* 船體內部輕微起伏（不干擾外層 drag 座標） */
     @keyframes shipBob {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4.5px); }
+      50% { transform: translateY(-4px); }
     }
-    .ship-bob-inner {
-      animation: shipBob 2.4s ease-in-out infinite;
-    }
-    .ship-dragging .ship-bob-inner {
-      animation: none;
-    }
+    .ship-bob-inner { animation: shipBob 2.4s ease-in-out infinite; }
+    .ship-dragging .ship-bob-inner { animation: none; }
 
     /* ============================================================
-       重點 1：徹底修復島嶼晃動 Bug
-       絕對禁止對帶有 SVG transform="translate(x,y)" 的外層群組套用 CSS transform
-       hover / proximity 僅改變光環 opacity、stroke 與 drop-shadow
+       絕對禁止對 SVG <g class="island-anchor"> 套用 CSS :hover transform
+       只改變 opacity / stroke / filter，徹底防止島嶼晃動無法登陸
     ============================================================ */
-    .island-anchor {
-      cursor: pointer;
-    }
-    .island-body {
-      transition: filter 0.2s ease;
-    }
-    .island-anchor:hover .island-body {
+    .island-anchor { cursor: pointer; }
+    .island-art { transition: filter 0.2s ease; }
+    .island-anchor:hover .island-art {
       filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.85));
     }
+
+    /* 解鎖後可靠岸光環 */
     .dock-ring {
       opacity: 0;
-      stroke: #fde047;
+      stroke: #4ade80;
       stroke-width: 5;
       stroke-dasharray: 12 8;
-      fill: rgba(254, 240, 138, 0.14);
-      transition: opacity 0.22s ease;
+      fill: rgba(74, 222, 128, 0.14);
+      transition: opacity 0.2s ease;
       pointer-events: none;
     }
-    .island-anchor:hover .dock-ring,
+    .island-anchor.is-unlocked:hover .dock-ring,
     .island-anchor.is-near .dock-ring {
       opacity: 1;
     }
@@ -126,78 +125,126 @@
       animation: ringDash 1.1s linear infinite;
       stroke: #fef08a;
       stroke-width: 6;
-      fill: rgba(254, 240, 138, 0.24);
+      fill: rgba(254, 240, 138, 0.22);
     }
 
-    /* 已通關寶石光芒 */
+    /* 海怪封印護盾環 */
+    .seal-ring {
+      stroke: #38bdf8;
+      stroke-width: 4.5;
+      stroke-dasharray: 10 8;
+      fill: rgba(56, 189, 248, 0.16);
+      animation: ringDash 2.2s linear infinite;
+      pointer-events: none;
+    }
+
     @keyframes glowPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.92; }
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.88; }
     }
     .cleared-glow {
       animation: glowPulse 2.1s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* 寶藏島解鎖閃爍 */
     @keyframes treasureGlow {
       0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.65)); }
       50% { filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); }
     }
-    .treasure-unlocked .island-body {
+    .treasure-unlocked .island-art {
       animation: treasureGlow 1.5s ease-in-out infinite;
     }
 
-    /* 拖曳水花粒子 */
+    /* 海怪內部動畫（不影響外層座標與點擊區） */
+    @keyframes monsterBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .monster-body-anim {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: monsterBob 2.1s ease-in-out infinite;
+    }
+    .monster-hit .monster-body-anim {
+      filter: brightness(2.2) drop-shadow(0 0 12px #ffffff);
+      animation: none;
+    }
+
+    .monster-group {
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* 準星旋轉 */
+    @keyframes reticleSpin {
+      to { transform: rotate(360deg); }
+    }
+    .reticle-ring {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: reticleSpin 3.6s linear infinite;
+    }
+
+    /* 水花波紋 */
     @keyframes rippleFade {
-      0% { transform: scale(0.3); opacity: 0.85; }
+      0% { transform: scale(0.3); opacity: 0.9; }
       100% { transform: scale(2.1); opacity: 0; }
     }
     .water-ripple {
       transform-box: fill-box;
       transform-origin: center center;
-      animation: rippleFade 0.65s ease-out forwards;
+      animation: rippleFade 0.62s ease-out forwards;
       pointer-events: none;
     }
 
-    /* 船隻可拖曳游標 */
-    #pirateShip {
-      cursor: grab;
-      touch-action: none;
+    /* 傷害 / KO 飄字 */
+    @keyframes floatTextUp {
+      0% { transform: translateY(0px) scale(0.85); opacity: 1; }
+      100% { transform: translateY(-42px) scale(1.2); opacity: 0; }
     }
-    #pirateShip.ship-dragging {
-      cursor: grabbing;
-    }
-
-    /* 彈出視窗動畫 */
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.9) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-pop {
-      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .float-text {
+      animation: floatTextUp 0.72s ease-out forwards;
+      pointer-events: none;
     }
 
-    /* 可愛立體按鈕 */
+    /* 船隻拖曳游標 */
+    #pirateShip { cursor: grab; touch-action: none; }
+    #pirateShip.ship-dragging { cursor: grabbing; }
+
+    /* 按鈕立體質感 */
     .btn-3d {
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
     }
-    .btn-3d:active {
-      transform: translateY(2px);
-    }
+    .btn-3d:active { transform: translateY(2px); }
 
-    /* 船長按鈕選中狀態 */
+    /* 船長按鈕 */
     .captain-btn {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
     .captain-btn.active {
       border-color: #f59e0b;
       background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
-      box-shadow: 0 6px 14px -4px rgba(217, 119, 6, 0.45);
-      transform: translateY(-2px);
+      box-shadow: 0 5px 12px -4px rgba(217, 119, 6, 0.48);
+      transform: translateY(-1px);
     }
 
-    /* 證書羊皮紙 */
+    /* 右下角大顆雷射按鈕脈衝 */
+    @keyframes laserBtnPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(6, 182, 212, 0.55), 0 0 0 0 rgba(34, 211, 238, 0.6); }
+      50% { box-shadow: 0 8px 28px rgba(245, 158, 11, 0.6), 0 0 0 10px rgba(34, 211, 238, 0); }
+    }
+    .laser-btn-active {
+      animation: laserBtnPulse 1.8s ease-in-out infinite;
+    }
+
+    /* 彈窗動畫 */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 證書紙張 */
     .certificate-paper {
       background:
         radial-gradient(circle at top left, rgba(251, 191, 36, 0.2), transparent 45%),
@@ -215,7 +262,6 @@
       z-index: 90;
     }
 
-    /* 列印證書樣式 */
     @media print {
       body * { visibility: hidden; }
       #certificatePrintArea, #certificatePrintArea * { visibility: visible; }
@@ -232,102 +278,106 @@
     }
   </style>
 </head>
-<body class="pb-10">
+<body class="pb-4">
 
-  <!-- 金色紙花慶祝特效畫布 -->
+  <!-- 金色紙花特效畫布 -->
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- 頂部導覽與進度欄 -->
-  <header class="w-full max-w-6xl mx-auto px-3 sm:px-5 pt-3 pb-2">
-    <div class="bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl shadow-xl px-4 py-3 sm:px-5 sm:py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
-      
-      <!-- 標題區 -->
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 border-2 border-amber-700 flex items-center justify-center shadow-md shrink-0">
-          <svg viewBox="0 0 64 64" class="w-10 h-10">
+  <!-- 頂部狀態與操作列 -->
+  <header class="w-full max-w-[1220px] mx-auto px-2.5 sm:px-4 pt-2 pb-1.5">
+    <div class="glass-panel border-[3px] border-amber-400 rounded-3xl shadow-lg px-3 py-2 sm:px-4 flex flex-col lg:flex-row items-center justify-between gap-2">
+      <!-- 標題 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 border-2 border-amber-700 flex items-center justify-center shadow shrink-0">
+          <svg viewBox="0 0 64 64" class="w-8 h-8">
             <ellipse cx="32" cy="41" rx="28" ry="11" fill="#fde047" stroke="#92400e" stroke-width="3"/>
             <path d="M16 38 C16 17, 48 17, 48 38 Z" fill="#facc15" stroke="#92400e" stroke-width="3"/>
             <path d="M16 33 Q32 40 48 33 L48 39 Q32 46 16 39 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-sky-900">
-            航海王學習島嶼
-          </h1>
-          <p class="text-xs sm:text-sm font-bold text-amber-700">
-            小一偉大航道冒險地圖・可拖曳船隻航行，或直接點選島嶼！
-          </p>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-sky-950 leading-tight">航海王學習島嶼</h1>
+          <p class="text-[11px] sm:text-xs font-bold text-amber-700">小一偉大航道冒險地圖・打敗 3 隻海怪就能登島學習！</p>
         </div>
       </div>
 
-      <!-- 進度與操作按鈕 -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <!-- 進度狀態與按鈕 -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         <!-- 寶石進度 -->
-        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-3.5 py-1.5 flex items-center gap-2.5 shadow-inner">
-          <div class="flex flex-col">
-            <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-sky-900">
-              <span>寶石進度</span>
-              <span id="progressText" class="text-amber-600">0 / 3</span>
-            </div>
-            <div class="w-24 sm:w-32 h-2.5 bg-sky-200 rounded-full overflow-hidden mt-0.5">
-              <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1" id="gemIndicators">
-            <div data-gem="detective" title="1. 偵探謎案島" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-slate-200 flex items-center justify-center text-xs transition-all duration-300">💎</div>
-            <div data-gem="math" title="2. 百寶數學島" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-slate-200 flex items-center justify-center text-xs transition-all duration-300">💎</div>
-            <div data-gem="chinese" title="3. 精靈國文島" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-slate-200 flex items-center justify-center text-xs transition-all duration-300">💎</div>
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-2.5 py-1 flex items-center gap-1.5 shadow-inner">
+          <span class="text-xs font-black text-sky-900">寶石</span>
+          <span id="gemCountText" class="text-xs font-black text-amber-600">0/3</span>
+          <div class="flex items-center gap-0.5" id="gemIndicators">
+            <span data-gem="detective" class="w-6 h-6 rounded-full border border-slate-300 bg-slate-200 flex items-center justify-center text-[11px] opacity-60 transition-all">💎</span>
+            <span data-gem="math" class="w-6 h-6 rounded-full border border-slate-300 bg-slate-200 flex items-center justify-center text-[11px] opacity-60 transition-all">💎</span>
+            <span data-gem="chinese" class="w-6 h-6 rounded-full border border-slate-300 bg-slate-200 flex items-center justify-center text-[11px] opacity-60 transition-all">💎</span>
           </div>
         </div>
 
+        <!-- 海怪討伐進度 -->
+        <div id="monsterStatusBox" class="bg-rose-50 border-2 border-rose-300 rounded-2xl px-2.5 py-1 flex items-center gap-1.5 shadow-inner transition-colors">
+          <span class="text-xs font-black text-rose-900">海怪討伐</span>
+          <span id="monsterCountText" class="text-xs font-black text-rose-600">0/3</span>
+          <div class="flex items-center gap-0.5" id="monsterIndicators">
+            <span data-micon="0" class="w-6 h-6 rounded-full border border-rose-300 bg-rose-100 flex items-center justify-center text-[11px] transition-all">👾</span>
+            <span data-micon="1" class="w-6 h-6 rounded-full border border-rose-300 bg-rose-100 flex items-center justify-center text-[11px] transition-all">👾</span>
+            <span data-micon="2" class="w-6 h-6 rounded-full border border-rose-300 bg-rose-100 flex items-center justify-center text-[11px] transition-all">👾</span>
+          </div>
+          <span id="unlockBadge" class="hidden bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">已解鎖登島！</span>
+        </div>
+
+        <!-- 召喚海怪按鈕 -->
+        <button id="summonMonstersBtn" type="button"
+          class="btn-3d bg-purple-100 hover:bg-purple-200 text-purple-900 border-2 border-purple-300 rounded-2xl px-2.5 py-1.5 font-black text-xs flex items-center gap-1 shadow-sm">
+          <span>👾</span><span>召喚海怪</span>
+        </button>
+
         <!-- 音效開關 -->
         <button id="soundToggleBtn" type="button" aria-label="切換音效"
-          class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-2 border-emerald-400 rounded-2xl px-3 py-2 font-extrabold text-sm flex items-center gap-1 shadow-sm">
+          class="btn-3d bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-2 border-emerald-400 rounded-2xl px-2.5 py-1.5 font-black text-xs flex items-center gap-1 shadow-sm">
           <span id="soundIcon">🔊</span>
           <span id="soundLabel" class="hidden sm:inline">音效開</span>
         </button>
 
         <!-- 重新航行 -->
         <button id="resetProgressBtn" type="button"
-          class="btn-3d bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 rounded-2xl px-3 py-2 font-extrabold text-sm flex items-center gap-1 shadow-sm">
-          <span>🔄</span>
-          <span>重新航行</span>
+          class="btn-3d bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 rounded-2xl px-2.5 py-1.5 font-black text-xs flex items-center gap-1 shadow-sm">
+          <span>🔄</span><span>重新航行</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="w-full max-w-6xl mx-auto px-3 sm:px-5 space-y-3">
+  <main class="w-full max-w-[1220px] mx-auto px-2.5 sm:px-4 space-y-2">
 
-    <!-- 選擇船長角色列（6位原創Q版內嵌SVG） -->
-    <section aria-label="選擇船長角色" class="bg-white/90 backdrop-blur-sm border-2 border-amber-300 rounded-3xl shadow-md px-3 py-2.5 sm:px-4">
-      <div class="flex flex-col md:flex-row items-center gap-2.5">
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-lg">🧑‍✈️</span>
-          <span class="text-sm font-black text-sky-900">選擇船長：</span>
+    <!-- 迷你 6 位 Q 版船長選擇列 -->
+    <section aria-label="選擇船長角色" class="glass-panel border-2 border-amber-300 rounded-2xl shadow-sm px-2.5 py-1.5">
+      <div class="flex flex-col md:flex-row items-center gap-2">
+        <div class="flex items-center gap-1 shrink-0 text-xs font-black text-sky-950">
+          <span>🧑‍✈️</span><span>選擇船長：</span>
         </div>
-        <div id="captainSelector" class="grid grid-cols-3 sm:grid-cols-6 gap-2 w-full">
-          <!-- 由 JavaScript 動態渲染 6 位船長按鈕 -->
+        <div id="captainSelector" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 w-full">
+          <!-- JS 動態渲染 -->
         </div>
       </div>
     </section>
 
-    <!-- 動態狀態提示條 -->
-    <div class="flex justify-center">
-      <div class="inline-flex items-center gap-2 bg-amber-100/95 border-2 border-amber-400 text-amber-900 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold shadow-sm">
-        <span>🧭</span>
-        <span id="statusBanner">拖曳帆船靠近島嶼放開即可登陸，也可以直接點擊島嶼！</span>
-      </div>
-    </div>
+    <!-- 主體航海互動藏寶圖 -->
+    <section class="map-frame rounded-[1.8rem] p-1.5 sm:p-2.5">
+      <div class="map-inner rounded-[1.35rem] w-full">
+        <!-- 頂部浮動動態提示條 -->
+        <div class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-auto flex justify-center">
+          <div class="bg-amber-100/95 border-2 border-amber-400 text-amber-950 rounded-full px-3.5 py-1 text-[11px] sm:text-xs font-black shadow-md text-center truncate max-w-full">
+            <span id="statusBanner">👾 海怪出現了！點海怪或按「⚡ 發射雷射」打敗 3 隻即可登島！</span>
+          </div>
+        </div>
 
-    <!-- 中央互動 SVG 航海藏寶圖（viewBox 1100 x 540） -->
-    <section class="map-frame rounded-[2rem] p-2 sm:p-3">
-      <div class="map-inner rounded-[1.5rem] w-full">
+        <!-- SVG 航海地圖（viewBox 1100 x 540） -->
         <svg id="adventureMap" viewBox="0 0 1100 540" role="img" aria-label="小一偉大航道冒險地圖">
           <defs>
-            <radialGradient id="seaGrad" cx="50%" cy="48%" r="68%">
+            <radialGradient id="seaGrad" cx="50%" cy="46%" r="68%">
               <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="55%" stop-color="#0284c7"/>
+              <stop offset="56%" stop-color="#0284c7"/>
               <stop offset="100%" stop-color="#0369a1"/>
             </radialGradient>
             <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -339,15 +389,22 @@
               <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.35"/>
               <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
             </radialGradient>
-            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0c4a6e" flood-opacity="0.32"/>
+            <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0c4a6e" flood-opacity="0.34"/>
+            </filter>
+            <filter id="laserGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
             </filter>
           </defs>
 
-          <!-- 海面背景 -->
+          <!-- 深海背景 -->
           <rect x="0" y="0" width="1100" height="540" fill="url(#seaGrad)"/>
 
-          <!-- 藏寶圖經緯格線 -->
+          <!-- 航海經緯虛線網格 -->
           <g opacity="0.14" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 10" pointer-events="none">
             <line x1="0" y1="135" x2="1100" y2="135"/>
             <line x1="0" y1="270" x2="1100" y2="270"/>
@@ -357,34 +414,34 @@
             <line x1="825" y1="0" x2="825" y2="540"/>
           </g>
 
-          <!-- 動態白色浪花波紋 -->
-          <g fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="3.2" stroke-linecap="round" pointer-events="none">
-            <path class="wave-anim" d="M70 110 Q90 98 110 110 T150 110"/>
-            <path class="wave-anim-slow" d="M400 72 Q420 60 440 72 T480 72"/>
-            <path class="wave-anim" d="M740 102 Q760 90 780 102 T820 102"/>
-            <path class="wave-anim-slow" d="M180 455 Q200 443 220 455 T260 455"/>
-            <path class="wave-anim" d="M510 475 Q530 463 550 475 T590 475"/>
-            <path class="wave-anim-slow" d="M900 435 Q920 423 940 435 T980 435"/>
-            <path class="wave-anim" d="M350 265 Q365 256 380 265 T410 265"/>
-            <path class="wave-anim-slow" d="M675 305 Q690 296 705 305 T735 305"/>
+          <!-- 動態海浪 -->
+          <g fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" pointer-events="none">
+            <path class="wave-anim" d="M68 112 Q88 100 108 112 T148 112"/>
+            <path class="wave-anim-slow" d="M410 72 Q430 60 450 72 T490 72"/>
+            <path class="wave-anim" d="M760 98 Q780 86 800 98 T840 98"/>
+            <path class="wave-anim-slow" d="M220 448 Q240 436 260 448 T300 448"/>
+            <path class="wave-anim" d="M515 470 Q535 458 555 470 T595 470"/>
+            <path class="wave-anim-slow" d="M900 442 Q920 430 940 442 T980 442"/>
+            <path class="wave-anim" d="M355 340 Q372 330 389 340 T423 340"/>
+            <path class="wave-anim-slow" d="M680 185 Q696 175 712 185 T744 185"/>
           </g>
 
-          <!-- 飄動雲朵 -->
+          <!-- 飄移白雲 -->
           <g class="cloud-anim" opacity="0.88" pointer-events="none">
-            <path d="M92 54 C92 40 111 36 121 44 C129 30 153 32 157 48 C171 48 175 64 161 66 L99 66 C85 66 83 54 92 54 Z" fill="#ffffff"/>
+            <path d="M98 56 C98 42 117 38 127 46 C135 32 159 34 163 50 C177 50 181 66 167 68 L105 68 C91 68 89 56 98 56 Z" fill="#ffffff"/>
           </g>
-          <g class="cloud-anim-2" opacity="0.85" pointer-events="none">
-            <path d="M865 46 C865 32 883 28 893 36 C901 24 923 26 927 40 C941 40 945 54 931 56 L871 56 C859 56 857 46 865 46 Z" fill="#ffffff"/>
+          <g class="cloud-anim-2" opacity="0.84" pointer-events="none">
+            <path d="M845 50 C845 36 863 32 873 40 C881 28 903 30 907 44 C921 44 925 58 911 60 L851 60 C839 60 837 50 845 50 Z" fill="#ffffff"/>
           </g>
 
           <!-- 小海鷗 -->
-          <g fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85" pointer-events="none">
-            <path d="M515 52 Q525 43 535 52 Q545 43 555 52"/>
-            <path d="M570 74 Q577 68 584 74 Q591 68 598 74"/>
+          <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85" pointer-events="none">
+            <path d="M505 58 Q514 50 523 58 Q532 50 541 58"/>
+            <path d="M558 76 Q565 70 572 76 Q579 70 586 76"/>
           </g>
 
-          <!-- 左下角羅盤玫瑰 Compass Rose -->
-          <g transform="translate(82, 464)" opacity="0.92" pointer-events="none">
+          <!-- 左下角精緻縮小羅盤 -->
+          <g transform="translate(76, 466) scale(0.84)" opacity="0.92" pointer-events="none">
             <circle cx="0" cy="0" r="42" fill="#fef3c7" fill-opacity="0.22" stroke="#fde68a" stroke-width="2.5"/>
             <circle cx="0" cy="0" r="34" fill="none" stroke="#fef3c7" stroke-width="1.5" stroke-dasharray="4 4"/>
             <polygon points="0,-32 8,-8 0,-13 -8,-8" fill="#ef4444"/>
@@ -392,55 +449,70 @@
             <polygon points="-32,0 -8,8 -13,0 -8,-8" fill="#fef3c7"/>
             <polygon points="32,0 8,8 13,0 8,-8" fill="#fef3c7"/>
             <circle cx="0" cy="0" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
-            <text x="0" y="-38" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="900">N</text>
+            <text x="0" y="-38" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="900">N</text>
           </g>
 
-          <!-- 金色航海虛線航道 -->
+          <!-- 金色虛線航道：出發港 → 偵探 → 數學 → 國文 → 寶藏島 -->
           <path id="fullRoute"
-            d="M 105 305 Q 175 280 265 235 Q 405 180 545 165 Q 690 250 800 325 Q 920 270 960 155"
-            fill="none" stroke="#fde047" stroke-width="5.5" stroke-linecap="round"
-            stroke-dasharray="12 12" class="route-dash" opacity="0.88" pointer-events="none"/>
+            d="M 132 292 Q 245 275 345 225 Q 470 185 595 168 Q 705 255 800 342 Q 915 272 968 162"
+            fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"
+            stroke-dasharray="10 10" class="route-dash" opacity="0.86" pointer-events="none"/>
 
-          <!-- 左側出發港：木頭碼頭 + 不會被船隻遮擋的標籤 -->
-          <g id="startPort" transform="translate(36, 260)" pointer-events="none">
-            <!-- 碼頭礁石小平台 -->
-            <ellipse cx="22" cy="52" rx="34" ry="18" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
-            <!-- 木棧橋 -->
-            <rect x="28" y="34" width="48" height="22" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
-            <line x1="40" y1="34" x2="40" y2="56" stroke="#78350f" stroke-width="2"/>
-            <line x1="52" y1="34" x2="52" y2="56" stroke="#78350f" stroke-width="2"/>
-            <line x1="64" y1="34" x2="64" y2="56" stroke="#78350f" stroke-width="2"/>
-            <!-- 繫船柱 -->
-            <rect x="66" y="28" width="8" height="10" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
-            <!-- 紅旗 -->
-            <line x1="20" y1="10" x2="20" y2="48" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M20 10 L44 19 L20 28 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
-            <!-- 清楚膠囊標籤 -->
-            <rect x="-10" y="72" width="76" height="26" rx="13" fill="#0f172a" fill-opacity="0.78" stroke="#fde047" stroke-width="2"/>
-            <text x="28" y="90" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="900">出發港</text>
+          <!-- ==========================================
+               1. 左側「出發港」（座標 x=92, y=292）
+               深咖啡色橢圓小陸地 + 紅三角旗 + 向右延伸木棧橋 + 木桶纜繩 + 深藍金邊「出發港」標籤
+          ========================================== -->
+          <g id="startPort" transform="translate(92, 292)" pointer-events="none" filter="url(#softShadow)">
+            <!-- 淺海波紋 -->
+            <ellipse cx="-16" cy="8" rx="44" ry="24" fill="#7dd3fc" opacity="0.4"/>
+            <!-- 深咖啡色橢圓小陸地 -->
+            <ellipse cx="-18" cy="2" rx="36" ry="20" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+            <ellipse cx="-20" cy="-1" rx="28" ry="14" fill="#92400e"/>
+            <!-- 可愛木棧橋（向右延伸進入海面，附木樁與橫紋） -->
+            <rect x="6" y="-9" width="46" height="22" rx="3" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+            <line x1="15" y1="-9" x2="15" y2="13" stroke="#78350f" stroke-width="2"/>
+            <line x1="25" y1="-9" x2="25" y2="13" stroke="#78350f" stroke-width="2"/>
+            <line x1="35" y1="-9" x2="35" y2="13" stroke="#78350f" stroke-width="2"/>
+            <line x1="44" y1="-9" x2="44" y2="13" stroke="#78350f" stroke-width="2"/>
+            <!-- 棧橋木樁 -->
+            <rect x="47" y="-14" width="7" height="10" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+            <rect x="47" y="8" width="7" height="10" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+            <!-- 可愛木桶與纜繩細節 -->
+            <g transform="translate(-4, -14)">
+              <ellipse cx="0" cy="4" rx="7" ry="8" fill="#d97706" stroke="#451a03" stroke-width="2"/>
+              <line x1="-6" y1="2" x2="6" y2="2" stroke="#451a03" stroke-width="1.5"/>
+              <line x1="-6" y1="6" x2="6" y2="6" stroke="#451a03" stroke-width="1.5"/>
+            </g>
+            <path d="M51 3 Q58 6 62 3" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+            <!-- 細長木頭旗桿與向右飄揚的鮮紅三角形旗幟 -->
+            <line x1="-22" y1="-44" x2="-22" y2="-2" stroke="#fef3c7" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="-22" cy="-45" r="3" fill="#facc15" stroke="#92400e" stroke-width="1"/>
+            <path d="M-21 -42 L4 -32 L-21 -22 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- 出發港膠囊標籤（深藍底、金黃色邊框、白色粗體字） -->
+            <g transform="translate(-14, 42)">
+              <rect x="-38" y="-13" width="76" height="26" rx="13" fill="#0f172a" stroke="#facc15" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">出發港</text>
+            </g>
           </g>
 
-          <!-- 水花波紋粒子圖層 -->
+          <!-- 水花粒子圖層 -->
           <g id="rippleLayer" pointer-events="none"></g>
 
           <!-- ==========================================
-               島嶼 1：偵探謎案島（雙層巢狀群組 + 靜態透明 hitbox）
+               2. 四座縮小島嶼（內層統一 scale(0.68)，外層固定座標零晃動）
           ========================================== -->
-          <g id="island-detective" class="island-anchor" transform="translate(265, 235)">
-            <!-- 登陸感應光環（只改 opacity/stroke，不動座標） -->
-            <ellipse class="dock-ring" cx="0" cy="14" rx="112" ry="68"/>
-            <g class="island-body" filter="url(#softShadow)">
-              <!-- 通關光芒 -->
+          <!-- 島嶼 1：偵探謎案島 (345, 225) -->
+          <g id="island-detective" class="island-anchor" transform="translate(345, 225)">
+            <ellipse class="dock-ring" cx="0" cy="10" rx="76" ry="48"/>
+            <ellipse id="seal-detective" class="seal-ring" cx="0" cy="10" rx="74" ry="46"/>
+            <g class="island-art" transform="scale(0.68)" filter="url(#softShadow)">
               <ellipse id="glow-detective" cx="0" cy="4" rx="108" ry="64" fill="url(#goldGlow)" class="cleared-glow hidden"/>
-              <!-- 淺海波紋 -->
-              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.52"/>
-              <!-- 沙灘 -->
-              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3"/>
-              <!-- 藍色島地 -->
+              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.5"/>
+              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3.5"/>
               <ellipse cx="0" cy="3" rx="68" ry="28" fill="#1e3a8a"/>
               <ellipse cx="-6" cy="1" rx="56" ry="21" fill="#1d4ed8"/>
-              <!-- 椰子樹 -->
-              <path d="M-46 6 Q-55 -24 -42 -46" stroke="#92400e" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+              <!-- 棕櫚樹 -->
+              <path d="M-46 6 Q-55 -24 -42 -46" stroke="#92400e" stroke-width="7" fill="none" stroke-linecap="round"/>
               <path d="M-42 -44 Q-68 -50 -74 -34 Q-53 -34 -42 -44 Z" fill="#16a34a"/>
               <path d="M-42 -44 Q-57 -68 -34 -71 Q-32 -54 -42 -44 Z" fill="#22c55e"/>
               <path d="M-42 -44 Q-16 -61 -8 -44 Q-26 -38 -42 -44 Z" fill="#15803d"/>
@@ -448,40 +520,42 @@
               <polygon points="-8,5 8,5 4,-52 -4,-52" fill="#fef9c3" stroke="#1e3a8a" stroke-width="2.5"/>
               <rect x="-6" y="-25" width="12" height="9" fill="#1d4ed8"/>
               <rect x="-5" y="-42" width="10" height="8" fill="#1d4ed8"/>
-              <circle cx="0" cy="-61" r="13" fill="#fef08a" stroke="#1e3a8a" stroke-width="3"/>
+              <circle cx="0" cy="-61" r="13.5" fill="#fef08a" stroke="#1e3a8a" stroke-width="3"/>
               <circle cx="0" cy="-61" r="7.5" fill="#bae6fd" stroke="#1e3a8a" stroke-width="2"/>
-              <line x1="9" y1="-52" x2="17" y2="-44" stroke="#b45309" stroke-width="3.8" stroke-linecap="round"/>
-              <!-- 偵探帽飾物 -->
-              <g transform="translate(38, -9)">
-                <ellipse cx="0" cy="5" rx="17" ry="5.5" fill="#facc15" stroke="#78350f" stroke-width="2"/>
-                <path d="M-11 4 Q0 -13 11 4 Z" fill="#eab308" stroke="#78350f" stroke-width="2"/>
-                <rect x="-10" y="-1" width="20" height="3.8" fill="#1e3a8a"/>
+              <line x1="9" y1="-52" x2="17" y2="-44" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+              <!-- 偵探蝴蝶結圓徽 -->
+              <g transform="translate(38, -8)">
+                <circle cx="0" cy="0" r="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+                <polygon points="-9,-5 0,0 -9,5" fill="#fef08a"/>
+                <polygon points="9,-5 0,0 9,5" fill="#fef08a"/>
+                <circle cx="0" cy="0" r="3" fill="#facc15"/>
               </g>
-              <!-- 通關皇冠與寶石標記 -->
-              <g id="flag-detective" transform="translate(52, -72)" class="hidden">
-                <circle cx="0" cy="8" r="16" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
-                <text x="0" y="13" text-anchor="middle" font-size="16">👑</text>
-              </g>
-              <!-- 島名膠囊 -->
-              <g transform="translate(0, 66)">
-                <rect x="-86" y="-16" width="172" height="32" rx="16" fill="#1e3a8a" stroke="#fde047" stroke-width="3"/>
-                <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">1. 偵探謎案島</text>
+              <g id="flag-detective" transform="translate(54, -70)" class="hidden">
+                <circle cx="0" cy="8" r="18" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+                <text x="0" y="14" text-anchor="middle" font-size="18">👑</text>
               </g>
             </g>
-            <!-- 靜態透明感應區（確保點擊與 hover 永不跳動） -->
-            <ellipse cx="0" cy="10" rx="105" ry="74" fill="transparent" pointer-events="all"/>
+            <!-- 島嶼膠囊標籤（同步精巧化） -->
+            <g transform="translate(0, 50)">
+              <rect x="-62" y="-13" width="124" height="26" rx="13" fill="#1e3a8a" stroke="#facc15" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="900">1. 偵探謎案島</text>
+            </g>
+            <!-- 封印小鎖頭徽章 -->
+            <g id="lock-detective" transform="translate(48, -32)" pointer-events="none">
+              <rect x="-20" y="-11" width="40" height="22" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <text class="lock-progress-txt" x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="900">🔒0/3</text>
+            </g>
+            <ellipse cx="0" cy="6" rx="74" ry="52" fill="transparent" pointer-events="all"/>
           </g>
 
-          <!-- ==========================================
-               島嶼 2：百寶數學島
-          ========================================== -->
-          <g id="island-math" class="island-anchor" transform="translate(545, 165)">
-            <ellipse class="dock-ring" cx="0" cy="14" rx="112" ry="68"/>
-            <g class="island-body" filter="url(#softShadow)">
+          <!-- 島嶼 2：百寶數學島 (595, 168) -->
+          <g id="island-math" class="island-anchor" transform="translate(595, 168)">
+            <ellipse class="dock-ring" cx="0" cy="10" rx="76" ry="48"/>
+            <ellipse id="seal-math" class="seal-ring" cx="0" cy="10" rx="74" ry="46"/>
+            <g class="island-art" transform="scale(0.68)" filter="url(#softShadow)">
               <ellipse id="glow-math" cx="0" cy="4" rx="108" ry="64" fill="url(#goldGlow)" class="cleared-glow hidden"/>
-              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.52"/>
-              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3"/>
-              <!-- 黃色明亮草地 -->
+              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.5"/>
+              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3.5"/>
               <ellipse cx="0" cy="3" rx="68" ry="28" fill="#eab308"/>
               <ellipse cx="-5" cy="1" rx="56" ry="21" fill="#facc15"/>
               <!-- 粉紅任意門 -->
@@ -497,35 +571,35 @@
                 <circle cx="0" cy="7" r="3.8" fill="#78350f"/>
                 <line x1="0" y1="11" x2="0" y2="16" stroke="#78350f" stroke-width="2.5"/>
               </g>
-              <!-- 123 徽章 -->
+              <!-- 123 圓牌 -->
               <g transform="translate(-46, 8)">
-                <circle cx="0" cy="0" r="13.5" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="14" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
                 <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="900">123</text>
               </g>
-              <!-- 通關皇冠標記 -->
-              <g id="flag-math" transform="translate(52, -72)" class="hidden">
-                <circle cx="0" cy="8" r="16" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
-                <text x="0" y="13" text-anchor="middle" font-size="16">👑</text>
-              </g>
-              <!-- 島名膠囊 -->
-              <g transform="translate(0, 66)">
-                <rect x="-86" y="-16" width="172" height="32" rx="16" fill="#0369a1" stroke="#fde047" stroke-width="3"/>
-                <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">2. 百寶數學島</text>
+              <g id="flag-math" transform="translate(54, -70)" class="hidden">
+                <circle cx="0" cy="8" r="18" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+                <text x="0" y="14" text-anchor="middle" font-size="18">👑</text>
               </g>
             </g>
-            <ellipse cx="0" cy="10" rx="105" ry="74" fill="transparent" pointer-events="all"/>
+            <g transform="translate(0, 50)">
+              <rect x="-62" y="-13" width="124" height="26" rx="13" fill="#0369a1" stroke="#facc15" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="900">2. 百寶數學島</text>
+            </g>
+            <g id="lock-math" transform="translate(48, -32)" pointer-events="none">
+              <rect x="-20" y="-11" width="40" height="22" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <text class="lock-progress-txt" x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="900">🔒0/3</text>
+            </g>
+            <ellipse cx="0" cy="6" rx="74" ry="52" fill="transparent" pointer-events="all"/>
           </g>
 
-          <!-- ==========================================
-               島嶼 3：精靈國文島
-          ========================================== -->
-          <g id="island-chinese" class="island-anchor" transform="translate(800, 325)">
-            <ellipse class="dock-ring" cx="0" cy="14" rx="112" ry="68"/>
-            <g class="island-body" filter="url(#softShadow)">
+          <!-- 島嶼 3：精靈國文島 (800, 342) -->
+          <g id="island-chinese" class="island-anchor" transform="translate(800, 342)">
+            <ellipse class="dock-ring" cx="0" cy="10" rx="76" ry="48"/>
+            <ellipse id="seal-chinese" class="seal-ring" cx="0" cy="10" rx="74" ry="46"/>
+            <g class="island-art" transform="scale(0.68)" filter="url(#softShadow)">
               <ellipse id="glow-chinese" cx="0" cy="4" rx="108" ry="64" fill="url(#goldGlow)" class="cleared-glow hidden"/>
-              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.52"/>
-              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3"/>
-              <!-- 綠色森林島地 -->
+              <ellipse cx="0" cy="22" rx="96" ry="48" fill="#7dd3fc" opacity="0.5"/>
+              <ellipse cx="0" cy="16" rx="86" ry="42" fill="url(#sandGrad)" stroke="#ca8a04" stroke-width="3.5"/>
               <ellipse cx="0" cy="3" rx="68" ry="28" fill="#15803d"/>
               <ellipse cx="4" cy="1" rx="56" ry="21" fill="#22c55e"/>
               <!-- 紅屋頂小屋 -->
@@ -541,40 +615,38 @@
                 <line x1="-17" y1="0" x2="17" y2="0" stroke="#1e293b" stroke-width="3.2"/>
                 <circle cx="0" cy="0" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>
               </g>
-              <!-- ㄅㄆ方塊 -->
+              <!-- ㄅㄆ木牌 -->
               <g transform="translate(-46, 5)">
-                <rect x="-14" y="-10" width="28" height="20" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
-                <line x1="0" y1="-10" x2="0" y2="10" stroke="#b45309" stroke-width="2"/>
-                <text x="-7" y="4" text-anchor="middle" fill="#92400e" font-size="10" font-weight="900">ㄅ</text>
-                <text x="7" y="4" text-anchor="middle" fill="#92400e" font-size="10" font-weight="900">ㄆ</text>
+                <rect x="-15" y="-11" width="30" height="22" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+                <line x1="0" y1="-11" x2="0" y2="11" stroke="#b45309" stroke-width="2"/>
+                <text x="-7.5" y="4" text-anchor="middle" fill="#92400e" font-size="11" font-weight="900">ㄅ</text>
+                <text x="7.5" y="4" text-anchor="middle" fill="#92400e" font-size="11" font-weight="900">ㄆ</text>
               </g>
-              <!-- 通關皇冠標記 -->
-              <g id="flag-chinese" transform="translate(52, -72)" class="hidden">
-                <circle cx="0" cy="8" r="16" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
-                <text x="0" y="13" text-anchor="middle" font-size="16">👑</text>
-              </g>
-              <!-- 島名膠囊 -->
-              <g transform="translate(0, 66)">
-                <rect x="-86" y="-16" width="172" height="32" rx="16" fill="#b91c1c" stroke="#fde047" stroke-width="3"/>
-                <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">3. 精靈國文島</text>
+              <g id="flag-chinese" transform="translate(54, -70)" class="hidden">
+                <circle cx="0" cy="8" r="18" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+                <text x="0" y="14" text-anchor="middle" font-size="18">👑</text>
               </g>
             </g>
-            <ellipse cx="0" cy="10" rx="105" ry="74" fill="transparent" pointer-events="all"/>
+            <g transform="translate(0, 50)">
+              <rect x="-62" y="-13" width="124" height="26" rx="13" fill="#b91c1c" stroke="#facc15" stroke-width="2.5"/>
+              <text x="0" y="5" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="900">3. 精靈國文島</text>
+            </g>
+            <g id="lock-chinese" transform="translate(48, -32)" pointer-events="none">
+              <rect x="-20" y="-11" width="40" height="22" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <text class="lock-progress-txt" x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="900">🔒0/3</text>
+            </g>
+            <ellipse cx="0" cy="6" rx="74" ry="52" fill="transparent" pointer-events="all"/>
           </g>
 
-          <!-- ==========================================
-               最終目標：黃金寶藏島
-          ========================================== -->
-          <g id="island-treasure" class="island-anchor" transform="translate(960, 155)">
-            <ellipse class="dock-ring" cx="0" cy="10" rx="98" ry="60"/>
-            <g class="island-body" filter="url(#softShadow)">
+          <!-- 寶藏島 (968, 162) -->
+          <g id="island-treasure" class="island-anchor" transform="translate(968, 162)">
+            <ellipse class="dock-ring" cx="0" cy="10" rx="66" ry="42"/>
+            <g class="island-art" transform="scale(0.68)" filter="url(#softShadow)">
               <ellipse id="treasureAura" cx="0" cy="4" rx="90" ry="56" fill="url(#goldGlow)" opacity="0.5"/>
-              <ellipse cx="0" cy="16" rx="74" ry="36" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
+              <ellipse cx="0" cy="16" rx="74" ry="36" fill="#fef08a" stroke="#d97706" stroke-width="3.5"/>
               <ellipse cx="0" cy="5" rx="56" ry="22" fill="#fbbf24"/>
-              <!-- 寶箱（關閉 / 開啟狀態） -->
               <g transform="translate(0, -10)">
                 <rect x="-26" y="-12" width="52" height="28" rx="5" fill="#92400e" stroke="#451a03" stroke-width="3"/>
-                <!-- 開啟時會露出的金色寶石 -->
                 <g id="chestTreasureInside" class="hidden">
                   <ellipse cx="0" cy="-12" rx="21" ry="8" fill="#fef08a"/>
                   <circle cx="-10" cy="-15" r="5" fill="#38bdf8"/>
@@ -585,163 +657,154 @@
                 <rect x="-26" y="-1" width="52" height="6" fill="#facc15"/>
                 <rect x="-7" y="-6" width="14" height="13" rx="3" fill="#fde047" stroke="#92400e" stroke-width="2"/>
               </g>
-              <!-- 寶藏島標籤 -->
-              <g transform="translate(0, 56)">
-                <rect x="-86" y="-16" width="172" height="32" rx="16" fill="#b45309" stroke="#fef08a" stroke-width="3"/>
-                <text id="treasureLabel" x="0" y="6" text-anchor="middle" fill="#fef9c3" font-size="13.5" font-weight="900">🔒 寶藏島 (0/3)</text>
-              </g>
             </g>
-            <ellipse cx="0" cy="8" rx="92" ry="68" fill="transparent" pointer-events="all"/>
-          </g>
-
-          <!-- 浮動靠岸提示膠囊 -->
-          <g id="dockPrompt" transform="translate(550, 42)" class="hidden" pointer-events="none">
-            <rect x="-155" y="-18" width="310" height="36" rx="18" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
-            <text id="dockPromptText" x="0" y="6" text-anchor="middle" fill="#78350f" font-size="15" font-weight="900">放開即可登陸！</text>
+            <g transform="translate(0, 44)">
+              <rect x="-64" y="-13" width="128" height="26" rx="13" fill="#b45309" stroke="#fef08a" stroke-width="2.5"/>
+              <text id="treasureLabel" x="0" y="5" text-anchor="middle" fill="#fef9c3" font-size="11.5" font-weight="900">🔒 寶藏島 (0/3)</text>
+            </g>
+            <ellipse cx="0" cy="6" rx="64" ry="48" fill="transparent" pointer-events="all"/>
           </g>
 
           <!-- ==========================================
-               可拖曳的可愛帆船（內含動態切換的船長人物 SVG）
+               3. 海怪巡邏圖層（3 隻 Q 版海怪，HP=3，附血條與準星）
           ========================================== -->
-          <g id="pirateShip" transform="translate(122, 308)">
+          <g id="monsterLayer"></g>
+
+          <!-- 雷射光束與爆炸粒子圖層 -->
+          <g id="laserLayer" pointer-events="none"></g>
+
+          <!-- 飄字圖層（-1 / KO! +1） -->
+          <g id="floatTextLayer" pointer-events="none"></g>
+
+          <!-- ==========================================
+               4. 可愛帆船（初始停泊於出發港棧橋右側 x=162, y=298，船頭朝右 + 雷射水晶砲）
+          ========================================== -->
+          <g id="pirateShip" transform="translate(162, 298)">
             <g id="shipFlipGroup">
               <g class="ship-bob-inner">
                 <!-- 水面船影 -->
-                <ellipse cx="0" cy="24" rx="38" ry="8" fill="#0c4a6e" opacity="0.35"/>
-                <!-- 船身後方桅杆與風帆 -->
-                <line x1="-10" y1="4" x2="-10" y2="-48" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
-                <path d="M-8 -42 Q26 -24 -8 0 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
-                <path d="M-12 -38 Q-30 -24 -12 -6 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-                <path d="M-10 -48 L12 -42 L-10 -35 Z" fill="#ef4444"/>
+                <ellipse cx="0" cy="22" rx="34" ry="7" fill="#0c4a6e" opacity="0.34"/>
+                <!-- 桅杆與風帆 -->
+                <line x1="-10" y1="4" x2="-10" y2="-44" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M-8 -38 Q22 -22 -8 0 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <path d="M-12 -34 Q-28 -22 -12 -6 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <path d="M-10 -44 L10 -38 L-10 -32 Z" fill="#ef4444"/>
 
-                <!-- 動態船長駕駛位（由 JS 即時注入目前所選角色的 SVG） -->
-                <g id="shipCaptainSlot" transform="translate(10, -14)"></g>
+                <!-- 船長駕駛位（由 JS 動態注入） -->
+                <g id="shipCaptainSlot" transform="translate(8, -13)"></g>
 
-                <!-- 木頭船身（包覆船長下半身，看起來像真的站在船上開船） -->
-                <path d="M-36 4 Q0 28 38 4 L30 -4 L-30 -4 Z" fill="#92400e" stroke="#451a03" stroke-width="2.8"/>
-                <path d="M-29 2 Q0 18 29 2" fill="none" stroke="#facc15" stroke-width="3.2"/>
-                <!-- 船頭小方向舵 -->
-                <circle cx="24" cy="-3" r="5" fill="#d97706" stroke="#451a03" stroke-width="1.5"/>
+                <!-- 木頭船身 -->
+                <path d="M-32 4 Q0 25 34 4 L27 -4 L-27 -4 Z" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                <path d="M-25 2 Q0 16 25 2" fill="none" stroke="#facc15" stroke-width="2.8"/>
+
+                <!-- 船頭青金色「雷射水晶砲」 -->
+                <g id="laserCannon" transform="translate(26, -5)">
+                  <rect x="-4" y="-4" width="12" height="8" rx="3" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+                  <polygon points="8,-5 16,0 8,5" fill="#22d3ee" stroke="#0e7490" stroke-width="1.2"/>
+                  <circle id="cannonTipGlow" cx="15" cy="0" r="3.5" fill="#fef08a" opacity="0.9"/>
+                </g>
               </g>
             </g>
-            <!-- 較大的透明拖曳熱區（方便小一學童手指抓取） -->
-            <circle cx="0" cy="-6" r="46" fill="transparent"/>
+            <!-- 手指友善拖曳熱區 -->
+            <circle cx="0" cy="-4" r="42" fill="transparent"/>
           </g>
         </svg>
+
+        <!-- 右下角醒目大顆「⚡ 發射雷射」觸控按鈕（按住可連發） -->
+        <button id="fireLaserBtn" type="button"
+          class="laser-btn-active btn-3d absolute bottom-3 right-3 z-20 bg-gradient-to-br from-cyan-400 via-sky-500 to-amber-400 text-slate-950 font-black border-[3px] border-white rounded-full px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-base flex items-center gap-1.5 select-none">
+          <span class="text-lg sm:text-xl">⚡</span>
+          <span>發射雷射</span>
+        </button>
+
+        <!-- 左下角小提示（桌機顯示） -->
+        <div class="hidden md:flex pointer-events-none absolute bottom-3 left-28 z-20 bg-slate-900/65 text-white text-[11px] font-bold rounded-full px-3 py-1 items-center gap-1.5">
+          <span>🖱️ 拖曳船隻航行</span>
+          <span>•</span>
+          <span>🎯 點海怪或按空白鍵射雷射</span>
+        </div>
       </div>
     </section>
 
-    <!-- 下方三張快速任務入口卡 + 寶藏島進度卡 -->
-    <section aria-label="島嶼冒險任務卡" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-      
-      <!-- 卡片 1：偵探謎案島 -->
-      <article class="bg-white/95 rounded-3xl border-4 border-blue-900 shadow-md p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="bg-blue-900 text-yellow-300 text-xs font-black px-2.5 py-0.5 rounded-full">生活・推理</span>
-            <span id="badge-detective" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
-          </div>
-          <h2 class="text-lg font-black text-blue-950">1. 偵探謎案島</h2>
-          <p class="text-xs font-bold text-amber-700 mb-2">名偵探柯南：生活謎案大破解</p>
+    <!-- 精簡快速任務卡列 -->
+    <section aria-label="島嶼冒險任務卡" class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <!-- 偵探 -->
+      <article class="glass-panel rounded-2xl border-[3px] border-blue-900 shadow p-2.5 sm:p-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="bg-blue-900 text-yellow-300 text-[10px] font-black px-2 py-0.5 rounded-full">生活・推理</span>
+          <span id="badge-detective" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
         </div>
-        <div class="flex gap-2 mt-2">
-          <button type="button" onclick="sailToIsland('detective')"
-            class="btn-3d flex-1 bg-blue-800 hover:bg-blue-700 text-white font-black py-2 rounded-xl text-sm shadow">
-            ⛵ 航行登島
-          </button>
-          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/名偵探柯南：生活謎案大破解.html"
-             target="_blank" rel="noopener noreferrer"
-             class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-2 px-3 rounded-xl text-sm shadow">
-            直達
-          </a>
+        <h2 class="text-sm sm:text-base font-black text-blue-950 mt-1">1. 偵探謎案島</h2>
+        <div class="flex gap-1.5 mt-1.5">
+          <button type="button" onclick="tryAccessIsland('detective')"
+            class="btn-3d flex-1 bg-blue-800 hover:bg-blue-700 text-white font-black py-1.5 rounded-xl text-xs shadow">⛵ 航行登島</button>
+          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/名偵探柯南：生活謎案大破解.html" target="_blank" rel="noopener noreferrer"
+            class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-1.5 px-2.5 rounded-xl text-xs shadow">直達</a>
         </div>
       </article>
 
-      <!-- 卡片 2：百寶數學島 -->
-      <article class="bg-white/95 rounded-3xl border-4 border-sky-500 shadow-md p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="bg-sky-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">數學・加減</span>
-            <span id="badge-math" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
-          </div>
-          <h2 class="text-lg font-black text-sky-900">2. 百寶數學島</h2>
-          <p class="text-xs font-bold text-pink-600 mb-2">哆啦A夢數學大冒險</p>
+      <!-- 數學 -->
+      <article class="glass-panel rounded-2xl border-[3px] border-sky-500 shadow p-2.5 sm:p-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="bg-sky-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">數學・加減</span>
+          <span id="badge-math" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
         </div>
-        <div class="flex gap-2 mt-2">
-          <button type="button" onclick="sailToIsland('math')"
-            class="btn-3d flex-1 bg-sky-500 hover:bg-sky-400 text-white font-black py-2 rounded-xl text-sm shadow">
-            ⛵ 航行登島
-          </button>
-          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/哆啦A夢數學大冒險.html"
-             target="_blank" rel="noopener noreferrer"
-             class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-2 px-3 rounded-xl text-sm shadow">
-            直達
-          </a>
+        <h2 class="text-sm sm:text-base font-black text-sky-950 mt-1">2. 百寶數學島</h2>
+        <div class="flex gap-1.5 mt-1.5">
+          <button type="button" onclick="tryAccessIsland('math')"
+            class="btn-3d flex-1 bg-sky-500 hover:bg-sky-400 text-white font-black py-1.5 rounded-xl text-xs shadow">⛵ 航行登島</button>
+          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/哆啦A夢數學大冒險.html" target="_blank" rel="noopener noreferrer"
+            class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-1.5 px-2.5 rounded-xl text-xs shadow">直達</a>
         </div>
       </article>
 
-      <!-- 卡片 3：精靈國文島 -->
-      <article class="bg-white/95 rounded-3xl border-4 border-red-500 shadow-md p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="bg-red-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full">國語・注音</span>
-            <span id="badge-chinese" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
-          </div>
-          <h2 class="text-lg font-black text-red-900">3. 精靈國文島</h2>
-          <p class="text-xs font-bold text-emerald-700 mb-2">寶可夢國文</p>
+      <!-- 國文 -->
+      <article class="glass-panel rounded-2xl border-[3px] border-red-500 shadow p-2.5 sm:p-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="bg-red-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">國語・注音</span>
+          <span id="badge-chinese" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">未通關</span>
         </div>
-        <div class="flex gap-2 mt-2">
-          <button type="button" onclick="sailToIsland('chinese')"
-            class="btn-3d flex-1 bg-red-500 hover:bg-red-400 text-white font-black py-2 rounded-xl text-sm shadow">
-            ⛵ 航行登島
-          </button>
-          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/寶可夢國文.html"
-             target="_blank" rel="noopener noreferrer"
-             class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-2 px-3 rounded-xl text-sm shadow">
-            直達
-          </a>
+        <h2 class="text-sm sm:text-base font-black text-red-950 mt-1">3. 精靈國文島</h2>
+        <div class="flex gap-1.5 mt-1.5">
+          <button type="button" onclick="tryAccessIsland('chinese')"
+            class="btn-3d flex-1 bg-red-500 hover:bg-red-400 text-white font-black py-1.5 rounded-xl text-xs shadow">⛵ 航行登島</button>
+          <a href="https://yucc55555-gif.github.io/xtjh-yucc55555/小一/寶可夢國文.html" target="_blank" rel="noopener noreferrer"
+            class="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-1.5 px-2.5 rounded-xl text-xs shadow">直達</a>
         </div>
       </article>
 
-      <!-- 卡片 4：黃金寶藏島進度卡 -->
-      <article class="bg-gradient-to-br from-amber-50 to-yellow-100 rounded-3xl border-4 border-amber-500 shadow-md p-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="bg-amber-600 text-yellow-100 text-xs font-black px-2.5 py-0.5 rounded-full">最終大秘寶</span>
-            <span id="badge-treasure" class="text-xs font-black px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">0 / 3 寶石</span>
-          </div>
-          <h2 class="text-lg font-black text-amber-950">🏆 黃金寶藏島</h2>
-          <p id="treasureCardDesc" class="text-xs font-bold text-amber-800 mb-2">集滿 3 顆寶石開啟榮譽證書！</p>
+      <!-- 寶藏島 -->
+      <article class="bg-gradient-to-br from-amber-50 to-yellow-100 rounded-2xl border-[3px] border-amber-500 shadow p-2.5 sm:p-3 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-1">
+          <span class="bg-amber-600 text-yellow-100 text-[10px] font-black px-2 py-0.5 rounded-full">最終大秘寶</span>
+          <span id="badge-treasure" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">0/3 寶石</span>
         </div>
-        <button type="button" onclick="sailToIsland('treasure')"
-          class="btn-3d w-full mt-2 bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-amber-950 font-black py-2 rounded-xl text-sm shadow border border-amber-600">
+        <h2 class="text-sm sm:text-base font-black text-amber-950 mt-1">🏆 黃金寶藏島</h2>
+        <button type="button" onclick="tryAccessIsland('treasure')"
+          class="btn-3d w-full mt-1.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 text-amber-950 font-black py-1.5 rounded-xl text-xs shadow border border-amber-600">
           🎁 前往寶藏島
         </button>
       </article>
-
     </section>
 
-    <footer class="text-center text-xs sm:text-sm font-black text-sky-950/80 pt-2">
+    <footer class="text-center text-xs font-black text-sky-950/75 pt-0.5">
       Made by Xtjh-yucc
     </footer>
   </main>
 
-  <!-- 登島冒險視窗（Modal） -->
+  <!-- 登島冒險視窗 -->
   <div id="islandModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="modal-pop bg-white w-full max-w-lg rounded-[2rem] border-4 border-amber-400 shadow-2xl overflow-hidden">
-      <div id="modalHeader" class="bg-blue-900 text-white px-5 py-4 flex items-center justify-between">
+      <div id="modalHeader" class="bg-blue-900 text-white px-5 py-3.5 flex items-center justify-between">
         <div>
-          <span id="modalSubject" class="inline-block bg-yellow-400 text-amber-950 text-xs font-black px-3 py-0.5 rounded-full mb-1">科目</span>
+          <span id="modalSubject" class="inline-block bg-yellow-400 text-amber-950 text-xs font-black px-2.5 py-0.5 rounded-full mb-1">科目</span>
           <h3 id="modalTitle" class="text-2xl font-black">島嶼名稱</h3>
         </div>
         <button id="closeModalBtn" type="button" aria-label="關閉視窗"
-          class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white text-xl font-black flex items-center justify-center">
-          ✕
-        </button>
+          class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white text-xl font-black flex items-center justify-center">✕</button>
       </div>
 
-      <div class="p-5 sm:p-6 space-y-4">
-        <!-- 船長鼓勵對話框 -->
+      <div class="p-5 space-y-3.5">
         <div class="flex items-center gap-3 bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
           <div id="modalCaptainAvatar" class="w-14 h-14 shrink-0 rounded-full bg-white border-2 border-amber-400 flex items-center justify-center overflow-hidden"></div>
           <div>
@@ -751,67 +814,54 @@
         </div>
 
         <div>
-          <p id="modalSubtitle" class="text-base font-black text-amber-700 mb-1"></p>
-          <p id="modalDesc" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></p>
+          <p id="modalSubtitle" class="text-base font-black text-amber-700 mb-0.5"></p>
+          <p id="modalDesc" class="text-slate-700 text-sm leading-relaxed font-medium"></p>
         </div>
 
-        <!-- 超大好點選：開始冒險 -->
         <a id="modalLaunchLink" href="#" target="_blank" rel="noopener noreferrer"
-           class="btn-3d block w-full text-center bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:brightness-105 text-amber-950 font-black text-xl py-3.5 rounded-2xl border-2 border-amber-600 shadow-lg">
-          🚀 開始冒險（新分頁開啟）
+          class="btn-3d block w-full text-center bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:brightness-105 text-amber-950 font-black text-lg py-3 rounded-2xl border-2 border-amber-600 shadow-lg">
+          🚀 開始遊戲冒險（新分頁開啟）
         </a>
 
-        <!-- 收集寶石 / 複製網址 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button id="modalCollectBtn" type="button"
-            class="btn-3d w-full bg-emerald-500 hover:bg-emerald-400 text-white font-black py-3 rounded-2xl shadow text-sm sm:text-base">
-            💎 標記已通關／獲得寶石
+            class="btn-3d w-full bg-emerald-500 hover:bg-emerald-400 text-white font-black py-2.5 rounded-2xl shadow text-sm">
+            ✅ 我完成挑戰了！領取寶石
           </button>
           <button id="modalCopyBtn" type="button"
-            class="btn-3d w-full bg-sky-100 hover:bg-sky-200 text-sky-900 font-black py-3 rounded-2xl border-2 border-sky-300 text-sm sm:text-base">
+            class="btn-3d w-full bg-sky-100 hover:bg-sky-200 text-sky-900 font-black py-2.5 rounded-2xl border-2 border-sky-300 text-sm">
             📋 複製網址
           </button>
         </div>
-
-        <p id="copyToast" class="hidden text-center text-sm font-black text-emerald-700 bg-emerald-50 py-1.5 rounded-xl">
-          ✅ 已複製完整網址！
-        </p>
+        <p id="copyToast" class="hidden text-center text-xs font-black text-emerald-700 bg-emerald-50 py-1.5 rounded-xl">✅ 已複製完整網址！</p>
       </div>
     </div>
   </div>
 
-  <!-- 確認清除進度視窗（不使用原生 confirm()） -->
+  <!-- 確認重新航行視窗 -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="modal-pop bg-white w-full max-w-sm rounded-3xl border-4 border-rose-300 shadow-2xl p-6 text-center space-y-4">
+    <div class="modal-pop bg-white w-full max-w-sm rounded-3xl border-4 border-rose-300 shadow-2xl p-5 text-center space-y-3">
       <div class="text-5xl">🔄</div>
       <h3 class="text-xl font-black text-slate-900">確定要重新航行嗎？</h3>
-      <p class="text-sm font-bold text-slate-600">這會清除目前收集的 3 顆寶石紀錄，讓下一位小船長重新開始！</p>
-      <div class="flex gap-3 pt-2">
-        <button id="cancelResetBtn" type="button"
-          class="btn-3d flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black py-2.5 rounded-2xl">
-          取消
-        </button>
-        <button id="confirmResetBtn" type="button"
-          class="btn-3d flex-1 bg-rose-500 hover:bg-rose-400 text-white font-black py-2.5 rounded-2xl shadow">
-          確定清除
-        </button>
+      <p class="text-sm font-bold text-slate-600">這會重置所有寶石紀錄並重新召喚 3 隻海怪，讓下一位小船長重新冒險！</p>
+      <div class="flex gap-3 pt-1">
+        <button id="cancelResetBtn" type="button" class="btn-3d flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-black py-2 rounded-2xl">取消</button>
+        <button id="confirmResetBtn" type="button" class="btn-3d flex-1 bg-rose-500 hover:bg-rose-400 text-white font-black py-2 rounded-2xl shadow">確定重置</button>
       </div>
     </div>
   </div>
 
   <!-- 榮譽證書視窗 -->
   <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
-    <div id="certificatePrintArea" class="modal-pop certificate-paper w-full max-w-xl rounded-[2rem] shadow-2xl p-5 sm:p-7 text-center space-y-3 relative">
+    <div id="certificatePrintArea" class="modal-pop certificate-paper w-full max-w-xl rounded-[2rem] shadow-2xl p-5 sm:p-6 text-center space-y-3 relative">
       <button id="closeCertBtn" type="button" aria-label="關閉證書"
-        class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-900 font-black">
-        ✕
-      </button>
+        class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-200 hover:bg-amber-300 text-amber-900 font-black">✕</button>
 
       <div class="flex justify-center items-center gap-3">
         <div id="certCaptainAvatar" class="w-16 h-16 rounded-full bg-white border-4 border-amber-400 flex items-center justify-center overflow-hidden shadow-md"></div>
         <div class="text-left">
           <p class="text-xs font-black tracking-widest text-amber-700">ONE PIECE・小一偉大航道</p>
-          <h2 class="text-2xl sm:text-3xl font-black text-amber-900">小一偉大航道榮譽證書</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-900">偉大航道學習小勇士</h2>
         </div>
       </div>
 
@@ -819,153 +869,143 @@
         <div class="no-print">
           <label for="captainNameInput" class="block text-xs font-black text-slate-600 mb-1">輸入冒險者姓名：</label>
           <input id="captainNameInput" type="text" maxlength="16" placeholder="例如：王小明"
-            class="w-full max-w-xs mx-auto block text-center text-lg font-black text-sky-900 border-2 border-amber-400 rounded-xl px-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            class="w-full max-w-xs mx-auto block text-center text-lg font-black text-sky-900 border-2 border-amber-400 rounded-xl px-4 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500">
         </div>
         <p class="text-base sm:text-lg font-black text-slate-800 pt-1">
           茲證明 <span id="certDisplayName" class="text-red-600 underline decoration-amber-400 decoration-4">小小冒險家</span>
         </p>
         <p class="text-sm font-bold text-slate-700 leading-relaxed">
           在 <span id="certCaptainTitle" class="text-amber-800 font-black">草帽船長</span> 的帶領下，<br>
-          成功勇闖「偵探謎案島」、「百寶數學島」與「精靈國文島」，<br>
-          集滿 3 顆學習寶石，特頒此證以資鼓勵！
+          勇闖海怪海域、集滿「偵探謎案島」、「百寶數學島」與「精靈國文島」3 顆寶石，<br>
+          榮獲「偉大航道學習小勇士」稱號！
         </p>
-        <div class="flex justify-center gap-4 pt-1">
-          <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-black border border-blue-300">💎 偵探寶石</span>
-          <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-black border border-sky-300">💎 數學寶石</span>
-          <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-900 text-xs font-black border border-red-300">💎 國文寶石</span>
+        <div class="flex justify-center gap-3 pt-1 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 text-xs font-black border border-blue-300">💎 偵探寶石</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-black border border-sky-300">💎 數學寶石</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-900 text-xs font-black border border-red-300">💎 國文寶石</span>
         </div>
         <p id="certDate" class="text-xs font-bold text-slate-500 pt-1"></p>
       </div>
 
-      <div class="no-print flex flex-wrap justify-center gap-2.5 pt-1">
+      <div class="no-print flex flex-wrap justify-center gap-2.5">
         <button id="celebrateAgainBtn" type="button"
-          class="btn-3d bg-gradient-to-r from-amber-400 to-orange-400 text-amber-950 font-black px-5 py-2.5 rounded-2xl shadow border-2 border-amber-700 text-sm">
-          🎉 再放金色紙花
-        </button>
+          class="btn-3d bg-gradient-to-r from-amber-400 to-orange-400 text-amber-950 font-black px-5 py-2 rounded-2xl shadow border-2 border-amber-700 text-sm">🎉 再放金色紙花</button>
         <button id="printCertBtn" type="button"
-          class="btn-3d bg-sky-600 hover:bg-sky-500 text-white font-black px-5 py-2.5 rounded-2xl shadow text-sm">
-          🖨️ 列印證書
-        </button>
+          class="btn-3d bg-sky-600 hover:bg-sky-500 text-white font-black px-5 py-2 rounded-2xl shadow text-sm">🖨️ 列印證書</button>
       </div>
     </div>
   </div>
 
   <script>
     /* ============================================================
-       1. 六位原創 Q 版船長角色 SVG 資料（頭像與船上駕駛位共用）
+       1. 6 位 Q 版船長角色 SVG 資料
     ============================================================ */
     const CAPTAINS = [
       {
         id: 'strawhat',
         name: '草帽船長',
-        quote: '熱血出發！一起把所有學習寶石都收齊吧！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <rect x="20" y="42" width="24" height="20" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
-            <path d="M27 42 L32 52 L37 42" fill="#fde68a"/>
-            <circle cx="32" cy="30" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
-            <circle cx="27" cy="29" r="2.2" fill="#1e293b"/>
-            <circle cx="37" cy="29" r="2.2" fill="#1e293b"/>
-            <path d="M27 36 Q32 41 37 36" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="32" cy="18" rx="22" ry="6.5" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
-            <path d="M18 17 C18 4, 46 4, 46 17 Z" fill="#fde047" stroke="#92400e" stroke-width="2.5"/>
-            <rect x="18" y="13" width="28" height="4.5" fill="#ef4444"/>
-          </svg>`
+        quote: '熱血出發！用雷射開路，一起收齊所有學習寶石吧！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="20" y="42" width="24" height="20" rx="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+          <path d="M27 42 L32 52 L37 42" fill="#fde68a"/>
+          <circle cx="32" cy="30" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
+          <circle cx="27" cy="29" r="2.2" fill="#1e293b"/>
+          <circle cx="37" cy="29" r="2.2" fill="#1e293b"/>
+          <path d="M27 36 Q32 41 37 36" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="32" cy="18" rx="22" ry="6.5" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
+          <path d="M18 17 C18 4, 46 4, 46 17 Z" fill="#fde047" stroke="#92400e" stroke-width="2.5"/>
+          <rect x="18" y="13" width="28" height="4.5" fill="#ef4444"/>
+        </svg>`
       },
       {
         id: 'detective',
         name: '名偵探小航',
-        quote: '真相只有一個！細心觀察就能破解難題！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <rect x="19" y="42" width="26" height="20" rx="6" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/>
-            <polygon points="26,42 32,48 38,42" fill="#ef4444"/>
-            <circle cx="32" cy="45" r="2.5" fill="#b91c1c"/>
-            <circle cx="32" cy="29" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
-            <path d="M18 26 Q22 10 34 12 Q44 12 46 26 Q40 20 32 22 Q24 20 18 26 Z" fill="#1e293b"/>
-            <circle cx="26.5" cy="29" r="4.8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-            <circle cx="37.5" cy="29" r="4.8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
-            <line x1="31.3" y1="29" x2="32.7" y2="29" stroke="#334155" stroke-width="2"/>
-            <circle cx="26.5" cy="29" r="2" fill="#0f172a"/>
-            <circle cx="37.5" cy="29" r="2" fill="#0f172a"/>
-            <path d="M29 37 Q32 39 35 37" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
-          </svg>`
+        quote: '真相只有一個！瞄準海怪弱點，細心破解難題！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="19" y="42" width="26" height="20" rx="6" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/>
+          <polygon points="26,42 32,48 38,42" fill="#ef4444"/>
+          <circle cx="32" cy="45" r="2.5" fill="#b91c1c"/>
+          <circle cx="32" cy="29" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
+          <path d="M18 26 Q22 10 34 12 Q44 12 46 26 Q40 20 32 22 Q24 20 18 26 Z" fill="#1e293b"/>
+          <circle cx="26.5" cy="29" r="4.8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <circle cx="37.5" cy="29" r="4.8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <line x1="31.3" y1="29" x2="32.7" y2="29" stroke="#334155" stroke-width="2"/>
+          <circle cx="26.5" cy="29" r="2" fill="#0f172a"/>
+          <circle cx="37.5" cy="29" r="2" fill="#0f172a"/>
+          <path d="M29 37 Q32 39 35 37" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
       },
       {
         id: 'bluecat',
         name: '藍貓機械師',
-        quote: '交給我的四次元好幫手，計算一定沒問題！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <rect x="20" y="42" width="24" height="20" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
-            <rect x="21" y="41" width="22" height="5" rx="2.5" fill="#ef4444"/>
-            <circle cx="32" cy="46" r="4.2" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>
-            <circle cx="32" cy="28" r="16" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
-            <ellipse cx="32" cy="31" rx="12.5" ry="11" fill="#ffffff"/>
-            <circle cx="27.5" cy="23" r="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-            <circle cx="36.5" cy="23" r="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-            <circle cx="28.5" cy="23" r="1.5" fill="#0f172a"/>
-            <circle cx="35.5" cy="23" r="1.5" fill="#0f172a"/>
-            <circle cx="32" cy="28.5" r="3" fill="#ef4444"/>
-            <path d="M24 35 Q32 41 40 35" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          </svg>`
+        quote: '我升級了船頭雷射砲！計算加減一定難不倒你！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="20" y="42" width="24" height="20" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
+          <rect x="21" y="41" width="22" height="5" rx="2.5" fill="#ef4444"/>
+          <circle cx="32" cy="46" r="4.2" fill="#facc15" stroke="#92400e" stroke-width="1.5"/>
+          <circle cx="32" cy="28" r="16" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
+          <ellipse cx="32" cy="31" rx="12.5" ry="11" fill="#ffffff"/>
+          <circle cx="27.5" cy="23" r="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="36.5" cy="23" r="3.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="28.5" cy="23" r="1.5" fill="#0f172a"/>
+          <circle cx="35.5" cy="23" r="1.5" fill="#0f172a"/>
+          <circle cx="32" cy="28.5" r="3" fill="#ef4444"/>
+          <path d="M24 35 Q32 41 40 35" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
       },
       {
         id: 'spark',
         name: '電氣精靈夥伴',
-        quote: '十萬伏特加油！你一定可以輕鬆過關！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <path d="M18 22 L10 6 L24 16 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-            <path d="M10 6 L16 10 L13 13 Z" fill="#1e293b"/>
-            <path d="M46 22 L54 6 L40 16 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-            <path d="M54 6 L48 10 L51 13 Z" fill="#1e293b"/>
-            <rect x="21" y="42" width="22" height="20" rx="8" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
-            <circle cx="32" cy="30" r="15" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
-            <circle cx="26" cy="28" r="2.6" fill="#1e293b"/>
-            <circle cx="38" cy="28" r="2.6" fill="#1e293b"/>
-            <circle cx="21" cy="34" r="3.6" fill="#ef4444" opacity="0.9"/>
-            <circle cx="43" cy="34" r="3.6" fill="#ef4444" opacity="0.9"/>
-            <path d="M28 34 Q32 38 36 34" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-          </svg>`
+        quote: '十萬伏特雷射發射！你一定可以順利通關！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M18 22 L10 6 L24 16 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+          <path d="M10 6 L16 10 L13 13 Z" fill="#1e293b"/>
+          <path d="M46 22 L54 6 L40 16 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+          <path d="M54 6 L48 10 L51 13 Z" fill="#1e293b"/>
+          <rect x="21" y="42" width="22" height="20" rx="8" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
+          <circle cx="32" cy="30" r="15" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>
+          <circle cx="26" cy="28" r="2.6" fill="#1e293b"/>
+          <circle cx="38" cy="28" r="2.6" fill="#1e293b"/>
+          <circle cx="21" cy="34" r="3.6" fill="#ef4444" opacity="0.9"/>
+          <circle cx="43" cy="34" r="3.6" fill="#ef4444" opacity="0.9"/>
+          <path d="M28 34 Q32 38 36 34" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
       },
       {
         id: 'swordsman',
         name: '劍客小綠',
-        quote: '集中精神，用智慧劈開所有難題吧！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <line x1="12" y1="54" x2="52" y2="38" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
-            <rect x="20" y="42" width="24" height="20" rx="6" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
-            <circle cx="32" cy="29" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
-            <path d="M16 24 Q32 10 48 24 L46 16 Q32 6 18 16 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-            <rect x="17" y="21" width="30" height="5" rx="2" fill="#14532d"/>
-            <circle cx="27" cy="30" r="2.2" fill="#1e293b"/>
-            <circle cx="37" cy="30" r="2.2" fill="#1e293b"/>
-            <path d="M28 37 Q32 35 36 37" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>`
+        quote: '集中精神，用智慧與雷射劈開海怪封鎖吧！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <line x1="12" y1="54" x2="52" y2="38" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+          <rect x="20" y="42" width="24" height="20" rx="6" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+          <circle cx="32" cy="29" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/>
+          <path d="M16 24 Q32 10 48 24 L46 16 Q32 6 18 16 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <rect x="17" y="21" width="30" height="5" rx="2" fill="#14532d"/>
+          <circle cx="27" cy="30" r="2.2" fill="#1e293b"/>
+          <circle cx="37" cy="30" r="2.2" fill="#1e293b"/>
+          <path d="M28 37 Q32 35 36 37" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
       },
       {
         id: 'reindeer',
         name: '粉紅船醫鹿',
-        quote: '深呼吸，隨時補滿元氣再繼續前進！',
-        svg: `
-          <svg viewBox="0 0 64 64" class="w-full h-full">
-            <rect x="21" y="42" width="22" height="20" rx="7" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
-            <circle cx="32" cy="31" r="13.5" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
-            <ellipse cx="32" cy="21" rx="20" ry="6" fill="#f472b6" stroke="#9d174d" stroke-width="2.2"/>
-            <rect x="21" y="8" width="22" height="14" rx="5" fill="#ec4899" stroke="#9d174d" stroke-width="2.2"/>
-            <path d="M29 14 H35 M32 11 V17" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="27" cy="30" r="2.2" fill="#1e293b"/>
-            <circle cx="37" cy="30" r="2.2" fill="#1e293b"/>
-            <circle cx="32" cy="34.5" r="3" fill="#3b82f6"/>
-            <path d="M28 39 Q32 42 36 39" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>`
+        quote: '深呼吸，補滿元氣打海怪，登島拿寶石！',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full">
+          <rect x="21" y="42" width="22" height="20" rx="7" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+          <circle cx="32" cy="31" r="13.5" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+          <ellipse cx="32" cy="21" rx="20" ry="6" fill="#f472b6" stroke="#9d174d" stroke-width="2.2"/>
+          <rect x="21" y="8" width="22" height="14" rx="5" fill="#ec4899" stroke="#9d174d" stroke-width="2.2"/>
+          <path d="M29 14 H35 M32 11 V17" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="27" cy="30" r="2.2" fill="#1e293b"/>
+          <circle cx="37" cy="30" r="2.2" fill="#1e293b"/>
+          <circle cx="32" cy="34.5" r="3" fill="#3b82f6"/>
+          <path d="M28 39 Q32 42 36 39" fill="none" stroke="#451a03" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
       }
     ];
 
     /* ============================================================
-       2. 島嶼資料（完整保留原始網址，含「小一」與全形冒號「：」）
+       2. 島嶼資料（完整保留 3 個原始遊戲網址，不可更動）
     ============================================================ */
     const ISLANDS = {
       detective: {
@@ -976,9 +1016,9 @@
         desc: '細心觀察生活中的小線索，化身小小偵探，破解有趣的日常謎案！',
         url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/小一/名偵探柯南：生活謎案大破解.html',
         headerBg: '#1e3a8a',
-        x: 265, y: 235,
-        dockX: 162, dockY: 265,
-        radius: 112
+        x: 345, y: 225,
+        dockX: 266, dockY: 245,
+        radius: 82
       },
       math: {
         id: 'math',
@@ -988,9 +1028,9 @@
         desc: '打開神奇百寶袋，運用聰明頭腦，完成好玩的加減法與數學挑戰！',
         url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/小一/哆啦A夢數學大冒險.html',
         headerBg: '#0284c7',
-        x: 545, y: 165,
-        dockX: 438, dockY: 195,
-        radius: 112
+        x: 595, y: 168,
+        dockX: 516, dockY: 186,
+        radius: 82
       },
       chinese: {
         id: 'chinese',
@@ -1000,121 +1040,271 @@
         desc: '練習國字、注音與詞語，在歡樂冒險中收服滿滿的國語文能量！',
         url: 'https://yucc55555-gif.github.io/xtjh-yucc55555/小一/寶可夢國文.html',
         headerBg: '#dc2626',
-        x: 800, y: 325,
-        dockX: 690, dockY: 345,
-        radius: 112
+        x: 800, y: 342,
+        dockX: 720, dockY: 356,
+        radius: 82
       },
       treasure: {
         id: 'treasure',
-        title: '黃金寶藏島',
-        x: 960, y: 155,
-        dockX: 868, dockY: 185,
-        radius: 98
+        title: '寶藏島',
+        x: 968, y: 162,
+        dockX: 892, dockY: 186,
+        radius: 74
       }
     };
 
-    const STORAGE_KEY = 'one_piece_g1_progress_v2';
-    const NAME_KEY = 'one_piece_g1_captain_name_v2';
-    const CAPTAIN_KEY = 'one_piece_g1_captain_id_v2';
+    /* ============================================================
+       3. 3 隻 Q 版卡通海怪範本（巡邏在出發港與各島嶼之間）
+    ============================================================ */
+    const MONSTER_TEMPLATES = [
+      {
+        id: 'm1',
+        name: '紅螯海王獸',
+        baseX: 255, baseY: 295,
+        ampX: 16, ampY: 18, speed: 1.5, phase: 0,
+        svg: `
+          <g class="monster-body-anim">
+            <!-- 大紅螯 -->
+            <path d="M-26 2 C-38 -12 -36 -26 -20 -18 C-16 -12 -18 -2 -26 2 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2"/>
+            <path d="M26 2 C38 -12 36 -26 20 -18 C16 -12 18 -2 26 2 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2"/>
+            <!-- 身體 -->
+            <ellipse cx="0" cy="4" rx="22" ry="18" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/>
+            <ellipse cx="0" cy="10" rx="14" ry="8" fill="#fed7aa"/>
+            <!-- 可愛呆萌惡魔角 -->
+            <polygon points="-12,-10 -16,-22 -4,-13" fill="#fef08a" stroke="#92400e" stroke-width="1.5"/>
+            <polygon points="12,-10 16,-22 4,-13" fill="#fef08a" stroke="#92400e" stroke-width="1.5"/>
+            <!-- 眼睛與表情 -->
+            <circle cx="-7" cy="0" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="7" cy="0" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="-7" cy="0" r="2" fill="#0f172a"/>
+            <circle cx="7" cy="0" r="2" fill="#0f172a"/>
+            <path d="M-7 10 Q0 6 7 10" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+          </g>`
+      },
+      {
+        id: 'm2',
+        name: '墨墨深海章',
+        baseX: 468, baseY: 250,
+        ampX: 20, ampY: 16, speed: 1.25, phase: 2.1,
+        svg: `
+          <g class="monster-body-anim">
+            <!-- 觸手 -->
+            <path d="M-18 14 Q-26 26 -14 28 Q-6 22 -8 14" fill="#9333ea" stroke="#4c1d95" stroke-width="2"/>
+            <path d="M-6 15 Q-10 29 0 28 Q6 26 2 15" fill="#a855f7" stroke="#4c1d95" stroke-width="2"/>
+            <path d="M6 15 Q8 29 18 26 Q24 22 16 14" fill="#9333ea" stroke="#4c1d95" stroke-width="2"/>
+            <!-- 圓滾頭 -->
+            <circle cx="0" cy="0" r="21" fill="#a855f7" stroke="#4c1d95" stroke-width="2.5"/>
+            <circle cx="-8" cy="-8" r="4" fill="#d8b4fe" opacity="0.7"/>
+            <!-- 霸氣小怒眉 -->
+            <line x1="-12" y1="-6" x2="-4" y2="-3" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="12" y1="-6" x2="4" y2="-3" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="-7" cy="2" r="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="7" cy="2" r="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="-7" cy="2" r="1.8" fill="#0f172a"/>
+            <circle cx="7" cy="2" r="1.8" fill="#0f172a"/>
+            <circle cx="0" cy="11" r="4" fill="#581c87"/>
+          </g>`
+      },
+      {
+        id: 'm3',
+        name: '刺刺藍鯊怪',
+        baseX: 670, baseY: 295,
+        ampX: 18, ampY: 20, speed: 1.4, phase: 4.2,
+        svg: `
+          <g class="monster-body-anim">
+            <!-- 背鰭與尾鰭 -->
+            <polygon points="-4,-18 4,-30 12,-14" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+            <polygon points="20,4 34,-8 32,16" fill="#0369a1" stroke="#0c4a6e" stroke-width="2"/>
+            <!-- 身體 -->
+            <ellipse cx="0" cy="2" rx="24" ry="17" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="2.5"/>
+            <ellipse cx="-2" cy="10" rx="18" ry="8" fill="#e0f2fe"/>
+            <!-- 眼睛 -->
+            <circle cx="-11" cy="-2" r="4.2" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="-12" cy="-2" r="2" fill="#0f172a"/>
+            <!-- 可愛鋸齒牙 -->
+            <path d="M-20 8 L-15 12 L-11 8 L-7 12 L-3 8" fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+          </g>`
+      }
+    ];
 
+    /* ============================================================
+       4. 狀態變數與 localStorage Key
+    ============================================================ */
+    const STORAGE_KEY = 'one_piece_g1_state_v3';
     let progress = { detective: false, math: false, chinese: false };
     let currentCaptainId = 'strawhat';
-    let currentIslandId = null;
+    let captainName = '';
     let soundEnabled = true;
-    let audioCtx = null;
+    let monstersDefeated = 0; // 0 ~ 3
+    let monsters = [];
+    let selectedMonsterId = null;
 
-    // 船隻位置與拖曳狀態
-    let shipPos = { x: 122, y: 308 };
+    let shipPos = { x: 162, y: 298 }; // 初始停泊於出發港木棧橋右側海面
     let shipFacing = 1; // 1 朝右, -1 朝左
     let isDragging = false;
     let dragPointerId = null;
     let dragMoved = false;
-    let lastNearIslandId = null;
-    let lastRippleTime = 0;
     let isAutoSailing = false;
+    let modalCooldownUntil = 0;
+    let currentIslandId = null;
+
+    let lastLaserTime = 0;
+    let laserHoldInterval = null;
+    let lastRippleTime = 0;
+    let lastBumpTime = 0;
 
     const svgEl = document.getElementById('adventureMap');
     const shipEl = document.getElementById('pirateShip');
     const shipFlipGroup = document.getElementById('shipFlipGroup');
+    const monsterLayer = document.getElementById('monsterLayer');
+    const laserLayer = document.getElementById('laserLayer');
+    const floatTextLayer = document.getElementById('floatTextLayer');
     const rippleLayer = document.getElementById('rippleLayer');
-    const dockPrompt = document.getElementById('dockPrompt');
-    const dockPromptText = document.getElementById('dockPromptText');
 
     /* ============================================================
-       3. Web Audio API 合成音效
+       5. Web Audio API 合成音效
     ============================================================ */
+    let audioCtx = null;
     function initAudio() {
       if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    function playTone(freq, duration = 0.15, type = 'sine', volume = 0.1) {
+    function playTone(freq, dur = 0.14, type = 'sine', vol = 0.09, endFreq = null) {
       if (!soundEnabled) return;
       initAudio();
       if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      osc.start(now);
+      osc.stop(now + dur);
     }
 
-    function playSwitchCaptainSound() {
-      playTone(587.33, 0.1, 'triangle', 0.1);
-      setTimeout(() => playTone(783.99, 0.14, 'triangle', 0.1), 80);
+    function playLaserSound() {
+      playTone(980, 0.16, 'sawtooth', 0.08, 220);
+      playTone(1320, 0.1, 'triangle', 0.06, 480);
     }
-    function playDockHintSound() {
-      playTone(659.25, 0.12, 'sine', 0.08);
+    function playMonsterHitSound() {
+      playTone(260, 0.12, 'square', 0.08, 120);
     }
-    function playSailSound() {
-      playTone(440, 0.12, 'triangle', 0.09);
-      setTimeout(() => playTone(554.37, 0.14, 'triangle', 0.09), 90);
+    function playMonsterKOSound() {
+      playTone(440, 0.1, 'square', 0.09, 180);
+      setTimeout(() => playTone(660, 0.12, 'triangle', 0.1, 880), 80);
+      setTimeout(() => playTone(880, 0.18, 'sine', 0.11), 160);
+    }
+    function playUnlockFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        setTimeout(() => playTone(n, 0.24, 'triangle', 0.12), i * 110);
+      });
+    }
+    function playBounceSound() {
+      playTone(300, 0.15, 'sine', 0.09, 180);
     }
     function playGemSound() {
-      playTone(523.25, 0.14, 'sine', 0.12);
-      setTimeout(() => playTone(659.25, 0.14, 'sine', 0.12), 100);
-      setTimeout(() => playTone(783.99, 0.26, 'sine', 0.14), 200);
-    }
-    function playFanfare() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
-        setTimeout(() => playTone(n, 0.28, 'triangle', 0.14), i * 130);
-      });
+      playTone(587.33, 0.14, 'sine', 0.11);
+      setTimeout(() => playTone(783.99, 0.14, 'sine', 0.11), 100);
+      setTimeout(() => playTone(1046.5, 0.26, 'sine', 0.13), 200);
     }
 
     /* ============================================================
-       4. 船長角色選擇系統
+       6. 存檔 / 讀檔
+    ============================================================ */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress,
+          currentCaptainId,
+          captainName,
+          soundEnabled,
+          monstersDefeated
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data.progress) {
+            progress = {
+              detective: Boolean(data.progress.detective),
+              math: Boolean(data.progress.math),
+              chinese: Boolean(data.progress.chinese)
+            };
+          }
+          if (data.currentCaptainId && CAPTAINS.some(c => c.id === data.currentCaptainId)) {
+            currentCaptainId = data.currentCaptainId;
+          }
+          if (typeof data.captainName === 'string') captainName = data.captainName;
+          if (typeof data.soundEnabled === 'boolean') soundEnabled = data.soundEnabled;
+          if (typeof data.monstersDefeated === 'number') {
+            monstersDefeated = Math.max(0, Math.min(3, data.monstersDefeated));
+          }
+        }
+      } catch (e) {}
+
+      document.getElementById('captainNameInput').value = captainName;
+      document.getElementById('certDisplayName').textContent = captainName || '小小冒險家';
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? '音效開' : '音效關';
+
+      renderCaptainSelector();
+      updateShipCaptain();
+      updateShipTransform(0);
+
+      // 若已全部通關或已打敗 3 隻海怪，不再重複生成；否則生成剩餘海怪
+      if (getClearedCount() === 3 || monstersDefeated >= 3) {
+        monsters = [];
+        renderMonsters();
+      } else {
+        spawnMonstersWave(3 - monstersDefeated, false);
+      }
+
+      renderAllUI();
+    }
+
+    function getClearedCount() {
+      return ['detective', 'math', 'chinese'].filter(k => progress[k]).length;
+    }
+
+    /* ============================================================
+       7. 船長角色選擇器
     ============================================================ */
     function getCaptainById(id) {
       return CAPTAINS.find(c => c.id === id) || CAPTAINS[0];
     }
 
     function renderCaptainSelector() {
-      const container = document.getElementById('captainSelector');
-      container.innerHTML = CAPTAINS.map(c => `
+      const box = document.getElementById('captainSelector');
+      box.innerHTML = CAPTAINS.map(c => `
         <button type="button" data-captain="${c.id}"
-          class="captain-btn ${c.id === currentCaptainId ? 'active' : 'bg-sky-50 hover:bg-sky-100 border-sky-200'} border-2 rounded-2xl px-2 py-1.5 flex items-center gap-1.5 text-left">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-white border border-amber-300 overflow-hidden">${c.svg}</div>
-          <span class="text-xs font-black text-sky-950 leading-tight truncate">${c.name}</span>
+          class="captain-btn ${c.id === currentCaptainId ? 'active' : 'bg-sky-50 hover:bg-sky-100 border-sky-200'} border-2 rounded-xl px-1.5 py-1 flex items-center gap-1.5 text-left">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full bg-white border border-amber-300 overflow-hidden">${c.svg}</div>
+          <span class="text-[11px] font-black text-sky-950 truncate">${c.name}</span>
         </button>
       `).join('');
 
-      container.querySelectorAll('button').forEach(btn => {
+      box.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           currentCaptainId = btn.dataset.captain;
-          try { localStorage.setItem(CAPTAIN_KEY, currentCaptainId); } catch (e) {}
-          updateShipCaptain();
+          saveState();
           renderCaptainSelector();
-          playSwitchCaptainSound();
+          updateShipCaptain();
+          playTone(659.25, 0.12, 'triangle', 0.09);
           const cap = getCaptainById(currentCaptainId);
-          document.getElementById('statusBanner').textContent = `${cap.name}掌舵出發！${cap.quote}`;
+          setStatus(`${cap.name}掌舵出發！${cap.quote}`);
         });
       });
     }
@@ -1122,13 +1312,313 @@
     function updateShipCaptain() {
       const cap = getCaptainById(currentCaptainId);
       const slot = document.getElementById('shipCaptainSlot');
-      // 在 SVG 船上駕駛位直接渲染縮放後的 Q 版人物
-      slot.innerHTML = `<g transform="translate(-19, -22) scale(0.6)">${cap.svg.replace(/<\/?svg[^>]*>/g, '')}</g>`;
+      slot.innerHTML = `<g transform="translate(-17, -20) scale(0.54)">${cap.svg.replace(/<\/?svg[^>]*>/g, '')}</g>`;
     }
 
     /* ============================================================
-       5. 船隻位置更新、水花波紋與靠近感應
+       8. 海怪生成、巡邏動畫、準星鎖定與雷射戰鬥系統
     ============================================================ */
+    function spawnMonstersWave(count = 3, resetCounter = true) {
+      if (resetCounter) monstersDefeated = 0;
+      monsters = MONSTER_TEMPLATES.slice(0, count).map(tpl => ({
+        ...tpl,
+        x: tpl.baseX,
+        y: tpl.baseY,
+        hp: 3,
+        maxHp: 3,
+        alive: true,
+        hitUntil: 0
+      }));
+      selectedMonsterId = monsters.length > 0 ? monsters[0].id : null;
+      renderMonsters();
+      renderAllUI();
+      saveState();
+      if (resetCounter) {
+        setStatus('👾 3 隻海怪出現在航道上！點海怪或按「⚡ 發射雷射」打敗牠們！');
+      }
+    }
+
+    function getNearestAliveMonster() {
+      const alive = monsters.filter(m => m.alive);
+      if (alive.length === 0) return null;
+      if (selectedMonsterId) {
+        const picked = alive.find(m => m.id === selectedMonsterId);
+        if (picked) return picked;
+      }
+      let best = alive[0];
+      let minDist = Math.hypot(shipPos.x - best.x, shipPos.y - best.y);
+      alive.forEach(m => {
+        const d = Math.hypot(shipPos.x - m.x, shipPos.y - m.y);
+        if (d < minDist) { minDist = d; best = m; }
+      });
+      return best;
+    }
+
+    function renderMonsters() {
+      const target = getNearestAliveMonster();
+      monsterLayer.innerHTML = monsters.filter(m => m.alive).map(m => {
+        const isLocked = target && target.id === m.id;
+        const hpRatio = m.hp / m.maxHp;
+        return `
+          <g id="monster-${m.id}" class="monster-group" transform="translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)})" data-mid="${m.id}">
+            <!-- 自動鎖定準星 -->
+            ${isLocked ? `
+              <g class="reticle-ring" pointer-events="none">
+                <circle cx="0" cy="0" r="35" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-dasharray="8 6"/>
+                <line x1="-40" y1="0" x2="-30" y2="0" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                <line x1="30" y1="0" x2="40" y2="0" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                <line x1="0" y1="-40" x2="0" y2="-30" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                <line x1="0" y1="30" x2="0" y2="40" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            ` : ''}
+            ${m.svg}
+            <!-- 小型血條（HP = 3） -->
+            <g transform="translate(0, -35)" pointer-events="none">
+              <rect x="-20" y="-4" width="40" height="8" rx="4" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+              <rect x="-18" y="-2" width="${(36 * hpRatio).toFixed(1)}" height="4" rx="2" fill="${m.hp === 1 ? '#ef4444' : '#22c55e'}"/>
+            </g>
+            <!-- 手指友善點擊射擊熱區 -->
+            <circle cx="0" cy="0" r="38" fill="transparent"/>
+          </g>
+        `;
+      }).join('');
+
+      monsterLayer.querySelectorAll('.monster-group').forEach(g => {
+        g.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const mid = g.dataset.mid;
+          selectedMonsterId = mid;
+          fireLaserAt(mid);
+        });
+      });
+    }
+
+    // 連續巡邏動畫迴圈 + 碰撞偵測
+    function monsterLoop(now) {
+      const t = now * 0.001;
+      let anyAlive = false;
+
+      monsters.forEach(m => {
+        if (!m.alive) return;
+        anyAlive = true;
+        m.x = m.baseX + Math.sin(t * m.speed + m.phase) * m.ampX;
+        m.y = m.baseY + Math.cos(t * m.speed * 0.85 + m.phase) * m.ampY;
+
+        const el = document.getElementById(`monster-${m.id}`);
+        if (el) {
+          el.setAttribute('transform', `translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)})`);
+          el.classList.toggle('monster-hit', now < m.hitUntil);
+        }
+
+        // 友善碰撞：泡泡護盾彈開船隻（不會 Game Over）
+        if (!isDragging && !isAutoSailing) {
+          const dist = Math.hypot(shipPos.x - m.x, shipPos.y - m.y);
+          if (dist < 48 && now - lastBumpTime > 900) {
+            lastBumpTime = now;
+            const angle = Math.atan2(shipPos.y - m.y, shipPos.x - m.x);
+            shipPos = clampToOcean(m.x + Math.cos(angle) * 68, m.y + Math.sin(angle) * 68);
+            updateShipTransform(0);
+            spawnWaterRipple(shipPos.x, shipPos.y);
+            playBounceSound();
+            setStatus('哇！海怪擋路囉！快發射雷射打敗牠！');
+          }
+        }
+      });
+
+      requestAnimationFrame(monsterLoop);
+    }
+
+    function spawnFloatText(x, y, text, color = '#fef08a') {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      el.setAttribute('x', x.toFixed(1));
+      el.setAttribute('y', (y - 18).toFixed(1));
+      el.setAttribute('text-anchor', 'middle');
+      el.setAttribute('fill', color);
+      el.setAttribute('stroke', '#0f172a');
+      el.setAttribute('stroke-width', '3');
+      el.setAttribute('paint-order', 'stroke');
+      el.setAttribute('font-size', '20');
+      el.setAttribute('font-weight', '900');
+      el.setAttribute('class', 'float-text');
+      el.textContent = text;
+      floatTextLayer.appendChild(el);
+      setTimeout(() => el.remove(), 750);
+    }
+
+    function drawLaserBeam(x1, y1, x2, y2) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('filter', 'url(#laserGlow)');
+
+      const outer = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      outer.setAttribute('x1', x1); outer.setAttribute('y1', y1);
+      outer.setAttribute('x2', x2); outer.setAttribute('y2', y2);
+      outer.setAttribute('stroke', '#22d3ee');
+      outer.setAttribute('stroke-width', '12');
+      outer.setAttribute('stroke-linecap', 'round');
+
+      const inner = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      inner.setAttribute('x1', x1); inner.setAttribute('y1', y1);
+      inner.setAttribute('x2', x2); inner.setAttribute('y2', y2);
+      inner.setAttribute('stroke', '#ffffff');
+      inner.setAttribute('stroke-width', '4.5');
+      inner.setAttribute('stroke-linecap', 'round');
+
+      const muzzle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      muzzle.setAttribute('cx', x1); muzzle.setAttribute('cy', y1); muzzle.setAttribute('r', '10');
+      muzzle.setAttribute('fill', '#fef08a');
+
+      const hitSpark = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      hitSpark.setAttribute('cx', x2); hitSpark.setAttribute('cy', y2); hitSpark.setAttribute('r', '18');
+      hitSpark.setAttribute('fill', '#fef08a'); hitSpark.setAttribute('opacity', '0.9');
+
+      g.append(outer, inner, muzzle, hitSpark);
+      laserLayer.appendChild(g);
+      setTimeout(() => g.remove(), 170);
+    }
+
+    function fireLaserAt(monsterId = null) {
+      const now = performance.now();
+      if (now - lastLaserTime < 220) return;
+      lastLaserTime = now;
+
+      let target = monsterId ? monsters.find(m => m.id === monsterId && m.alive) : getNearestAliveMonster();
+      // 若場上沒有海怪，朝前方海面射出一發帥氣演示雷射
+      if (!target) {
+        const startX = shipPos.x + shipFacing * 36;
+        const startY = shipPos.y - 5;
+        drawLaserBeam(startX, startY, startX + shipFacing * 130, startY);
+        playLaserSound();
+        setStatus('✨ 目前海域很安全！可以直接點選島嶼登陸囉！');
+        return;
+      }
+
+      // 船頭自動轉向目標
+      shipFacing = target.x >= shipPos.x ? 1 : -1;
+      updateShipTransform(0);
+
+      const startX = shipPos.x + shipFacing * 38;
+      const startY = shipPos.y - 5;
+      drawLaserBeam(startX, startY, target.x, target.y);
+      playLaserSound();
+
+      target.hp -= 1;
+      target.hitUntil = now + 150;
+
+      if (target.hp > 0) {
+        playMonsterHitSound();
+        spawnFloatText(target.x, target.y, '-1', '#fef08a');
+        renderMonsters();
+      } else {
+        target.alive = false;
+        monstersDefeated = Math.min(3, monstersDefeated + 1);
+        playMonsterKOSound();
+        spawnFloatText(target.x, target.y, 'KO! +1', '#4ade80');
+        spawnWaterRipple(target.x, target.y);
+        spawnWaterRipple(target.x + 12, target.y - 8);
+        selectedMonsterId = null;
+        renderMonsters();
+        renderAllUI();
+        saveState();
+
+        if (monstersDefeated >= 3) {
+          playUnlockFanfare();
+          launchConfetti(90);
+          setStatus('🎉 太棒了！打敗 3 隻海怪，島嶼結界已解除，快靠岸登島吧！');
+        } else {
+          setStatus(`漂亮！已打敗 ${monstersDefeated}/3 隻海怪，再打敗 ${3 - monstersDefeated} 隻就能登島！`);
+        }
+      }
+    }
+
+    /* ============================================================
+       9. 島嶼存取與「打敗 3 隻才能上島」封印機制
+    ============================================================ */
+    function isIslandUnlocked(islandId) {
+      if (islandId === 'treasure') return getClearedCount() === 3;
+      if (progress[islandId]) return true; // 已通關島嶼隨時可重玩
+      return monstersDefeated >= 3;
+    }
+
+    function tryAccessIsland(islandId) {
+      if (isAutoSailing) return;
+      const target = ISLANDS[islandId];
+      if (!target) return;
+
+      if (islandId === 'treasure' && getClearedCount() < 3) {
+        playBounceSound();
+        setStatus(`🔒 寶藏島還鎖著！再收集 ${3 - getClearedCount()} 顆寶石就能領取證書！`);
+        return;
+      }
+
+      if (!isIslandUnlocked(islandId)) {
+        const remain = Math.max(1, 3 - monstersDefeated);
+        playBounceSound();
+        // 柔和彈開船隻至安全距離
+        const angle = Math.atan2(shipPos.y - target.y, shipPos.x - target.x);
+        shipPos = clampToOcean(target.x + Math.cos(angle) * 96, target.y + Math.sin(angle) * 96);
+        updateShipTransform(0);
+        spawnWaterRipple(shipPos.x, shipPos.y);
+        setStatus(`海域還有 ${remain} 隻海怪！點牠或按『⚡ 發射雷射』打敗 3 隻就能登島！`);
+        return;
+      }
+
+      sailToIsland(islandId);
+    }
+
+    function sailToIsland(islandId) {
+      const target = ISLANDS[islandId];
+      if (!target) return;
+      isAutoSailing = true;
+
+      const startX = shipPos.x;
+      const startY = shipPos.y;
+      const endX = target.dockX;
+      const endY = target.dockY;
+      shipFacing = endX >= startX ? 1 : -1;
+
+      const duration = 520;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        shipPos.x = startX + (endX - startX) * ease;
+        shipPos.y = startY + (endY - startY) * ease - Math.sin(t * Math.PI) * 18;
+        updateShipTransform(0);
+        spawnWaterRipple(shipPos.x, shipPos.y);
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          isAutoSailing = false;
+          if (islandId === 'treasure') {
+            openCertificateModal();
+          } else {
+            openIslandModal(islandId);
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ============================================================
+       10. Pointer Events 拖曳船隻航行 + 靠岸感應
+    ============================================================ */
+    function clientToSvgPoint(clientX, clientY) {
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      const ctm = svgEl.getScreenCTM();
+      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: shipPos.x, y: shipPos.y };
+    }
+
+    function clampToOcean(x, y) {
+      return {
+        x: Math.max(46, Math.min(1054, x)),
+        y: Math.max(54, Math.min(488, y))
+      };
+    }
+
     function updateShipTransform(tiltDeg = 0) {
       shipEl.setAttribute('transform', `translate(${shipPos.x.toFixed(1)}, ${shipPos.y.toFixed(1)})`);
       shipFlipGroup.setAttribute('transform', `scale(${shipFacing}, 1) rotate(${tiltDeg.toFixed(1)})`);
@@ -1136,18 +1626,18 @@
 
     function spawnWaterRipple(x, y) {
       const now = performance.now();
-      if (now - lastRippleTime < 65) return;
+      if (now - lastRippleTime < 68) return;
       lastRippleTime = now;
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('cx', x.toFixed(1));
-      circle.setAttribute('cy', (y + 20).toFixed(1));
-      circle.setAttribute('r', '10');
-      circle.setAttribute('fill', 'none');
-      circle.setAttribute('stroke', 'rgba(255,255,255,0.8)');
-      circle.setAttribute('stroke-width', '3');
-      circle.setAttribute('class', 'water-ripple');
-      rippleLayer.appendChild(circle);
-      setTimeout(() => circle.remove(), 680);
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x.toFixed(1));
+      c.setAttribute('cy', (y + 18).toFixed(1));
+      c.setAttribute('r', '9');
+      c.setAttribute('fill', 'none');
+      c.setAttribute('stroke', 'rgba(255,255,255,0.82)');
+      c.setAttribute('stroke-width', '2.8');
+      c.setAttribute('class', 'water-ripple');
+      rippleLayer.appendChild(c);
+      setTimeout(() => c.remove(), 640);
     }
 
     function getNearestIsland(x, y) {
@@ -1161,46 +1651,6 @@
         }
       });
       return best;
-    }
-
-    function updateProximityHighlight(nearIsland) {
-      Object.keys(ISLANDS).forEach(id => {
-        const el = document.getElementById(`island-${id}`);
-        if (el) el.classList.toggle('is-near', nearIsland && nearIsland.id === id);
-      });
-
-      if (nearIsland) {
-        dockPrompt.classList.remove('hidden');
-        dockPromptText.textContent = nearIsland.id === 'treasure'
-          ? (getClearedCount() === 3 ? '放開即可開啟黃金寶藏島！' : `還差 ${3 - getClearedCount()} 顆寶石才能開啟！`)
-          : `放開即可登陸 ${nearIsland.title}！`;
-        if (lastNearIslandId !== nearIsland.id) {
-          lastNearIslandId = nearIsland.id;
-          playDockHintSound();
-        }
-      } else {
-        dockPrompt.classList.add('hidden');
-        lastNearIslandId = null;
-      }
-    }
-
-    /* ============================================================
-       6. 重點 3：Pointer Events 滑鼠／觸控精準拖曳船隻
-       使用 svg.getScreenCTM().inverse() 確保 RWD 與縮放絕不偏移
-    ============================================================ */
-    function clientToSvgPoint(clientX, clientY) {
-      const pt = svgEl.createSVGPoint();
-      pt.x = clientX;
-      pt.y = clientY;
-      const ctm = svgEl.getScreenCTM();
-      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: shipPos.x, y: shipPos.y };
-    }
-
-    function clampToOcean(x, y) {
-      return {
-        x: Math.max(48, Math.min(1052, x)),
-        y: Math.max(58, Math.min(486, y))
-      };
     }
 
     shipEl.addEventListener('pointerdown', (e) => {
@@ -1221,20 +1671,18 @@
       const pt = clientToSvgPoint(e.clientX, e.clientY);
       const next = clampToOcean(pt.x, pt.y);
       const dx = next.x - shipPos.x;
-
-      if (Math.abs(dx) > 1.5) {
-        shipFacing = dx > 0 ? 1 : -1;
-        dragMoved = true;
-      }
-      if (Math.hypot(dx, next.y - shipPos.y) > 2) dragMoved = true;
+      if (Math.abs(dx) > 1.5) shipFacing = dx > 0 ? 1 : -1;
+      if (Math.hypot(dx, next.y - shipPos.y) > 3) dragMoved = true;
 
       shipPos = next;
-      const tilt = Math.max(-8, Math.min(8, dx * 0.45));
-      updateShipTransform(tilt);
+      updateShipTransform(Math.max(-8, Math.min(8, dx * 0.45)));
       spawnWaterRipple(shipPos.x, shipPos.y);
 
       const near = getNearestIsland(shipPos.x, shipPos.y);
-      updateProximityHighlight(near);
+      Object.keys(ISLANDS).forEach(id => {
+        const el = document.getElementById(`island-${id}`);
+        if (el) el.classList.toggle('is-near', near && near.id === id && isIslandUnlocked(id));
+      });
     });
 
     function endDrag(e) {
@@ -1245,21 +1693,28 @@
       updateShipTransform(0);
 
       const near = getNearestIsland(shipPos.x, shipPos.y);
-      updateProximityHighlight(null);
+      Object.keys(ISLANDS).forEach(id => {
+        const el = document.getElementById(`island-${id}`);
+        if (el) el.classList.remove('is-near');
+      });
 
-      if (near && dragMoved) {
-        sailToIsland(near.id);
+      if (near && dragMoved && performance.now() > modalCooldownUntil) {
+        tryAccessIsland(near.id);
       }
     }
-
     svgEl.addEventListener('pointerup', endDrag);
     svgEl.addEventListener('pointercancel', endDrag);
 
-    // 鍵盤方向鍵 / WASD 移動船隻
+    // 鍵盤控制：方向鍵 / WASD 移動 + Space / F / J 發射雷射
     window.addEventListener('keydown', (e) => {
-      if (isDragging || isAutoSailing) return;
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-      const step = 22;
+      if (e.code === 'Space' || e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        fireLaserAt();
+        return;
+      }
+      if (isDragging || isAutoSailing) return;
+      const step = 20;
       let dx = 0, dy = 0;
       if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') dx = -step;
       if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') dx = step;
@@ -1272,142 +1727,102 @@
       shipPos = clampToOcean(shipPos.x + dx, shipPos.y + dy);
       updateShipTransform(0);
       spawnWaterRipple(shipPos.x, shipPos.y);
-      const near = getNearestIsland(shipPos.x, shipPos.y);
-      updateProximityHighlight(near);
     });
 
     /* ============================================================
-       7. 平滑航行並停泊於島嶼旁（不遮擋島名文字）
+       11. UI 更新
     ============================================================ */
-    function sailToIsland(islandId) {
-      if (isAutoSailing) return;
-      const target = ISLANDS[islandId];
-      if (!target) return;
+    function setStatus(msg) {
+      document.getElementById('statusBanner').textContent = msg;
+    }
 
-      isAutoSailing = true;
-      playSailSound();
+    function renderAllUI() {
+      const gems = getClearedCount();
+      document.getElementById('gemCountText').textContent = `${gems}/3`;
+      document.getElementById('badge-treasure').textContent = `${gems}/3 寶石`;
 
-      const startX = shipPos.x;
-      const startY = shipPos.y;
-      const endX = target.dockX;
-      const endY = target.dockY;
-      shipFacing = endX >= startX ? 1 : -1;
+      // 海怪討伐 UI
+      const mText = document.getElementById('monsterCountText');
+      const mBox = document.getElementById('monsterStatusBox');
+      const unlockBadge = document.getElementById('unlockBadge');
+      mText.textContent = `${monstersDefeated}/3`;
 
-      const duration = 560;
-      const startTime = performance.now();
-
-      function frame(now) {
-        const t = Math.min((now - startTime) / duration, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        shipPos.x = startX + (endX - startX) * ease;
-        shipPos.y = startY + (endY - startY) * ease - Math.sin(t * Math.PI) * 20;
-        updateShipTransform(0);
-        spawnWaterRipple(shipPos.x, shipPos.y);
-
-        if (t < 1) {
-          requestAnimationFrame(frame);
+      document.querySelectorAll('[data-micon]').forEach((el, idx) => {
+        if (idx < monstersDefeated) {
+          el.textContent = '⭐';
+          el.className = 'w-6 h-6 rounded-full border border-amber-500 bg-amber-300 flex items-center justify-center text-[11px] shadow-sm transition-all';
         } else {
-          isAutoSailing = false;
-          if (islandId === 'treasure') {
-            handleTreasureClick();
-          } else {
-            openIslandModal(islandId);
-          }
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    /* ============================================================
-       8. 進度存取與介面渲染
-    ============================================================ */
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          progress = {
-            detective: Boolean(parsed.detective),
-            math: Boolean(parsed.math),
-            chinese: Boolean(parsed.chinese)
-          };
-        }
-        const savedCap = localStorage.getItem(CAPTAIN_KEY);
-        if (savedCap && CAPTAINS.some(c => c.id === savedCap)) currentCaptainId = savedCap;
-
-        const savedName = localStorage.getItem(NAME_KEY);
-        if (savedName) {
-          document.getElementById('captainNameInput').value = savedName;
-          document.getElementById('certDisplayName').textContent = savedName;
-        }
-      } catch (e) {}
-
-      renderCaptainSelector();
-      updateShipCaptain();
-      updateShipTransform(0);
-      renderProgressUI();
-    }
-
-    function saveProgress() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
-    }
-
-    function getClearedCount() {
-      return ['detective', 'math', 'chinese'].filter(k => progress[k]).length;
-    }
-
-    function renderProgressUI() {
-      const count = getClearedCount();
-      document.getElementById('progressText').textContent = `${count} / 3`;
-      document.getElementById('progressBar').style.width = `${(count / 3) * 100}%`;
-      document.getElementById('badge-treasure').textContent = `${count} / 3 寶石`;
-
-      ['detective', 'math', 'chinese'].forEach(key => {
-        const done = progress[key];
-        const gemEl = document.querySelector(`[data-gem="${key}"]`);
-        const flagEl = document.getElementById(`flag-${key}`);
-        const glowEl = document.getElementById(`glow-${key}`);
-        const badgeEl = document.getElementById(`badge-${key}`);
-
-        if (done) {
-          gemEl.className = 'w-7 h-7 rounded-full border-2 border-amber-500 bg-gradient-to-br from-yellow-200 to-amber-400 flex items-center justify-center text-xs shadow scale-110 transition-all duration-300';
-          flagEl.classList.remove('hidden');
-          glowEl.classList.remove('hidden');
-          badgeEl.textContent = '💎 已通關';
-          badgeEl.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-400';
-        } else {
-          gemEl.className = 'w-7 h-7 rounded-full border-2 border-slate-300 bg-slate-200 flex items-center justify-center text-xs opacity-60 transition-all duration-300';
-          flagEl.classList.add('hidden');
-          glowEl.classList.add('hidden');
-          badgeEl.textContent = '未通關';
-          badgeEl.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          el.textContent = '👾';
+          el.className = 'w-6 h-6 rounded-full border border-rose-300 bg-rose-100 flex items-center justify-center text-[11px] transition-all';
         }
       });
 
-      const treasureIsland = document.getElementById('island-treasure');
-      const treasureLabel = document.getElementById('treasureLabel');
-      const chestInside = document.getElementById('chestTreasureInside');
-      const chestLid = document.getElementById('chestLid');
-      const cardDesc = document.getElementById('treasureCardDesc');
-
-      if (count === 3) {
-        treasureIsland.classList.add('treasure-unlocked');
-        treasureLabel.textContent = '寶藏島（已開啟！）';
-        chestInside.classList.remove('hidden');
-        chestLid.setAttribute('d', 'M-28 -12 Q0 -48 28 -12 Z');
-        cardDesc.textContent = '🎉 已全部通關！快領取專屬榮譽證書！';
-        document.getElementById('statusBanner').textContent = '🎉 集滿 3 顆寶石了！快到「黃金寶藏島」開啟大秘寶！';
+      if (monstersDefeated >= 3 || gems === 3) {
+        mBox.className = 'bg-emerald-50 border-2 border-emerald-400 rounded-2xl px-2.5 py-1 flex items-center gap-1.5 shadow-inner transition-colors';
+        mText.className = 'text-xs font-black text-emerald-700';
+        unlockBadge.classList.remove('hidden');
       } else {
-        treasureIsland.classList.remove('treasure-unlocked');
-        treasureLabel.textContent = `🔒 寶藏島 (${count}/3)`;
-        chestInside.classList.add('hidden');
+        mBox.className = 'bg-rose-50 border-2 border-rose-300 rounded-2xl px-2.5 py-1 flex items-center gap-1.5 shadow-inner transition-colors';
+        mText.className = 'text-xs font-black text-rose-600';
+        unlockBadge.classList.add('hidden');
+      }
+
+      // 3 座學習島嶼狀態
+      ['detective', 'math', 'chinese'].forEach(key => {
+        const done = progress[key];
+        const unlocked = isIslandUnlocked(key);
+        const islandEl = document.getElementById(`island-${key}`);
+        const sealEl = document.getElementById(`seal-${key}`);
+        const lockEl = document.getElementById(`lock-${key}`);
+        const flagEl = document.getElementById(`flag-${key}`);
+        const glowEl = document.getElementById(`glow-${key}`);
+        const badgeEl = document.getElementById(`badge-${key}`);
+        const gemEl = document.querySelector(`[data-gem="${key}"]`);
+
+        islandEl.classList.toggle('is-unlocked', unlocked);
+        sealEl.classList.toggle('hidden', unlocked);
+        lockEl.classList.toggle('hidden', unlocked);
+        const lockTxt = lockEl.querySelector('.lock-progress-txt');
+        if (lockTxt) lockTxt.textContent = `🔒${monstersDefeated}/3`;
+
+        if (done) {
+          gemEl.className = 'w-6 h-6 rounded-full border border-amber-500 bg-gradient-to-br from-yellow-200 to-amber-400 flex items-center justify-center text-[11px] shadow scale-110 transition-all';
+          flagEl.classList.remove('hidden');
+          glowEl.classList.remove('hidden');
+          badgeEl.textContent = '💎 已通關';
+          badgeEl.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-400';
+        } else {
+          gemEl.className = 'w-6 h-6 rounded-full border border-slate-300 bg-slate-200 flex items-center justify-center text-[11px] opacity-60 transition-all';
+          flagEl.classList.add('hidden');
+          glowEl.classList.add('hidden');
+          badgeEl.textContent = unlocked ? '可登島' : '結界中';
+          badgeEl.className = unlocked
+            ? 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'
+            : 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300';
+        }
+      });
+
+      // 寶藏島
+      const tEl = document.getElementById('island-treasure');
+      const tLabel = document.getElementById('treasureLabel');
+      const chestIn = document.getElementById('chestTreasureInside');
+      const chestLid = document.getElementById('chestLid');
+      if (gems === 3) {
+        tEl.classList.add('treasure-unlocked', 'is-unlocked');
+        tLabel.textContent = '🎉 寶藏島（已開啟）';
+        chestIn.classList.remove('hidden');
+        chestLid.setAttribute('d', 'M-28 -12 Q0 -48 28 -12 Z');
+        setStatus('🎉 集滿 3 顆寶石了！快到「寶藏島」開啟榮譽證書！');
+      } else {
+        tEl.classList.remove('treasure-unlocked', 'is-unlocked');
+        tLabel.textContent = `🔒 寶藏島 (${gems}/3)`;
+        chestIn.classList.add('hidden');
         chestLid.setAttribute('d', 'M-28 -12 Q0 -32 28 -12 Z');
-        cardDesc.textContent = `再收集 ${3 - count} 顆寶石即可開啟證書！`;
       }
     }
 
     /* ============================================================
-       9. 登島視窗與證書互動
+       12. 登島視窗 / 證書視窗 / 金色紙花
     ============================================================ */
     function openIslandModal(islandId) {
       currentIslandId = islandId;
@@ -1425,37 +1840,27 @@
       document.getElementById('modalCaptainName').textContent = `目前船長：${cap.name}`;
       document.getElementById('modalCaptainQuote').textContent = cap.quote;
       document.getElementById('copyToast').classList.add('hidden');
-      updateModalCollectButton();
+      updateCollectBtn();
 
-      const modal = document.getElementById('islandModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('islandModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
     function closeIslandModal() {
-      const modal = document.getElementById('islandModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('islandModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      modalCooldownUntil = performance.now() + 900;
     }
 
-    function updateModalCollectButton() {
+    function updateCollectBtn() {
       const btn = document.getElementById('modalCollectBtn');
       if (progress[currentIslandId]) {
-        btn.textContent = '✅ 已獲得寶石（點此取消）';
-        btn.className = 'btn-3d w-full bg-amber-500 hover:bg-amber-400 text-amber-950 font-black py-3 rounded-2xl shadow text-sm sm:text-base';
+        btn.textContent = '💎 已獲得寶石（點此取消）';
+        btn.className = 'btn-3d w-full bg-amber-500 hover:bg-amber-400 text-amber-950 font-black py-2.5 rounded-2xl shadow text-sm';
       } else {
-        btn.textContent = '💎 標記已通關／獲得寶石';
-        btn.className = 'btn-3d w-full bg-emerald-500 hover:bg-emerald-400 text-white font-black py-3 rounded-2xl shadow text-sm sm:text-base';
+        btn.textContent = '✅ 我完成挑戰了！領取寶石';
+        btn.className = 'btn-3d w-full bg-emerald-500 hover:bg-emerald-400 text-white font-black py-2.5 rounded-2xl shadow text-sm';
       }
-    }
-
-    function handleTreasureClick() {
-      if (getClearedCount() < 3) {
-        playTone(300, 0.16, 'square', 0.08);
-        document.getElementById('statusBanner').textContent = `🔒 還差 ${3 - getClearedCount()} 顆寶石才能開啟黃金寶藏島喔！`;
-        return;
-      }
-      openCertificateModal();
     }
 
     function openCertificateModal() {
@@ -1464,18 +1869,14 @@
       document.getElementById('certCaptainTitle').textContent = cap.name;
       const now = new Date();
       document.getElementById('certDate').textContent = `頒發日期：${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`;
-      playFanfare();
+      playUnlockFanfare();
       launchConfetti(160);
-      const modal = document.getElementById('certificateModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('certificateModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
 
-    /* ============================================================
-       10. Canvas 金色紙花慶祝特效
-    ============================================================ */
     const confettiCanvas = document.getElementById('confettiCanvas');
-    const ctx = confettiCanvas.getContext('2d');
+    const cctx = confettiCanvas.getContext('2d');
     let confettiPieces = [];
     let confettiRunning = false;
 
@@ -1491,11 +1892,11 @@
       for (let i = 0; i < count; i++) {
         confettiPieces.push({
           x: Math.random() * confettiCanvas.width,
-          y: -20 - Math.random() * 140,
-          w: 8 + Math.random() * 7,
+          y: -20 - Math.random() * 120,
+          w: 8 + Math.random() * 6,
           h: 6 + Math.random() * 6,
           vx: (Math.random() - 0.5) * 4,
-          vy: 3 + Math.random() * 5,
+          vy: 3 + Math.random() * 4.5,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 0.2,
           color: colors[Math.floor(Math.random() * colors.length)]
@@ -1508,31 +1909,52 @@
     }
 
     function animateConfetti() {
-      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       confettiPieces.forEach(p => {
         p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
       });
       confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
-      if (confettiPieces.length > 0) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        confettiRunning = false;
-      }
+      if (confettiPieces.length > 0) requestAnimationFrame(animateConfetti);
+      else confettiRunning = false;
     }
 
     /* ============================================================
-       11. 事件綁定與初始化
+       13. 事件綁定與啟動
     ============================================================ */
-    document.getElementById('island-detective').addEventListener('click', () => sailToIsland('detective'));
-    document.getElementById('island-math').addEventListener('click', () => sailToIsland('math'));
-    document.getElementById('island-chinese').addEventListener('click', () => sailToIsland('chinese'));
-    document.getElementById('island-treasure').addEventListener('click', () => sailToIsland('treasure'));
+    ['detective', 'math', 'chinese', 'treasure'].forEach(id => {
+      document.getElementById(`island-${id}`).addEventListener('click', () => {
+        tryAccessIsland(id);
+      });
+    });
+
+    // 右下角「⚡ 發射雷射」按鈕（支援按住連發）
+    const fireBtn = document.getElementById('fireLaserBtn');
+    const startHoldLaser = (e) => {
+      e.preventDefault();
+      fireLaserAt();
+      if (laserHoldInterval) clearInterval(laserHoldInterval);
+      laserHoldInterval = setInterval(() => fireLaserAt(), 240);
+    };
+    const stopHoldLaser = () => {
+      if (laserHoldInterval) {
+        clearInterval(laserHoldInterval);
+        laserHoldInterval = null;
+      }
+    };
+    fireBtn.addEventListener('pointerdown', startHoldLaser);
+    window.addEventListener('pointerup', stopHoldLaser);
+    window.addEventListener('pointercancel', stopHoldLaser);
+
+    document.getElementById('summonMonstersBtn').addEventListener('click', () => {
+      spawnMonstersWave(3, true);
+      playMonsterHitSound();
+    });
 
     document.getElementById('closeModalBtn').addEventListener('click', closeIslandModal);
     document.getElementById('islandModal').addEventListener('click', e => {
@@ -1541,17 +1963,28 @@
 
     document.getElementById('modalCollectBtn').addEventListener('click', () => {
       if (!currentIslandId) return;
-      const wasAllDone = getClearedCount() === 3;
-      progress[currentIslandId] = !progress[currentIslandId];
-      saveProgress();
-      renderProgressUI();
-      updateModalCollectButton();
-      if (progress[currentIslandId]) {
+      const wasDone = progress[currentIslandId];
+      progress[currentIslandId] = !wasDone;
+      saveState();
+      updateCollectBtn();
+
+      if (!wasDone) {
         playGemSound();
         launchConfetti(60);
-      }
-      if (!wasAllDone && getClearedCount() === 3) {
-        setTimeout(() => { closeIslandModal(); openCertificateModal(); }, 500);
+        const cleared = getClearedCount();
+        if (cleared === 3) {
+          monsters = [];
+          renderMonsters();
+          renderAllUI();
+          setTimeout(() => { closeIslandModal(); openCertificateModal(); }, 480);
+          return;
+        }
+        // 尚有其他未通關島嶼：回到地圖時重新召喚 3 隻海怪守護下一趟航程
+        closeIslandModal();
+        spawnMonstersWave(3, true);
+        setStatus('💎 獲得寶石！新的 3 隻海怪守護著下一座島嶼，繼續加油！');
+      } else {
+        renderAllUI();
       }
     });
 
@@ -1572,6 +2005,7 @@
       soundEnabled = !soundEnabled;
       document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
       document.getElementById('soundLabel').textContent = soundEnabled ? '音效開' : '音效關';
+      saveState();
       if (soundEnabled) playGemSound();
     });
 
@@ -1585,32 +2019,34 @@
     });
     document.getElementById('confirmResetBtn').addEventListener('click', () => {
       progress = { detective: false, math: false, chinese: false };
-      saveProgress();
-      renderProgressUI();
-      shipPos = { x: 122, y: 308 };
+      shipPos = { x: 162, y: 298 };
       shipFacing = 1;
       updateShipTransform(0);
+      spawnMonstersWave(3, true);
       const m = document.getElementById('resetModal');
       m.classList.add('hidden'); m.classList.remove('flex');
-      document.getElementById('statusBanner').textContent = '已重新啟航！拖曳帆船靠近島嶼放開即可登陸！';
     });
 
     document.getElementById('closeCertBtn').addEventListener('click', () => {
       const m = document.getElementById('certificateModal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      modalCooldownUntil = performance.now() + 900;
     });
     document.getElementById('celebrateAgainBtn').addEventListener('click', () => {
-      playFanfare();
+      playUnlockFanfare();
       launchConfetti(140);
     });
     document.getElementById('printCertBtn').addEventListener('click', () => window.print());
     document.getElementById('captainNameInput').addEventListener('input', e => {
-      const name = e.target.value.trim() || '小小冒險家';
-      document.getElementById('certDisplayName').textContent = name;
-      try { localStorage.setItem(NAME_KEY, e.target.value.trim()); } catch (err) {}
+      captainName = e.target.value.trim();
+      document.getElementById('certDisplayName').textContent = captainName || '小小冒險家';
+      saveState();
     });
 
-    window.addEventListener('DOMContentLoaded', loadState);
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      requestAnimationFrame(monsterLoop);
+    });
   </script>
 </body>
 </html>
