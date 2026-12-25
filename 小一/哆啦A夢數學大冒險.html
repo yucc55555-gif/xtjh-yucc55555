@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>哆啦A夢數學大冒險：時空秘密道具考驗</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 圓潤易讀繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       哆啦A夢經典晴空漫畫風格設計系統
+       ===================================================================== */
+    :root {
+      --sky: #009FE8;
+      --white: #FFFFFF;
+      --gold: #FFD200;
+      --red: #E60012;
+      --green: #34C759;
+      --cream: #FFFDF7;
+      --ink: #1B2A4A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Rounded Mplus 1c', sans-serif;
+      background-color: var(--sky);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: linear-gradient(180deg, #009FE8 0%, #56CCF2 58%, #34C759 58%, #28A745 100%);
+    }
+
+    .comic-card {
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .comic-card-sm {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .comic-btn {
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      font-weight: 900;
+      min-height: 52px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .comic-btn:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .comic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 動畫 */
+    @keyframes floatCloud {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(25px); }
+      100% { transform: translateX(-20px); }
+    }
+    @keyframes doraIdle {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-6px) scale(1.02, 0.98); }
+    }
+    @keyframes doraJump {
+      0%, 100% { transform: translateY(0); }
+      35% { transform: translateY(-26px) scale(1.08); }
+      70% { transform: translateY(-8px) scale(0.98); }
+    }
+    @keyframes doraSweat {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-4deg); }
+      40% { transform: translateX(8px) rotate(4deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes doraFlash {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(2.2) drop-shadow(0 0 18px #FFD200); }
+    }
+    @keyframes enemyHit {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(14px); filter: brightness(2.5); }
+      45% { transform: translateX(-12px); }
+      70% { transform: translateX(8px); }
+    }
+    @keyframes beamShoot {
+      0% { transform: translateX(-40px) scale(0.6); opacity: 1; }
+      100% { transform: translateX(180px) scale(1.4); opacity: 0; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes bossPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(230,0,18,0.5)); }
+      50% { filter: drop-shadow(0 0 22px rgba(255,210,0,0.95)); }
+    }
+
+    .anim-cloud { animation: floatCloud 10s ease-in-out infinite; }
+    .anim-idle { animation: doraIdle 2.4s ease-in-out infinite; }
+    .anim-jump { animation: doraJump 0.55s ease; }
+    .anim-sweat { animation: doraSweat 0.48s ease; }
+    .anim-flash { animation: doraFlash 0.6s ease; }
+    .anim-hit { animation: enemyHit 0.5s ease; }
+    .anim-beam { animation: beamShoot 0.55s ease-out forwards; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .anim-boss { animation: bossPulse 1.5s ease-in-out infinite; }
+
+    /* 時鐘平滑旋轉 */
+    .clock-hand {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 100px 100px;
+    }
+
+    /* 配對卡片樣式 */
+    .match-selected {
+      background: #FEF08A !important;
+      ring: 4px solid #E60012;
+      box-shadow: 0 0 0 4px #E60012, 0 4px 0 #1B2A4A !important;
+    }
+    .match-done {
+      background: #BBF7D0 !important;
+      border-color: #16A34A !important;
+      opacity: 0.92;
+    }
+    .match-wrong {
+      animation: doraSweat 0.35s ease;
+      background: #FECACA !important;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #E0F2FE; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #009FE8; border-radius: 10px; border: 2px solid #1B2A4A; }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- Canvas 彩帶噴射層 -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- 純 SVG 經典漫畫空地背景（陽光、飄雲、三根灰色水泥管、綠草地、任意門） -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- 陽光 -->
+    <svg class="absolute top-3 left-5 w-20 h-20 opacity-90" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="24" fill="#FFD200" stroke="#1B2A4A" stroke-width="4"/>
+      <g stroke="#FFD200" stroke-width="5" stroke-linecap="round">
+        <line x1="50" y1="8" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="92"/>
+        <line x1="8" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="92" y2="50"/>
+        <line x1="20" y1="20" x2="27" y2="27"/><line x1="73" y1="73" x2="80" y2="80"/>
+        <line x1="80" y1="20" x2="73" y2="27"/><line x1="27" y1="73" x2="20" y2="80"/>
+      </g>
+    </svg>
+    <!-- 飄雲 -->
+    <svg class="absolute top-6 left-1/4 w-32 h-16 opacity-95 anim-cloud" viewBox="0 0 120 60">
+      <path d="M22 48 C10 48 10 30 24 28 C28 12 52 10 60 22 C72 14 92 20 90 32 C104 34 102 48 88 48 Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="3"/>
+    </svg>
+    <svg class="absolute top-12 right-12 w-28 h-14 opacity-90 anim-cloud" style="animation-delay:-4s" viewBox="0 0 120 60">
+      <path d="M22 48 C10 48 10 30 24 28 C28 12 52 10 60 22 C72 14 92 20 90 32 C104 34 102 48 88 48 Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="3"/>
+    </svg>
+    <!-- 空地三根灰色水泥管 (左下角裝飾) -->
+    <svg class="absolute bottom-0 left-2 w-44 h-28 opacity-90 hidden sm:block" viewBox="0 0 180 110">
+      <ellipse cx="45" cy="82" rx="28" ry="24" fill="#94A3B8" stroke="#1B2A4A" stroke-width="4"/>
+      <ellipse cx="45" cy="82" rx="18" ry="15" fill="#475569" stroke="#1B2A4A" stroke-width="3"/>
+      <ellipse cx="102" cy="82" rx="28" ry="24" fill="#94A3B8" stroke="#1B2A4A" stroke-width="4"/>
+      <ellipse cx="102" cy="82" rx="18" ry="15" fill="#475569" stroke="#1B2A4A" stroke-width="3"/>
+      <ellipse cx="73" cy="44" rx="28" ry="24" fill="#CBD5E1" stroke="#1B2A4A" stroke-width="4"/>
+      <ellipse cx="73" cy="44" rx="18" ry="15" fill="#64748B" stroke="#1B2A4A" stroke-width="3"/>
+    </svg>
+    <!-- 任意門裝飾 (右下角) -->
+    <svg class="absolute bottom-0 right-4 w-24 h-36 opacity-90 hidden sm:block" viewBox="0 0 90 130">
+      <rect x="10" y="10" width="70" height="118" rx="4" fill="#FF79B0" stroke="#1B2A4A" stroke-width="4"/>
+      <rect x="18" y="18" width="54" height="106" fill="#FF4D94" stroke="#1B2A4A" stroke-width="3"/>
+      <circle cx="62" cy="72" r="5" fill="#FFD200" stroke="#1B2A4A" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- 右上角固定音效與導覽按鈕 -->
+  <div class="fixed top-3 right-3 z-40 flex items-center gap-2">
+    <button id="btn-mute" onclick="toggleMute()" class="comic-btn bg-[#FFD200] text-[#1B2A4A] px-3 py-1.5 text-sm flex items-center gap-1" style="min-height:42px;">
+      <span id="mute-icon">🔊</span>
+      <span class="hidden sm:inline" id="mute-label">音效開</span>
+    </button>
+    <button id="btn-quick-map" onclick="openHub()" class="comic-btn bg-white text-[#1B2A4A] px-3 py-1.5 text-sm hidden" style="min-height:42px;">
+      🗺️ 回地圖
+    </button>
+  </div>
+
+  <!-- 主要內容容器 -->
+  <div class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-4 sm:pt-5">
+
+    <!-- =================================================================
+         畫面 1：首頁 & 選擇搭檔
+         ================================================================= -->
+    <section id="screen-start" class="hidden anim-pop">
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center gap-2 bg-[#E60012] text-white px-4 py-1 rounded-full border-3 border-[#1B2A4A] font-black text-xs sm:text-sm mb-2" style="border:3px solid #1B2A4A; box-shadow:0 3px 0 #1B2A4A;">
+          🔔 國小數學一上・第07～09單元＆第三次月考
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black text-[#FFD200] tracking-wide"
+            style="-webkit-text-stroke:2px #1B2A4A; text-shadow:0 5px 0 #1B2A4A;">
+          哆啦A夢數學大冒險
+        </h1>
+        <p class="mt-2 inline-block bg-white/90 px-4 py-1 rounded-full border-2 border-[#1B2A4A] font-black text-sm sm:text-base">
+          時空秘密道具考驗・一起打敗迷糊考卷大魔王！
+        </p>
+      </div>
+
+      <div class="comic-card p-5 sm:p-6">
+        <div class="flex justify-center mb-3">
+          <div id="start-dora-svg" class="w-28 h-28 sm:w-32 sm:h-32 anim-idle"></div>
+        </div>
+
+        <h2 class="text-center text-lg sm:text-xl font-black mb-3">✨ 請選擇你的冒險搭檔（各有專屬加成！）：</h2>
+        <div id="partner-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
+
+        <div class="text-center">
+          <button onclick="startGame()" class="comic-btn bg-[#E60012] text-white text-xl sm:text-2xl px-10 py-3 w-full sm:w-auto">
+            🚪 打開任意門出發！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 2：冒險主畫面（含 5 大頁籤：地圖 / 商店 / 圖鑑 / 錯題本 / 秘笈）
+         ================================================================= -->
+    <section id="screen-hub" class="hidden anim-pop">
+      <!-- 頂部玩家狀態列 -->
+      <div class="comic-card p-3 sm:p-4 mb-4 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="hub-dora-svg" class="w-16 h-16 shrink-0 bg-[#E0F2FE] rounded-2xl border-3 border-[#1B2A4A] p-1 anim-idle" style="border:3px solid #1B2A4A;"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="hub-rank" class="text-sm sm:text-base font-black bg-[#FFD200] px-2.5 py-0.5 rounded-full border-2 border-[#1B2A4A]">實習冒險家</span>
+                <span id="hub-partner-badge" class="text-xs font-black bg-[#E0F2FE] px-2 py-0.5 rounded-full border-2 border-[#1B2A4A]">搭檔：大雄</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-2">
+                <span class="text-xs font-black text-[#009FE8]">EXP</span>
+                <div class="w-32 sm:w-44 h-3.5 bg-slate-200 rounded-full border-2 border-[#1B2A4A] overflow-hidden">
+                  <div id="hub-exp-bar" class="h-full bg-[#34C759] transition-all duration-300" style="width:0%"></div>
+                </div>
+                <span id="hub-exp-text" class="text-xs font-black">0/100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="comic-card-sm px-3 py-1 bg-[#FEF08A] font-black text-base flex items-center gap-1">
+              <span>🥮</span><span id="hub-coins">30</span>
+            </div>
+            <div class="comic-card-sm px-3 py-1 bg-[#E0F2FE] font-black text-base flex items-center gap-1">
+              <span>🔧</span><span id="hub-gadget-count">0/8</span>
+            </div>
+            <div class="comic-card-sm px-3 py-1 bg-[#DCFCE7] font-black text-base flex items-center gap-1">
+              <span>⭐</span><span id="hub-stars-count">0/15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大功能頁籤 -->
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-4">
+        <button onclick="switchTab('map')" id="tab-map" class="comic-btn bg-[#FFD200] text-[#1B2A4A] text-xs sm:text-base px-1 py-2">🗺️ 地圖</button>
+        <button onclick="switchTab('shop')" id="tab-shop" class="comic-btn bg-white text-[#1B2A4A] text-xs sm:text-base px-1 py-2">🥮 商店</button>
+        <button onclick="switchTab('dex')" id="tab-dex" class="comic-btn bg-white text-[#1B2A4A] text-xs sm:text-base px-1 py-2">📖 圖鑑</button>
+        <button onclick="switchTab('wrong')" id="tab-wrong" class="comic-btn bg-white text-[#1B2A4A] text-xs sm:text-base px-1 py-2 relative">
+          ⏰ 錯題
+          <span id="wrong-badge" class="hidden absolute -top-2 -right-1 bg-[#E60012] text-white text-[10px] font-black px-1.5 rounded-full border-2 border-[#1B2A4A]">0</span>
+        </button>
+        <button onclick="switchTab('tips')" id="tab-tips" class="comic-btn bg-white text-[#1B2A4A] text-xs sm:text-base px-1 py-2">📜 秘笈</button>
+      </div>
+
+      <!-- 頁籤內容區 -->
+      <div id="hub-panel-map" class="comic-card p-4 sm:p-5 bg-[#FFFDF7]">
+        <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+          <h2 class="text-xl font-black">🗺️ 冒險地圖（建議順序 1→5，可自由挑戰）</h2>
+          <button onclick="askReset()" class="text-xs font-bold text-slate-500 underline hover:text-red-600">🔄 重置進度</button>
+        </div>
+        <div id="stage-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <div id="hub-panel-shop" class="hidden comic-card p-4 sm:p-5 bg-[#FFFDF7]">
+        <h2 class="text-xl font-black mb-1">🥮 銅鑼燒商店（補充四次元百寶袋）</h2>
+        <p id="shop-discount-note" class="text-sm font-bold text-[#009FE8] mb-3"></p>
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div id="hub-panel-dex" class="hidden comic-card p-4 sm:p-5 bg-[#FFFDF7]">
+        <h2 class="text-xl font-black mb-1">📖 秘密道具圖鑑（8 種經典道具）</h2>
+        <p class="text-sm font-bold text-slate-600 mb-3">通過關卡或達成高連勝，就能解鎖更多秘密道具喔！</p>
+        <div id="dex-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div id="hub-panel-wrong" class="hidden comic-card p-4 sm:p-5 bg-[#FFFDF7]">
+        <h2 class="text-xl font-black mb-2">⏰ 時光機錯題本</h2>
+        <div id="wrong-content"></div>
+      </div>
+
+      <div id="hub-panel-tips" class="hidden comic-card p-4 sm:p-5 bg-[#FFFDF7]">
+        <h2 class="text-xl font-black mb-3">📜 數學絕招秘笈（單元 7～9 考前必看）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="comic-card-sm p-3.5 bg-[#E0F2FE]">
+            <div class="font-black text-lg mb-1">🔟 合十好朋友</div>
+            <p class="font-bold leading-relaxed">
+              1 + 9 = 10 ｜ 2 + 8 = 10<br/>
+              3 + 7 = 10 ｜ 4 + 6 = 10<br/>
+              5 + 5 = 10
+            </p>
+          </div>
+          <div class="comic-card-sm p-3.5 bg-[#FEF9C3]">
+            <div class="font-black text-lg mb-1">✨ 同數相加＆0 的魔法</div>
+            <p class="font-bold leading-relaxed">
+              • 同數相加：2+2=4、3+3=6、4+4=8<br/>
+              • 加 0 或減 0：答案<b>不變</b>（例如 8+0=8、5-0=5）<br/>
+              • 相同兩數相減：答案一定是 <b>0</b>（如 5-5=0）
+            </p>
+          </div>
+          <div class="comic-card-sm p-3.5 bg-[#DCFCE7]">
+            <div class="font-black text-lg mb-1">📏 比多比少怎麼算？</div>
+            <p class="font-bold leading-relaxed">
+              看到「<b>多幾個 / 少幾個</b>」，都用 <b>大數 － 小數</b>！<br/>
+              記得先看清楚題目問什麼（例如送出幾個 vs 還剩幾個）。
+            </p>
+          </div>
+          <div class="comic-card-sm p-3.5 bg-[#FCE7F3]">
+            <div class="font-black text-lg mb-1">⏰ 長針短針口訣</div>
+            <p class="font-bold leading-relaxed">
+              • <span class="text-[#E60012]">紅短針</span>看幾點（走較慢）<br/>
+              • <span class="text-[#009FE8]">藍長針</span>指 12 是整點、指 6 是點半（走較快）<br/>
+              • 短針在 <b>12 和 1 中間</b>、長針指 6，是 <b>12 點半</b>！
+            </p>
+          </div>
+        </div>
+        <!-- 互動小示範時鐘 -->
+        <div class="comic-card-sm p-4 mt-3 bg-white flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div id="demo-clock-box" class="w-40 h-40"></div>
+          <div class="text-center sm:text-left">
+            <div class="font-black text-lg mb-1">🕹️ 互動小示範時鐘</div>
+            <div id="demo-clock-label" class="text-2xl font-black text-[#E60012] mb-2">12 點半</div>
+            <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+              <button onclick="setDemoClock(12,0)" class="comic-btn bg-[#E0F2FE] px-3 py-1 text-sm" style="min-height:40px;">12:00</button>
+              <button onclick="setDemoClock(12,30)" class="comic-btn bg-[#FEF08A] px-3 py-1 text-sm" style="min-height:40px;">12:30</button>
+              <button onclick="setDemoClock(3,30)" class="comic-btn bg-[#DCFCE7] px-3 py-1 text-sm" style="min-height:40px;">3:30</button>
+              <button onclick="setDemoClock(7,30)" class="comic-btn bg-[#FCE7F3] px-3 py-1 text-sm" style="min-height:40px;">7:30</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 3：RPG 戰鬥答題畫面
+         ================================================================= -->
+    <section id="screen-battle" class="hidden">
+      <!-- 玩家與關主狀態條 -->
+      <div class="comic-card p-3 mb-3 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-black mb-2">
+          <div class="flex items-center gap-2">
+            <span id="bt-stage-name" class="bg-[#009FE8] text-white px-2.5 py-0.5 rounded-full border-2 border-[#1B2A4A]">第 1 關</span>
+            <span id="bt-progress">1/14</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="bt-shield" class="hidden bg-[#34C759] text-white px-2 py-0.5 rounded-full border-2 border-[#1B2A4A]">🚁 護盾中</span>
+            <span id="bt-combo-box" class="hidden bg-orange-400 text-white px-2 py-0.5 rounded-full border-2 border-[#1B2A4A]">🔥 <span id="bt-combo">0</span> 連勝</span>
+            <span class="bg-[#FEF08A] px-2 py-0.5 rounded-full border-2 border-[#1B2A4A]">🥮 <span id="bt-coins">0</span></span>
+          </div>
+        </div>
+
+        <!-- 對戰動畫舞台 -->
+        <div class="relative rounded-2xl border-3 border-[#1B2A4A] p-3 flex items-center justify-between overflow-hidden"
+             style="border:3px solid #1B2A4A; background: linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 60%,#86EFAC 60%,#4ADE80 100%);">
+          <!-- 攻擊光波特效層 -->
+          <div id="bt-fx" class="absolute inset-0 pointer-events-none flex items-center justify-center z-20"></div>
+
+          <!-- 左：哆啦A夢 + HP -->
+          <div class="flex flex-col items-center z-10 w-2/5 max-w-[160px]">
+            <div id="bt-dora-svg" class="w-20 h-20 sm:w-24 sm:h-24 anim-idle"></div>
+            <div class="w-full mt-1">
+              <div class="flex justify-between text-[11px] font-black">
+                <span>哆啦A夢</span>
+                <span id="bt-hp-text">100/100</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full border-2 border-[#1B2A4A] overflow-hidden">
+                <div id="bt-hp-bar" class="h-full bg-[#34C759] transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：關主 + HP -->
+          <div class="flex flex-col items-center z-10 w-2/5 max-w-[160px]">
+            <div id="bt-enemy-svg" class="w-20 h-20 sm:w-24 sm:h-24 anim-idle"></div>
+            <div class="w-full mt-1">
+              <div class="flex justify-between text-[11px] font-black">
+                <span id="bt-enemy-name" class="truncate">貪吃數數鼠</span>
+                <span id="bt-enemy-hp-text">14/14</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full border-2 border-[#1B2A4A] overflow-hidden">
+                <div id="bt-enemy-hp-bar" class="h-full bg-[#E60012] transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四次元百寶袋道具列 -->
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mt-2.5">
+          <button id="use-toast" onclick="useItem('toast')" class="comic-btn bg-[#FEF3C7] text-[#1B2A4A] text-xs sm:text-sm px-1 py-1.5" style="min-height:46px;">
+            🍞 提示(<span id="cnt-toast">0</span>)
+          </button>
+          <button id="use-light" onclick="useItem('light')" class="comic-btn bg-[#E0F2FE] text-[#1B2A4A] text-xs sm:text-sm px-1 py-1.5" style="min-height:46px;">
+            🔦 縮小(<span id="cnt-light">0</span>)
+          </button>
+          <button id="use-dora" onclick="useItem('dorayaki')" class="comic-btn bg-[#FCE7F3] text-[#1B2A4A] text-xs sm:text-sm px-1 py-1.5" style="min-height:46px;">
+            🥮 回血(<span id="cnt-dora">0</span>)
+          </button>
+          <button id="use-copter" onclick="useItem('copter')" class="comic-btn bg-[#DCFCE7] text-[#1B2A4A] text-xs sm:text-sm px-1 py-1.5" style="min-height:46px;">
+            🚁 護盾(<span id="cnt-copter">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 題目卡片 -->
+      <div class="comic-card p-4 sm:p-5 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+          <span id="q-type-tag" class="bg-[#009FE8] text-white text-xs sm:text-sm font-black px-3 py-0.5 rounded-full border-2 border-[#1B2A4A]">選擇題</span>
+          <button onclick="speakCurrentQ()" class="comic-btn bg-[#FFD200] text-[#1B2A4A] text-sm px-3 py-1" style="min-height:40px;">
+            🔊 念題目
+          </button>
+        </div>
+        <div id="q-prompt" class="text-xl sm:text-2xl font-black leading-relaxed mb-3"></div>
+        <!-- 記憶吐司提示區 -->
+        <div id="q-hint-box" class="hidden mb-3 p-3 rounded-xl border-2 border-[#1B2A4A] bg-[#FEF9C3] font-bold text-base"></div>
+        <!-- 視覺輔助 SVG 區 -->
+        <div id="q-visual" class="mb-3 flex justify-center"></div>
+        <!-- 互動答題容器 (choice / clock_set / order / match) -->
+        <div id="q-interactive"></div>
+      </div>
+
+      <!-- 答題回饋與解析 -->
+      <div id="bt-feedback" class="hidden comic-card p-4 mb-4 anim-pop">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1 min-w-[200px]">
+            <div id="fb-title" class="text-xl font-black mb-1"></div>
+            <div id="fb-text" class="text-base font-bold text-slate-700"></div>
+          </div>
+          <button id="btn-next-q" onclick="nextQuestion()" class="comic-btn bg-[#34C759] text-white text-lg px-6 py-2.5 w-full sm:w-auto">
+            下一題 ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 4：過關結算頁面
+         ================================================================= -->
+    <section id="screen-result" class="hidden anim-pop">
+      <div class="comic-card p-6 text-center">
+        <div id="res-stars" class="text-5xl mb-2">⭐⭐⭐</div>
+        <h2 id="res-title" class="text-3xl font-black mb-1">關卡大勝利！</h2>
+        <p id="res-sub" class="text-lg font-bold text-[#009FE8] mb-4">成功打敗關主！</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          <div class="comic-card-sm p-3 bg-[#FEF9C3]">
+            <div class="text-xs font-black text-slate-600">答對題數</div>
+            <div id="res-correct" class="text-2xl font-black">14/14</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#DCFCE7]">
+            <div class="text-xs font-black text-slate-600">得分</div>
+            <div id="res-score" class="text-2xl font-black">100</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#E0F2FE]">
+            <div class="text-xs font-black text-slate-600">銅鑼燒獎勵</div>
+            <div id="res-coins" class="text-2xl font-black">+40</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#FCE7F3]">
+            <div class="text-xs font-black text-slate-600">經驗值 EXP</div>
+            <div id="res-exp" class="text-2xl font-black">+100</div>
+          </div>
+        </div>
+
+        <div id="res-unlock-box" class="hidden mb-5 p-3 rounded-2xl border-3 border-[#1B2A4A] bg-[#FEF08A] font-black text-lg" style="border:3px solid #1B2A4A;"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="retryStage()" class="comic-btn bg-[#E0F2FE] px-6 py-2.5 text-lg">🔄 再挑戰一次</button>
+          <button id="res-next-btn" onclick="goNextStage()" class="comic-btn bg-[#34C759] text-white px-6 py-2.5 text-lg">▶ 挑戰下一關</button>
+          <button onclick="openHub()" class="comic-btn bg-[#FFD200] px-6 py-2.5 text-lg">🗺️ 回冒險地圖</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 自訂美觀確認彈窗 (取代 confirm / alert) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="comic-card max-w-sm w-full p-5 text-center anim-pop">
+      <div id="cm-text" class="text-lg font-black mb-4 leading-relaxed"></div>
+      <div id="cm-btns" class="flex justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. Web Audio API 復古可愛音效系統
+       ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function beep(freq, dur = 0.1, type = 'triangle', vol = 0.1, delay = 0) {
+      if (isMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+    }
+
+    const Sound = {
+      click: () => beep(640, 0.06, 'sine', 0.08),
+      door: () => { beep(440, 0.09, 'triangle', 0.1, 0); beep(660, 0.14, 'triangle', 0.1, 0.09); },
+      pocket: () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.09, 'sine', 0.1, i * 0.06)),
+      correct: (combo = 1) => {
+        const boost = Math.min(combo, 6) * 35;
+        beep(523 + boost, 0.09, 'triangle', 0.12, 0);
+        beep(659 + boost, 0.09, 'triangle', 0.12, 0.08);
+        beep(784 + boost, 0.16, 'triangle', 0.12, 0.16);
+      },
+      heal: () => [587, 740, 880].forEach((f, i) => beep(f, 0.12, 'sine', 0.1, i * 0.08)),
+      cannon: () => { beep(180, 0.14, 'sawtooth', 0.11, 0); beep(95, 0.22, 'square', 0.09, 0.07); },
+      wrong: () => { beep(240, 0.12, 'sine', 0.1, 0); beep(185, 0.18, 'sine', 0.09, 0.11); },
+      win: () => [523, 659, 784, 659, 1046].forEach((f, i) => beep(f, i === 4 ? 0.35 : 0.12, 'triangle', 0.13, i * 0.11))
+    };
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('mute-icon').textContent = isMuted ? '🔇' : '🔊';
+      document.getElementById('mute-label').textContent = isMuted ? '靜音中' : '音效開';
+      if (!isMuted) Sound.click();
+    }
+
+    /* =====================================================================
+       2. Canvas 彩帶粒子噴射
+       ===================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#009FE8', '#FFD200', '#E60012', '#34C759', '#FF79B0'];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 12 - 4,
+        s: 6 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * Math.PI
+      }));
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.r += 0.15;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 120) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* =====================================================================
+       3. TTS 語音朗讀 (zh-TW)
+       ===================================================================== */
+    function speakZh(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/→/g, '到').replace(/\?/g, '多少'));
+      u.lang = 'zh-TW';
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const tw = voices.find(v => v.lang.includes('zh-TW'));
+      if (tw) u.voice = tw;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCurrentQ() {
+      Sound.click();
+      const q = bt.questions[bt.idx];
+      if (q) speakZh(q.q);
+    }
+
+    /* =====================================================================
+       4. 原創純 SVG 角色、關主、秘密道具、時鐘與視覺圖
+       ===================================================================== */
+    function svgDoraemon() {
+      return `
+      <svg viewBox="0 0 120 120" width="100%" height="100%">
+        <!-- 身體 -->
+        <ellipse cx="60" cy="92" rx="34" ry="24" fill="#009FE8" stroke="#1B2A4A" stroke-width="4"/>
+        <ellipse cx="60" cy="94" rx="24" ry="17" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2.5"/>
+        <!-- 四次元百寶袋 -->
+        <path d="M40 93 A20 16 0 0 0 80 93 Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2.5"/>
+        <!-- 頭部 -->
+        <circle cx="60" cy="50" r="38" fill="#009FE8" stroke="#1B2A4A" stroke-width="4"/>
+        <ellipse cx="60" cy="57" rx="30" ry="27" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="3"/>
+        <!-- 眼睛 -->
+        <ellipse cx="50" cy="34" rx="8" ry="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2.5"/>
+        <ellipse cx="70" cy="34" rx="8" ry="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="2.5"/>
+        <circle cx="52" cy="36" r="3.5" fill="#1B2A4A"/>
+        <circle cx="68" cy="36" r="3.5" fill="#1B2A4A"/>
+        <circle cx="51" cy="34.5" r="1.2" fill="#FFF"/>
+        <circle cx="69" cy="34.5" r="1.2" fill="#FFF"/>
+        <!-- 紅鼻子 -->
+        <circle cx="60" cy="45" r="6" fill="#E60012" stroke="#1B2A4A" stroke-width="2.5"/>
+        <circle cx="58" cy="43" r="1.8" fill="#FFFFFF"/>
+        <!-- 微笑與鬍鬚 -->
+        <line x1="60" y1="51" x2="60" y2="68" stroke="#1B2A4A" stroke-width="2.5"/>
+        <path d="M38 62 Q60 80 82 62" fill="none" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/>
+        <g stroke="#1B2A4A" stroke-width="2" stroke-linecap="round">
+          <line x1="34" y1="50" x2="48" y2="53"/><line x1="33" y1="57" x2="48" y2="57"/><line x1="35" y1="64" x2="48" y2="61"/>
+          <line x1="86" y1="50" x2="72" y2="53"/><line x1="87" y1="57" x2="72" y2="57"/><line x1="85" y1="64" x2="72" y2="61"/>
+        </g>
+        <!-- 紅項圈 + 金鈴鐺 -->
+        <rect x="34" y="80" width="52" height="8" rx="4" fill="#E60012" stroke="#1B2A4A" stroke-width="2.5"/>
+        <circle cx="60" cy="87" r="7.5" fill="#FFD200" stroke="#1B2A4A" stroke-width="2.5"/>
+        <line x1="53" y1="86" x2="67" y2="86" stroke="#1B2A4A" stroke-width="2"/>
+        <circle cx="60" cy="89" r="2" fill="#1B2A4A"/>
+      </svg>`;
+    }
+
+    function svgEnemy(stageId, phase2 = false) {
+      if (stageId === 5) {
+        const armor = phase2 ? '#E60012' : '#3B82F6';
+        const trim = phase2 ? '#FFD200' : '#CBD5E1';
+        return `
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <rect x="24" y="42" width="72" height="62" rx="18" fill="${armor}" stroke="#1B2A4A" stroke-width="4"/>
+          <polygon points="34,26 44,8 54,26" fill="${trim}" stroke="#1B2A4A" stroke-width="3"/>
+          <polygon points="66,26 76,8 86,26" fill="${trim}" stroke="#1B2A4A" stroke-width="3"/>
+          <circle cx="60" cy="52" r="28" fill="#FDE68A" stroke="#1B2A4A" stroke-width="4"/>
+          <rect x="36" y="44" width="48" height="14" rx="5" fill="#1B2A4A"/>
+          <circle cx="48" cy="51" r="4" fill="${phase2 ? '#FFD200' : '#38BDF8'}"/>
+          <circle cx="72" cy="51" r="4" fill="${phase2 ? '#FFD200' : '#38BDF8'}"/>
+          <path d="M44 68 Q60 62 76 68" fill="none" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+          <rect x="38" y="82" width="44" height="12" rx="4" fill="${trim}" stroke="#1B2A4A" stroke-width="2.5"/>
+          <text x="60" y="92" font-size="10" text-anchor="middle" font-weight="900" fill="#1B2A4A">${phase2 ? '爆走王!' : '機甲胖虎'}</text>
+        </svg>`;
+      }
+      const map = {
+        1: { emoji: '🐭', bg: '#FDBA74', label: '數數鼠' },
+        2: { emoji: '👾', bg: '#C084FC', label: '減法怪' },
+        3: { emoji: '🧚', bg: '#67E8F9', label: '時鐘精靈' },
+        4: { emoji: '⏰', bg: '#FCA5A5', label: '鬧鐘王' }
+      };
+      const m = map[stageId] || map[1];
+      return `
+      <svg viewBox="0 0 120 120" width="100%" height="100%">
+        <circle cx="60" cy="60" r="44" fill="${m.bg}" stroke="#1B2A4A" stroke-width="4"/>
+        <ellipse cx="44" cy="34" rx="14" ry="7" fill="#FFF" opacity="0.5" transform="rotate(-18 44 34)"/>
+        <text x="60" y="66" font-size="44" text-anchor="middle" dominant-baseline="middle">${m.emoji}</text>
+      </svg>`;
+    }
+
+    const PARTNERS = [
+      { id: 'nobita', name: '大雄', icon: '🤓', color: 'bg-[#FEF08A]', desc: '起始「記憶吐司提示」+2' },
+      { id: 'shizuka', name: '靜香', icon: '🎀', color: 'bg-[#FCE7F3]', desc: '最大 HP +20（120），答對額外回血' },
+      { id: 'dorami', name: '哆啦美', icon: '💛', color: 'bg-[#FEF3C7]', desc: '起始金幣 +30、商店便宜 5 枚' }
+    ];
+
+    const GADGETS = [
+      { id: 'door', name: '任意門', icon: '🚪', desc: '打開就能去任何想去的地方！' },
+      { id: 'copter', name: '竹蜻蜓', icon: '🚁', desc: '戴在頭上就能自由飛翔！' },
+      { id: 'timemachine', name: '時光機', icon: '⏰', desc: '搭著它去過去或未來複習錯題！' },
+      { id: 'toast', name: '記憶吐司', icon: '🍞', desc: '印上數學秘笈，馬上就學會！' },
+      { id: 'light', name: '縮小燈', icon: '🔦', desc: '把兩個錯誤答案變小淘汰！' },
+      { id: 'cannon', name: '空氣砲', icon: '💨', desc: '喊一聲碰！打敗考卷大魔王！' },
+      { id: 'konjac', name: '翻譯蒟蒻', icon: '🧊', desc: '聽懂所有數學題目的意思！' },
+      { id: 'phone', name: '如果電話亭', icon: '☎️', desc: '如果每天都考 100 分就太棒了！' }
+    ];
+
+    /* 標準逼真類比 SVG 時鐘 (精確公式) */
+    function buildClockSVG(hour, minute, size = 180, interactiveId = '') {
+      const minAngle = minute * 6;
+      const hourAngle = (hour % 12) * 30 + minute * 0.5;
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const ang = i * 6 * Math.PI / 180;
+        const r1 = i % 5 === 0 ? 79 : 84;
+        const r2 = 88;
+        const x1 = 100 + r1 * Math.sin(ang);
+        const y1 = 100 - r1 * Math.cos(ang);
+        const x2 = 100 + r2 * Math.sin(ang);
+        const y2 = 100 - r2 * Math.cos(ang);
+        ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1B2A4A" stroke-width="${i % 5 === 0 ? 3 : 1.5}"/>`;
+      }
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const ang = n * 30 * Math.PI / 180;
+        const nx = 100 + 66 * Math.sin(ang);
+        const ny = 100 - 66 * Math.cos(ang);
+        nums += `<text x="${nx}" y="${ny}" font-size="16" font-weight="900" fill="#1B2A4A" text-anchor="middle" dominant-baseline="central">${n}</text>`;
+      }
+      return `
+      <svg ${interactiveId ? `id="${interactiveId}"` : ''} viewBox="0 0 200 200" width="${size}" height="${size}" class="mx-auto">
+        <circle cx="100" cy="100" r="93" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="6"/>
+        ${ticks}${nums}
+        <!-- 藍色細長針 (分針) -->
+        <g class="clock-hand" data-role="min" style="transform:rotate(${minAngle}deg)">
+          <line x1="100" y1="106" x2="100" y2="26" stroke="#009FE8" stroke-width="5.5" stroke-linecap="round"/>
+        </g>
+        <!-- 紅色粗短針 (時針，置於上層確保 12:00 清晰可辨) -->
+        <g class="clock-hand" data-role="hour" style="transform:rotate(${hourAngle}deg)">
+          <line x1="100" y1="104" x2="100" y2="52" stroke="#E60012" stroke-width="8.5" stroke-linecap="round"/>
+        </g>
+        <circle cx="100" cy="100" r="6" fill="#FFD200" stroke="#1B2A4A" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    /* 視覺輔助圖 (add / sub / cmp / clock) */
+    function buildVisualSVG(vis) {
+      if (!vis) return '';
+      if (vis.kind === 'clock') {
+        return `
+        <div class="text-center">
+          ${buildClockSVG(vis.h, vis.m, 165)}
+          <div class="text-xs font-black mt-1 text-slate-600">🔴短針看幾點 🔵長針指12整點 / 指6點半</div>
+        </div>`;
+      }
+      if (vis.kind === 'add') {
+        const dots = [];
+        for (let i = 0; i < vis.a; i++) dots.push(`<span class="inline-block w-6 h-6 rounded-full bg-[#009FE8] border-2 border-[#1B2A4A]"></span>`);
+        for (let i = 0; i < vis.b; i++) dots.push(`<span class="inline-block w-6 h-6 rounded-full bg-[#FFD200] border-2 border-[#1B2A4A]"></span>`);
+        return `<div class="comic-card-sm px-4 py-2 bg-white flex items-center gap-1.5 flex-wrap justify-center">
+          <span class="text-xs font-black text-[#009FE8] mr-1">${vis.a}</span>${dots.slice(0, vis.a).join('')}
+          <span class="font-black text-lg mx-1">＋</span>
+          <span class="text-xs font-black text-amber-600 mr-1">${vis.b}</span>${dots.slice(vis.a).join('')}
+        </div>`;
+      }
+      if (vis.kind === 'sub') {
+        let html = '';
+        for (let i = 0; i < vis.total; i++) {
+          const crossed = i >= vis.total - vis.take;
+          html += `<span class="relative inline-flex items-center justify-center w-6 h-6 rounded-full ${crossed ? 'bg-slate-200 opacity-60' : 'bg-[#34C759]'} border-2 border-[#1B2A4A] font-black text-xs text-[#E60012]">${crossed ? '✕' : ''}</span>`;
+        }
+        return `<div class="comic-card-sm px-4 py-2 bg-white flex items-center gap-1.5 flex-wrap justify-center">${html}</div>`;
+      }
+      if (vis.kind === 'cmp') {
+        let top = '', bot = '';
+        const max = Math.max(vis.top, vis.bot);
+        for (let i = 0; i < max; i++) {
+          top += i < vis.top ? `<span class="w-5 h-5 rounded-full bg-[#009FE8] border-2 border-[#1B2A4A] inline-block"></span>` : `<span class="w-5 h-5 inline-block"></span>`;
+          bot += i < vis.bot ? `<span class="w-5 h-5 rounded-full bg-[#FFD200] border-2 border-[#1B2A4A] inline-block"></span>` : `<span class="w-5 h-5 inline-block"></span>`;
+        }
+        return `<div class="comic-card-sm px-4 py-2 bg-white text-xs font-black space-y-1">
+          <div class="flex items-center gap-1"><span class="w-8">上(${vis.top})</span>${top}</div>
+          <div class="flex items-center gap-1"><span class="w-8">下(${vis.bot})</span>${bot}</div>
+        </div>`;
+      }
+      return '';
+    }
+
+    /* =====================================================================
+       5. 完整 63 題精準核對題庫
+       ===================================================================== */
+    const STAGES = [
+      {
+        id: 1, title: '任意門・10以內加法鎮', unit: '單元 7', boss: '貪吃數數鼠', unlockGadget: 'door', icon: '🚪',
+        questions: [
+          { type: 'choice', q: '盤子上有 3 個圓餅乾和 2 個方餅乾，合起來有幾個餅乾？', vis: { kind: 'add', a: 3, b: 2 }, opts: ['3+2=5 (5個)', '3+2=6 (6個)', '3-2=1 (1個)', '3+1=4 (4個)'], ans: '3+2=5 (5個)', hint: '把 3 個和 2 個合起來數一數，1、2、3、4、5。' },
+          { type: 'choice', q: '2 隻老鼠坐禮車，8 隻老鼠做樂隊，合起來有幾隻老鼠？', vis: { kind: 'add', a: 2, b: 8 }, opts: ['2+8=10 (10隻)', '2+8=9 (9隻)', '8-2=6 (6隻)', '2+7=9 (9隻)'], ans: '2+8=10 (10隻)', hint: '合十好朋友：2 和 8 合起來是 10！' },
+          { type: 'choice', q: '烤盤上有 4 個螺旋麵包和 3 個章魚麵包，全部有幾個麵包？', vis: { kind: 'add', a: 4, b: 3 }, opts: ['4+3=7 (7個)', '4+3=8 (8個)', '4+2=6 (6個)', '4-3=1 (1個)'], ans: '4+3=7 (7個)', hint: '從 4 往上數 3 個：5、6、7。' },
+          { type: 'choice', q: '掛勾上有 1 隻藍色手套和 4 隻粉紅色手套，共有幾隻手套？', vis: { kind: 'add', a: 1, b: 4 }, opts: ['1+4=5 (5隻)', '1+4=6 (6隻)', '1+3=4 (4隻)', '4-1=3 (3隻)'], ans: '1+4=5 (5隻)', hint: '4 再多 1 就是 5！' },
+          { type: 'choice', q: '左邊有 5 個小朋友，右邊有 3 個小朋友，一共有幾個小朋友？', vis: { kind: 'add', a: 5, b: 3 }, opts: ['5+3=8 (8個)', '5+3=7 (7個)', '5+3=9 (9個)', '5-3=2 (2個)'], ans: '5+3=8 (8個)', hint: '從 5 往上數 3 下：6、7、8！' },
+          { type: 'choice', q: '池塘裡有 4 隻鴨子和 3 隻鴨子，一共有幾隻鴨子？', vis: { kind: 'add', a: 4, b: 3 }, opts: ['4+3=7 (7隻)', '4+3=6 (6隻)', '4+3=8 (8隻)', '4-3=1 (1隻)'], ans: '4+3=7 (7隻)', hint: '4 加 3 等於 7。' },
+          { type: 'choice', q: '套圈圈遊戲，第一次套中 3 個，第二次套中 0 個，共套中幾個圈圈？', vis: { kind: 'add', a: 3, b: 0 }, opts: ['3+0=3 (3個)', '3+0=0 (0個)', '3+0=4 (4個)', '3+1=4 (4個)'], ans: '3+0=3 (3個)', hint: '任何數加上 0，還是原來的數喔！' },
+          { type: 'choice', q: '第二次丟球遊戲，妙妙第一次進 0 顆，第二次進 4 顆，共丟進幾顆球？', vis: { kind: 'add', a: 0, b: 4 }, opts: ['0+4=4 (4顆)', '0+4=0 (0顆)', '0+4=5 (5顆)', '4-1=3 (3顆)'], ans: '0+4=4 (4顆)', hint: '0 加 4 等於 4，不會變少也不會變 0！' },
+          { type: 'choice', q: '算算看：8 + 0 = ?', opts: ['8', '0', '9', '7'], ans: '8', hint: '加 0 代表沒有增加，答案還是 8。' },
+          { type: 'choice', q: '妮妮練習跳繩，第一次跳 3 下，第二次也跳 3 下，她共跳了幾下？', vis: { kind: 'add', a: 3, b: 3 }, opts: ['3+3=6 (6下)', '3+3=5 (5下)', '3+3=7 (7下)', '3+2=5 (5下)'], ans: '3+3=6 (6下)', hint: '同數相加：3 和 3 合起來是 6。' },
+          { type: 'choice', q: '一盒蘋果有 3 個，兩盒共有幾個蘋果？', vis: { kind: 'add', a: 3, b: 3 }, opts: ['3+3=6 (6個)', '3+2=5 (5個)', '3+4=7 (7個)', '3-3=0 (0個)'], ans: '3+3=6 (6個)', hint: '兩盒就是 3 個加上 3 個！' },
+          { type: 'choice', q: '弟弟吃了 5 顆水餃，妹妹也吃了 5 顆水餃，兩人共吃了幾顆水餃？', vis: { kind: 'add', a: 5, b: 5 }, opts: ['5+5=10 (10顆)', '5+5=9 (9顆)', '5+4=9 (9顆)', '5-5=0 (0顆)'], ans: '5+5=10 (10顆)', hint: '雙手各有 5 根手指頭，合起來是 10！' },
+          { type: 'choice', q: '凱恩讀了 7 頁故事書，後來又讀了 3 頁，凱恩共讀了幾頁故事書？', vis: { kind: 'add', a: 7, b: 3 }, opts: ['7+3=10 (10頁)', '7+3=9 (9頁)', '7+2=9 (9頁)', '7-3=4 (4頁)'], ans: '7+3=10 (10頁)', hint: '7 的合十好朋友是 3！7+3=10。' },
+          { type: 'match', q: '把答案相同的加法算式配對連起來！', pairs: [{ l: '1+5', r: '2+4' }, { l: '4+6', r: '7+3' }, { l: '8+1', r: '2+7' }, { l: '3+5', r: '6+2' }], hint: '先算出每一張卡的總和（分別是 6、10、9、8），再找同樣的答案！' }
+        ]
+      },
+      {
+        id: 2, title: '縮小燈・10以內減法塔', unit: '單元 8', boss: '淘氣減法怪', unlockGadget: 'light', icon: '🔦',
+        questions: [
+          { type: 'choice', q: '樹上原來有 9 隻小鳥，飛走了 1 隻，還剩下幾隻小鳥？', vis: { kind: 'sub', total: 9, take: 1 }, opts: ['9-1=8 (8隻)', '9-1=7 (7隻)', '9+1=10 (10隻)', '9-2=7 (7隻)'], ans: '9-1=8 (8隻)', hint: '飛走要用減法，從 9 往下數 1 個是 8。' },
+          { type: 'choice', q: '水裡原來有 7 條魚，撈走了 2 條，還剩下幾條魚？', vis: { kind: 'sub', total: 7, take: 2 }, opts: ['7-2=5 (5條)', '7-2=6 (6條)', '7-2=4 (4條)', '7+2=9 (9條)'], ans: '7-2=5 (5條)', hint: '從 7 往下數 2 下：6、5！' },
+          { type: 'choice', q: '一盒餅乾有 8 片，弟弟吃了 1 片，還剩下幾片餅乾？', vis: { kind: 'sub', total: 8, take: 1 }, opts: ['8-1=7 (7片)', '8-1=6 (6片)', '8+1=9 (9片)', '8-2=6 (6片)'], ans: '8-1=7 (7片)', hint: '吃掉 1 片用減法，8 減 1 等於 7。' },
+          { type: 'choice', q: '水池裡有 9 片葉子，撈走 6 片後，水池裡還有幾片葉子？', vis: { kind: 'sub', total: 9, take: 6 }, opts: ['9-6=3 (3片)', '9-6=4 (4片)', '9-6=2 (2片)', '9-5=4 (4片)'], ans: '9-6=3 (3片)', hint: '把 9 片劃掉 6 片，數一數還剩幾片！' },
+          { type: 'choice', q: '爸爸今天要修剪 10 棵樹，已經修剪了 2 棵，還有幾棵沒修剪？', vis: { kind: 'sub', total: 10, take: 2 }, opts: ['10-2=8 (8棵)', '10-2=7 (7棵)', '10-2=9 (9棵)', '10+2=12 (12棵)'], ans: '10-2=8 (8棵)', hint: '想想合十好友：8 和 2 合起來是 10，所以 10-2=8！' },
+          { type: 'choice', q: '上方有 4 輛灰車，下方有 6 輛白車，白車比灰車多幾輛？', vis: { kind: 'cmp', top: 6, bot: 4 }, opts: ['6-4=2 (多2輛)', '6-4=3 (多3輛)', '6+4=10 (多10輛)', '6-3=3 (多3輛)'], ans: '6-4=2 (多2輛)', hint: '「比多多少」用大數減小數：6 減 4 等於 2！' },
+          { type: 'choice', q: '左邊有 9 顆灰網球，右邊有 5 顆白排球，灰網球比白排球多幾顆？', vis: { kind: 'cmp', top: 9, bot: 5 }, opts: ['9-5=4 (多4顆)', '9-5=5 (多5顆)', '9-5=3 (多3顆)', '9-4=5 (多5顆)'], ans: '9-5=4 (多4顆)', hint: '一對一連線後，多出 4 顆！' },
+          { type: 'choice', q: '小明有 2 顆彈力球，小君有 5 顆彈力球，小君的彈力球比小明多幾顆？', vis: { kind: 'cmp', top: 5, bot: 2 }, opts: ['5-2=3 (多3顆)', '5-2=2 (多2顆)', '5+2=7 (多7顆)', '5-3=2 (多2顆)'], ans: '5-2=3 (多3顆)', hint: '大數減小數：5 減 2 等於 3。' },
+          { type: 'choice', q: '池塘裡有 8 隻鴨子和 2 隻鵝，鵝比鴨子少幾隻？', vis: { kind: 'cmp', top: 8, bot: 2 }, opts: ['8-2=6 (少6隻)', '8-2=5 (少5隻)', '8-2=7 (少7隻)', '8+2=10 (少10隻)'], ans: '8-2=6 (少6隻)', hint: '「比少多少」也是用減法！8 減 2 等於 6。' },
+          { type: 'choice', q: '盤子裡有 3 根紅蘿蔔和 7 根玉米，紅蘿蔔比玉米少幾根？', vis: { kind: 'cmp', top: 7, bot: 3 }, opts: ['7-3=4 (少4根)', '7-3=3 (少3根)', '7-3=5 (少5根)', '7+3=10 (少10根)'], ans: '7-3=4 (少4根)', hint: '用多的減少的：7 減 3 等於 4。' },
+          { type: 'choice', q: '小瑩有 5 張獎卡，用掉 5 張，還剩下幾張獎卡？', vis: { kind: 'sub', total: 5, take: 5 }, opts: ['5-5=0 (0張)', '5-5=1 (1張)', '5-5=5 (5張)', '5-4=1 (1張)'], ans: '5-5=0 (0張)', hint: '兩個相同的數相減，答案一定是 0！' },
+          { type: 'choice', q: '有 9 瓶優酪乳，分給 9 個小朋友，一人分 1 瓶，還剩下幾瓶優酪乳？', vis: { kind: 'sub', total: 9, take: 9 }, opts: ['9-9=0 (0瓶)', '9-9=1 (1瓶)', '9-9=9 (9瓶)', '9-0=9 (9瓶)'], ans: '9-9=0 (0瓶)', hint: '全部分光光，9 減 9 等於 0。' },
+          { type: 'choice', q: '玩套圈圈，凱辰套中 5 個，承皓都沒套中（0 個），凱辰比承皓多套中幾個？', vis: { kind: 'cmp', top: 5, bot: 0 }, opts: ['5-0=5 (多5個)', '5-0=0 (多0個)', '5-0=4 (多4個)', '5-1=4 (多4個)'], ans: '5-0=5 (多5個)', hint: '任何數減去 0，還是原來的數！' },
+          { type: 'match', q: '把答案相同的減法算式配對連起來！', pairs: [{ l: '6-1', r: '7-2' }, { l: '9-5', r: '8-4' }, { l: '4-2', r: '9-7' }, { l: '8-7', r: '5-4' }, { l: '8-8', r: '6-6' }], hint: '答案分別是 5、4、2、1、0！慢慢算就一定配對成功！' }
+        ]
+      },
+      {
+        id: 3, title: '時光機・鐘面與時間島', unit: '單元 9', boss: '轉轉時鐘精靈', unlockGadget: 'timemachine', icon: '⏰',
+        questions: [
+          { type: 'choice', q: '看時鐘，哪一根指針走得比較快？', opts: ['長針（藍色細長針）', '短針（紅色粗短針）', '兩根一樣快', '都不會動'], ans: '長針（藍色細長針）', hint: '長針走得比較快，短針走得比較慢。' },
+          { type: 'choice', q: '看鐘面，現在是幾點鐘？', vis: { kind: 'clock', h: 1, m: 0 }, opts: ['1點鐘', '12點鐘', '2點鐘', '1點半'], ans: '1點鐘', hint: '長針指著 12，短針指著 1，就是 1 點鐘！' },
+          { type: 'choice', q: '看鐘面，現在是幾點半？', vis: { kind: 'clock', h: 5, m: 30 }, opts: ['5點半', '6點半', '5點鐘', '6點鐘'], ans: '5點半', hint: '長針指著 6，短針指在 5 和 6 中間，還沒到 6，所以是 5 點半。' },
+          { type: 'choice', q: '看鐘面，現在是幾點鐘？', vis: { kind: 'clock', h: 11, m: 0 }, opts: ['11點鐘', '12點鐘', '10點鐘', '11點半'], ans: '11點鐘', hint: '長針指著 12，短針指著 11。' },
+          { type: 'choice', q: '看鐘面，現在是幾點？', vis: { kind: 'clock', h: 2, m: 30 }, opts: ['2點半', '3點半', '2點鐘', '6點鐘'], ans: '2點半', hint: '短針在 2 和 3 中間、長針指著 6，是 2 點半。' },
+          { type: 'choice', q: '超級易錯題！短針指在 12 和 1 的中間，長針指著 6，現在是幾點半？', vis: { kind: 'clock', h: 12, m: 30 }, opts: ['12點半', '1點半', '12點鐘', '6點半'], ans: '12點半', hint: '短針剛走過 12 還沒到 1，所以是 12 點半喔！' },
+          { type: 'choice', q: '看鐘面，現在是幾點？', vis: { kind: 'clock', h: 9, m: 30 }, opts: ['9點半', '10點半', '9點鐘', '8點半'], ans: '9點半', hint: '短針在 9 和 10 中間，長針在 6，是 9 點半。' },
+          { type: 'choice', q: '看鐘面，兩根指針都指著 12，現在是幾點鐘？', vis: { kind: 'clock', h: 12, m: 0 }, opts: ['12點鐘', '12點半', '6點鐘', '1點鐘'], ans: '12點鐘', hint: '長針指 12，短針也指 12，就是 12 點鐘！' },
+          { type: 'choice', q: '小朋友看著這個時鐘說：「現在是 2 點半。」他說得對嗎？', vis: { kind: 'clock', h: 1, m: 30 }, opts: ['錯！其實是 1 點半', '對！是 2 點半', '錯！其實是 2 點鐘', '錯！其實是 6 點半'], ans: '錯！其實是 1 點半', hint: '仔細看短針！它在 1 和 2 的中間，還沒走到 2 喔！' },
+          { type: 'clock_set', q: '互動撥時鐘！請幫哆啦A夢把時鐘撥到「4 點鐘」', startH: 1, startM: 30, targetH: 4, targetM: 0, hint: '整點鐘的長針要指著 12，短針要指著 4！' },
+          { type: 'clock_set', q: '互動撥時鐘！請幫哆啦A夢把時鐘撥到「8 點半」', startH: 6, startM: 0, targetH: 8, targetM: 30, hint: '點半的長針要指著 6，短針會在 8 和 9 的中間！' },
+          { type: 'clock_set', q: '互動撥時鐘！請幫哆啦A夢把時鐘撥到「10 點鐘」', startH: 12, startM: 30, targetH: 10, targetM: 0, hint: '用按鈕讓長針指 12、短針指 10！' },
+          { type: 'match', q: '看迷你時鐘，把鐘面與正確的時間連起來！', pairs: [{ l: '8:00', r: '8點鐘', clock: { h: 8, m: 0 } }, { l: '12:30', r: '12點半', clock: { h: 12, m: 30 } }, { l: '2:30', r: '2點半', clock: { h: 2, m: 30 } }, { l: '4:00', r: '4點鐘', clock: { h: 4, m: 0 } }], hint: '長針指 12 是整點鐘，長針指 6 是點半！' }
+        ]
+      },
+      {
+        id: 4, title: '順序魔法・先後與比長短', unit: '單元 9', boss: '亂七八糟鬧鐘王', unlockGadget: 'toast', icon: '🍞',
+        questions: [
+          { type: 'choice', q: '做哪一件事花的時間比較長？', opts: ['吃飯', '吃冰', '一樣長', '沒辦法比'], ans: '吃飯', hint: '平常吃一頓正餐比吃一支冰花更久的時間。' },
+          { type: 'choice', q: '做哪一件事花的時間比較長？', opts: ['洗澡', '洗臉', '一樣長', '沒辦法比'], ans: '洗澡', hint: '洗全身澡一定比只洗臉花更久的時間！' },
+          { type: 'order', q: '小瑩到超市買水果，請按照發生的「先後順序」排列！', items: ['進入超市', '拿水果', '付錢', '買好回家'], hint: '進超市後才能挑水果，挑好付錢才能回家！' },
+          { type: 'order', q: '小紅帽要去外婆家，請按照發生的「先後順序」排列！', items: ['出門', '路上看見漂亮的花', '採了整籃的花', '帶著花到外婆家'], hint: '要先出門，才會看到花、採花，最後帶去外婆家！' },
+          { type: 'order', q: '準備晚餐的「先後順序」是什麼？', items: ['買菜', '洗菜', '炒菜', '吃飯'], hint: '買回來→洗乾淨→炒熟→開動！' },
+          { type: 'order', q: '早上準備上學的「先後順序」是什麼？', items: ['起床', '在家吃早餐', '上學', '上課'], hint: '起床吃飽，出門上學，進教室上課！' },
+          { type: 'order', q: '請按照「一天之中」的時間從早排到晚！', items: ['上午 11 點鐘', '下午 1 點半', '下午 2 點鐘', '晚上 7 點半'], clocks: [{ h: 11, m: 0 }, { h: 1, m: 30 }, { h: 2, m: 0 }, { h: 7, m: 30 }], hint: '先看「上午→下午→晚上」，同樣是下午時，1 點半比 2 點早！' },
+          { type: 'order', q: '這四個鐘面都是「同一天下午」，請從早排到晚！', items: ['3 點半', '4 點鐘', '4 點半', '5 點鐘'], clocks: [{ h: 3, m: 30 }, { h: 4, m: 0 }, { h: 4, m: 30 }, { h: 5, m: 0 }], hint: '每一次剛好往後過了半小時喔！' }
+        ]
+      },
+      {
+        id: 5, title: '未來百貨・第三次段考大魔王戰', unit: '月考精華', boss: '機甲胖虎', isBoss: true, unlockGadget: 'cannon', icon: '👑',
+        questions: [
+          { type: 'choice', q: '小叮噹有 9 個銅鑼燒，送給大雄 3 個、宜靜 4 個，請問小叮噹「送出幾個」銅鑼燒？', opts: ['3+4=7 (送出7個)', '9-4=5 (送出5個)', '9-3=6 (送出6個)', '9-2=7 (送出7個)'], ans: '3+4=7 (送出7個)', hint: '看清楚問什麼！是問「送出幾個」，大雄3個加宜靜4個！' },
+          { type: 'choice', q: '操場上原來有 10 個人，走掉 2 個人後，操場上還有幾個人？', opts: ['10-2=8 (8個人)', '10+2=12 (12個人)', '10-3=7 (7個人)', '2+8=10 (10個人)'], ans: '10-2=8 (8個人)', hint: '走掉 2 人就是減掉 2。' },
+          { type: 'choice', q: '花園裡有 4 隻蝴蝶，又飛來 5 隻，現在共有幾隻蝴蝶？', opts: ['4+5=9 (9隻)', '4+5=8 (8隻)', '5-4=1 (1隻)', '4+4=8 (8隻)'], ans: '4+5=9 (9隻)', hint: '又飛來變多了，用加法：4+5=9。' },
+          { type: 'choice', q: '花店原來有 7 朵花，賣掉 5 朵後，還剩下幾朵花？', opts: ['7-5=2 (2朵)', '7-5=3 (3朵)', '7+5=12 (12朵)', '7-4=3 (3朵)'], ans: '7-5=2 (2朵)', hint: '賣掉用減法，7 減 5 等於 2。' },
+          { type: 'choice', q: '小守有 3 顆彈珠，老師又給他 6 顆，小守一共有幾顆彈珠？', opts: ['3+6=9 (9顆)', '3+6=8 (8顆)', '6-3=3 (3顆)', '3+5=8 (8顆)'], ans: '3+6=9 (9顆)', hint: '從 6 往上數 3 下：7、8、9。' },
+          { type: 'choice', q: '小樹有 8 本書，看完 6 本，還剩下幾本沒有看完？', opts: ['8-6=2 (2本)', '8-6=3 (3本)', '8-6=1 (1本)', '8-5=3 (3本)'], ans: '8-6=2 (2本)', hint: '原本 8 本減掉看完的 6 本，還剩 2 本！' },
+          { type: 'choice', q: '加減法陷阱！桌上原本有 5 個布丁，再放上去 2 個，現在桌上有幾個布丁？', opts: ['5+2=7 (7個)', '5-2=3 (3個)', '5+3=8 (8個)', '5-3=2 (2個)'], ans: '5+2=7 (7個)', hint: '是「再放上去」，變多了，要用加法喔！' },
+          { type: 'choice', q: '（魔王爆走！）媽媽煮了 5 顆花生湯圓，又煮了 2 顆芝麻湯圓，媽媽一共煮了幾顆湯圓？', opts: ['5+2=7 (7顆)', '5-2=3 (3顆)', '5+3=8 (8顆)', '5+1=6 (6顆)'], ans: '5+2=7 (7顆)', hint: '把花生和芝麻湯圓合起來：5+2=7。' },
+          { type: 'choice', q: '超級陷阱題！原本有 5 顆花生湯圓和 2 顆芝麻湯圓，弟弟吃了 3 顆「花生湯圓」，還剩下幾顆「花生湯圓」？', opts: ['5-3=2 (2顆)', '7-3=4 (4顆)', '5+3=8 (8顆)', '3-2=1 (1顆)'], ans: '5-3=2 (2顆)', hint: '問的是剩下幾顆「花生湯圓」，用原本的 5 顆花生減掉 3 顆！' },
+          { type: 'choice', q: '小宇練習踢毽子，第一次踢 2 下，第二次踢 7 下，小宇一共踢了幾下毽子？', opts: ['2+7=9 (9下)', '2+7=8 (8下)', '7-2=5 (5下)', '2+6=8 (8下)'], ans: '2+7=9 (9下)', hint: '從 7 往上數 2 下：8、9。' },
+          { type: 'choice', q: '比較挑戰！上方有 10 隻、下方有 3 隻，下面比上面少幾隻？', vis: { kind: 'cmp', top: 10, bot: 3 }, opts: ['10-3=7 (少7隻)', '10-3=6 (少6隻)', '10-3=8 (少8隻)', '10-4=6 (少6隻)'], ans: '10-3=7 (少7隻)', hint: '用大數減小數：10 減 3 等於 7。' },
+          { type: 'choice', q: '庭院裡有 10 個盆栽，爸爸幫 3 個盆栽澆水了，還沒澆水的盆栽有幾個？', opts: ['10-3=7 (7個)', '10-3=6 (6個)', '10-3=8 (8個)', '10-2=8 (8個)'], ans: '10-3=7 (7個)', hint: '合十好朋友！3 和 7 合起來是 10，所以 10-3=7。' },
+          { type: 'choice', q: '看鐘面，這是晚上 7 點半，哪一個敘述正確？', vis: { kind: 'clock', h: 7, m: 30 }, opts: ['短針在 7 和 8 的中間，長針指著 6', '短針指著 7，長針指著 12', '短針指著 6，長針指著 7', '短針在 6 和 7 的中間，長針指著 6'], ans: '短針在 7 和 8 的中間，長針指著 6', hint: '7 點半時，短針會超過 7 走到 7 和 8 正中間，長針指 6！' },
+          { type: 'clock_set', q: '終極空氣砲一擊！大雄下午 3 點鐘寫完功課，半小時後（3 點半）去空地找哆啦A夢！請把時鐘撥到「3 點半」擊敗大魔王！', startH: 1, startM: 0, targetH: 3, targetM: 30, hint: '長針指著 6，短針指在 3 和 4 的中間！' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       6. 遊戲狀態與 localStorage
+       ===================================================================== */
+    const SAVE_KEY = 'doraemon_math_rpg_v1';
+    let state = {
+      partner: null,
+      coins: 30,
+      exp: 0,
+      stars: {}, // { stageId: 1..3 }
+      gadgets: [], // gadget ids
+      items: { toast: 2, light: 2, dorayaki: 2, copter: 1 },
+      wrongList: [] // [{qObj, count}]
+    };
+    let partnerDraft = 'nobita';
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveGame() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function getRank(exp) {
+      if (exp >= 400) return '未來數學王';
+      if (exp >= 250) return '時光守護者';
+      if (exp >= 100) return '道具達人';
+      return '實習冒險家';
+    }
+    function getMaxHp() {
+      return state.partner === 'shizuka' ? 120 : 100;
+    }
+
+    function showScreen(id) {
+      ['screen-start', 'screen-hub', 'screen-battle', 'screen-result'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('btn-quick-map').classList.toggle('hidden', id !== 'screen-battle');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showModal(html, btns) {
+      document.getElementById('cm-text').innerHTML = html;
+      const box = document.getElementById('cm-btns');
+      box.innerHTML = '';
+      btns.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = `comic-btn ${b.cls} px-5 py-2 text-base`;
+        btn.style.minHeight = '44px';
+        btn.textContent = b.text;
+        btn.onclick = () => {
+          Sound.click();
+          document.getElementById('custom-modal').classList.add('hidden');
+          if (b.cb) b.cb();
+        };
+        box.appendChild(btn);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* =====================================================================
+       7. 首頁與冒險主畫面
+       ===================================================================== */
+    function renderStart() {
+      document.getElementById('start-dora-svg').innerHTML = svgDoraemon();
+      const grid = document.getElementById('partner-grid');
+      grid.innerHTML = '';
+      PARTNERS.forEach(p => {
+        const active = partnerDraft === p.id;
+        const btn = document.createElement('button');
+        btn.className = `comic-btn p-3.5 text-center flex flex-col items-center ${active ? 'bg-[#FFD200] ring-4 ring-[#E60012]' : p.color}`;
+        btn.innerHTML = `<div class="text-4xl mb-1">${p.icon}</div><div class="text-lg font-black">${p.name}</div><div class="text-xs font-bold text-slate-700 mt-1">${p.desc}</div>`;
+        btn.onclick = () => { Sound.click(); partnerDraft = p.id; renderStart(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function startGame() {
+      Sound.door();
+      state.partner = partnerDraft;
+      if (partnerDraft === 'nobita') state.items.toast += 2;
+      if (partnerDraft === 'dorami') state.coins += 30;
+      saveGame();
+      openHub();
+    }
+
+    function openHub() {
+      renderHub();
+      switchTab('map');
+      showScreen('screen-hub');
+    }
+
+    function renderHub() {
+      const p = PARTNERS.find(x => x.id === state.partner) || PARTNERS[0];
+      document.getElementById('hub-dora-svg').innerHTML = svgDoraemon();
+      document.getElementById('hub-rank').textContent = getRank(state.exp);
+      document.getElementById('hub-partner-badge').textContent = `搭檔：${p.name}`;
+      const expPct = Math.min(100, (state.exp % 100));
+      document.getElementById('hub-exp-bar').style.width = `${state.exp >= 400 ? 100 : expPct}%`;
+      document.getElementById('hub-exp-text').textContent = `${state.exp} EXP`;
+      document.getElementById('hub-coins').textContent = state.coins;
+      document.getElementById('hub-gadget-count').textContent = `${state.gadgets.length}/8`;
+      const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+      document.getElementById('hub-stars-count').textContent = `${totalStars}/15`;
+
+      const wb = document.getElementById('wrong-badge');
+      if (state.wrongList.length > 0) {
+        wb.textContent = state.wrongList.length;
+        wb.classList.remove('hidden');
+      } else wb.classList.add('hidden');
+
+      // 地圖
+      const list = document.getElementById('stage-list');
+      list.innerHTML = '';
+      STAGES.forEach(st => {
+        const sCount = state.stars[st.id] || 0;
+        const starsHtml = '⭐'.repeat(sCount) + '☆'.repeat(3 - sCount);
+        const btn = document.createElement('button');
+        btn.className = `comic-btn p-4 text-left flex flex-col justify-between gap-2 ${st.isBoss ? 'bg-gradient-to-br from-[#FCA5A5] to-[#FEF08A] sm:col-span-2' : 'bg-white'}`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">${st.icon}</span>
+            <span class="text-base tracking-widest">${starsHtml}</span>
+          </div>
+          <div>
+            <div class="text-lg font-black">${st.id}. ${st.title}</div>
+            <div class="text-xs font-bold text-slate-600">${st.unit} ｜ ${st.questions.length} 題 ｜ 關主：${st.boss}${st.isBoss ? '（兩階段 Boss）' : ''}</div>
+          </div>
+        `;
+        btn.onclick = () => { Sound.door(); startStage(st.id); };
+        list.appendChild(btn);
+      });
+
+      // 商店
+      const disc = state.partner === 'dorami' ? 5 : 0;
+      document.getElementById('shop-discount-note').textContent = disc ? '💛 哆啦美搭檔優惠中！每樣道具便宜 5 枚銅鑼燒！' : '答題就能賺取銅鑼燒金幣，快來補充道具吧！';
+      const shopItems = [
+        { id: 'toast', name: '🍞 記憶吐司（提示）', price: 15 - disc, desc: '顯示解題步驟與提示' },
+        { id: 'light', name: '🔦 縮小燈（刪去法）', price: 15 - disc, desc: '自動消除 2 個錯誤選項' },
+        { id: 'dorayaki', name: '🥮 美味銅鑼燒（回血）', price: 20 - disc, desc: '戰鬥中回復 +40 HP' },
+        { id: 'copter', name: '🚁 竹蜻蜓（無敵護盾）', price: 25 - disc, desc: '下一題答錯不扣血、不斷連勝' }
+      ];
+      const sg = document.getElementById('shop-grid');
+      sg.innerHTML = '';
+      shopItems.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'comic-card-sm p-3.5 bg-white flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="font-black text-base">${it.name}</div>
+            <div class="text-xs font-bold text-slate-600">${it.desc}（擁有：${state.items[it.id]}）</div>
+          </div>
+          <button onclick="buyItem('${it.id}', ${it.price})" class="comic-btn bg-[#FFD200] px-3 py-1.5 text-sm shrink-0" style="min-height:42px;">
+            🥮 ${it.price} 買
+          </button>
+        `;
+        sg.appendChild(div);
+      });
+
+      // 圖鑑
+      const dg = document.getElementById('dex-grid');
+      dg.innerHTML = '';
+      GADGETS.forEach(g => {
+        const has = state.gadgets.includes(g.id);
+        const div = document.createElement('div');
+        div.className = `comic-card-sm p-3 text-center ${has ? 'bg-white' : 'bg-slate-200 opacity-70'}`;
+        div.innerHTML = `<div class="text-4xl mb-1 ${has ? '' : 'grayscale opacity-40'}">${g.icon}</div><div class="font-black text-sm">${has ? g.name : '未解鎖'}</div><div class="text-[11px] font-bold text-slate-600 mt-1">${has ? g.desc : '過關或高連勝解鎖'}</div>`;
+        dg.appendChild(div);
+      });
+
+      // 錯題本
+      const wc = document.getElementById('wrong-content');
+      if (state.wrongList.length === 0) {
+        wc.innerHTML = `<div class="text-center py-6"><div class="text-5xl mb-2">✨</div><div class="font-black text-lg text-[#34C759]">太棒了！目前沒有錯題！</div></div>`;
+      } else {
+        wc.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <span class="font-black">目前共有 <span class="text-[#E60012]">${state.wrongList.length}</span> 道錯題</span>
+            <button onclick="startTimeMachine()" class="comic-btn bg-[#009FE8] text-white px-4 py-2 text-sm" style="min-height:44px;">⏰ 搭時光機再挑戰！</button>
+          </div>
+          <div class="space-y-2">${state.wrongList.map((w, i) => `
+            <div class="comic-card-sm p-3 bg-white">
+              <div class="font-black text-sm">${i + 1}. ${w.qObj.q}</div>
+              <div class="text-xs font-bold text-slate-500 mt-1">錯誤次數：${w.count} 次 ｜ 提示：${w.qObj.hint}</div>
+            </div>
+          `).join('')}</div>`;
+      }
+      setDemoClock(12, 30);
+    }
+
+    function switchTab(tab) {
+      Sound.click();
+      ['map', 'shop', 'dex', 'wrong', 'tips'].forEach(t => {
+        document.getElementById(`hub-panel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-${t}`).className = `comic-btn ${t === tab ? 'bg-[#FFD200]' : 'bg-white'} text-[#1B2A4A] text-xs sm:text-base px-1 py-2`;
+      });
+    }
+
+    function buyItem(id, price) {
+      if (state.coins < price) {
+        Sound.wrong();
+        showModal('銅鑼燒金幣不夠喔！快去答題賺金幣吧！', [{ text: '好喔', cls: 'bg-[#FFD200]' }]);
+        return;
+      }
+      Sound.pocket();
+      state.coins -= price;
+      state.items[id]++;
+      saveGame();
+      renderHub();
+    }
+
+    function askReset() {
+      showModal('確定要重置所有冒險進度、金幣和圖鑑嗎？', [
+        { text: '取消', cls: 'bg-white' },
+        {
+          text: '確定重置', cls: 'bg-[#E60012] text-white', cb: () => {
+            localStorage.removeItem(SAVE_KEY);
+            location.reload();
+          }
+        }
+      ]);
+    }
+
+    function setDemoClock(h, m) {
+      document.getElementById('demo-clock-box').innerHTML = buildClockSVG(h, m, 160);
+      document.getElementById('demo-clock-label').textContent = m === 0 ? `${h} 點鐘` : `${h} 點半`;
+    }
+
+    /* =====================================================================
+       8. RPG 戰鬥與 4 種互動題型
+       ===================================================================== */
+    let bt = {
+      stageId: 1,
+      isRehab: false,
+      questions: [],
+      idx: 0,
+      hp: 100,
+      maxHp: 100,
+      combo: 0,
+      correct: 0,
+      answered: false,
+      shield: false,
+      clockH: 1,
+      clockM: 0,
+      orderPicked: [],
+      orderShuffled: [],
+      matchLeft: null,
+      matchDone: [],
+      matchMap: {}
+    };
+
+    function startStage(id) {
+      const st = STAGES.find(x => x.id === id);
+      bt = {
+        stageId: id,
+        isRehab: false,
+        questions: [...st.questions],
+        idx: 0,
+        hp: getMaxHp(),
+        maxHp: getMaxHp(),
+        combo: 0,
+        correct: 0,
+        answered: false,
+        shield: false
+      };
+      document.getElementById('bt-stage-name').textContent = `第 ${id} 關：${st.title.split('・')[1] || st.title}`;
+      document.getElementById('bt-enemy-name').textContent = st.boss;
+      showScreen('screen-battle');
+      renderBattleQ();
+    }
+
+    function startTimeMachine() {
+      Sound.door();
+      bt = {
+        stageId: 0,
+        isRehab: true,
+        questions: state.wrongList.map(w => w.qObj),
+        idx: 0,
+        hp: getMaxHp(),
+        maxHp: getMaxHp(),
+        combo: 0,
+        correct: 0,
+        answered: false,
+        shield: false
+      };
+      document.getElementById('bt-stage-name').textContent = '⏰ 時光機復健戰';
+      document.getElementById('bt-enemy-name').textContent = '錯題小怪';
+      showScreen('screen-battle');
+      renderBattleQ();
+    }
+
+    function updateBattleHUD() {
+      const total = bt.questions.length;
+      document.getElementById('bt-progress').textContent = `${bt.idx + 1}/${total}`;
+      document.getElementById('bt-hp-text').textContent = `${bt.hp}/${bt.maxHp}`;
+      document.getElementById('bt-hp-bar').style.width = `${Math.max(0, (bt.hp / bt.maxHp) * 100)}%`;
+      document.getElementById('bt-coins').textContent = state.coins;
+
+      const eLeft = Math.max(0, total - bt.correct);
+      document.getElementById('bt-enemy-hp-text').textContent = `${eLeft}/${total}`;
+      document.getElementById('bt-enemy-hp-bar').style.width = `${(eLeft / total) * 100}%`;
+
+      document.getElementById('bt-shield').classList.toggle('hidden', !bt.shield);
+      document.getElementById('bt-combo-box').classList.toggle('hidden', bt.combo < 2);
+      document.getElementById('bt-combo').textContent = bt.combo;
+
+      document.getElementById('cnt-toast').textContent = state.items.toast;
+      document.getElementById('cnt-light').textContent = state.items.light;
+      document.getElementById('cnt-dora').textContent = state.items.dorayaki;
+      document.getElementById('cnt-copter').textContent = state.items.copter;
+
+      document.getElementById('bt-dora-svg').innerHTML = svgDoraemon();
+      const phase2 = bt.stageId === 5 && bt.idx >= 7;
+      document.getElementById('bt-enemy-svg').innerHTML = svgEnemy(bt.isRehab ? 2 : bt.stageId, phase2);
+      document.getElementById('bt-enemy-svg').classList.toggle('anim-boss', phase2);
+    }
+
+    function renderBattleQ() {
+      bt.answered = false;
+      const q = bt.questions[bt.idx];
+      const tagMap = { choice: '4選1大挑戰', clock_set: '互動撥時鐘', order: '順序排排看', match: '配對連連看' };
+      document.getElementById('q-type-tag').textContent = tagMap[q.type] || '挑戰題';
+      document.getElementById('q-prompt').textContent = q.q;
+      document.getElementById('q-hint-box').classList.add('hidden');
+      document.getElementById('bt-feedback').classList.add('hidden');
+      document.getElementById('q-visual').innerHTML = buildVisualSVG(q.vis);
+
+      const box = document.getElementById('q-interactive');
+      box.innerHTML = '';
+
+      if (q.type === 'choice') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        const colors = ['bg-[#E0F2FE]', 'bg-[#FEF9C3]', 'bg-[#DCFCE7]', 'bg-[#FCE7F3]'];
+        shuffle(q.opts).forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = `comic-btn ${colors[i % 4]} p-3.5 text-lg text-left flex items-center gap-2`;
+          btn.dataset.opt = opt;
+          btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-white border-2 border-[#1B2A4A] flex items-center justify-center text-sm shrink-0">${i + 1}</span><span>${opt}</span>`;
+          btn.onclick = () => checkAnswer(opt === q.ans, q.ans, btn);
+          grid.appendChild(btn);
+        });
+        box.appendChild(grid);
+      } else if (q.type === 'clock_set') {
+        bt.clockH = q.startH;
+        bt.clockM = q.startM;
+        box.innerHTML = `
+          <div class="text-center">
+            <div id="live-clock-wrap">${buildClockSVG(bt.clockH, bt.clockM, 200, 'live-clock')}</div>
+            <div class="text-xs font-black text-slate-600 mt-1 mb-2">🔴短針看幾點 🔵長針指12整點 / 指6點半</div>
+            <div class="flex flex-wrap justify-center gap-2 mb-3">
+              <button onclick="adjustClock(-60)" class="comic-btn bg-[#E0F2FE] px-3 py-1.5 text-sm">-1小時</button>
+              <button onclick="adjustClock(-30)" class="comic-btn bg-[#FEF9C3] px-3 py-1.5 text-sm">-30分</button>
+              <button onclick="adjustClock(30)" class="comic-btn bg-[#FEF9C3] px-3 py-1.5 text-sm">+30分</button>
+              <button onclick="adjustClock(60)" class="comic-btn bg-[#E0F2FE] px-3 py-1.5 text-sm">+1小時</button>
+            </div>
+            <button onclick="submitClock()" class="comic-btn bg-[#34C759] text-white px-8 py-2.5 text-lg">✅ 確定時間！</button>
+          </div>`;
+      } else if (q.type === 'order') {
+        bt.orderPicked = [];
+        bt.orderShuffled = shuffle(q.items.map((txt, idx) => ({ txt, idx, clock: q.clocks ? q.clocks[idx] : null })));
+        renderOrderUI(q);
+      } else if (q.type === 'match') {
+        bt.matchLeft = null;
+        bt.matchDone = [];
+        bt.matchRightOrder = shuffle(q.pairs.map((p, i) => ({ ...p, pairIdx: i })));
+        renderMatchUI(q);
+      }
+      updateBattleHUD();
+    }
+
+    /* 互動撥時鐘控制 */
+    function adjustClock(deltaMin) {
+      if (bt.answered) return;
+      Sound.click();
+      let total = bt.clockH * 60 + bt.clockM + deltaMin;
+      while (total < 60) total += 720;
+      total = ((total - 60) % 720) + 60;
+      bt.clockH = Math.floor(total / 60);
+      if (bt.clockH === 0) bt.clockH = 12;
+      bt.clockM = total % 60;
+      const svg = document.getElementById('live-clock');
+      if (svg) {
+        svg.querySelector('[data-role="min"]').style.transform = `rotate(${bt.clockM * 6}deg)`;
+        svg.querySelector('[data-role="hour"]').style.transform = `rotate(${(bt.clockH % 12) * 30 + bt.clockM * 0.5}deg)`;
+      }
+    }
+    function submitClock() {
+      if (bt.answered) return;
+      const q = bt.questions[bt.idx];
+      const ok = (bt.clockH === q.targetH && bt.clockM === q.targetM);
+      const ansText = q.targetM === 0 ? `${q.targetH}點鐘` : `${q.targetH}點半`;
+      checkAnswer(ok, ansText);
+    }
+
+    /* 順序排排看 UI */
+    function renderOrderUI(q) {
+      const box = document.getElementById('q-interactive');
+      let slotsHtml = '';
+      for (let i = 0; i < q.items.length; i++) {
+        const picked = bt.orderPicked[i];
+        slotsHtml += `<button onclick="unpickOrder(${i})" class="comic-card-sm p-2 min-h-[60px] flex flex-col items-center justify-center bg-${picked ? '[#DCFCE7]' : 'slate-100'} text-sm font-black">
+          <span class="text-[11px] text-slate-500">第 ${i + 1} 步</span>
+          <span>${picked ? picked.txt : '（點下方卡片）'}</span>
+        </button>`;
+      }
+      const cardsHtml = bt.orderShuffled.map((c, idx) => {
+        const used = bt.orderPicked.includes(c);
+        return `<button ${used ? 'disabled' : ''} onclick="pickOrder(${idx})" class="comic-btn bg-white p-2 text-sm flex flex-col items-center justify-center ${used ? 'opacity-30' : ''}">
+          ${c.clock ? buildClockSVG(c.clock.h, c.clock.m, 64) : ''}
+          <span class="mt-1">${c.txt}</span>
+        </button>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">${slotsHtml}</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">${cardsHtml}</div>
+        <div class="text-center">
+          <button ${bt.orderPicked.length < q.items.length ? 'disabled' : ''} onclick="submitOrder()" class="comic-btn bg-[#34C759] text-white px-8 py-2.5 text-lg">✅ 檢查順序！</button>
+        </div>`;
+    }
+    function pickOrder(shufIdx) {
+      if (bt.answered) return;
+      Sound.click();
+      const c = bt.orderShuffled[shufIdx];
+      if (!bt.orderPicked.includes(c)) bt.orderPicked.push(c);
+      renderOrderUI(bt.questions[bt.idx]);
+    }
+    function unpickOrder(slotIdx) {
+      if (bt.answered || !bt.orderPicked[slotIdx]) return;
+      Sound.click();
+      bt.orderPicked.splice(slotIdx, 1);
+      renderOrderUI(bt.questions[bt.idx]);
+    }
+    function submitOrder() {
+      const q = bt.questions[bt.idx];
+      const ok = bt.orderPicked.every((c, i) => c.txt === q.items[i]);
+      checkAnswer(ok, q.items.join(' → '));
+    }
+
+    /* 配對連連看 UI */
+    function renderMatchUI(q) {
+      const box = document.getElementById('q-interactive');
+      const leftHtml = q.pairs.map((p, i) => {
+        const done = bt.matchDone.includes(i);
+        const sel = bt.matchLeft === i;
+        return `<button ${done ? 'disabled' : ''} onclick="clickMatchLeft(${i})" class="comic-btn w-full p-2.5 bg-white text-base flex items-center justify-center gap-2 ${done ? 'match-done' : (sel ? 'match-selected' : '')}">
+          ${p.clock ? buildClockSVG(p.clock.h, p.clock.m, 56) : `<span>${p.l}</span>`}
+          ${done ? `<span class="text-xs bg-[#16A34A] text-white px-1.5 rounded-full">✓${i + 1}</span>` : ''}
+        </button>`;
+      }).join('');
+      const rightHtml = bt.matchRightOrder.map((p, rIdx) => {
+        const done = bt.matchDone.includes(p.pairIdx);
+        return `<button id="mr-${rIdx}" ${done ? 'disabled' : ''} onclick="clickMatchRight(${p.pairIdx}, ${rIdx})" class="comic-btn w-full p-2.5 bg-[#E0F2FE] text-base flex items-center justify-center gap-2 ${done ? 'match-done' : ''}">
+          <span>${p.r}</span>
+          ${done ? `<span class="text-xs bg-[#16A34A] text-white px-1.5 rounded-full">✓${p.pairIdx + 1}</span>` : ''}
+        </button>`;
+      }).join('');
+
+      box.innerHTML = `<div class="grid grid-cols-2 gap-4"><div class="space-y-2">${leftHtml}</div><div class="space-y-2">${rightHtml}</div></div>`;
+    }
+    function clickMatchLeft(i) {
+      if (bt.answered) return;
+      Sound.click();
+      bt.matchLeft = i;
+      renderMatchUI(bt.questions[bt.idx]);
+    }
+    function clickMatchRight(pairIdx, rIdx) {
+      if (bt.answered || bt.matchLeft === null) return;
+      const q = bt.questions[bt.idx];
+      if (bt.matchLeft === pairIdx) {
+        Sound.correct(bt.matchDone.length + 1);
+        bt.matchDone.push(pairIdx);
+        bt.matchLeft = null;
+        renderMatchUI(q);
+        if (bt.matchDone.length === q.pairs.length) {
+          checkAnswer(true, '全部配對成功！');
+        }
+      } else {
+        Sound.wrong();
+        const el = document.getElementById(`mr-${rIdx}`);
+        if (el) { el.classList.add('match-wrong'); setTimeout(() => el.classList.remove('match-wrong'), 380); }
+      }
+    }
+
+    /* 四次元百寶袋道具使用 */
+    function useItem(type) {
+      if (bt.answered || state.items[type] <= 0) return;
+      const q = bt.questions[bt.idx];
+      if (type === 'toast') {
+        Sound.pocket();
+        state.items.toast--;
+        const hb = document.getElementById('q-hint-box');
+        hb.textContent = `🍞 記憶吐司提示：${q.hint}`;
+        hb.classList.remove('hidden');
+      } else if (type === 'light') {
+        if (q.type !== 'choice') {
+          showModal('縮小燈只能用在「4選1選擇題」喔！', [{ text: '好喔', cls: 'bg-[#FFD200]' }]);
+          return;
+        }
+        Sound.pocket();
+        state.items.light--;
+        const wrongs = shuffle(Array.from(document.querySelectorAll('#q-interactive button')).filter(b => b.dataset.opt !== q.ans && !b.disabled));
+        wrongs.slice(0, 2).forEach(b => { b.disabled = true; b.style.transform = 'scale(0.8)'; b.style.opacity = '0.25'; });
+      } else if (type === 'dorayaki') {
+        Sound.heal();
+        state.items.dorayaki--;
+        bt.hp = Math.min(bt.maxHp, bt.hp + 40);
+        document.getElementById('bt-dora-svg').classList.add('anim-jump');
+        setTimeout(() => document.getElementById('bt-dora-svg').classList.remove('anim-jump'), 550);
+      } else if (type === 'copter') {
+        Sound.pocket();
+        state.items.copter--;
+        bt.shield = true;
+      }
+      saveGame();
+      updateBattleHUD();
+    }
+
+    /* 判定答案與演出 */
+    function showAttackFX(label) {
+      const fx = document.getElementById('bt-fx');
+      const div = document.createElement('div');
+      div.className = 'text-2xl sm:text-4xl font-black text-[#FFD200] anim-beam px-3';
+      div.style.webkitTextStroke = '2px #1B2A4A';
+      div.textContent = `💨 ${label}`;
+      fx.appendChild(div);
+      setTimeout(() => div.remove(), 600);
+    }
+
+    function checkAnswer(isOk, ansText, clickedBtn = null) {
+      if (bt.answered) return;
+      bt.answered = true;
+      const q = bt.questions[bt.idx];
+      const fb = document.getElementById('bt-feedback');
+      const fbTitle = document.getElementById('fb-title');
+      const fbText = document.getElementById('fb-text');
+
+      if (q.type === 'choice') {
+        document.querySelectorAll('#q-interactive button').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.opt === q.ans) b.classList.add('match-done');
+          else if (b === clickedBtn && !isOk) b.classList.add('bg-[#FCA5A5]');
+        });
+      }
+
+      if (isOk) {
+        bt.correct++;
+        bt.combo++;
+        state.coins += (bt.combo >= 3 ? 6 : 4);
+        state.exp += 10;
+        if (state.partner === 'shizuka') bt.hp = Math.min(bt.maxHp, bt.hp + 5);
+        Sound.cannon();
+        Sound.correct(bt.combo);
+        showAttackFX(['空氣砲！', '竹蜻蜓旋風！', '縮小燈光束！'][bt.idx % 3]);
+        document.getElementById('bt-dora-svg').classList.add('anim-jump');
+        document.getElementById('bt-enemy-svg').classList.add('anim-hit');
+        setTimeout(() => {
+          document.getElementById('bt-dora-svg').classList.remove('anim-jump');
+          document.getElementById('bt-enemy-svg').classList.remove('anim-hit');
+        }, 550);
+
+        if (bt.isRehab) {
+          state.wrongList = state.wrongList.filter(w => w.qObj.q !== q.q);
+        }
+        fb.className = 'comic-card p-4 mb-4 anim-pop bg-[#DCFCE7]';
+        fbTitle.textContent = `🎉 答對了！銅鑼燒 +${bt.combo >= 3 ? 6 : 4}`;
+        fbText.textContent = q.hint;
+      } else {
+        if (bt.shield) {
+          bt.shield = false;
+          Sound.pocket();
+          fb.className = 'comic-card p-4 mb-4 anim-pop bg-[#E0F2FE]';
+          fbTitle.textContent = `🚁 竹蜻蜓護盾擋住啦！不斷連勝！`;
+          fbText.textContent = `正確答案是：${ansText}。${q.hint}`;
+        } else {
+          Sound.wrong();
+          bt.combo = 0;
+          bt.hp = Math.max(10, bt.hp - 15);
+          document.getElementById('bt-dora-svg').classList.add('anim-sweat');
+          setTimeout(() => document.getElementById('bt-dora-svg').classList.remove('anim-sweat'), 500);
+          fb.className = 'comic-card p-4 mb-4 anim-pop bg-[#FEE2E2]';
+          fbTitle.textContent = `💪 差一點點！正確答案是「${ansText}」`;
+          fbText.textContent = `${q.hint}（已收入時光機錯題本）`;
+        }
+        const ex = state.wrongList.find(w => w.qObj.q === q.q);
+        if (ex) ex.count++;
+        else state.wrongList.push({ qObj: q, count: 1 });
+      }
+      saveGame();
+      updateBattleHUD();
+      fb.classList.remove('hidden');
+      document.getElementById('btn-next-q').textContent = (bt.idx + 1 >= bt.questions.length) ? '🏆 看過關結果！' : '下一題 ▶';
+    }
+
+    function nextQuestion() {
+      Sound.click();
+      if (bt.idx + 1 < bt.questions.length) {
+        bt.idx++;
+        renderBattleQ();
+      } else {
+        finishStage();
+      }
+    }
+
+    function finishStage() {
+      Sound.win();
+      launchConfetti();
+      const total = bt.questions.length;
+      const score = Math.round((bt.correct / total) * 100);
+      const stars = score >= 90 ? 3 : (score >= 65 ? 2 : 1);
+      const bonusCoins = stars * 10;
+      state.coins += bonusCoins;
+
+      let unlockMsg = '';
+      if (!bt.isRehab) {
+        state.stars[bt.stageId] = Math.max(state.stars[bt.stageId] || 0, stars);
+        const st = STAGES.find(x => x.id === bt.stageId);
+        if (st && st.unlockGadget && !state.gadgets.includes(st.unlockGadget)) {
+          state.gadgets.push(st.unlockGadget);
+          const g = GADGETS.find(x => x.id === st.unlockGadget);
+          unlockMsg = `🎁 解鎖新秘密道具：${g.icon} ${g.name}！`;
+        }
+      }
+      if (bt.correct === total && !state.gadgets.includes('phone')) {
+        state.gadgets.push('phone');
+        unlockMsg += (unlockMsg ? '<br/>' : '') + '☎️ 全對加碼解鎖：如果電話亭！';
+      }
+      saveGame();
+
+      document.getElementById('res-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('res-title').textContent = bt.isRehab ? '時光機復健完成！' : '關卡大勝利！';
+      document.getElementById('res-correct').textContent = `${bt.correct}/${total}`;
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-coins').textContent = `+${bonusCoins}`;
+      document.getElementById('res-exp').textContent = `+${bt.correct * 10}`;
+      const ub = document.getElementById('res-unlock-box');
+      if (unlockMsg) { ub.innerHTML = unlockMsg; ub.classList.remove('hidden'); }
+      else ub.classList.add('hidden');
+      document.getElementById('res-next-btn').classList.toggle('hidden', bt.isRehab || bt.stageId >= STAGES.length);
+      showScreen('screen-result');
+    }
+
+    function retryStage() {
+      Sound.click();
+      if (bt.isRehab) startTimeMachine();
+      else startStage(bt.stageId);
+    }
+
+    function goNextStage() {
+      Sound.door();
+      if (bt.stageId < STAGES.length) startStage(bt.stageId + 1);
+      else openHub();
+    }
+
+    /* 啟動遊戲 */
+    window.onload = function () {
+      loadSave();
+      if (state.partner) openHub();
+      else {
+        renderStart();
+        showScreen('screen-start');
+      }
+    };
+  </script>
+</body>
+</html>

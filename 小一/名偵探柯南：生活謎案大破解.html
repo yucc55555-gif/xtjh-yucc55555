@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>名偵探柯南：生活謎案大破解</title>
+  <style>
+    /* =====================================================================
+       米花町明亮漫畫偵探風設計系統 (零外部資源)
+       ===================================================================== */
+    :root {
+      --navy: #1E3A8A;
+      --navy-dark: #0F2957;
+      --red: #E63946;
+      --gold: #F59E0B;
+      --gold-light: #FEF08A;
+      --cyan: #0EA5E9;
+      --cream: #FFFDF5;
+      --orange: #EA580C;
+      --green: #16A34A;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --shadow: 4px 4px 0 #1E293B;
+      --shadow-sm: 3px 3px 0 #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      color: var(--ink);
+      background-color: #DBEAFE;
+      background-image:
+        radial-gradient(rgba(30, 58, 138, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #93C5FD 0%, #DBEAFE 52%, #FEF3C7 100%);
+      background-size: 20px 20px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 隱藏控制 */
+    .hidden { display: none !important; }
+
+    /* 漫畫粗框卡片 */
+    .card {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-sm {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 大按鈕 (最小高度 56px 友善觸控) */
+    .btn {
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.05rem;
+      min-height: 56px;
+      padding: 10px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      user-select: none;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 12px;
+    }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-cyan { background: var(--cyan); color: #FFFFFF; }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-orange { background: var(--orange); color: #FFFFFF; }
+
+    /* 頂部固定 HUD */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold);
+      padding: 8px 12px;
+      box-shadow: 0 4px 10px rgba(15, 41, 87, 0.25);
+    }
+    .hud-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hud-pill {
+      background: rgba(255,255,255,0.14);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .xp-track {
+      width: 90px;
+      height: 10px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #FFFFFF;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #F59E0B);
+      transition: width 0.35s ease;
+    }
+
+    /* 網格工具 */
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm-grid-1 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* 標題畫面 */
+    .hero-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #FFFFFF;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: clamp(1.85rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--gold);
+      margin: 4px 0;
+      -webkit-text-stroke: 2px var(--ink);
+      text-shadow: 0 5px 0 var(--ink);
+      letter-spacing: 1px;
+    }
+
+    /* 搭檔卡片 */
+    .partner-card {
+      text-align: center;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .partner-card.active {
+      background: var(--gold-light);
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red), var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    /* 地圖路線節點 */
+    .map-road {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .map-road { grid-template-columns: 1fr; }
+    }
+    .stage-node {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      width: 100%;
+    }
+    .stage-node.locked {
+      background: #E2E8F0;
+      opacity: 0.72;
+    }
+    .stage-node.boss {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FEF08A 0%, #FED7AA 50%, #FECACA 100%);
+    }
+
+    /* 關卡背景主題 */
+    .bg-case-1 { background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 56%, #86EFAC 56%, #4ADE80 100%); }
+    .bg-case-2 { background: linear-gradient(180deg, #FDE68A 0%, #FEF3C7 56%, #86EFAC 56%, #22C55E 100%); }
+    .bg-case-3 { background: linear-gradient(180deg, #FCA5A5 0%, #FECACA 56%, #FDBA74 56%, #EA580C 100%); }
+    .bg-case-4 { background: linear-gradient(180deg, #FECACA 0%, #FEF3C7 56%, #FCD34D 56%, #D97706 100%); }
+    .bg-case-5 { background: linear-gradient(180deg, #FDBA74 0%, #FED7AA 56%, #FB7185 56%, #E11D48 100%); }
+    .bg-case-6 { background: linear-gradient(180deg, #1E1B4B 0%, #312E81 56%, #991B1B 56%, #B45309 100%); color: #FFFFFF; }
+    .bg-rehab { background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 56%, #A7F3D0 56%, #34D399 100%); }
+
+    /* 戰鬥舞台 */
+    .battle-stage {
+      position: relative;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 175px;
+      overflow: hidden;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.12);
+    }
+    .fighter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 44%;
+      max-width: 190px;
+      position: relative;
+      z-index: 3;
+    }
+    .fighter-svg {
+      width: 96px;
+      height: 96px;
+    }
+    @media (min-width: 640px) {
+      .fighter-svg { width: 112px; height: 112px; }
+    }
+    .hp-box {
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 8px;
+      margin-top: 4px;
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+    .hp-track {
+      height: 11px;
+      background: #CBD5E1;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .hp-fill {
+      height: 100%;
+      background: #16A34A;
+      transition: width 0.3s ease;
+    }
+    .hp-fill.enemy { background: #E63946; }
+
+    /* 飄字傷害 */
+    .dmg-float {
+      position: absolute;
+      top: 16%;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #FACC15;
+      -webkit-text-stroke: 2px #1E293B;
+      text-shadow: 0 3px 0 #1E293B;
+      z-index: 25;
+      pointer-events: none;
+      animation: floatUp 0.85s ease-out forwards;
+    }
+
+    /* 動畫定義 */
+    @keyframes idleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes attackLunge {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(48px) scale(1.12); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes hurtShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(-10px); filter: brightness(2.4); }
+      45% { transform: translateX(10px); }
+      70% { transform: translateX(-6px); }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      70% { transform: translateY(-38px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-60px) scale(1); opacity: 0; }
+    }
+    @keyframes bossSpinGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px #F59E0B); }
+      50% { filter: drop-shadow(0 0 26px #FEF08A) brightness(1.18); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.82); opacity: 0; }
+      75% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes cutinSlide {
+      0% { transform: translateX(-110%) skewX(-12deg); opacity: 0; }
+      20% { transform: translateX(0%) skewX(-12deg); opacity: 1; }
+      80% { transform: translateX(0%) skewX(-12deg); opacity: 1; }
+      100% { transform: translateX(110%) skewX(-12deg); opacity: 0; }
+    }
+
+    .anim-idle { animation: idleBounce 2.2s ease-in-out infinite; }
+    .anim-lunge { animation: attackLunge 0.45s ease; }
+    .anim-hurt { animation: hurtShake 0.45s ease; }
+    .anim-boss { animation: bossSpinGlow 1.4s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 真相只有一個！全螢幕 Cut-In */
+    .cutin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 41, 87, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .cutin-banner {
+      width: 115%;
+      background: linear-gradient(90deg, #E63946 0%, #F59E0B 50%, #E63946 100%);
+      border-top: 6px solid #FFFFFF;
+      border-bottom: 6px solid #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      animation: cutinSlide 1.35s ease-in-out forwards;
+    }
+    .cutin-text {
+      font-size: clamp(1.8rem, 6vw, 3.4rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      -webkit-text-stroke: 2px #1E293B;
+      text-shadow: 4px 4px 0 #1E293B;
+      letter-spacing: 3px;
+    }
+
+    /* 題目區塊 */
+    .q-prompt {
+      font-size: clamp(1.25rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.5;
+      margin: 8px 0 14px 0;
+    }
+
+    /* 是非超大蓋章按鈕 */
+    .tf-btn {
+      min-height: 110px;
+      font-size: 2.1rem;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* 勾選題 √ 印章 */
+    .multi-card {
+      position: relative;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 12px 14px 12px 54px;
+      min-height: 62px;
+      background: #FFFFFF;
+    }
+    .multi-check {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .multi-card.selected {
+      background: #DBEAFE;
+      border-color: var(--navy);
+    }
+    .multi-card.selected .multi-check {
+      background: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    /* 連連看容器與動態 SVG */
+    .match-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      align-items: stretch;
+      gap: 4px;
+    }
+    @media (max-width: 520px) {
+      .match-wrap { grid-template-columns: 1fr 28px 1fr; }
+    }
+    .match-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 3;
+    }
+    .match-item {
+      min-height: 56px;
+      padding: 8px 12px;
+      font-size: 1.02rem;
+      position: relative;
+    }
+    .match-item.selected {
+      background: var(--gold-light);
+      box-shadow: 0 0 0 3px var(--red), var(--shadow-sm);
+    }
+    .match-item.matched {
+      background: #DCFCE7;
+      border-color: var(--green);
+    }
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-left: 4px;
+    }
+
+    /* 節奏挑戰 */
+    .rhythm-slot {
+      width: 66px;
+      height: 66px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: #F1F5F9;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .rhythm-slot.lit {
+      background: #FEF08A;
+      transform: scale(1.16);
+      border-color: var(--red);
+    }
+    .rhythm-slot.filled-dong { background: #FECACA; color: #991B1B; }
+    .rhythm-slot.filled-qiang { background: #FEF08A; color: #92400E; }
+
+    /* 彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      background: var(--cream);
+    }
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sound-pad {
+      min-height: 62px;
+      flex-direction: column;
+      font-size: 0.95rem;
+      padding: 8px;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas 結算紙花特效 -->
+  <canvas id="confetti-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:95;"></canvas>
+
+  <!-- 全螢幕「真相只有一個！」切鏡演出 -->
+  <div id="cutin-overlay" class="cutin-overlay hidden">
+    <div class="cutin-banner">
+      <span id="cutin-avatar" style="width:76px;height:76px;display:inline-block;"></span>
+      <span class="cutin-text">真相只有一個！</span>
+    </div>
+  </div>
+
+  <!-- 頂部固定狀態列 (HUD) -->
+  <header id="hud" class="hud-bar hidden">
+    <div class="hud-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="hud-name" class="hud-pill">🕵️ 小偵探</span>
+        <span id="hud-rank" class="hud-pill" style="background:rgba(245,158,11,0.3);border-color:#F59E0B;">實習小偵探</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <div class="xp-track"><div id="hud-xp-fill" class="xp-fill" style="width:0%"></div></div>
+          <span id="hud-xp-text" style="font-size:0.75rem;font-weight:800;">0 XP</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="hud-pill">🪙 <span id="hud-coins">40</span></span>
+        <span id="hud-combo-pill" class="hud-pill hidden" style="background:#EA580C;">🔥 <span id="hud-combo">0</span></span>
+        <button id="btn-autotts" class="btn btn-sm" onclick="toggleAutoTTS()" title="自動念題目">🗣️ 自動讀:關</button>
+        <button id="btn-mute" class="btn btn-sm btn-gold" onclick="toggleMute()" title="音效開關">🔊 音效</button>
+        <button id="btn-hud-map" class="btn btn-sm hidden" onclick="goMap()">🗺️ 地圖</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================
+         畫面 1：標題 & 選擇偵探搭檔
+         ================================================================= -->
+    <section id="screen-start" class="anim-pop">
+      <div style="text-align:center;margin:10px 0 18px 0;">
+        <div class="hero-badge">🔍 小一生活上學期・第5～6主題＆第三次月考</div>
+        <h1 class="hero-title">名偵探柯南：生活謎案大破解</h1>
+        <p style="display:inline-block;background:rgba(255,255,255,0.92);border:2.5px solid #1E293B;border-radius:999px;padding:6px 18px;font-weight:800;margin:6px 0 0 0;">
+          聽聲音、貼春聯、過好年！用推理打敗 6 大怪盜吧！
+        </p>
+      </div>
+
+      <div class="card" style="padding:20px;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <label for="detective-name" style="font-weight:900;font-size:1.15rem;display:block;margin-bottom:8px;">
+            🪪 請輸入你的偵探暱稱：
+          </label>
+          <input id="detective-name" type="text" maxlength="10" value="小偵探"
+                 style="width:100%;max-width:280px;text-align:center;font-size:1.4rem;font-weight:900;padding:10px 14px;border:3px solid #1E293B;border-radius:14px;background:#FFFBEB;" />
+        </div>
+
+        <h2 style="text-align:center;font-size:1.2rem;margin:0 0 12px 0;">✨ 選擇你的偵探搭檔（各有專屬能力！）：</h2>
+        <div id="partner-grid" class="grid grid-4" style="margin-bottom:20px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <button id="btn-continue" class="btn btn-cyan hidden" onclick="continueGame()">🕵️ 繼續辦案</button>
+          <button class="btn btn-red" style="font-size:1.25rem;padding:12px 32px;" onclick="startNewGame()">🔍 開始破案！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 2：米花町案件地圖
+         ================================================================= -->
+    <section id="screen-map" class="hidden anim-pop">
+      <div class="card" style="padding:16px 18px;margin-bottom:14px;background:linear-gradient(135deg,#FFFDF5 0%,#E0F2FE 100%);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.45rem;">🗺️ 米花町案件地圖</h2>
+            <div style="font-size:0.9rem;font-weight:800;color:#475569;margin-top:2px;">
+              已獲得星數：<span id="map-stars">0/18</span> ⭐ ｜ 秘密道具：<span id="map-gadgets">0/8</span>
+            </div>
+          </div>
+          <label class="card-sm" style="padding:6px 12px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#FEF08A;font-weight:900;font-size:0.9rem;">
+            <input id="toggle-unlock-all" type="checkbox" style="width:20px;height:20px;cursor:pointer;" onchange="toggleUnlockAll(this.checked)" />
+            全部解鎖（自由複習）
+          </label>
+        </div>
+
+        <div id="map-nodes" class="map-road"></div>
+      </div>
+
+      <!-- 快捷按鈕列 -->
+      <div class="grid grid-4" style="margin-bottom:12px;">
+        <button class="btn btn-gold" onclick="openModal('modal-shop')">🧪 道具屋</button>
+        <button class="btn btn-red" onclick="openModal('modal-wrong')" style="position:relative;">
+          📁 錯題檔案
+          <span id="wrong-count-badge" class="hidden" style="position:absolute;top:-8px;right:-6px;background:#FACC15;color:#1E293B;border:2px solid #1E293B;border-radius:999px;font-size:0.78rem;padding:1px 7px;">0</span>
+        </button>
+        <button class="btn btn-cyan" onclick="openModal('modal-guide')">📜 破案秘笈</button>
+        <button class="btn btn-green" onclick="openModal('modal-dex')">🔎 道具圖鑑</button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 3：戰鬥答題畫面
+         ================================================================= -->
+    <section id="screen-battle" class="hidden">
+      <!-- 頂部進度 -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <span id="bt-case-title" class="card-sm" style="padding:5px 12px;font-weight:900;font-size:0.95rem;">案件 1</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="bt-progress" class="card-sm" style="padding:5px 12px;font-weight:900;background:#FEF08A;font-size:0.9rem;">第 1/12 題</span>
+          <span id="bt-shield-tag" class="card-sm hidden" style="padding:5px 10px;font-weight:900;background:#38BDF8;color:#FFF;font-size:0.85rem;">⌚ 護盾中</span>
+          <span id="bt-double-tag" class="card-sm hidden" style="padding:5px 10px;font-weight:900;background:#E63946;color:#FFF;font-size:0.85rem;">🎀 雙倍傷</span>
+        </div>
+      </div>
+
+      <!-- 戰鬥場景舞台 -->
+      <div id="battle-stage" class="battle-stage bg-case-1" style="margin-bottom:12px;">
+        <div id="fx-layer" style="position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:20;"></div>
+
+        <!-- 左方：偵探 -->
+        <div class="fighter">
+          <div id="bt-player-svg" class="fighter-svg anim-idle"></div>
+          <div class="hp-box">
+            <div style="display:flex;justify-content:space-between;">
+              <span id="bt-player-name">柯小南</span>
+              <span id="bt-player-hp-txt">100/100</span>
+            </div>
+            <div class="hp-track"><div id="bt-player-hp-bar" class="hp-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <!-- 右方：怪盜關主 -->
+        <div class="fighter">
+          <div id="bt-boss-svg" class="fighter-svg anim-idle"></div>
+          <div class="hp-box">
+            <div style="display:flex;justify-content:space-between;">
+              <span id="bt-boss-name">轟隆隆伯爵</span>
+              <span id="bt-boss-hp-txt">1200/1200</span>
+            </div>
+            <div class="hp-track"><div id="bt-boss-hp-bar" class="hp-fill enemy" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 阿笠博士道具欄 -->
+      <div class="grid grid-4" style="margin-bottom:12px;">
+        <button id="item-glasses" class="btn btn-sm" style="background:#E0F2FE;" onclick="useItem('glasses')">👓 追蹤眼鏡(<span id="cnt-glasses">0</span>)</button>
+        <button id="item-bowtie" class="btn btn-sm" style="background:#FEE2E2;" onclick="useItem('bowtie')">🎀 變聲器x2(<span id="cnt-bowtie">0</span>)</button>
+        <button id="item-pie" class="btn btn-sm" style="background:#FEF9C3;" onclick="useItem('pie')">🥧 檸檬派(<span id="cnt-pie">0</span>)</button>
+        <button id="item-watch" class="btn btn-sm" style="background:#DCFCE7;" onclick="useItem('watch')">⌚ 護盾錶(<span id="cnt-watch">0</span>)</button>
+      </div>
+
+      <!-- 羊皮紙線索題目卡 -->
+      <div class="card" style="padding:18px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span id="q-type-badge" style="background:var(--navy);color:#FFF;padding:4px 12px;border-radius:999px;font-weight:900;font-size:0.85rem;border:2px solid var(--ink);">是非判斷</span>
+          <button class="btn btn-sm btn-gold" onclick="speakCurrentQ()">🔊 念題目</button>
+        </div>
+
+        <div id="q-prompt" class="q-prompt">題目載入中…</div>
+        <div id="q-hint-box" class="hidden card-sm" style="padding:10px 14px;background:#FEF9C3;font-weight:800;margin-bottom:12px;"></div>
+        <div id="q-interactive"></div>
+      </div>
+
+      <!-- 答題回饋與解析卡 -->
+      <div id="feedback-box" class="hidden card anim-pop" style="padding:16px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="flex:1;min-width:220px;">
+            <div id="fb-title" style="font-size:1.3rem;font-weight:900;margin-bottom:4px;"></div>
+            <div id="fb-exp" style="font-size:1.05rem;font-weight:700;line-height:1.5;color:#334155;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:160px;">
+            <button class="btn btn-sm btn-gold" onclick="speakCurrentExp()">🔊 念解說</button>
+            <button id="btn-next-q" class="btn btn-green" onclick="nextQuestion()">下一題 ➔</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 4：破案結算
+         ================================================================= -->
+    <section id="screen-result" class="hidden anim-pop">
+      <div class="card" style="padding:26px 20px;text-align:center;">
+        <div id="res-stars" style="font-size:3.2rem;margin-bottom:4px;">⭐⭐⭐</div>
+        <h2 id="res-title" style="font-size:2rem;margin:4px 0;">真相大白！破案成功！</h2>
+        <div id="res-boss-quote" class="card-sm" style="display:inline-block;padding:10px 18px;background:#FEF9C3;font-weight:800;margin:10px 0 18px 0;"></div>
+
+        <div class="grid grid-4" style="margin-bottom:18px;">
+          <div class="card-sm" style="padding:12px;background:#E0F2FE;">
+            <div style="font-size:0.8rem;font-weight:800;color:#475569;">答對題數</div>
+            <div id="res-correct" style="font-size:1.6rem;font-weight:900;">12/12</div>
+          </div>
+          <div class="card-sm" style="padding:12px;background:#DCFCE7;">
+            <div style="font-size:0.8rem;font-weight:800;color:#475569;">破案得分</div>
+            <div id="res-score" style="font-size:1.6rem;font-weight:900;">100</div>
+          </div>
+          <div class="card-sm" style="padding:12px;background:#FEF08A;">
+            <div style="font-size:0.8rem;font-weight:800;color:#475569;">推理金幣</div>
+            <div id="res-coins" style="font-size:1.6rem;font-weight:900;">+60</div>
+          </div>
+          <div class="card-sm" style="padding:12px;background:#FCE7F3;">
+            <div style="font-size:0.8rem;font-weight:800;color:#475569;">偵探經驗 XP</div>
+            <div id="res-xp" style="font-size:1.6rem;font-weight:900;">+120</div>
+          </div>
+        </div>
+
+        <div id="res-unlock" class="hidden card-sm" style="padding:14px;background:#FFFBEB;border-color:#F59E0B;margin-bottom:18px;font-weight:900;font-size:1.1rem;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <button class="btn btn-cyan" onclick="retryCase()">🔄 再破一次</button>
+          <button id="res-next-btn" class="btn btn-green" onclick="goNextCase()">▶ 挑戰下一案</button>
+          <button class="btn btn-gold" onclick="goMap()">🗺️ 返回地圖</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 彈窗：阿笠博士秘密道具屋 -->
+  <div id="modal-shop" class="modal-backdrop hidden">
+    <div class="card modal-box anim-pop">
+      <div class="modal-head" style="background:var(--gold);">
+        <span>🧪 阿笠博士秘密道具屋</span>
+        <button class="btn btn-sm" onclick="closeModal('modal-shop')">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-weight:900;margin-top:0;">目前擁有推理金幣：🪙 <span id="shop-coins">0</span></p>
+        <div id="shop-list" class="grid grid-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：錯題檔案室 -->
+  <div id="modal-wrong" class="modal-backdrop hidden">
+    <div class="card modal-box anim-pop">
+      <div class="modal-head" style="background:var(--red);color:#FFF;">
+        <span>📁 錯題檔案室（重新審訊）</span>
+        <button class="btn btn-sm" onclick="closeModal('modal-wrong')">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="wrong-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 彈窗：破案秘笈＆互動聲音實驗室 -->
+  <div id="modal-guide" class="modal-backdrop hidden">
+    <div class="card modal-box anim-pop">
+      <div class="modal-head" style="background:var(--cyan);color:#FFF;">
+        <span>📜 破案秘笈＆互動聲音實驗室</span>
+        <button class="btn btn-sm" onclick="closeModal('modal-guide')">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-row">
+          <button id="gtab-sound" class="btn btn-sm btn-gold" onclick="switchGuideTab('sound')">🔊 聲音密碼</button>
+          <button id="gtab-cny" class="btn btn-sm" onclick="switchGuideTab('cny')">🏮 春節密碼</button>
+          <button id="gtab-trap" class="btn btn-sm" onclick="switchGuideTab('trap')">⚠️ 月考陷阱速查</button>
+        </div>
+        <div id="guide-sound">
+          <div class="card-sm" style="padding:12px;background:#E0F2FE;margin-bottom:12px;">
+            <div style="font-weight:900;margin-bottom:6px;">🎛️ 互動聲音實驗室（點按發聲！）</div>
+            <div class="grid grid-4">
+              <button class="btn sound-pad" onclick="SFX.cow()"><span>🐄</span>牛：哞哞</button>
+              <button class="btn sound-pad" onclick="SFX.sheep()"><span>🐑</span>羊：咩咩</button>
+              <button class="btn sound-pad" onclick="SFX.dog()"><span>🐶</span>狗：汪汪</button>
+              <button class="btn sound-pad" onclick="SFX.cat()"><span>🐱</span>貓：喵喵</button>
+              <button class="btn sound-pad" onclick="SFX.pig()"><span>🐷</span>豬：齁齁</button>
+              <button class="btn sound-pad" onclick="SFX.frog()"><span>🐸</span>青蛙：呱呱</button>
+              <button class="btn sound-pad" onclick="SFX.beans()"><span>🌧️</span>綠豆鐵盒雨聲</button>
+              <button class="btn sound-pad" onclick="SFX.wind()"><span>🍃</span>搓手風聲</button>
+              <button class="btn sound-pad" style="background:#FEE2E2;" onclick="SFX.dong()"><span>🥁</span>鼓聲：咚</button>
+              <button class="btn sound-pad" style="background:#FEF08A;" onclick="SFX.qiang()"><span>✨</span>鈸聲：鏘</button>
+            </div>
+          </div>
+          <div class="card-sm" style="padding:12px;margin-bottom:10px;">
+            <div style="font-weight:900;color:var(--navy);">🎵 樂音 vs 噪音 ＆ 保護耳朵四大招</div>
+            <p style="font-weight:700;margin:6px 0 0 0;line-height:1.6;">
+              • 樂音：輕聲細語、搖籃曲、鋼琴聲（舒服平靜）。<br/>
+              • 噪音：尖叫、亂按喇叭、用力關門拉椅子（刺耳緊張）。<br/>
+              • 護耳：電視不開太大聲、不在同學耳邊大叫、不拿工具挖耳朵、耳朵不舒服快看醫生。
+            </p>
+          </div>
+          <div class="card-sm" style="padding:12px;">
+            <div style="font-weight:900;color:var(--navy);">🎼 三首必考樂曲 ＆ 頭套製作</div>
+            <p style="font-weight:700;margin:6px 0 0 0;line-height:1.6;">
+              • 〈口哨與小狗〉：男孩帶小狗散步（口哨＋狗叫聲）。<br/>
+              • 〈森林裡的水車〉：水車轉動、小溪水聲與鳥啼聲。<br/>
+              • 〈晨歌〉：鋼琴＋台灣森林自然聲，表現<strong>早上</strong>時光！<br/>
+              • 王老先生頭套：畫動物剪下，用<strong>長條紙量頭圍</strong>再黏上！
+            </p>
+          </div>
+        </div>
+        <div id="guide-cny" class="hidden">
+          <div class="card-sm" style="padding:12px;margin-bottom:10px;background:#FEF2F2;">
+            <div style="font-weight:900;color:#991B1B;">🏮 春聯的秘密</div>
+            <p style="font-weight:700;margin:6px 0 0 0;line-height:1.6;">
+              • 底色多為紅色：喜氣熱鬧，且傳說<strong>年獸怕紅色</strong>。<br/>
+              • 倒貼「春/福」：諧音「春到/福到」。<br/>
+              • 防傷牆面：用<strong>萬用黏土或紙膠帶</strong>貼。<br/>
+              • 廚房貼「年年有餘」；冰箱貼「滿」（食物滿滿）。
+            </p>
+          </div>
+          <div class="card-sm" style="padding:12px;margin-bottom:10px;background:#FFFBEB;">
+            <div style="font-weight:900;color:#92400E;">🥟 年菜吉祥意義 ＆ 異國年菜</div>
+            <p style="font-weight:700;margin:6px 0 0 0;line-height:1.6;">
+              全雞(全家福)、魚(年年有餘)、年糕(步步高升)、發糕(發財)、蘿蔔糕(好彩頭)、長年菜(長命百歲)、豆腐(福氣滿滿)、水餃(外形像元寶→招財進寶)、蘋果(平平安安)、橘子(大吉大利)、火鍋/湯圓(團圓)。<br/>
+              • <strong>日本</strong>吃蕎麥麵（長壽/切斷厄運）；<strong>越南</strong>吃方形粽子（飲水思源）。
+            </p>
+          </div>
+          <div class="card-sm" style="padding:12px;">
+            <div style="font-weight:900;color:var(--navy);">🧧 壓歲錢 ＆ 拜年禮節</div>
+            <p style="font-weight:700;margin:6px 0 0 0;line-height:1.6;">
+              • 「壓歲錢」源自趕走小妖「祟」的<strong>壓祟錢</strong>！<br/>
+              • 收到紅包要說謝謝；想送長輩可以做祝福卡或按摩券。<br/>
+              • 親自拜年要先約時間；國外親友可用視訊或電子賀卡拜年！
+            </p>
+          </div>
+        </div>
+        <div id="guide-trap" class="hidden">
+          <div class="card-sm" style="padding:14px;background:#FFFBEB;">
+            <ol style="font-weight:800;line-height:1.85;margin:0;padding-left:20px;">
+              <li>〈晨歌〉表現的是<strong>早上</strong>時光，不是半夜！</li>
+              <li>「綠豆撒鐵盒」像<strong>雨滴聲</strong>；「搓手」才像風吹樹葉沙沙聲！</li>
+              <li>牛叫聲是<strong>哞哞</strong>，咕咕是雞叫聲！</li>
+              <li>貼春聯不傷牆面要用<strong>萬用黏土或紙膠帶</strong>！</li>
+              <li>春聯貼大門、窗戶、冰箱，<strong>不貼書包</strong>！</li>
+              <li>耶誕樹是耶誕節、划龍舟是端午節，<strong>不是過年</strong>！</li>
+              <li>「早睡早起」是好習慣，<strong>不是過年吉祥話</strong>！</li>
+              <li>壓歲錢要和家人討論規劃，並禮貌說<strong>謝謝</strong>！</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：秘密道具圖鑑 -->
+  <div id="modal-dex" class="modal-backdrop hidden">
+    <div class="card modal-box anim-pop">
+      <div class="modal-head" style="background:var(--green);color:#FFF;">
+        <span>🔎 秘密道具圖鑑（8 種道具）</span>
+        <button class="btn btn-sm" onclick="closeModal('modal-dex')">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div id="dex-grid" class="grid grid-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用確認彈窗 -->
+  <div id="modal-msg" class="modal-backdrop hidden">
+    <div class="card anim-pop" style="max-width:360px;width:100%;padding:20px;text-align:center;">
+      <div id="msg-text" style="font-weight:900;font-size:1.1rem;line-height:1.5;margin-bottom:16px;"></div>
+      <div id="msg-btns" style="display:flex;justify-content:center;gap:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. Web Audio API 合成音效引擎（含動物擬聲與鼓鈸雨風）
+       ===================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+    let autoTTS = false;
+
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, dur = 0.12, type = 'triangle', vol = 0.12, delay = 0, freqEnd = null) {
+      if (isMuted) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+    }
+
+    function playNoise(dur = 0.18, vol = 0.12, freq = 1800, delay = 0) {
+      if (isMuted) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      const len = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = freq;
+      const g = ctx.createGain();
+      const t = ctx.currentTime + delay;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+    }
+
+    const SFX = {
+      click: () => playTone(660, 0.05, 'square', 0.06),
+      correct: () => {
+        playTone(523, 0.09, 'triangle', 0.13, 0);
+        playTone(659, 0.09, 'triangle', 0.13, 0.07);
+        playTone(784, 0.16, 'triangle', 0.14, 0.14);
+      },
+      wrong: () => {
+        playTone(290, 0.14, 'sawtooth', 0.08, 0, 180);
+        playTone(200, 0.2, 'sawtooth', 0.08, 0.12, 130);
+      },
+      cutin: () => {
+        playTone(220, 0.25, 'sawtooth', 0.1, 0, 880);
+        playTone(523, 0.12, 'triangle', 0.13, 0.18);
+        playTone(784, 0.12, 'triangle', 0.13, 0.26);
+        playTone(1046, 0.35, 'triangle', 0.15, 0.34);
+      },
+      transform: () => {
+        playNoise(0.35, 0.16, 900, 0);
+        [196, 261, 329, 392, 523, 784].forEach((f, i) => playTone(f, 0.18, 'sawtooth', 0.09, i * 0.09));
+      },
+      win: () => {
+        [523, 659, 784, 659, 1046].forEach((f, i) => playTone(f, i === 4 ? 0.4 : 0.13, 'triangle', 0.15, i * 0.12));
+      },
+      // 主題樂器與擬音
+      dong: () => { playTone(150, 0.22, 'sine', 0.25, 0, 52); playNoise(0.06, 0.08, 400, 0); },
+      qiang: () => { playNoise(0.28, 0.18, 4800, 0); playTone(1850, 0.22, 'square', 0.05, 0, 1200); playTone(2620, 0.26, 'triangle', 0.06, 0); },
+      beans: () => { for (let i = 0; i < 8; i++) playNoise(0.03, 0.12, 3200 + Math.random() * 1400, i * 0.055); },
+      wind: () => { playNoise(0.65, 0.14, 1100, 0); },
+      cow: () => playTone(145, 0.45, 'sawtooth', 0.1, 0, 115),
+      sheep: () => { for (let i = 0; i < 4; i++) playTone(420, 0.09, 'sawtooth', 0.08, i * 0.095, 360); },
+      dog: () => { playTone(380, 0.08, 'square', 0.09, 0, 220); playTone(420, 0.1, 'square', 0.09, 0.13, 210); },
+      cat: () => playTone(620, 0.35, 'triangle', 0.12, 0, 920),
+      pig: () => { playTone(180, 0.12, 'sawtooth', 0.1, 0, 240); playTone(170, 0.12, 'sawtooth', 0.1, 0.15, 230); },
+      frog: () => { playTone(190, 0.11, 'square', 0.09, 0, 130); playTone(210, 0.11, 'square', 0.09, 0.14, 140); }
+    };
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇 靜音' : '🔊 音效';
+      if (!isMuted) SFX.click();
+    }
+    function toggleAutoTTS() {
+      autoTTS = !autoTTS;
+      document.getElementById('btn-autotts').textContent = autoTTS ? '🗣️ 自動讀:開' : '🗣️ 自動讀:關';
+      SFX.click();
+    }
+
+    /* =====================================================================
+       2. Web Speech API zh-TW 語音朗讀
+       ===================================================================== */
+    function stopTTS() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      stopTTS();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+    function speakCurrentQ() {
+      SFX.click();
+      const q = bt.questions[bt.idx];
+      if (q) speak(q.q);
+    }
+    function speakCurrentExp() {
+      SFX.click();
+      const q = bt.questions[bt.idx];
+      if (q) speak(q.exp);
+    }
+
+    /* =====================================================================
+       3. 原創 Q 版 SVG 角色、怪盜與 8 種秘密道具
+       ===================================================================== */
+    const PARTNERS = [
+      { id: 'conan', name: '柯小南', desc: '被動：連擊傷害 +15%', bg: '#DBEAFE' },
+      { id: 'ran', name: '小蘭', desc: '被動：生命 HP +20%', bg: '#FCE7F3' },
+      { id: 'ai', name: '灰小哀', desc: '被動：每關多送1個眼鏡', bg: '#F3E8FF' },
+      { id: 'genta', name: '元太團長', desc: '被動：破案金幣 +20%', bg: '#FEF3C7' }
+    ];
+
+    function svgPartner(id) {
+      const cfg = {
+        conan: { hair: '#1E293B', suit: '#1E3A8A', bow: '#E63946', acc: 'glasses' },
+        ran: { hair: '#1F2937', suit: '#3B82F6', bow: '#F472B6', acc: 'ponytail' },
+        ai: { hair: '#92400E', suit: '#F8FAFC', bow: '#0EA5E9', acc: 'bob' },
+        genta: { hair: '#1E293B', suit: '#EA580C', bow: '#FACC15', acc: 'cap' }
+      }[id] || { hair: '#1E293B', suit: '#1E3A8A', bow: '#E63946', acc: 'glasses' };
+
+      return `
+      <svg viewBox="0 0 120 120" width="100%" height="100%">
+        ${cfg.acc === 'ponytail' ? `<path d="M84 36 Q108 32 104 68 Q92 60 84 52Z" fill="${cfg.hair}" stroke="#1E293B" stroke-width="3"/>` : ''}
+        <rect x="34" y="76" width="52" height="34" rx="14" fill="${cfg.suit}" stroke="#1E293B" stroke-width="3.5"/>
+        <polygon points="48,76 60,92 72,76" fill="#FFFFFF"/>
+        <polygon points="50,82 60,86 70,82 70,92 60,88 50,92" fill="${cfg.bow}" stroke="#1E293B" stroke-width="2"/>
+        <circle cx="60" cy="48" r="30" fill="#FDE68A" stroke="#1E293B" stroke-width="3.5"/>
+        <path d="M28 46 Q34 12 64 16 Q90 18 92 46 Q74 30 60 36 Q46 30 28 46Z" fill="${cfg.hair}" stroke="#1E293B" stroke-width="3"/>
+        ${cfg.acc === 'cap' ? `<path d="M30 34 Q60 12 90 34 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/><rect x="52" y="28" width="44" height="8" rx="4" fill="#D97706" stroke="#1E293B" stroke-width="2.5"/>` : ''}
+        <circle cx="48" cy="50" r="4.5" fill="#1E293B"/><circle cx="72" cy="50" r="4.5" fill="#1E293B"/>
+        ${cfg.acc === 'glasses' ? `<circle cx="48" cy="50" r="10" fill="rgba(255,255,255,0.28)" stroke="#1E293B" stroke-width="2.5"/><circle cx="72" cy="50" r="10" fill="rgba(255,255,255,0.28)" stroke="#1E293B" stroke-width="2.5"/><line x1="58" y1="50" x2="62" y2="50" stroke="#1E293B" stroke-width="2.5"/>` : ''}
+        <path d="M52 63 Q60 69 68 63" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function svgBoss(caseId, phase2 = false) {
+      if (caseId === 6 && phase2) {
+        return `
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <circle cx="60" cy="60" r="52" fill="#FEF08A" opacity="0.55"/>
+          <path d="M22 46 L10 102 L110 102 L98 46 Z" fill="#E63946" stroke="#1E293B" stroke-width="3.5"/>
+          <rect x="34" y="68" width="52" height="40" rx="14" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+          <circle cx="60" cy="48" r="28" fill="#FEF3C7" stroke="#1E293B" stroke-width="3.5"/>
+          <polygon points="36,28 46,8 60,22 74,8 84,28" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+          <text x="60" y="54" font-size="22" text-anchor="middle" font-weight="900">😎</text>
+          <text x="60" y="96" font-size="11" text-anchor="middle" font-weight="900" fill="#1E293B">音浪王</text>
+        </svg>`;
+      }
+      const list = {
+        1: { emoji: '📢', bg: '#60A5FA' },
+        2: { emoji: '🐮', bg: '#A78BFA' },
+        3: { emoji: '🧧', bg: '#F87171' },
+        4: { emoji: '🥟', bg: '#FBBF24' },
+        5: { emoji: '🥁', bg: '#FB923C' },
+        6: { emoji: '🎭', bg: '#334155' }
+      };
+      const m = list[caseId] || list[1];
+      return `
+      <svg viewBox="0 0 120 120" width="100%" height="100%">
+        <circle cx="60" cy="60" r="46" fill="${m.bg}" stroke="#1E293B" stroke-width="4"/>
+        <ellipse cx="42" cy="34" rx="14" ry="7" fill="#FFF" opacity="0.4" transform="rotate(-18 42 34)"/>
+        <text x="60" y="65" font-size="46" text-anchor="middle" dominant-baseline="middle">${m.emoji}</text>
+      </svg>`;
+    }
+
+    const GADGET_DEX = [
+      { id: 'bowtie', name: '蝴蝶結變聲器', icon: '🎀', desc: '答對傷害加倍的經典道具！' },
+      { id: 'glasses', name: '追蹤眼鏡', icon: '👓', desc: '看穿陷阱與刪除錯誤選項！' },
+      { id: 'shoes', name: '增強腳力球鞋', icon: '👟', desc: '破解第1案「噪音怪盜」解鎖！' },
+      { id: 'watch', name: '思考暫停手錶', icon: '⌚', desc: '開啟護盾免疫一次答錯！' },
+      { id: 'board', name: '太陽能滑板', icon: '🛹', desc: '破解第2案「假哞怪人」解鎖！' },
+      { id: 'badge', name: '少年偵探團徽章', icon: '🛡️', desc: '破解第3案「歪歪福神」解鎖！' },
+      { id: 'letter', name: '福氣春聯密函', icon: '🧧', desc: '破解第4案「怪盜元寶」解鎖！' },
+      { id: 'magnifier', name: '黃金真相放大鏡', icon: '🔎', desc: '擊敗最終大魔王即可獲得！' }
+    ];
+
+    /* =====================================================================
+       4. 完整精準核對題庫 (6 大案件，共 69 題)
+       ===================================================================== */
+    const CASES = [
+      {
+        id: 1, title: '案件1：校園噪音怪盜', boss: '轟隆隆伯爵', scope: '第5主題 單元1～2', bgClass: 'bg-case-1', unlock: 'shoes',
+        quote: '嗚哇～沒想到被你用輕聲細語打敗了！',
+        questions: [
+          { type: 'tf', q: '尖叫聲會讓人感覺很平靜。', ans: '×', exp: '尖叫聲又尖又大聲，會讓人覺得緊張、耳朵不舒服，不會平靜。' },
+          { type: 'tf', q: '下課時間結束時，聽見鐘聲，就代表要進教室上課了。', ans: '○', exp: '學校的鐘聲是提醒上課和下課的重要訊號喔！' },
+          { type: 'tf', q: '對別人很兇說話，才能讓大家注意到我。', ans: '×', exp: '用溫柔、輕聲細語的方式說話，別人才會喜歡聽喔！' },
+          { type: 'tf', q: '在學校可以聽到小朋友的嬉鬧聲。', ans: '○', exp: '校園裡除了鳥叫聲和鐘聲，也常聽到小朋友開心玩耍的聲音。' },
+          { type: 'tf', q: '講話時，不需要注意音量。', ans: '×', exp: '在不同的場合說話要注意音量，不能大吼大叫吵到別人。' },
+          { type: 'tf', q: '中午吃飯時間，可以播放快樂的音樂（例如《龍貓》音樂）。', ans: '○', exp: '午餐時播放輕快歡樂的音樂，吃飯心情會很好！' },
+          { type: 'tf', q: '在走廊上走路要輕聲慢步，不要發出吵雜的聲音。', ans: '○', exp: '輕聲慢步才不會干擾正在上課的同學，也比較安全！' },
+          { type: 'tf', q: '需要靜心思考時，最好播放快節奏的音樂。', ans: '×', exp: '靜心思考或晨讀時，適合安靜或播放輕柔舒緩的音樂。' },
+          { type: 'choice', q: '哪一種說話方式最適當、最受人歡迎？', opts: ['大吼大叫', '輕聲細語、音量適中', '故意不理人', '忽大忽小'], ans: 1, exp: '音量適中、溫柔輕聲的說話方式最讓人舒服！' },
+          { type: 'choice', q: '哪一個「不是」好聽聲音的特點？', opts: ['舒服的', '輕輕的', '柔柔的', '大聲吵鬧的'], ans: 3, exp: '大聲吵鬧的聲音是噪音，會讓耳朵不舒服。' },
+          { type: 'multi', q: '【月考蒐證】校園裡常會聽到哪些聲音？請把對的打勾！', opts: ['鞭炮聲', '聊天聲', '鳥叫聲', '牛叫聲'], ans: [1, 2], exp: '校園裡常聽到同學的聊天聲與樹上的鳥叫聲；鞭炮聲和牛叫聲不常見喔。' },
+          { type: 'choice', q: '想要保護我們的耳朵，下列哪一種做法最正確？', opts: ['用尖尖的工具挖耳朵', '電視不開太大聲，不在同學耳邊大叫', '耳機開最大聲聽整天', '故意在朋友耳邊拍手大吼'], ans: 1, exp: '耳朵很脆弱，太大的聲音或挖耳朵都可能造成傷害喔！' }
+        ]
+      },
+      {
+        id: 2, title: '案件2：農場變聲犯', boss: '假哞怪人', scope: '第5主題 單元2～3', bgClass: 'bg-case-2', unlock: 'board',
+        quote: '哞～不對是咕咕～可惡，我把動物叫聲搞混啦！',
+        questions: [
+          { type: 'tf', q: '團隊合作進行合奏與表演，可以欣賞到其他同學的創意。', ans: '○', exp: '每個人都能想出不同的音效和動作，合作表演最精彩！' },
+          { type: 'tf', q: '〈晨歌〉這首樂曲表現的是半夜寂靜的森林。', ans: '×', exp: '〈晨歌〉結合了鋼琴與台灣森林的鳥叫蛙鳴，表現的是充滿活力的「早上」時光！' },
+          { type: 'tf', q: '農場裡每一種動物發出的聲音聽起來都一樣。', ans: '×', exp: '每種動物叫聲都不同，例如牛是哞哞、羊是咩咩、豬是齁齁。' },
+          { type: 'tf', q: '把綠豆撒在鐵盒上，很像風吹過樹葉的沙沙聲。', ans: '×', exp: '把綠豆撒在鐵盒上像「下雨滴答聲」；「雙手搓手」才像風吹過樹葉的沙沙聲！' },
+          { type: 'choice', q: '想要在農場表演中模仿「風吹過樹葉的沙沙聲」，哪一種做法最像？', opts: ['雙手互相搓手', '綠豆撒在鐵盒上', '用力關門', '用力拉椅子'], ans: 0, exp: '雙手快速搓揉會發出像樹葉隨風搖擺的沙沙聲！' },
+          { type: 'choice', q: '下列哪一首樂曲裡，可以聽到「吹口哨」和「小狗叫聲」？', opts: ['〈口哨與小狗〉', '〈森林裡的水車〉', '〈晨歌〉', '〈恭喜恭喜〉'], ans: 0, exp: '〈口哨與小狗〉描述小男孩帶著小狗去散步，裡面有口哨與狗叫聲！' },
+          { type: 'choice', q: '聽到體育老師吹「急促的哨子聲」，通常代表什麼訊息？', opts: ['提醒大家集合了', '準備吃午餐了', '垃圾車來了', '準備起床了'], ans: 0, exp: '急促的哨子聲是用來提醒大家趕快集合排隊。' },
+          { type: 'choice', q: '〈森林裡的水車〉這首樂曲裡，加入了哪一種大自然的聲音？', opts: ['小溪水聲與鳥啼聲', '消防車警報聲', '火車平交道聲', '鞭炮聲'], ans: 0, exp: '德國作曲家艾倫堡在曲子裡放進水車轉動、小溪與鳥啼聲！' },
+          { type: 'match', q: '【農場配對】請把動物和正確的叫聲連起來！', pairs: [['牛', '哞哞'], ['羊', '咩咩'], ['狗', '汪汪'], ['貓', '喵喵'], ['豬', '齁齁']], exp: '記得喔！牛是「哞哞」、羊是「咩咩」、狗是「汪汪」、貓是「喵喵」、豬是「齁齁」，可別配錯啦！' },
+          { type: 'multi', q: '【月考蒐證】哪些小朋友模仿的動物叫聲是正確的？請打勾！', opts: ['羊：咩咩', '狗：汪汪', '貓：喵喵', '牛：咕咕', '青蛙：呱呱', '豬：齁齁'], ans: [0, 1, 2, 4, 5], exp: '「咕咕」是雞的叫聲，牛是「哞哞」喔！其他五種都完全正確！' },
+          { type: 'match', q: '【感受配對】下面的聲音給人什麼樣的感覺呢？', pairs: [['鋼琴聲', '舒服平靜 😊'], ['輕柔搖籃曲', '好聽放鬆 😊'], ['消防車與喇叭聲', '緊張耳朵痛 😣'], ['大聲尖叫聲', '刺耳不舒服 😣']], exp: '柔和的音樂和樂器是好聽的樂音；刺耳急促的聲音會讓人緊張不舒服！' }
+        ]
+      },
+      {
+        id: 3, title: '案件3：倒貼春聯魔術師', boss: '歪歪福神', scope: '第6主題 單元1', bgClass: 'bg-case-3', unlock: 'badge',
+        quote: '哎呀！原來把春字倒貼是「春到」的意思呀！',
+        questions: [
+          { type: 'tf', q: '將「春」字的春聯倒過來貼，是因為不希望春天趕快來。', ans: '×', exp: '倒過來貼是取諧音「春到」、「福到」，代表希望春天和福氣快點到來！' },
+          { type: 'tf', q: '春聯的紙張大部分都是紅色的。', ans: '○', exp: '紅色代表喜氣洋洋，而且傳說中「年獸」最怕紅色！' },
+          { type: 'tf', q: '春聯上的字有橫寫，也可以直寫，還能畫成圖畫。', ans: '○', exp: '創意春聯有很多種變化，橫寫、直寫或加上圖案都很棒！' },
+          { type: 'tf', q: '我可以和家人一起去採買年貨，幫家人提東西。', ans: '○', exp: '過年前幫忙提年貨、整理房間玩具，是體諒家人的好表現！' },
+          { type: 'choice', q: '為什麼春聯的底色大部分都是「紅色」？', opts: ['紅色喜氣熱鬧，且傳說年獸怕紅色', '因為文具店只賣紅紙', '因為黑色字只能寫在紅紙上', '因為冬天會下紅雪'], ans: 0, exp: '紅色代表吉祥喜氣，傳說年獸看到紅色就會嚇跑！' },
+          { type: 'choice', q: '製作創意春聯時，哪一種顏色搭配紅紙最清楚又喜氣？', opts: ['金色、黃色或橘色', '深灰配咖啡色', '粉紅色配淡紅', '透明白水彩'], ans: 0, exp: '紅底搭配黑字、金色、黃色或橘色，既亮眼又喜氣！' },
+          { type: 'choice', q: '廚房貼著「年年有餘」的春聯，是代表什麼意思？', opts: ['希望每天都有很多好吃的食物', '希望每天都有很多新玩具', '希望媽媽天天只煮一條魚', '希望家裡變得很乾淨'], ans: 0, exp: '「餘」和「魚」同音，貼廚房希望家裡每年都有吃不完的美食！' },
+          { type: 'choice', q: '把自製的創意春聯貼在牆壁上，用哪一種工具固定「最不會破壞牆面」？', opts: ['萬用黏土或紙膠帶', '強力瞬間膠', '訂書機', '雙面泡棉膠'], ans: 0, exp: '老師說用萬用黏土或紙膠帶固定，撕下來才不會把牆壁弄壞！' },
+          { type: 'choice', q: '過年時，很多人會在冰箱上貼一個「滿」字春聯，代表什麼？', opts: ['希望食物一直滿滿的', '希望冰箱永遠不會冷', '希望不用插電', '希望趕快買新冰箱'], ans: 0, exp: '貼在冰箱代表食物滿出來；貼在書櫃上代表好書越來越多喔！' },
+          { type: 'multi', q: '【月考蒐證】哪些是「過年期間」會看到的景象？請打勾！', opts: ['大掃除', '布置耶誕樹', '買年貨', '划龍舟', '貼春聯', '寫卡片拜年'], ans: [0, 2, 4, 5], exp: '耶誕樹是耶誕節、划龍舟是端午節；其他四項都是過年的經典景象！' },
+          { type: 'multi', q: '【月考蒐證】我們通常會在哪些地方貼上春聯？請打勾！', opts: ['大門', '窗戶', '冰箱', '書包'], ans: [0, 1, 2], exp: '春聯會貼在家裡大門、窗戶或冰箱上，不會貼在書包上喔！' }
+        ]
+      },
+      {
+        id: 4, title: '案件4：年菜調包廚師', boss: '怪盜元寶', scope: '第6主題 單元2', bgClass: 'bg-case-4', unlock: 'letter',
+        quote: '我的水餃元寶被你看穿啦！祝你福氣滿滿！',
+        questions: [
+          { type: 'tf', q: '年菜預購很方便，可以幫家人分擔準備年夜飯的辛勞。', ans: '○', exp: '預購年菜或到餐廳圍爐，都能讓平常辛苦煮飯的家人休息一下！' },
+          { type: 'tf', q: '過年時，吃年糕代表「步步高升」。', ans: '○', exp: '「糕」與「高」同音，吃年糕祝福大家一年比一年進步高升！' },
+          { type: 'tf', q: '不同國家吃的年菜都一模一樣。', ans: '×', exp: '不同國家有不同文化，例如日本吃蕎麥麵、越南吃方形粽子！' },
+          { type: 'tf', q: '壓歲錢應該自己偷偷藏起來，全都拿來買想要的玩具。', ans: '×', exp: '壓歲錢是長輩的祝福，應該和家人討論規劃怎麼存起來、買文具或捐助他人！' },
+          { type: 'tf', q: '大人給我壓歲錢是應該的，不用說：「謝謝」。', ans: '×', exp: '收到長輩的祝福和紅包，一定要禮貌地說「謝謝」並道吉祥話！' },
+          { type: 'tf', q: '同學送的祝福卡紅包好醜，我可以直接還給他。', ans: '×', exp: '祝福卡紅包最重要的是心意，每個人對美的表現不同，要學會欣賞與感謝！' },
+          { type: 'choice', q: '過年吃「豆腐」，象徵什麼吉祥意義？', opts: ['人緣很好', '福氣滿滿', '旅途平安', '生日快樂'], ans: 1, exp: '豆「腐」的發音和「福」相近，代表吃下去福氣滿滿！' },
+          { type: 'choice', q: '過年吃「長年菜」，代表什麼意思？', opts: ['長命百歲', '金元寶', '步步高升', '年年有餘'], ans: 0, exp: '長年菜一口從頭吃到尾，祝福全家人健康長命百歲！' },
+          { type: 'choice', q: '為什麼「水餃」有「招財進寶」的吉祥意義呢？', opts: ['口味很多種', '餡料很豐富', '外形像元寶', '煮法很多種'], ans: 2, exp: '胖胖的水餃形狀很像古代的金元寶，象徵把財富招進來！' },
+          { type: 'choice', q: '課本介紹的異國年菜中，「日本」和「越南」過年通常會吃什麼？', opts: ['日本吃蕎麥麵、越南吃方形粽子', '都吃蘋果和橘子', '日本吃蘿蔔糕、越南吃水餃', '都吃蛋餅和漢堡'], ans: 0, exp: '日本除夕吃蕎麥麵代表切斷厄運與長壽；越南過年吃芭蕉葉包的方形粽子代表飲水思源！' },
+          { type: 'match', q: '【年菜大配對】把年夜飯菜色和吉祥話連起來！', pairs: [['全雞', '全家福'], ['蘿蔔糕', '好彩頭'], ['魚', '年年有餘'], ['年糕', '步步高升'], ['蘋果', '平平安安'], ['橘子', '大吉大利']], exp: '太厲害了！每一道年菜都藏著滿滿的諧音祝福喔！' },
+          { type: 'multi', q: '【月考蒐證】吃完年夜飯後，可以和家人一起做哪些活動？請打勾！', opts: ['玩桌遊', '在戶外大吵', '打電話拜年', '守歲'], ans: [0, 2, 3], exp: '在戶外大吵會吵到鄰居休息喔！玩桌遊、守歲和拜年都很溫馨快樂！' }
+        ]
+      },
+      {
+        id: 5, title: '案件5：拜年禮儀烏龍王', boss: '亂亂咚鏘怪', scope: '第6主題 單元3', bgClass: 'bg-case-5', unlock: 'bowtie',
+        quote: '咚咚鏘！你的節奏感比我還厲害！',
+        questions: [
+          { type: 'tf', q: '親自去親友家拜年，要先聯絡約好時間。', ans: '○', exp: '先約好時間、準時到達，是有禮貌的好孩子！' },
+          { type: 'tf', q: '我們可以用視訊跟在國外的親友拜年。', ans: '○', exp: '科技很方便，視訊可以看到對方表情，距離再遠也能互道新年快樂！' },
+          { type: 'tf', q: '我們可以用電子賀卡向住在國外的親友拜年。', ans: '○', exp: '寄電子賀卡、簡訊或打電話，都是很棒的遠距拜年方式！' },
+          { type: 'choice', q: '下列哪一句「不是」過年時常說的吉祥話？', opts: ['早睡早起', '大吉大利', '恭喜發財', '新年快樂'], ans: 0, exp: '「早睡早起」是好習慣，但不是過年專用的吉祥話喔！' },
+          { type: 'choice', q: '過年和親友見面時，最適合多說些什麼話？', opts: ['吉祥話', '家人的祕密', '抱怨的話', '騙人的謊話'], ans: 0, exp: '過年多說吉祥好話，大家聽了都會笑咪咪！' },
+          { type: 'choice', q: '演唱〈恭喜恭喜〉時，通常會用哪兩種樂器的聲音來合奏？', opts: ['鼓聲「咚」和鈸聲「鏘」', '哨子聲和汽車喇叭聲', '拍桌聲和關門聲', '貓叫和狗叫聲'], ans: 0, exp: '用鼓「咚」和鈸「鏘」打出輕快的節奏，最有過年熱鬧的氣氛！' },
+          { type: 'rhythm', q: '【節奏任務 1】請點擊下方樂器，敲出〈恭喜恭喜〉的歡樂節奏！', target: ['咚', '咚', '鏘'], hint: '咚 → 咚 → 鏘', exp: '咚、咚、鏘！你已經掌握過年鑼鼓的基本節拍囉！' },
+          { type: 'rhythm', q: '【節奏任務 2】進階合奏！請敲出課本第 145 頁的第二組節奏！', target: ['咚', '咚', '鏘', '鏘'], hint: '咚 → 咚 → 鏘 → 鏘', exp: '咚咚鏘鏘！節奏感超棒，宛如舞龍舞獅來到現場！' },
+          { type: 'choice', q: '春節期間，有的家庭去廟裡拜拜，有的家庭去教會祈禱，大家共同的心願是什麼？', opts: ['祈求平安健康、福氣滿滿', '比賽誰的聲音比較大', '比賽誰買的衣服最貴', '比賽誰不睡覺'], ans: 0, exp: '祈福的方式各有不同，要彼此尊重，大家的願望都是平安幸福！' },
+          { type: 'choice', q: '許下了「想長高」和「準時上學」的新年願望，怎麼做最容易實現？', opts: ['擬定計畫，每天不偏食、多運動、早睡早起', '把願望寫好藏在床底下忘記', '天天只許願都不練習', '一直玩手機晚睡'], ans: 0, exp: '想實現願望不能只用想的，擬定計畫並每天實踐才有用喔！' },
+          { type: 'choice', q: '小一的小朋友還沒賺錢，但也很想給爺爺奶奶送紅包祝福，怎麼做最貼心？', opts: ['自己寫祝福卡或「按摩10次券」放進紅包', '偷偷拿爸爸的錢', '包一個空紅包給他們', '大哭抱怨自己沒錢'], ans: 0, exp: '紅包裡裝滿溫暖的心意與做得到的貼心行動，長輩會超級感動！' }
+        ]
+      },
+      {
+        id: 6, title: '案件6：最終魔王月考劇場', boss: '怪盜考卷X', isBoss: true, scope: '第三次月考 A/B 卷＆隨堂單', bgClass: 'bg-case-6', unlock: 'magnifier',
+        quote: '太厲害了！你就是傳說中的生活名偵探！',
+        questions: [
+          { type: 'multi', q: '【月考B卷必考】哪些狀況發出的聲音是「好聽的」？請把好聽的打勾！', opts: ['輕聲細語', '大聲吵架', '亂按喇叭', '輕搖手搖鈴', '用力拉椅子', '用力拍桌子'], ans: [0, 3], exp: '只有「輕聲細語」與「輕搖手搖鈴」是好聽又讓人舒服的聲音喔！' },
+          { type: 'choice', q: '【壓歲錢典故】傳說以前有隻小妖會在除夕夜出來嚇小孩，大人用紅紙包銅錢鎮壓牠，原本叫做什麼錢？', opts: ['壓祟錢', '買糖錢', '發糕錢', '故事錢'], ans: 0, exp: '因為趕走了小妖「祟」，所以叫「壓祟錢」，取諧音變成今天的「壓歲錢」！' },
+          { type: 'choice', q: '【聲音大合奏】製作〈王老先生有塊地〉的動物頭套時，怎麼讓它能戴在頭上？', opts: ['用長條紙量頭圍，再把動物圖案黏在帶子上', '直接用膠水黏在頭髮上', '塞在衣服口袋裡', '用訂書機訂在肩膀'], ans: 0, exp: '先量好頭圍做成頭帶再黏上彩繪的動物圖案，既可愛又牢固！' },
+          { type: 'tf', q: '【團圓除夕夜】不論在家吃、去餐廳圍爐，或送年菜給獨居老奶奶，過除夕最重要的都是家人團聚與溫暖。', ans: '○', exp: '方式雖然不一樣，但大家一起團圓、互相照顧的心意都是一樣的！' },
+          { type: 'choice', q: '【年菜祕密】過年吃「蘿蔔糕」代表好彩頭，那吃「發糕」代表什麼意思呢？', opts: ['發財（裂開的花紋越大越發）', '長高變壯', '考試滿分', '天天早起'], ans: 0, exp: '蒸發糕會裂開像開花，代表「大發財」喔！' },
+          { type: 'tf', q: '【音樂欣賞】美國作曲家普萊爾寫的〈口哨與小狗〉，描述男孩帶小狗散步的輕快情景。', ans: '○', exp: '這首樂曲非常活潑，你聽出來口哨和小狗叫聲了嗎？（※ 魔王即將華麗變身！）' },
+          { type: 'tf', q: '【溫暖紅包】收到同學自己畫的祝福卡紅包，就算畫得簡單，也要開心地說謝謝並尊重對方的創意！', ans: '○', exp: '尊重與欣賞每個人的創作心意，才是最棒的禮貌！' },
+          { type: 'choice', q: '【小小DJ計畫】當班上的小小DJ，哪一種「時間與音樂」的搭配最適當？', opts: ['晨讀時播輕柔音樂，午餐時播快樂音樂', '午睡時播超吵電音', '看書時大家一起吵架', '上課時一直吹哨子'], ans: 0, exp: '播音樂之前要先想清楚：什麼時間、播什麼音樂、誰負責播！' },
+          { type: 'match', q: '【終極年菜連連看】把過年美食與「祝福意義」全部連起來！', pairs: [['豆腐', '福氣滿滿'], ['長年菜', '長命百歲'], ['水餃', '招財進寶'], ['火鍋／湯圓', '團圓'], ['全雞', '全家福']], exp: '滿分通關！你已經把第六主題的年菜祝福全部背起來囉！' },
+          { type: 'choice', q: '【跨海拜年】住在國外的姑姑今年沒回台灣，我們可以用哪一種方式跟她拜年？', opts: ['打視訊電話或寄電子賀卡', '在陽台大叫她的名字', '摺紙飛機往天空丟', '故意不聯絡她'], ans: 0, exp: '用視訊或電子賀卡，立刻就能把祝福送到地球另一端！' },
+          { type: 'tf', q: '【生活中的樂音】輕輕敲打樂器聲、爸爸溫柔說故事、滴滴答答的雨聲，都屬於讓人舒服的好聽聲音。', ans: '○', exp: '只要靜下心來仔細聽，生活裡到處都是動聽的好聲音！' },
+          { type: 'rhythm', q: '【終極合奏！】請敲出習作挑戰節奏「咚、鏘、鏘、咚、鏘」，敲響真相之鐘！', target: ['咚', '鏘', '鏘', '咚', '鏘'], hint: '咚 → 鏘 → 鏘 → 咚 → 鏘', exp: '恭喜！！咚鏘鏘咚鏘！你成功破解所有生活謎案，榮登傳奇名偵探寶座！' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       5. 遊戲狀態與 localStorage
+       ===================================================================== */
+    const SAVE_KEY = 'conan_life_rpg_v1';
+    let state = {
+      name: '小偵探',
+      partner: 'conan',
+      xp: 0,
+      coins: 40,
+      stars: {},
+      unlockedAll: false,
+      gadgets: ['glasses'],
+      items: { glasses: 2, bowtie: 1, pie: 1, watch: 1 },
+      wrongList: []
+    };
+    let partnerDraft = 'conan';
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    function saveGame() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getRank(xp) {
+      if (xp >= 600) return '傳奇福爾摩斯';
+      if (xp >= 400) return '名偵探';
+      if (xp >= 220) return '推理達人';
+      if (xp >= 90) return '少年偵探團員';
+      return '實習小偵探';
+    }
+    function getMaxHp() {
+      return state.partner === 'ran' ? 120 : 100;
+    }
+
+    /* =====================================================================
+       6. 畫面切換、彈窗與紙花 Canvas
+       ===================================================================== */
+    function showScreen(id) {
+      stopTTS();
+      ['screen-start', 'screen-map', 'screen-battle', 'screen-result'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('hud').classList.toggle('hidden', id === 'screen-start');
+      document.getElementById('btn-hud-map').classList.toggle('hidden', id !== 'screen-battle');
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-name').textContent = `🕵️ ${state.name}`;
+      document.getElementById('hud-rank').textContent = getRank(state.xp);
+      document.getElementById('hud-xp-fill').style.width = `${Math.min(100, (state.xp % 100))}%`;
+      document.getElementById('hud-xp-text').textContent = `${state.xp} XP`;
+      document.getElementById('hud-coins').textContent = state.coins;
+    }
+
+    function openModal(id) {
+      SFX.click();
+      if (id === 'modal-shop') renderShop();
+      if (id === 'modal-wrong') renderWrongModal();
+      if (id === 'modal-dex') renderDex();
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function switchGuideTab(tab) {
+      SFX.click();
+      ['sound', 'cny', 'trap'].forEach(t => {
+        document.getElementById(`guide-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`gtab-${t}`).className = `btn btn-sm ${t === tab ? 'btn-gold' : ''}`;
+      });
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function fireConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const ctx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const colors = ['#E63946', '#F59E0B', '#0EA5E9', '#16A34A', '#FACC15'];
+      const parts = Array.from({ length: 85 }, () => ({
+        x: c.width * 0.5 + (Math.random() - 0.5) * 200,
+        y: c.height * 0.3,
+        vx: (Math.random() - 0.5) * 15,
+        vy: -Math.random() * 13 - 4,
+        s: 6 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * Math.PI
+      }));
+      let f = 0;
+      (function step() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.r += 0.14;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s);
+          ctx.restore();
+        });
+        if (++f < 120) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    /* =====================================================================
+       7. 首頁 & 米花町地圖
+       ===================================================================== */
+    function renderStart() {
+      const grid = document.getElementById('partner-grid');
+      grid.innerHTML = '';
+      PARTNERS.forEach(p => {
+        const div = document.createElement('div');
+        div.className = `card-sm partner-card ${partnerDraft === p.id ? 'active' : ''}`;
+        div.style.background = partnerDraft === p.id ? '#FEF08A' : p.bg;
+        div.innerHTML = `
+          <div style="width:78px;height:78px;margin:0 auto 6px auto;" class="anim-idle">${svgPartner(p.id)}</div>
+          <div style="font-weight:900;font-size:1.1rem;">${p.name}</div>
+          <div style="font-size:0.78rem;font-weight:800;color:#334155;margin-top:4px;">${p.desc}</div>
+        `;
+        div.onclick = () => { SFX.click(); partnerDraft = p.id; renderStart(); };
+        grid.appendChild(div);
+      });
+    }
+
+    function startNewGame() {
+      SFX.cutin();
+      const input = document.getElementById('detective-name').value.trim();
+      state = {
+        name: input || '小偵探',
+        partner: partnerDraft,
+        xp: 0,
+        coins: partnerDraft === 'genta' ? 60 : 40,
+        stars: {},
+        unlockedAll: false,
+        gadgets: ['glasses'],
+        items: { glasses: partnerDraft === 'ai' ? 3 : 2, bowtie: 1, pie: 1, watch: 1 },
+        wrongList: []
+      };
+      saveGame();
+      goMap();
+    }
+
+    function continueGame() {
+      SFX.click();
+      goMap();
+    }
+
+    function goMap() {
+      renderMap();
+      showScreen('screen-map');
+    }
+
+    function toggleUnlockAll(val) {
+      SFX.click();
+      state.unlockedAll = val;
+      saveGame();
+      renderMap();
+    }
+
+    function renderMap() {
+      document.getElementById('toggle-unlock-all').checked = !!state.unlockedAll;
+      const totalStars = Object.values(state.stars).reduce((a, b) => a + b, 0);
+      document.getElementById('map-stars').textContent = `${totalStars}/18`;
+      document.getElementById('map-gadgets').textContent = `${state.gadgets.length}/8`;
+
+      const wb = document.getElementById('wrong-count-badge');
+      if (state.wrongList.length > 0) {
+        wb.textContent = state.wrongList.length;
+        wb.classList.remove('hidden');
+      } else wb.classList.add('hidden');
+
+      const box = document.getElementById('map-nodes');
+      box.innerHTML = '';
+      CASES.forEach(c => {
+        const unlocked = state.unlockedAll || c.id === 1 || (state.stars[c.id - 1] > 0);
+        const sCount = state.stars[c.id] || 0;
+        const btn = document.createElement('button');
+        btn.className = `btn stage-node ${c.isBoss ? 'boss' : ''} ${unlocked ? '' : 'locked'}`;
+        btn.disabled = !unlocked;
+        btn.innerHTML = `
+          <div style="width:58px;height:58px;flex-shrink:0;">${svgBoss(c.id, false)}</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:1.05rem;font-weight:900;">${unlocked ? c.title : `🔒 ${c.title}`}</span>
+              <span style="font-size:0.95rem;">${'⭐'.repeat(sCount)}${'☆'.repeat(3 - sCount)}</span>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#475569;margin-top:2px;">
+              ${c.scope} ｜ 關主：${c.boss} ｜ ${c.questions.length} 題
+            </div>
+          </div>
+        `;
+        btn.onclick = () => { SFX.click(); startCase(c.id); };
+        box.appendChild(btn);
+      });
+    }
+
+    /* =====================================================================
+       8. 戰鬥答題引擎 (5 種題型：tf / choice / multi / match / rhythm)
+       ===================================================================== */
+    let bt = {
+      caseId: 1,
+      isRehab: false,
+      questions: [],
+      idx: 0,
+      hp: 100,
+      maxHp: 100,
+      bossHp: 1200,
+      bossMaxHp: 1200,
+      bossPhase2: false,
+      combo: 0,
+      correct: 0,
+      answered: false,
+      shield: false,
+      doubleDmg: false,
+      // 題型暫存
+      multiPicked: [],
+      matchLeft: null,
+      matchDone: [],
+      matchRightOrder: [],
+      rhythmInput: []
+    };
+
+    function startCase(caseId) {
+      const c = CASES.find(x => x.id === caseId);
+      const maxHp = getMaxHp();
+      const bossMax = c.questions.length * 100;
+      bt = {
+        caseId,
+        isRehab: false,
+        questions: [...c.questions],
+        idx: 0,
+        hp: maxHp,
+        maxHp,
+        bossHp: bossMax,
+        bossMaxHp: bossMax,
+        bossPhase2: false,
+        combo: 0,
+        correct: 0,
+        answered: false,
+        shield: false,
+        doubleDmg: false
+      };
+      if (state.partner === 'ai') state.items.glasses++;
+      document.getElementById('bt-case-title').textContent = c.title;
+      document.getElementById('battle-stage').className = `battle-stage ${c.bgClass}`;
+      showScreen('screen-battle');
+      renderBattleQ();
+    }
+
+    function startRehabBattle() {
+      if (state.wrongList.length === 0) return;
+      closeModal('modal-wrong');
+      const maxHp = getMaxHp();
+      bt = {
+        caseId: 0,
+        isRehab: true,
+        questions: [...state.wrongList],
+        idx: 0,
+        hp: maxHp,
+        maxHp,
+        bossHp: state.wrongList.length * 100,
+        bossMaxHp: state.wrongList.length * 100,
+        bossPhase2: false,
+        combo: 0,
+        correct: 0,
+        answered: false,
+        shield: false,
+        doubleDmg: false
+      };
+      document.getElementById('bt-case-title').textContent = '📁 錯題檔案室・重新審訊';
+      document.getElementById('battle-stage').className = 'battle-stage bg-rehab';
+      showScreen('screen-battle');
+      renderBattleQ();
+    }
+
+    function updateBattleHUD() {
+      const total = bt.questions.length;
+      document.getElementById('bt-progress').textContent = `第 ${bt.idx + 1}/${total} 題`;
+      document.getElementById('bt-player-name').textContent = PARTNERS.find(p => p.id === state.partner).name;
+      document.getElementById('bt-player-hp-txt').textContent = `${bt.hp}/${bt.maxHp}`;
+      document.getElementById('bt-player-hp-bar').style.width = `${Math.max(0, (bt.hp / bt.maxHp) * 100)}%`;
+      document.getElementById('bt-player-svg').innerHTML = svgPartner(state.partner);
+
+      const c = CASES.find(x => x.id === bt.caseId);
+      const bName = bt.isRehab ? '錯題怪盜' : (bt.bossPhase2 ? '黃金春節音浪王' : c.boss);
+      document.getElementById('bt-boss-name').textContent = bName;
+      document.getElementById('bt-boss-hp-txt').textContent = `${bt.bossHp}/${bt.bossMaxHp}`;
+      document.getElementById('bt-boss-hp-bar').style.width = `${Math.max(0, (bt.bossHp / bt.bossMaxHp) * 100)}%`;
+      const bSvg = document.getElementById('bt-boss-svg');
+      bSvg.innerHTML = svgBoss(bt.isRehab ? 6 : bt.caseId, bt.bossPhase2);
+      bSvg.classList.toggle('anim-boss', bt.bossPhase2);
+
+      document.getElementById('cnt-glasses').textContent = state.items.glasses;
+      document.getElementById('cnt-bowtie').textContent = state.items.bowtie;
+      document.getElementById('cnt-pie').textContent = state.items.pie;
+      document.getElementById('cnt-watch').textContent = state.items.watch;
+
+      document.getElementById('bt-shield-tag').classList.toggle('hidden', !bt.shield);
+      document.getElementById('bt-double-tag').classList.toggle('hidden', !bt.doubleDmg);
+      document.getElementById('hud-combo-pill').classList.toggle('hidden', bt.combo < 2);
+      document.getElementById('hud-combo').textContent = bt.combo;
+    }
+
+    function renderBattleQ() {
+      bt.answered = false;
+      const q = bt.questions[bt.idx];
+      const tagMap = { tf: '是非判斷', choice: '4選1推理', multi: '勾選蒐證（可複選）', match: '線索連連看', rhythm: '鼓鈸節奏挑戰' };
+      document.getElementById('q-type-badge').textContent = tagMap[q.type] || '謎案題';
+      document.getElementById('q-prompt').textContent = q.q;
+      document.getElementById('q-hint-box').classList.add('hidden');
+      document.getElementById('feedback-box').classList.add('hidden');
+
+      const box = document.getElementById('q-interactive');
+      box.innerHTML = '';
+
+      if (q.type === 'tf') {
+        box.innerHTML = `
+          <div class="grid grid-2">
+            <button class="btn tf-btn" style="background:#DCFCE7;color:#166534;" onclick="submitTF('○')">
+              <span>○</span><span style="font-size:1.15rem;">正確</span>
+            </button>
+            <button class="btn tf-btn" style="background:#FEE2E2;color:#991B1B;" onclick="submitTF('×')">
+              <span>×</span><span style="font-size:1.15rem;">錯誤</span>
+            </button>
+          </div>`;
+      } else if (q.type === 'choice') {
+        const colors = ['#E0F2FE', '#FEF9C3', '#DCFCE7', '#FCE7F3'];
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-2';
+        q.opts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.style.background = colors[i % 4];
+          btn.style.justifyContent = 'flex-start';
+          btn.style.textAlign = 'left';
+          btn.dataset.idx = i;
+          btn.innerHTML = `<span style="width:30px;height:30px;border-radius:50%;background:#FFF;border:2px solid #1E293B;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${i + 1}</span><span>${opt}</span>`;
+          btn.onclick = () => submitChoice(i, btn);
+          grid.appendChild(btn);
+        });
+        box.appendChild(grid);
+      } else if (q.type === 'multi') {
+        bt.multiPicked = [];
+        renderMultiUI(q);
+      } else if (q.type === 'match') {
+        bt.matchLeft = null;
+        bt.matchDone = [];
+        bt.matchRightOrder = shuffle(q.pairs.map((p, i) => ({ text: p[1], pairIdx: i })));
+        renderMatchUI(q);
+      } else if (q.type === 'rhythm') {
+        bt.rhythmInput = [];
+        renderRhythmUI(q);
+      }
+
+      updateBattleHUD();
+      if (autoTTS) speak(q.q);
+    }
+
+    function submitTF(val) {
+      if (bt.answered) return;
+      const q = bt.questions[bt.idx];
+      resolveAnswer(val === q.ans, `正確答案：${q.ans}`);
+    }
+
+    function submitChoice(idx, btn) {
+      if (bt.answered) return;
+      const q = bt.questions[bt.idx];
+      document.querySelectorAll('#q-interactive button').forEach(b => {
+        b.disabled = true;
+        if (Number(b.dataset.idx) === q.ans) b.style.background = '#86EFAC';
+        else if (b === btn && idx !== q.ans) b.style.background = '#FCA5A5';
+      });
+      resolveAnswer(idx === q.ans, `正確答案：${q.opts[q.ans]}`);
+    }
+
+    /* 勾選蒐證題 */
+    function renderMultiUI(q) {
+      const box = document.getElementById('q-interactive');
+      const cards = q.opts.map((opt, i) => {
+        const sel = bt.multiPicked.includes(i);
+        return `<button class="btn multi-card ${sel ? 'selected' : ''}" data-midx="${i}" onclick="toggleMulti(${i})">
+          <span class="multi-check">${sel ? '✓' : ''}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="grid grid-2" style="margin-bottom:12px;">${cards}</div>
+        <div style="text-align:center;">
+          <button class="btn btn-navy" onclick="submitMulti()">🔍 提交蒐證！</button>
+        </div>`;
+    }
+    function toggleMulti(i) {
+      if (bt.answered) return;
+      SFX.click();
+      if (bt.multiPicked.includes(i)) bt.multiPicked = bt.multiPicked.filter(x => x !== i);
+      else bt.multiPicked.push(i);
+      renderMultiUI(bt.questions[bt.idx]);
+    }
+    function submitMulti() {
+      if (bt.answered) return;
+      const q = bt.questions[bt.idx];
+      const a = [...bt.multiPicked].sort().join(',');
+      const b = [...q.ans].sort().join(',');
+      const ansText = q.ans.map(i => q.opts[i]).join('、');
+      resolveAnswer(a === b, `正確應勾選：${ansText}`);
+    }
+
+    /* 動態 SVG 貝茲曲線連連看 */
+    function renderMatchUI(q) {
+      const box = document.getElementById('q-interactive');
+      const leftHtml = q.pairs.map((p, i) => {
+        const done = bt.matchDone.includes(i);
+        const sel = bt.matchLeft === i;
+        return `<button id="ml-${i}" ${done ? 'disabled' : ''} class="btn match-item ${done ? 'matched' : (sel ? 'selected' : '')}" onclick="pickMatchLeft(${i})">
+          <span>${p[0]}</span>${done ? `<span class="pair-badge">${i + 1}</span>` : ''}
+        </button>`;
+      }).join('');
+      const rightHtml = bt.matchRightOrder.map((r, rIdx) => {
+        const done = bt.matchDone.includes(r.pairIdx);
+        return `<button id="mr-${r.pairIdx}" ${done ? 'disabled' : ''} class="btn match-item ${done ? 'matched' : ''}" onclick="pickMatchRight(${r.pairIdx})">
+          <span>${r.text}</span>${done ? `<span class="pair-badge">${r.pairIdx + 1}</span>` : ''}
+        </button>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div id="match-wrap" class="match-wrap">
+          <svg id="match-svg" class="match-svg-layer"></svg>
+          <div class="match-col">${leftHtml}</div>
+          <div></div>
+          <div class="match-col">${rightHtml}</div>
+        </div>`;
+      requestAnimationFrame(drawMatchLines);
+    }
+
+    function drawMatchLines() {
+      const wrap = document.getElementById('match-wrap');
+      const svg = document.getElementById('match-svg');
+      if (!wrap || !svg) return;
+      const wRect = wrap.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${wRect.width} ${wRect.height}`);
+      const colors = ['#E63946', '#0EA5E9', '#16A34A', '#F59E0B', '#A855F7', '#EA580C'];
+      svg.innerHTML = bt.matchDone.map(pairIdx => {
+        const lEl = document.getElementById(`ml-${pairIdx}`);
+        const rEl = document.getElementById(`mr-${pairIdx}`);
+        if (!lEl || !rEl) return '';
+        const l = lEl.getBoundingClientRect();
+        const r = rEl.getBoundingClientRect();
+        const x1 = l.right - wRect.left;
+        const y1 = l.top + l.height / 2 - wRect.top;
+        const x2 = r.left - wRect.left;
+        const y2 = r.top + r.height / 2 - wRect.top;
+        const cx = (x1 + x2) / 2;
+        return `<path d="M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}" fill="none" stroke="${colors[pairIdx % colors.length]}" stroke-width="4.5" stroke-linecap="round"/>`;
+      }).join('');
+    }
+    window.addEventListener('resize', drawMatchLines);
+
+    function pickMatchLeft(i) {
+      if (bt.answered) return;
+      SFX.click();
+      bt.matchLeft = i;
+      renderMatchUI(bt.questions[bt.idx]);
+    }
+    function pickMatchRight(pairIdx) {
+      if (bt.answered || bt.matchLeft === null) return;
+      const q = bt.questions[bt.idx];
+      if (bt.matchLeft === pairIdx) {
+        SFX.correct();
+        bt.matchDone.push(pairIdx);
+        bt.matchLeft = null;
+        renderMatchUI(q);
+        if (bt.matchDone.length === q.pairs.length) {
+          resolveAnswer(true, '全部線索配對成功！');
+        }
+      } else {
+        SFX.wrong();
+      }
+    }
+
+    /* 互動鼓鈸節奏挑戰 */
+    function renderRhythmUI(q) {
+      const box = document.getElementById('q-interactive');
+      const targetHtml = q.target.map((t, i) => `<div id="rt-${i}" class="rhythm-slot">${t}</div>`).join('');
+      const inputHtml = q.target.map((_, i) => {
+        const v = bt.rhythmInput[i];
+        return `<div class="rhythm-slot ${v === '咚' ? 'filled-dong' : (v === '鏘' ? 'filled-qiang' : '')}">${v || '？'}</div>`;
+      }).join('');
+      box.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-weight:900;font-size:0.95rem;margin-bottom:6px;">🎯 目標節奏：</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">${targetHtml}</div>
+          <button class="btn btn-sm btn-gold" onclick="playRhythmDemo()" style="margin-bottom:14px;">▶ 播放示範節奏</button>
+          <div style="font-weight:900;font-size:0.95rem;margin-bottom:6px;">🎶 你敲的節奏：</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">${inputHtml}</div>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-red" style="min-width:135px;font-size:1.2rem;" onclick="hitRhythm('咚')">🥁 鼓聲「咚」</button>
+            <button class="btn btn-gold" style="min-width:135px;font-size:1.2rem;" onclick="hitRhythm('鏘')">✨ 鈸聲「鏘」</button>
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;">
+            <button class="btn btn-sm" onclick="popRhythm()">⌫ 退回一拍</button>
+            <button class="btn btn-sm btn-green" ${bt.rhythmInput.length < q.target.length ? 'disabled' : ''} onclick="submitRhythm()">✅ 提交節奏！</button>
+          </div>
+        </div>`;
+    }
+    function playRhythmDemo() {
+      const q = bt.questions[bt.idx];
+      q.target.forEach((beat, i) => {
+        setTimeout(() => {
+          if (beat === '咚') SFX.dong(); else SFX.qiang();
+          const el = document.getElementById(`rt-${i}`);
+          if (el) { el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 320); }
+        }, i * 480);
+      });
+    }
+    function hitRhythm(beat) {
+      if (bt.answered) return;
+      const q = bt.questions[bt.idx];
+      if (beat === '咚') SFX.dong(); else SFX.qiang();
+      if (bt.rhythmInput.length < q.target.length) {
+        bt.rhythmInput.push(beat);
+        renderRhythmUI(q);
+      }
+    }
+    function popRhythm() {
+      if (bt.answered) return;
+      SFX.click();
+      bt.rhythmInput.pop();
+      renderRhythmUI(bt.questions[bt.idx]);
+    }
+    function submitRhythm() {
+      const q = bt.questions[bt.idx];
+      const ok = q.target.every((t, i) => t === bt.rhythmInput[i]);
+      resolveAnswer(ok, `正確節奏：${q.target.join(' → ')}`);
+    }
+
+    /* 四次元／阿笠博士道具 */
+    function useItem(id) {
+      if (bt.answered || state.items[id] <= 0) return;
+      const q = bt.questions[bt.idx];
+      if (id === 'glasses') {
+        SFX.click();
+        state.items.glasses--;
+        const hb = document.getElementById('q-hint-box');
+        hb.textContent = `👓 追蹤眼鏡提示：${q.exp}`;
+        hb.classList.remove('hidden');
+        if (q.type === 'choice') {
+          const wrongs = shuffle(Array.from(document.querySelectorAll('#q-interactive button')).filter(b => Number(b.dataset.idx) !== q.ans && !b.disabled));
+          wrongs.slice(0, 2).forEach(b => { b.disabled = true; b.style.opacity = '0.25'; });
+        }
+      } else if (id === 'bowtie') {
+        SFX.cutin();
+        state.items.bowtie--;
+        bt.doubleDmg = true;
+      } else if (id === 'pie') {
+        SFX.correct();
+        state.items.pie--;
+        bt.hp = Math.min(bt.maxHp, bt.hp + Math.round(bt.maxHp * 0.5));
+      } else if (id === 'watch') {
+        SFX.click();
+        state.items.watch--;
+        bt.shield = true;
+      }
+      saveGame();
+      updateBattleHUD();
+    }
+
+    /* 結算單題 */
+    function spawnFloat(text, color = '#FACC15') {
+      const layer = document.getElementById('fx-layer');
+      const d = document.createElement('div');
+      d.className = 'dmg-float';
+      d.style.color = color;
+      d.textContent = text;
+      layer.appendChild(d);
+      setTimeout(() => d.remove(), 880);
+    }
+
+    function playCutIn() {
+      SFX.cutin();
+      const ov = document.getElementById('cutin-overlay');
+      document.getElementById('cutin-avatar').innerHTML = svgPartner(state.partner);
+      ov.classList.remove('hidden');
+      setTimeout(() => ov.classList.add('hidden'), 1350);
+    }
+
+    function resolveAnswer(isOk, ansHint) {
+      if (bt.answered) return;
+      bt.answered = true;
+      const q = bt.questions[bt.idx];
+      const fb = document.getElementById('feedback-box');
+      const title = document.getElementById('fb-title');
+      const exp = document.getElementById('fb-exp');
+
+      if (isOk) {
+        bt.correct++;
+        bt.combo++;
+        let dmg = 100;
+        if (state.partner === 'conan' && bt.combo >= 2) dmg = Math.round(dmg * 1.15);
+        if (bt.doubleDmg) { dmg *= 2; bt.doubleDmg = false; }
+        bt.bossHp = Math.max(0, bt.bossHp - dmg);
+
+        document.getElementById('bt-player-svg').classList.add('anim-lunge');
+        document.getElementById('bt-boss-svg').classList.add('anim-hurt');
+        setTimeout(() => {
+          document.getElementById('bt-player-svg').classList.remove('anim-lunge');
+          document.getElementById('bt-boss-svg').classList.remove('anim-hurt');
+        }, 460);
+
+        if (bt.combo === 3 || (bt.combo > 3 && bt.combo % 3 === 0)) {
+          playCutIn();
+          spawnFloat(`CRIT -${dmg}!`, '#F97316');
+        } else {
+          SFX.correct();
+          spawnFloat(`-${dmg}!`, '#FACC15');
+        }
+
+        if (bt.isRehab) {
+          state.wrongList = state.wrongList.filter(w => w.q !== q.q);
+          state.coins += 5;
+        }
+        fb.style.background = '#DCFCE7';
+        title.style.color = '#166534';
+        title.textContent = '🎉 推理完全正確！';
+        exp.textContent = q.exp;
+      } else {
+        if (bt.shield) {
+          bt.shield = false;
+          SFX.click();
+          spawnFloat('護盾抵擋！', '#38BDF8');
+          fb.style.background = '#E0F2FE';
+          title.style.color = '#0369A1';
+          title.textContent = `⌚ 時光錶護盾擋住了！（${ansHint}）`;
+        } else {
+          SFX.wrong();
+          bt.combo = 0;
+          bt.hp = Math.max(10, bt.hp - 15);
+          spawnFloat('MISS!', '#EF4444');
+          fb.style.background = '#FEE2E2';
+          title.style.color = '#991B1B';
+          title.textContent = `💪 再想想看！（${ansHint}）`;
+        }
+        exp.textContent = q.exp;
+        if (!state.wrongList.some(w => w.q === q.q)) state.wrongList.push(q);
+      }
+
+      // 魔王第 6 題後變身黃金春節音浪王
+      if (!bt.isRehab && bt.caseId === 6 && !bt.bossPhase2 && bt.idx === 5) {
+        bt.bossPhase2 = true;
+        SFX.transform();
+        spawnFloat('⚡ 魔王變身！', '#FACC15');
+      }
+
+      saveGame();
+      updateBattleHUD();
+      fb.classList.remove('hidden');
+      document.getElementById('btn-next-q').textContent = (bt.idx + 1 >= bt.questions.length) ? '🏆 揭曉破案結果！' : '下一題 ➔';
+    }
+
+    function nextQuestion() {
+      SFX.click();
+      if (bt.idx + 1 < bt.questions.length) {
+        bt.idx++;
+        renderBattleQ();
+      } else {
+        finishCase();
+      }
+    }
+
+    function finishCase() {
+      SFX.win();
+      fireConfetti();
+      const total = bt.questions.length;
+      const score = Math.round((bt.correct / total) * 100);
+      const stars = score >= 90 ? 3 : (score >= 65 ? 2 : 1);
+      let coins = bt.correct * 5 + stars * 10;
+      if (state.partner === 'genta') coins = Math.round(coins * 1.2);
+      const xp = bt.correct * 10;
+
+      state.coins += coins;
+      state.xp += xp;
+
+      let unlockTxt = '';
+      if (!bt.isRehab) {
+        state.stars[bt.caseId] = Math.max(state.stars[bt.caseId] || 0, stars);
+        const c = CASES.find(x => x.id === bt.caseId);
+        if (c.unlock && !state.gadgets.includes(c.unlock)) {
+          state.gadgets.push(c.unlock);
+          const g = GADGET_DEX.find(x => x.id === c.unlock);
+          unlockTxt = `🎁 解鎖新秘密道具：${g.icon} ${g.name}！`;
+        }
+        document.getElementById('res-boss-quote').textContent = `${c.boss}：「${c.quote}」`;
+        document.getElementById('res-next-btn').classList.toggle('hidden', bt.caseId >= CASES.length);
+      } else {
+        document.getElementById('res-boss-quote').textContent = '錯題檔案已經成功破解，變得更強啦！';
+        document.getElementById('res-next-btn').classList.add('hidden');
+      }
+
+      document.getElementById('res-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('res-correct').textContent = `${bt.correct}/${total}`;
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-coins').textContent = `+${coins}`;
+      document.getElementById('res-xp').textContent = `+${xp}`;
+      const uBox = document.getElementById('res-unlock');
+      if (unlockTxt) { uBox.textContent = unlockTxt; uBox.classList.remove('hidden'); }
+      else uBox.classList.add('hidden');
+
+      saveGame();
+      showScreen('screen-result');
+    }
+
+    function retryCase() { SFX.click(); bt.isRehab ? startRehabBattle() : startCase(bt.caseId); }
+    function goNextCase() { SFX.click(); bt.caseId < CASES.length ? startCase(bt.caseId + 1) : goMap(); }
+
+    /* =====================================================================
+       9. 商店 / 錯題檔案室 / 圖鑑
+       ===================================================================== */
+    function renderShop() {
+      document.getElementById('shop-coins').textContent = state.coins;
+      const items = [
+        { id: 'glasses', name: '👓 追蹤眼鏡', price: 20, desc: '顯示提示並刪去 2 個錯誤選項' },
+        { id: 'bowtie', name: '🎀 蝴蝶結變聲器', price: 25, desc: '下一題答對傷害 ×2' },
+        { id: 'pie', name: '🥧 元氣檸檬派', price: 20, desc: '恢復 50% 偵探生命 HP' },
+        { id: 'watch', name: '⌚ 時光提醒錶', price: 30, desc: '開啟護盾免疫下一次答錯扣血' }
+      ];
+      document.getElementById('shop-list').innerHTML = items.map(it => `
+        <div class="card-sm" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-weight:900;">${it.name}</div>
+            <div style="font-size:0.78rem;color:#475569;font-weight:700;">${it.desc}（擁有：${state.items[it.id]}）</div>
+          </div>
+          <button class="btn btn-sm btn-gold" onclick="buyShopItem('${it.id}', ${it.price})">🪙${it.price}</button>
+        </div>`).join('');
+    }
+    function buyShopItem(id, price) {
+      if (state.coins < price) { SFX.wrong(); return; }
+      SFX.correct();
+      state.coins -= price;
+      state.items[id]++;
+      saveGame();
+      updateHUD();
+      renderShop();
+    }
+
+    function renderWrongModal() {
+      const box = document.getElementById('wrong-modal-body');
+      if (state.wrongList.length === 0) {
+        box.innerHTML = `<div style="text-align:center;padding:28px 0;"><div style="font-size:3rem;">🎉</div><div style="font-weight:900;font-size:1.2rem;color:#16A34A;">太棒了！目前沒有任何錯題！</div></div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <strong>共有 <span style="color:var(--red);">${state.wrongList.length}</span> 道錯題</strong>
+          <button class="btn btn-sm btn-red" onclick="startRehabBattle()">⚔️ 開始復仇破案戰</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${state.wrongList.map((w, i) => `
+            <div class="card-sm" style="padding:10px 12px;">
+              <div style="font-weight:900;">${i + 1}. ${w.q}</div>
+              <div style="font-size:0.85rem;color:#475569;font-weight:700;margin-top:4px;">💡 ${w.exp}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderDex() {
+      document.getElementById('dex-grid').innerHTML = GADGET_DEX.map(g => {
+        const has = state.gadgets.includes(g.id);
+        return `
+        <div class="card-sm" style="padding:12px;text-align:center;background:${has ? '#FFF' : '#E2E8F0'};opacity:${has ? 1 : 0.7};">
+          <div style="font-size:2.4rem;${has ? '' : 'filter:grayscale(1);opacity:0.4;'}">${g.icon}</div>
+          <div style="font-weight:900;font-size:0.9rem;margin-top:4px;">${has ? g.name : '？？？'}</div>
+          <div style="font-size:0.74rem;font-weight:700;color:#475569;margin-top:2px;">${g.desc}</div>
+        </div>`;
+      }).join('');
+    }
+
+    /* 鍵盤 Enter 進下一題 */
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && bt.answered && !document.getElementById('screen-battle').classList.contains('hidden')) {
+        nextQuestion();
+      }
+    });
+
+    /* 啟動 */
+    window.onload = function () {
+      const hasSave = loadSave();
+      renderStart();
+      if (hasSave) {
+        document.getElementById('detective-name').value = state.name;
+        document.getElementById('btn-continue').classList.remove('hidden');
+      }
+      showScreen('screen-start');
+    };
+  </script>
+</body>
+</html>

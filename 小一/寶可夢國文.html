@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>國語寶可夢大冒險：第四～六課＆第三次段考</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Varela Round -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Varela+Round&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       寶可夢 RPG 明亮卡通風格設計系統
+       ===================================================================== */
+    :root {
+      --grass: #4ADE80;
+      --grass-dark: #16A34A;
+      --sky: #38BDF8;
+      --sky-dark: #0284C7;
+      --ball-red: #EF4444;
+      --ball-red-dark: #B91C1C;
+      --gold: #FACC15;
+      --gold-dark: #CA8A04;
+      --cream: #FFFDF5;
+      --ink: #1E293B;
+      --purple: #A855F7;
+      --pink: #F472B6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Varela Round', 'Noto Sans TC', sans-serif;
+      background-color: #38BDF8;
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.35) 2px, transparent 2px),
+        linear-gradient(180deg, #38BDF8 0%, #7DD3FC 45%, #86EFAC 100%);
+      background-size: 28px 28px, 100% 100%;
+    }
+
+    /* 掌機立體卡片與粗圓角邊框 */
+    .rpg-card {
+      background: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 7px 0 var(--ink);
+    }
+
+    .rpg-card-sm {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    /* 掌機立體按鈕 */
+    .rpg-btn {
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+      font-weight: 900;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .rpg-btn:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--ink);
+    }
+    .rpg-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .rpg-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 對話框打字感與立體陰影 */
+    .dialogue-box {
+      background: #FFFDF5;
+      border: 4px solid #1E293B;
+      border-radius: 20px;
+      box-shadow: 0 6px 0 #1E293B, inset 0 0 0 4px #FDE68A;
+    }
+
+    /* =====================================================================
+       動畫效果
+       ===================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    @keyframes breathBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-8px) scale(1.03, 0.97); }
+    }
+    @keyframes enemyShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      15% { transform: translateX(-14px); filter: brightness(2.5); }
+      30% { transform: translateX(14px); filter: brightness(1); }
+      45% { transform: translateX(-10px); filter: brightness(2.2); }
+      60% { transform: translateX(10px); filter: brightness(1); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes playerLunge {
+      0% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(65px, -38px) scale(1.18); }
+      65% { transform: translate(65px, -38px) scale(1.12); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes ballThrow {
+      0% { transform: translate(-120px, 120px) scale(0.4) rotate(0deg); opacity: 0; }
+      35% { transform: translate(0, -60px) scale(1.2) rotate(360deg); opacity: 1; }
+      55% { transform: translate(0, 12px) scale(1) rotate(540deg); }
+      75% { transform: translate(0, -14px) scale(1) rotate(630deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(720deg); }
+    }
+    @keyframes ballWobble {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      20% { transform: rotate(-22deg) translateX(-8px); }
+      40% { transform: rotate(22deg) translateX(8px); }
+      60% { transform: rotate(-14deg) translateX(-5px); }
+      80% { transform: rotate(14deg) translateX(5px); }
+    }
+    @keyframes evolveFlash {
+      0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(250,204,21,0)); transform: scale(1); }
+      25%, 75% { filter: brightness(4) drop-shadow(0 0 28px rgba(250,204,21,1)); transform: scale(1.15); }
+      50% { filter: brightness(1.5) drop-shadow(0 0 18px rgba(255,255,255,1)); transform: scale(0.95); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 5px 0 var(--ink), 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      50% { box-shadow: 0 5px 0 var(--ink), 0 0 0 10px rgba(250, 204, 21, 0); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+    @keyframes bossAura {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(239,68,68,0.5)); }
+      50% { filter: drop-shadow(0 0 26px rgba(249,115,22,0.95)); }
+    }
+
+    .anim-float { animation: floatSlow 4s ease-in-out infinite; }
+    .anim-breath { animation: breathBounce 2.2s ease-in-out infinite; }
+    .anim-shake { animation: enemyShake 0.55s ease; }
+    .anim-lunge { animation: playerLunge 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-ball-throw { animation: ballThrow 0.8s ease-out forwards; }
+    .anim-ball-wobble { animation: ballWobble 0.65s ease-in-out 3; }
+    .anim-evolve { animation: evolveFlash 1.4s ease-in-out; }
+    .anim-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-node-pulse { animation: pulseGlow 2.2s infinite; }
+    .anim-boss-aura { animation: bossAura 1.6s ease-in-out infinite; }
+
+    /* 不同關卡對戰場景背景 */
+    .bg-zone-1 {
+      background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 48%, #86EFAC 48%, #4ADE80 100%);
+    }
+    .bg-zone-2 {
+      background: linear-gradient(180deg, #FDE68A 0%, #FEF3C7 48%, #FDBA74 48%, #FB923C 100%);
+    }
+    .bg-zone-3 {
+      background: linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 48%, #86EFAC 48%, #34D399 100%);
+    }
+    .bg-zone-4 {
+      background: linear-gradient(180deg, #DDD6FE 0%, #EDE9FE 48%, #93C5FD 48%, #60A5FA 100%);
+    }
+    .bg-zone-5 {
+      background: linear-gradient(180deg, #1E1B4B 0%, #4C1D95 48%, #7F1D1D 48%, #B91C1C 100%);
+    }
+    .bg-zone-rehab {
+      background: linear-gradient(180deg, #FECDD3 0%, #FFE4E6 48%, #A7F3D0 48%, #6EE7B7 100%);
+    }
+
+    /* 舞台草地平台 */
+    .stage-platform {
+      border-radius: 50%;
+      border: 3px solid rgba(30, 41, 59, 0.25);
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 -6px 0 rgba(30, 41, 59, 0.12);
+    }
+
+    /* 彩帶 */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #FEF3C7; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 10px; border: 2px solid #1E293B; }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- 浮動精靈球背景裝飾 -->
+  <div id="bg-decor" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-30"></div>
+
+  <!-- 右上角音效控制列（全域固定） -->
+  <div class="fixed top-3 right-3 z-50 flex items-center gap-2">
+    <button id="sound-toggle-btn" onclick="toggleSound()" class="rpg-btn bg-yellow-300 text-slate-900 px-3 py-2 text-sm flex items-center gap-1" title="音效開關">
+      <span id="sound-icon">🔊</span>
+      <span id="sound-label" class="hidden sm:inline">音效開</span>
+    </button>
+    <button id="home-quick-btn" onclick="goHome()" class="rpg-btn bg-white text-slate-900 px-3 py-2 text-sm hidden" title="回到地圖">
+      🗺️ 地圖
+    </button>
+  </div>
+
+  <!-- 主要應用程式容器 -->
+  <div id="app" class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6">
+
+    <!-- =================================================================
+         畫面 1：標題 & 選擇初始夥伴
+         ================================================================= -->
+    <section id="screen-start" class="hidden anim-pop">
+      <div class="text-center mb-5 mt-2">
+        <div class="inline-flex items-center gap-2 bg-red-500 text-white px-4 py-1.5 rounded-full border-3 border-slate-900 shadow-[0_3px_0_#1E293B] font-black text-sm mb-3" style="border:3px solid #1E293B;">
+          <span>⚪</span> 小一國語上學期・第04～06課＆第三次段考
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-yellow-300 tracking-wide"
+            style="-webkit-text-stroke: 2.5px #1E293B; text-shadow: 0 5px 0 #1E293B;">
+          國語寶可夢大冒險！
+        </h1>
+        <p class="mt-2 text-base sm:text-lg font-bold text-slate-900 bg-white/80 inline-block px-4 py-1 rounded-full border-2 border-slate-900">
+          一起答題、收服可愛怪物、收集 5 大徽章成為國語大師吧！
+        </p>
+      </div>
+
+      <div class="rpg-card p-5 sm:p-7">
+        <!-- 訓練家名字輸入 -->
+        <div class="mb-6 text-center">
+          <label for="trainer-name-input" class="block text-lg sm:text-xl font-black mb-2">
+            🎒 請輸入你的訓練家名字：
+          </label>
+          <input id="trainer-name-input" type="text" maxlength="10" value="小智"
+                 class="w-full max-w-xs text-center text-2xl font-black px-4 py-2.5 rounded-2xl border-4 border-slate-900 bg-yellow-50 focus:outline-none focus:ring-4 focus:ring-sky-300" />
+        </div>
+
+        <!-- 三選一初始夥伴 -->
+        <h2 class="text-center text-xl font-black mb-4">✨ 選擇你的初始寶可夢夥伴（可進化 3 階段！）：</h2>
+        <div id="starter-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <!-- 由 JS 動態生成 -->
+        </div>
+
+        <div class="text-center">
+          <button onclick="startAdventure()" class="rpg-btn bg-red-500 text-white text-2xl px-10 py-3.5 w-full sm:w-auto">
+            🚀 出發去冒險！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 2：冒險世界地圖 (Overworld Hub)
+         ================================================================= -->
+    <section id="screen-map" class="hidden anim-pop">
+      <!-- 訓練家名片 -->
+      <div class="rpg-card p-4 mb-5 bg-gradient-to-r from-yellow-50 via-white to-sky-50">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="hub-partner-svg" class="w-16 h-16 sm:w-20 sm:h-20 bg-emerald-100 rounded-2xl border-3 border-slate-900 flex items-center justify-center p-1 anim-breath" style="border:3px solid #1E293B;"></div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="hub-trainer-name" class="text-xl sm:text-2xl font-black text-slate-900">小智</span>
+                <span id="hub-partner-name" class="text-sm font-black bg-emerald-400 text-slate-900 px-2.5 py-0.5 rounded-full border-2 border-slate-900">呱呱蛙</span>
+                <span id="hub-partner-lv" class="text-sm font-black bg-yellow-300 text-slate-900 px-2.5 py-0.5 rounded-full border-2 border-slate-900">Lv.1</span>
+              </div>
+              <!-- XP 條 -->
+              <div class="mt-2 flex items-center gap-2">
+                <span class="text-xs font-black text-sky-700">XP</span>
+                <div class="w-36 sm:w-48 h-4 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden">
+                  <div id="hub-xp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width:0%"></div>
+                </div>
+                <span id="hub-xp-text" class="text-xs font-black text-slate-700">0/60</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 星星、徽章、圖鑑數 -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div class="rpg-card-sm px-3 py-1.5 bg-yellow-200 flex items-center gap-1.5">
+              <span class="text-xl">⭐</span>
+              <span id="hub-stars" class="font-black text-lg">0</span>
+            </div>
+            <div class="rpg-card-sm px-3 py-1.5 bg-amber-100 flex items-center gap-1.5">
+              <span class="text-xl">🏅</span>
+              <span id="hub-badges-count" class="font-black text-lg">0/5</span>
+            </div>
+            <div class="rpg-card-sm px-3 py-1.5 bg-sky-100 flex items-center gap-1.5">
+              <span class="text-xl">📖</span>
+              <span id="hub-dex-count" class="font-black text-lg">0/15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 徽章收藏槽 -->
+        <div id="hub-badge-slots" class="mt-3 pt-3 border-t-2 border-dashed border-slate-300 flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-black text-slate-600">徽章收藏：</span>
+        </div>
+      </div>
+
+      <!-- 冒險地圖 5 個關卡節點 -->
+      <div class="rpg-card p-4 sm:p-6 mb-5 relative overflow-hidden"
+           style="background: linear-gradient(180deg, #BBF7D0 0%, #DCFCE7 55%, #FEF08A 100%);">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+            🗺️ 冒險世界地圖
+          </h2>
+          <span class="text-xs sm:text-sm font-black bg-white px-3 py-1 rounded-full border-2 border-slate-900">
+            自由選擇關卡挑戰！
+          </span>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
+          <!-- 由 JS 生成 5 個冒險節點 -->
+        </div>
+      </div>
+
+      <!-- 底部三大快捷按鈕 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <button onclick="openModal('modal-pokedex')" class="rpg-btn bg-sky-400 text-slate-900 py-3.5 px-4 text-lg flex items-center justify-center gap-2">
+          <span>📖</span> 寶可夢圖鑑
+        </button>
+        <button onclick="openModal('modal-center')" class="rpg-btn bg-pink-400 text-slate-900 py-3.5 px-4 text-lg flex items-center justify-center gap-2 relative">
+          <span>🏥</span> 寶可夢中心（錯題）
+          <span id="hub-wrong-badge" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs font-black px-2 py-0.5 rounded-full border-2 border-slate-900">0</span>
+        </button>
+        <button onclick="openModal('modal-tips')" class="rpg-btn bg-yellow-300 text-slate-900 py-3.5 px-4 text-lg flex items-center justify-center gap-2">
+          <span>📜</span> 語文絕招秘笈
+        </button>
+      </div>
+
+      <div class="text-center">
+        <button onclick="confirmResetProgress()" class="text-xs font-bold text-slate-600 hover:text-red-600 underline">
+          🔄 重置冒險進度
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 3：寶可夢對戰答題畫面
+         ================================================================= -->
+    <section id="screen-battle" class="hidden">
+      <!-- 頂部關卡狀態列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="rpg-card-sm px-3 py-1.5 bg-white font-black text-sm sm:text-base flex items-center gap-2">
+          <span id="battle-zone-icon">🐸</span>
+          <span id="battle-zone-title">第04課・青蛙探索草原</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="rpg-card-sm px-3 py-1.5 bg-yellow-200 font-black text-sm">
+            進度 <span id="battle-progress-text">1/13</span>
+          </div>
+          <div id="battle-combo-badge" class="hidden rpg-card-sm px-3 py-1.5 bg-orange-400 text-white font-black text-sm anim-pop">
+            🔥 連擊 x<span id="battle-combo-num">0</span>!
+          </div>
+        </div>
+      </div>
+
+      <!-- 動態對戰舞台 -->
+      <div id="battle-stage" class="rpg-card overflow-hidden mb-4 bg-zone-1 relative">
+        <!-- 場景裝飾雲朵與文字特效層 -->
+        <div id="battle-fx-layer" class="absolute inset-0 pointer-events-none z-20 flex items-center justify-center"></div>
+
+        <div class="relative z-10 p-3 sm:p-5 grid grid-cols-1 gap-2">
+          <!-- 上半：敵方怪物資訊卡 + 怪物 SVG -->
+          <div class="flex items-center justify-between gap-2 sm:gap-4">
+            <div class="rpg-card-sm p-2.5 sm:p-3 bg-white/95 flex-1 max-w-xs">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="font-black text-base sm:text-lg text-slate-900 truncate" id="enemy-name">大青蛙</div>
+                <span class="text-xs font-black bg-red-100 text-red-700 px-2 py-0.5 rounded-full border border-slate-900" id="enemy-lv">Lv.4</span>
+              </div>
+              <div class="flex items-center gap-1.5 mb-1">
+                <span id="enemy-type" class="text-xs font-black bg-emerald-200 px-2 py-0.5 rounded-full border border-slate-900">草系</span>
+                <span class="text-xs font-black text-slate-600" id="enemy-hp-text">HP 13/13</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden">
+                <div id="enemy-hp-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+
+            <div class="relative flex flex-col items-center justify-center w-28 h-28 sm:w-36 sm:h-36">
+              <div class="stage-platform w-24 h-7 sm:w-32 sm:h-9 absolute bottom-1"></div>
+              <div id="enemy-sprite" class="relative z-10 w-24 h-24 sm:w-32 sm:h-32 anim-breath flex items-center justify-center"></div>
+              <div id="pokeball-overlay" class="hidden absolute z-30 w-16 h-16 sm:w-20 sm:h-20"></div>
+            </div>
+          </div>
+
+          <!-- 下半：玩家夥伴 SVG + 玩家資訊卡 -->
+          <div class="flex items-center justify-between gap-2 sm:gap-4 mt-1">
+            <div class="relative flex flex-col items-center justify-center w-24 h-24 sm:w-32 sm:h-32">
+              <div class="stage-platform w-20 h-6 sm:w-28 sm:h-8 absolute bottom-1"></div>
+              <div id="player-sprite" class="relative z-10 w-20 h-20 sm:w-28 sm:h-28 anim-breath flex items-center justify-center"></div>
+            </div>
+
+            <div class="rpg-card-sm p-2.5 sm:p-3 bg-white/95 flex-1 max-w-xs">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="font-black text-base sm:text-lg text-slate-900 truncate" id="player-name">呱呱蛙</div>
+                <span class="text-xs font-black bg-yellow-300 text-slate-900 px-2 py-0.5 rounded-full border border-slate-900" id="player-lv">Lv.1</span>
+              </div>
+              <!-- 愛心生命值 -->
+              <div class="flex items-center justify-between mb-1.5">
+                <div id="player-hearts" class="text-base sm:text-lg tracking-wider" title="愛心生命值">❤️❤️❤️❤️❤️</div>
+              </div>
+              <!-- 道具列：提示眼鏡 & 傷藥果實 -->
+              <div class="flex items-center gap-2">
+                <button id="item-hint-btn" onclick="useHintItem()" class="rpg-btn bg-sky-200 text-slate-900 text-xs px-2.5 py-1 flex items-center gap-1" style="border-width:2px; box-shadow:0 2px 0 #1E293B;">
+                  👓 提示 (<span id="item-hint-count">1</span>)
+                </button>
+                <button id="item-berry-btn" onclick="useBerryItem()" class="rpg-btn bg-emerald-200 text-slate-900 text-xs px-2.5 py-1 flex items-center gap-1" style="border-width:2px; box-shadow:0 2px 0 #1E293B;">
+                  🍎 果實 (<span id="item-berry-count">1</span>)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 題目對話框 -->
+      <div class="dialogue-box p-4 sm:p-5 mb-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <span id="q-tag" class="bg-purple-500 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full border-2 border-slate-900">
+            量詞對決
+          </span>
+          <button onclick="speakCurrentQuestion()" class="rpg-btn bg-yellow-300 text-slate-900 text-sm px-3 py-1 flex items-center gap-1" style="border-width:2.5px; box-shadow:0 3px 0 #1E293B;">
+            🔊 念題目
+          </button>
+        </div>
+        <div id="q-text" class="text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">
+          題目載入中…
+        </div>
+      </div>
+
+      <!-- 4 個彩色大絕招選項按鈕 -->
+      <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <!-- 由 JS 動態生成 -->
+      </div>
+
+      <!-- 答題回饋與解析面板 -->
+      <div id="feedback-panel" class="hidden rpg-card p-4 sm:p-5 mb-4 anim-pop">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div class="flex-1 min-w-[200px]">
+            <div id="feedback-title" class="text-xl sm:text-2xl font-black mb-1">🎉 答對了！效果絕佳！</div>
+            <p id="feedback-exp" class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed"></p>
+          </div>
+          <button id="next-q-btn" onclick="nextQuestion()" class="rpg-btn bg-emerald-400 text-slate-900 text-lg sm:text-xl px-6 py-3 w-full sm:w-auto">
+            繼續前進 ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 4：通關結算頁面
+         ================================================================= -->
+    <section id="screen-result" class="hidden anim-pop">
+      <div class="rpg-card p-6 sm:p-8 text-center">
+        <div id="result-badge-icon" class="text-7xl mb-2 animate-bounce">🏆</div>
+        <h2 id="result-title" class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">恭喜通關！</h2>
+        <p id="result-subtitle" class="text-lg font-bold text-emerald-700 mb-5">你成功收服了野生寶可夢！</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="rpg-card-sm p-3 bg-yellow-100">
+            <div class="text-xs font-black text-slate-600">本次得分</div>
+            <div id="res-score" class="text-2xl font-black text-slate-900">100</div>
+          </div>
+          <div class="rpg-card-sm p-3 bg-emerald-100">
+            <div class="text-xs font-black text-slate-600">答對題數</div>
+            <div id="res-correct" class="text-2xl font-black text-slate-900">13/13</div>
+          </div>
+          <div class="rpg-card-sm p-3 bg-orange-100">
+            <div class="text-xs font-black text-slate-600">最高連擊</div>
+            <div id="res-combo" class="text-2xl font-black text-slate-900">x5</div>
+          </div>
+          <div class="rpg-card-sm p-3 bg-sky-100">
+            <div class="text-xs font-black text-slate-600">獲得 XP</div>
+            <div id="res-xp" class="text-2xl font-black text-slate-900">+130</div>
+          </div>
+        </div>
+
+        <div id="res-evolve-banner" class="hidden mb-6 p-4 rounded-2xl border-4 border-yellow-500 bg-yellow-100">
+          <div class="text-xl font-black text-amber-800 mb-2">✨ 哇！你的夥伴進化了！ ✨</div>
+          <div id="res-evolve-svg" class="w-28 h-28 mx-auto anim-evolve"></div>
+          <div id="res-evolve-text" class="text-lg font-black text-slate-900 mt-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="retryCurrentZone()" class="rpg-btn bg-sky-400 text-slate-900 text-lg px-6 py-3 w-full sm:w-auto">
+            🔄 重新挑戰
+          </button>
+          <button id="res-next-zone-btn" onclick="goNextZone()" class="rpg-btn bg-emerald-400 text-slate-900 text-lg px-6 py-3 w-full sm:w-auto">
+            ▶ 挑戰下一關
+          </button>
+          <button onclick="goHome()" class="rpg-btn bg-yellow-300 text-slate-900 text-lg px-6 py-3 w-full sm:w-auto">
+            🗺️ 回冒險地圖
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =================================================================
+       彈窗 1：寶可夢圖鑑 (Pokedex)
+       ================================================================= -->
+  <div id="modal-pokedex" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3">
+    <div class="rpg-card w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden anim-pop">
+      <div class="bg-red-500 text-white px-5 py-3 border-b-4 border-slate-900 flex items-center justify-between">
+        <h3 class="text-xl sm:text-2xl font-black">📖 寶可夢圖鑑（15 種課文怪物）</h3>
+        <button onclick="closeModal('modal-pokedex')" class="rpg-btn bg-white text-slate-900 px-3 py-1 text-base" style="border-width:2px; box-shadow:0 2px 0 #1E293B;">✕ 關閉</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1">
+        <p class="text-sm font-bold text-slate-600 mb-3">💡 點擊已收服的怪物，就能看牠專屬的「國語小知識」喔！</p>
+        <div id="pokedex-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+        <div id="pokedex-detail" class="hidden mt-4 p-4 rounded-2xl border-3 border-slate-900 bg-yellow-50" style="border:3px solid #1E293B;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       彈窗 2：寶可夢中心（錯題複習 & 治療復健戰）
+       ================================================================= -->
+  <div id="modal-center" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3">
+    <div class="rpg-card w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden anim-pop">
+      <div class="bg-pink-400 text-slate-900 px-5 py-3 border-b-4 border-slate-900 flex items-center justify-between">
+        <h3 class="text-xl sm:text-2xl font-black">🏥 寶可夢中心・錯題複習</h3>
+        <button onclick="closeModal('modal-center')" class="rpg-btn bg-white text-slate-900 px-3 py-1 text-base" style="border-width:2px; box-shadow:0 2px 0 #1E293B;">✕ 關閉</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1">
+        <div id="center-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       彈窗 3：語文絕招秘笈
+       ================================================================= -->
+  <div id="modal-tips" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3">
+    <div class="rpg-card w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden anim-pop">
+      <div class="bg-yellow-300 text-slate-900 px-5 py-3 border-b-4 border-slate-900 flex items-center justify-between">
+        <h3 class="text-xl sm:text-2xl font-black">📜 語文絕招秘笈</h3>
+        <button onclick="closeModal('modal-tips')" class="rpg-btn bg-white text-slate-900 px-3 py-1 text-base" style="border-width:2px; box-shadow:0 2px 0 #1E293B;">✕ 關閉</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-base sm:text-lg">
+        <div class="rpg-card-sm p-3.5 bg-emerald-50">
+          <div class="font-black text-emerald-800 mb-1">🔍 找 vs 我</div>
+          <p class="font-bold">「找」的才和戈要<b>分開</b>；「我」的才和戈要<b>連在一起</b>，而且上面<b>多一撇</b>！</p>
+        </div>
+        <div class="rpg-card-sm p-3.5 bg-sky-50">
+          <div class="font-black text-sky-800 mb-1">🪄 加一筆變新字</div>
+          <ul class="font-bold list-disc pl-5 space-y-1">
+            <li>王 → <b>主</b>（多一點）</li>
+            <li>十 → <b>千</b>（多一撇）</li>
+            <li>了 → <b>子</b>（多一橫）</li>
+            <li>人 → <b>大</b>（多一橫）</li>
+          </ul>
+        </div>
+        <div class="rpg-card-sm p-3.5 bg-purple-50">
+          <div class="font-black text-purple-800 mb-1">🔊 多音字「長」</div>
+          <p class="font-bold">
+            • <b>ㄔㄤˊ</b>：長頸鹿、長短（長度）<br/>
+            • <b>ㄓㄤˇ</b>：長大、生長（成長）
+          </p>
+        </div>
+        <div class="rpg-card-sm p-3.5 bg-amber-50">
+          <div class="font-black text-amber-800 mb-1">✏️ 寫字幫手</div>
+          <ul class="font-bold list-disc pl-5 space-y-1">
+            <li>「<b>兩</b>」裡面是兩個「<b>入</b>」（共 8 畫）。</li>
+            <li>「<b>麼</b>」下方要寫「<b>豎折</b>」（共 14 畫）。</li>
+            <li>「<b>路</b>」的撇和捺要<b>接起來</b>（共 13 畫）。</li>
+          </ul>
+        </div>
+        <div class="rpg-card-sm p-3.5 bg-pink-50">
+          <div class="font-black text-pink-800 mb-1">✨ 標點符號口訣</div>
+          <p class="font-bold">
+            • <b>逗號（，）</b>：小蝌蚪尾巴長，話沒說完來幫忙。<br/>
+            • <b>句號（。）</b>：小湯圓圓又圓，話一說完就出現。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用訊息提示框 (取代 alert/confirm) -->
+  <div id="modal-msg" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="rpg-card max-w-sm w-full p-5 text-center anim-pop">
+      <div id="msg-text" class="text-lg font-black mb-5 leading-relaxed"></div>
+      <div id="msg-buttons" class="flex justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. Web Audio API 復古 8-bit 音效引擎 (純程式合成)
+       ===================================================================== */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.12, type = 'square', gainVal = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    const SFX = {
+      click: () => playTone(620, 0.06, 'square', 0.06),
+      correct: () => {
+        playTone(523, 0.09, 'triangle', 0.12, 0);
+        playTone(659, 0.09, 'triangle', 0.12, 0.08);
+        playTone(784, 0.16, 'triangle', 0.12, 0.16);
+      },
+      combo: () => {
+        playTone(659, 0.08, 'square', 0.08, 0);
+        playTone(784, 0.08, 'square', 0.08, 0.07);
+        playTone(988, 0.08, 'square', 0.08, 0.14);
+        playTone(1319, 0.22, 'triangle', 0.12, 0.21);
+      },
+      wrong: () => {
+        playTone(220, 0.14, 'sawtooth', 0.08, 0);
+        playTone(170, 0.22, 'sawtooth', 0.08, 0.12);
+      },
+      ballShake: () => playTone(380, 0.07, 'square', 0.07),
+      catchSuccess: () => {
+        [523, 659, 784, 1046, 784, 1046].forEach((n, i) => {
+          playTone(n, i === 5 ? 0.35 : 0.11, 'triangle', 0.12, i * 0.11);
+        });
+      },
+      evolve: () => {
+        [392, 440, 494, 523, 587, 659, 784, 1046].forEach((n, i) => {
+          playTone(n, 0.14, 'square', 0.07, i * 0.09);
+        });
+      },
+      winFanfare: () => {
+        [523, 523, 523, 659, 784, 659, 1046].forEach((n, i) => {
+          playTone(n, i === 6 ? 0.45 : 0.13, 'triangle', 0.14, i * 0.12);
+        });
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? '音效開' : '靜音中';
+      if (soundEnabled) SFX.click();
+    }
+
+    /* =====================================================================
+       2. TTS 語音朗讀 (zh-TW)
+       ===================================================================== */
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/（　）/g, '框框').replace(/□/g, '框框').replace(/→/g, '變成');
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.92;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentQuestion() {
+      SFX.click();
+      if (!battle.currentQuestions[battle.index]) return;
+      speakText(battle.currentQuestions[battle.index].q);
+    }
+
+    /* =====================================================================
+       3. 原創可愛 SVG 向量插畫庫 (初始夥伴 3 階進化 + 15 種怪物)
+       ===================================================================== */
+    function getPokeballSVG(size = '100%') {
+      return `
+      <svg viewBox="0 0 100 100" width="${size}" height="${size}">
+        <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
+        <path d="M6 50 A44 44 0 0 1 94 50 Z" fill="#EF4444" stroke="#1E293B" stroke-width="6"/>
+        <line x1="6" y1="50" x2="94" y2="50" stroke="#1E293B" stroke-width="7"/>
+        <circle cx="50" cy="50" r="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="6"/>
+        <circle cx="50" cy="50" r="6" fill="#FDE047"/>
+        <ellipse cx="32" cy="26" rx="10" ry="5" fill="#FFFFFF" opacity="0.65" transform="rotate(-25 32 26)"/>
+      </svg>`;
+    }
+
+    const STARTERS = {
+      frog: {
+        id: 'frog',
+        type: '草系',
+        color: 'bg-emerald-300',
+        stages: [
+          { lv: 1, name: '呱呱蛙', desc: '活潑愛跳的小綠蛙' },
+          { lv: 2, name: '彈跳大蛙', desc: '背著荷葉能跳超高' },
+          { lv: 3, name: '翡翠蛙王', desc: '頭戴金冠的草系王者' }
+        ],
+        svg: (stage = 1) => {
+          const crown = stage >= 3 ? `<polygon points="34,26 42,10 50,22 58,10 66,26" fill="#FACC15" stroke="#1E293B" stroke-width="4"/>` : '';
+          const leaf = stage >= 2 ? `<ellipse cx="50" cy="24" rx="18" ry="8" fill="#16A34A" stroke="#1E293B" stroke-width="3.5"/>` : '';
+          const bodyColor = stage === 3 ? '#10B981' : (stage === 2 ? '#22C55E' : '#4ADE80');
+          return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            ${leaf}${crown}
+            <circle cx="30" cy="34" r="13" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+            <circle cx="70" cy="34" r="13" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+            <circle cx="30" cy="34" r="6" fill="#1E293B"/>
+            <circle cx="70" cy="34" r="6" fill="#1E293B"/>
+            <circle cx="28" cy="32" r="2.2" fill="#FFF"/>
+            <circle cx="68" cy="32" r="2.2" fill="#FFF"/>
+            <ellipse cx="50" cy="60" rx="34" ry="27" fill="${bodyColor}" stroke="#1E293B" stroke-width="4.5"/>
+            <ellipse cx="50" cy="69" rx="22" ry="14" fill="#DCFCE7"/>
+            <circle cx="26" cy="57" r="5.5" fill="#F472B6" opacity="0.8"/>
+            <circle cx="74" cy="57" r="5.5" fill="#F472B6" opacity="0.8"/>
+            <path d="M38 58 Q50 68 62 58" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="26" cy="84" rx="10" ry="6" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+            <ellipse cx="74" cy="84" rx="10" ry="6" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+          </svg>`;
+        }
+      },
+      fire: {
+        id: 'fire',
+        type: '火系',
+        color: 'bg-orange-300',
+        stages: [
+          { lv: 1, name: '火花仔', desc: '尾巴會冒小火苗的夥伴' },
+          { lv: 2, name: '烈焰小狐', desc: '奔跑起來像一道橘色閃電' },
+          { lv: 3, name: '熾熱炎王', desc: '閃耀金光火焰的超級王' }
+        ],
+        svg: (stage = 1) => {
+          const bodyColor = stage === 3 ? '#EF4444' : (stage === 2 ? '#F97316' : '#FB923C');
+          const flame = stage >= 2 ? `<path d="M76 58 Q96 40 84 22 Q78 38 72 44 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>` : '';
+          const halo = stage >= 3 ? `<circle cx="50" cy="52" r="42" fill="none" stroke="#FACC15" stroke-width="5" stroke-dasharray="10 6"/>` : '';
+          return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            ${halo}${flame}
+            <polygon points="24,42 18,16 40,32" fill="${bodyColor}" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="76,42 82,16 60,32" fill="${bodyColor}" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="50" cy="56" r="30" fill="${bodyColor}" stroke="#1E293B" stroke-width="4.5"/>
+            <ellipse cx="50" cy="68" rx="18" ry="13" fill="#FEF3C7"/>
+            <circle cx="38" cy="52" r="5" fill="#1E293B"/>
+            <circle cx="62" cy="52" r="5" fill="#1E293B"/>
+            <circle cx="36.5" cy="50" r="2" fill="#FFF"/>
+            <circle cx="60.5" cy="50" r="2" fill="#FFF"/>
+            <path d="M44 63 Q50 69 56 63" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="50,18 44,30 56,30" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+            <ellipse cx="32" cy="84" rx="9" ry="6" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+            <ellipse cx="68" cy="84" rx="9" ry="6" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
+          </svg>`;
+        }
+      },
+      cloud: {
+        id: 'cloud',
+        type: '水系',
+        color: 'bg-sky-300',
+        stages: [
+          { lv: 1, name: '波波雲', desc: '軟綿綿愛笑的小雲朵' },
+          { lv: 2, name: '彩虹水雲', desc: '會下快樂泡泡雨的雲' },
+          { lv: 3, name: '蒼穹海神', desc: '守護天空的水藍精靈王' }
+        ],
+        svg: (stage = 1) => {
+          const bodyColor = stage === 3 ? '#38BDF8' : (stage === 2 ? '#7DD3FC' : '#E0F2FE');
+          const rainbow = stage >= 2 ? `<path d="M22 44 A28 28 0 0 1 78 44" fill="none" stroke="#F472B6" stroke-width="6"/><path d="M28 44 A22 22 0 0 1 72 44" fill="none" stroke="#FACC15" stroke-width="5"/>` : '';
+          const crown = stage >= 3 ? `<polygon points="36,24 43,10 50,20 57,10 64,24" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>` : '';
+          return `
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            ${rainbow}${crown}
+            <path d="M24 72 C10 72 10 46 26 44 C28 26 52 24 58 38 C70 28 88 38 84 54 C94 58 90 74 76 74 Z"
+                  fill="${bodyColor}" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="38" cy="54" r="5" fill="#1E293B"/>
+            <circle cx="62" cy="54" r="5" fill="#1E293B"/>
+            <circle cx="36.5" cy="52" r="2" fill="#FFF"/>
+            <circle cx="60.5" cy="52" r="2" fill="#FFF"/>
+            <circle cx="28" cy="61" r="5" fill="#F9A8D4" opacity="0.8"/>
+            <circle cx="72" cy="61" r="5" fill="#F9A8D4" opacity="0.8"/>
+            <path d="M44 63 Q50 69 56 63" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M36 82 Q36 88 32 88 Q28 88 28 82 Q32 76 36 82 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+            <path d="M68 82 Q68 88 64 88 Q60 88 60 82 Q64 76 68 82 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+          </svg>`;
+        }
+      }
+    };
+
+    /* 15 種課文主題原創怪物圖鑑 */
+    const POKEDEX = [
+      { id: 'bigfrog', name: '大青蛙', type: '草系', tip: '量詞用「隻」：一隻大青蛙！「蛙」總共 12 畫。', emoji: '🐸', color: '#4ADE80' },
+      { id: 'bee', name: '小蜜蜂', type: '飛行', tip: '量詞用「隻」：一隻小蜜蜂！', emoji: '🐝', color: '#FACC15' },
+      { id: 'cloudmon', name: '白雲朵', type: '水系', tip: '蓬蓬的東西用量詞「朵」：一朵白雲！', emoji: '☁️', color: '#7DD3FC' },
+      { id: 'redflower', name: '小紅花', type: '花系', tip: '「一朵又一朵的小花」表示花的數量很多喔！', emoji: '🌺', color: '#FB7185' },
+      { id: 'doorgod', name: '門神偶', type: '木系', tip: '「門裡」和「門外」意思相反！大門沒有人字旁。', emoji: '🚪', color: '#D97706' },
+      { id: 'sunball', name: '太陽寶', type: '光系', tip: '太陽公公起床是「早上」，和「晚上」相反！', emoji: '☀️', color: '#FBBF24' },
+      { id: 'starowl', name: '星星鴞', type: '夜系', tip: '「晚」這個字是日部(4)+免(7)=11 畫！', emoji: '🦉', color: '#818CF8' },
+      { id: 'kinglion', name: '王冠獅', type: '鋼系', tip: '「王」多了一點就變成主人的「主」囉！', emoji: '🦁', color: '#F59E0B' },
+      { id: 'ditto', name: '改錯百變獸', type: '超能', tip: '在＝地點（在教室）；再＝再一次（再見）！', emoji: '🔮', color: '#C084FC' },
+      { id: 'giraffe', name: '長頸鹿精', type: '草系', tip: '多音字「長」：長頸鹿念 ㄔㄤˊ，長大念 ㄓㄤˇ！', emoji: '🦒', color: '#FCD34D' },
+      { id: 'penfairy', name: '魔法筆妖', type: '超能', tip: '「找」才戈分開；「我」才戈相連又多一撇！', emoji: '✏️', color: '#38BDF8' },
+      { id: 'bookturtle', name: '書本龜', type: '土系', tip: '「課」是言+果，共 15 畫！上課不要寫成棵喔。', emoji: '🐢', color: '#34D399' },
+      { id: 'guarddog', name: '小狗守護', type: '普通', tip: '小狗會「看」家（ㄎㄢ，一聲）；「看」見（ㄎㄢˋ）。', emoji: '🐶', color: '#FDBA74' },
+      { id: 'bootrabbit', name: '雨鞋兔', type: '水系', tip: '「兩」裡面是兩個「入」，總共 8 畫！', emoji: '🐰', color: '#F9A8D4' },
+      { id: 'bossrex', name: '段考暴龍王', type: '火龍系', tip: '打敗段考暴龍王，你就成為一年級國語冠軍啦！', emoji: '🦖', color: '#EF4444' }
+    ];
+
+    function getMonsterSVG(monId, enraged = false) {
+      const m = POKEDEX.find(x => x.id === monId) || POKEDEX[0];
+      const bg = enraged ? '#DC2626' : m.color;
+      const eyeColor = enraged ? '#FEF08A' : '#1E293B';
+      const horns = enraged
+        ? `<polygon points="22,30 12,8 34,22" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>
+           <polygon points="78,30 88,8 66,22" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/>`
+        : '';
+      return `
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        ${horns}
+        <circle cx="50" cy="54" r="38" fill="${bg}" stroke="#1E293B" stroke-width="5"/>
+        <ellipse cx="38" cy="30" rx="14" ry="7" fill="#FFFFFF" opacity="0.45" transform="rotate(-18 38 30)"/>
+        <text x="50" y="64" font-size="42" text-anchor="middle" dominant-baseline="middle">${m.emoji}</text>
+        <circle cx="50" cy="54" r="42" fill="none" stroke="${eyeColor}" stroke-width="${enraged ? 4 : 0}" stroke-dasharray="8 6"/>
+      </svg>`;
+    }
+
+    /* =====================================================================
+       4. 完整且 100% 核對正確的題庫 (共 68 題)
+       ===================================================================== */
+    const ZONES = [
+      {
+        id: 1,
+        icon: '🐸',
+        title: '第04課・青蛙探索草原',
+        badge: '🐸 青蛙探索徽章',
+        bgClass: 'bg-zone-1',
+        monIds: ['bigfrog', 'bee', 'cloudmon', 'guarddog', 'bookturtle'],
+        questions: [
+          { tag: '量詞對決', q: '「一（　）大青蛙」空格應該填什麼量詞？', opts: ['隻', '朵', '個', '棵'], ans: '隻', exp: '動物青蛙要用量詞「隻」，課本裡是「一隻大青蛙」喔！' },
+          { tag: '量詞對決', q: '「一（　）白雲」適合用哪一個量詞？', opts: ['朵', '隻', '個', '把'], ans: '朵', exp: '像雲朵、花朵這種蓬蓬的形狀，常用「一朵白雲」、「一朵小紅花」。' },
+          { tag: '量詞對決', q: '「一（　）鉛筆盒」適合用哪一個量詞？', opts: ['個', '朵', '隻', '件'], ans: '個', exp: '鉛筆盒和小朋友都是用量詞「個」：「一個鉛筆盒」、「一個小朋友」。' },
+          { tag: '量詞對決', q: '「一（　）衣服、一（　）大樹、一（　）雨傘」依序要填什麼？', opts: ['件、棵、把', '把、件、棵', '棵、把、件', '塊、棵、把'], ans: '件、棵、把', exp: '一件衣服、一棵大樹、一把雨傘，一塊蛋糕！' },
+          { tag: '字形辨識', q: '「找」和「我」哪裡不一樣呢？', opts: ['「找」的才和戈要分開，「我」連在一起且上面多一撇', '「我」比「找」少一撇', '「找」的上面多一點', '兩個字寫法完全一樣'], ans: '「找」的才和戈要分開，「我」連在一起且上面多一撇', exp: '記住口訣：「找」分開、「我」相連又多一撇！' },
+          { tag: '注音挑戰', q: '我有一顆綠色的種「子」，這裡的「子」怎麼念？', opts: ['ㄗˇ', '˙ㄗ', 'ㄓˇ', 'ㄗˋ'], ans: 'ㄗˇ', exp: '「種子」念 ㄗˇ（三聲）；「房子、點子」才念 ˙ㄗ（輕聲）。' },
+          { tag: '注音挑戰', q: '小狗會幫忙「看」家，這裡的「看」怎麼念？', opts: ['ㄎㄢ', 'ㄎㄢˋ', 'ㄎㄤ', 'ㄎㄤˋ'], ans: 'ㄎㄢ', exp: '「看家、看守」念 ㄎㄢ（一聲）；「看見、看到」念 ㄎㄢˋ（四聲）。' },
+          { tag: '注音挑戰', q: '這間房「子」真漂亮，這裡的「子」怎麼念？', opts: ['˙ㄗ', 'ㄗˇ', 'ㄗˋ', 'ㄓˇ'], ans: '˙ㄗ', exp: '放在詞語後面當輕聲尾音，「房子」的「子」念輕聲 ˙ㄗ。' },
+          { tag: '筆畫絕招', q: '「蛙」這個字總共有幾畫？', opts: ['12畫', '10畫', '11畫', '13畫'], ans: '12畫', exp: '「蛙」是虫部（6畫）＋圭（6畫），總共 12 畫！' },
+          { tag: '筆畫絕招', q: '「課」這個字總共有幾畫？', opts: ['15畫', '12畫', '14畫', '16畫'], ans: '15畫', exp: '「課」是言部（7畫）＋果（8畫），總共 15 畫！' },
+          { tag: '標點魔法', q: '「放學後（　）我和同學一起寫功課（　）」依序填什麼標點符號？', opts: ['，　。', '。　，', '，　，', '。　。'], ans: '，　。', exp: '話沒說完停頓一下用逗號「，」，整句說完結束用句號「。」。' },
+          { tag: '寫字幫手', q: '「兩」的裡面藏著兩個什麼字？', opts: ['入', '人', '八', '十'], ans: '入', exp: '課本寫字幫手提醒：「兩」裡面是兩個「入」，總共 8 畫喔！' },
+          { tag: '筆畫絕招', q: '「心」和「青」的總筆畫數分別是？', opts: ['心4畫、青8畫', '心3畫、青8畫', '心4畫、青7畫', '心5畫、青9畫'], ans: '心4畫、青8畫', exp: '「心」是 4 畫（心情），「青」是 8 畫（青蛙、青山）。' }
+        ]
+      },
+      {
+        id: 2,
+        icon: '⚖️',
+        title: '第05課・神奇比一比廣場',
+        badge: '⚖️ 對決大師徽章',
+        bgClass: 'bg-zone-2',
+        monIds: ['doorgod', 'sunball', 'starowl', 'kinglion'],
+        questions: [
+          { tag: '字形魔法', q: '「王」字多了一點，會變成什麼字？', opts: ['主', '玉', '天', '千'], ans: '主', exp: '王子（王）上面多一點，就變成主人（主）囉！' },
+          { tag: '字形魔法', q: '「十」字多了一撇，會變成什麼字？', opts: ['千', '干', '士', '子'], ans: '千', exp: '「十」上面多一撇就是「千」！' },
+          { tag: '字形魔法', q: '「了」字多了一橫，會變成什麼字？', opts: ['子', '大', '午', '寸'], ans: '子', exp: '「了」中間多一橫就是「子」囉！' },
+          { tag: '字形魔法', q: '「人」字多了一橫，會變成什麼字？', opts: ['大', '天', '主', '千'], ans: '大', exp: '「人」加上一橫，張開雙手就變成「大」！' },
+          { tag: '詞義辨析', q: '今天我們（　）去走走，（　）的風景真美麗。', opts: ['上山、山上', '山上、上山', '門裡、門外', '早上、晚上'], ans: '上山、山上', exp: '「上山」是爬到山上去的動作；「山上」指的是山上面的地方。' },
+          { tag: '詞義辨析', q: '我和妹妹在（　）玩積木，奶奶在（　）的院子裡澆花。', opts: ['門裡、門外', '門外、門裡', '山上、上山', '晚上、早上'], ans: '門裡、門外', exp: '門的裡面和門的外面，意思剛好相反！' },
+          { tag: '詞義辨析', q: '那名選手用力（　）時，一不小心把（　）打斷了。', opts: ['拍球、球拍', '球拍、拍球', '上山、山上', '比一比、拍一拍'], ans: '拍球、球拍', exp: '「拍球」是打球的動作；「球拍」是用來打球的工具。' },
+          { tag: '詞義辨析', q: '太陽公公起床是（　）；小星星都出來了是（　）。', opts: ['早上、晚上', '晚上、早上', '門裡、門外', '上車、車上'], ans: '早上、晚上', exp: '太陽早上出來、星星晚上出現，早晚意思相反！' },
+          { tag: '相反詞配對', q: '下列哪一組字的意思「相反」？', opts: ['多和少', '比和同', '門和外', '早和上'], ans: '多和少', exp: '常見相反詞：大↔小、多↔少、早↔晚、裡↔外！' },
+          { tag: '筆畫絕招', q: '「晚」這個字總共有幾畫？', opts: ['11畫', '10畫', '12畫', '14畫'], ans: '11畫', exp: '「晚」是日部（4畫）＋免（7畫），總共 11 畫！' },
+          { tag: '筆畫絕招', q: '下面哪一組字的總筆畫數「一樣多」？', opts: ['比和什（都是4畫）', '有和外（都是5畫）', '又和主（都是2畫）', '比和早（都是6畫）'], ans: '比和什（都是4畫）', exp: '比(4)=什(4)、有(6)=早(6)、又(2)=了(2)、外(5)=主(5)！' },
+          { tag: '筆畫絕招', q: '「外」和「有」的總筆畫數分別是？', opts: ['外5畫、有6畫', '外6畫、有5畫', '外5畫、有5畫', '外4畫、有6畫'], ans: '外5畫、有6畫', exp: '「外」是 5 畫，「有」是 6 畫，別數錯喔！' },
+          { tag: '動作疊詞', q: '課文教我們「比一比、拍一拍」，「跑」可以怎麼說？', opts: ['跑一跑', '跑又跑', '跑跑跑', '一跑跑'], ans: '跑一跑', exp: '動作後面加「一」再重複一次：走一走、跑一跑、拍一拍、比一比！' }
+        ]
+      },
+      {
+        id: 3,
+        icon: '🌸',
+        title: '第06課・紅白小花秘徑',
+        badge: '🌸 花路守護徽章',
+        bgClass: 'bg-zone-3',
+        monIds: ['redflower', 'giraffe', 'bootrabbit'],
+        questions: [
+          { tag: '多音字', q: '動物園中的小「長」頸鹿「長」大了。兩個「長」依序怎麼念？', opts: ['ㄔㄤˊ、ㄓㄤˇ', 'ㄓㄤˇ、ㄔㄤˊ', 'ㄔㄤˊ、ㄔㄤˊ', 'ㄓㄤˇ、ㄓㄤˇ'], ans: 'ㄔㄤˊ、ㄓㄤˇ', exp: '指長度（長頸鹿、長短）念 ㄔㄤˊ；指成長（長大、生長）念 ㄓㄤˇ！' },
+          { tag: '注音挑戰', q: '馬「路」的「路」怎麼念？', opts: ['ㄌㄨˋ', 'ㄌㄡˋ', 'ㄋㄨˋ', 'ㄍㄨˋ'], ans: 'ㄌㄨˋ', exp: '馬路、小路的「路」念 ㄌㄨˋ（四聲）。' },
+          { tag: '注音挑戰', q: '風「向」的「向」怎麼念？', opts: ['ㄒㄧㄤˋ', 'ㄒㄧㄤ', 'ㄒㄧㄤˇ', 'ㄏㄤˊ'], ans: 'ㄒㄧㄤˋ', exp: '方向、向上的「向」念 ㄒㄧㄤˋ（四聲）。' },
+          { tag: '注音挑戰', q: '「從」頭的「從」怎麼念？', opts: ['ㄘㄨㄥˊ', 'ㄔㄨㄥˊ', 'ㄗㄨㄥˋ', 'ㄘㄨㄥ'], ans: 'ㄘㄨㄥˊ', exp: '「從頭、從這頭到那頭」的「從」念 ㄘㄨㄥˊ（二聲）。' },
+          { tag: '注音挑戰', q: '「在」家的「在」怎麼念？', opts: ['ㄗㄞˋ', 'ㄓㄞˋ', 'ㄘㄞˊ', 'ㄗㄞ'], ans: 'ㄗㄞˋ', exp: '在家、走在小路上的「在」念 ㄗㄞˋ（四聲）。' },
+          { tag: '筆畫絕招', q: '「說」這個字總共有幾畫？', opts: ['14畫', '12畫', '13畫', '15畫'], ans: '14畫', exp: '「說」是言部（7畫）＋兌（7畫），總共 14 畫！' },
+          { tag: '筆畫絕招', q: '「頭」這個字總共有幾畫？', opts: ['16畫', '14畫', '15畫', '17畫'], ans: '16畫', exp: '「頭」是豆（7畫）＋頁部（9畫），總共 16 畫，記得要數仔細喔！' },
+          { tag: '筆畫絕招', q: '「那」和「走」的總筆畫數都是幾畫？', opts: ['7畫', '6畫', '8畫', '5畫'], ans: '7畫', exp: '「那」是 7 畫，「走」也是 7 畫喔！' },
+          { tag: '選字填空', q: '週末，我們（　）圖書館看書。', opts: ['到', '向', '在', '從'], ans: '到', exp: '移動去某個地方要說「到圖書館看書」。' },
+          { tag: '選字填空', q: '你做的餅乾香（　）脆。', opts: ['又', '也', '在', '這'], ans: '又', exp: '形容同時有兩種優點，用「香又脆」、「圓又圓」。' },
+          { tag: '詞語理解', q: '「一朵又一朵的小花」代表花的數量怎麼樣？', opts: ['數量很多', '只有一朵花', '花是白色的', '花很小朵'], ans: '數量很多', exp: '「一朵又一朵」、「一隻又一隻」、「一個又一個」都是表示數量很多！' },
+          { tag: '課文理解', q: '《小路》課文中，主角走在小路上向誰打招呼？', opts: ['小紅花和小白花', '同學', '大青蛙', '小貓咪'], ans: '小紅花和小白花', exp: '課文寫：「我向小紅花說你早，也向小白花說你好。」' },
+          { tag: '造句「也」', q: '「爸爸想喝茶。媽媽想喝茶。」用「也」合併成一句是？', opts: ['爸爸想喝茶，媽媽也想喝茶。', '爸爸想喝茶，媽媽不喝茶。', '爸爸也媽媽想喝茶。', '爸爸想喝茶又媽媽想喝茶。'], ans: '爸爸想喝茶，媽媽也想喝茶。', exp: '「也」可以表示兩個人做相同的事情，用逗號連接更通順！' }
+        ]
+      },
+      {
+        id: 4,
+        icon: '🔮',
+        title: '綜合特訓・改錯字＆拼字道館',
+        badge: '🔮 抓錯大師徽章',
+        bgClass: 'bg-zone-4',
+        monIds: ['ditto', 'penfairy'],
+        questions: [
+          { tag: '改錯抓捕', q: '「這倆個人是一年級學生。」哪個字寫錯了？', opts: ['倆 → 兩', '個 → 箇', '學 → 字', '一 → 二'], ans: '倆 → 兩', exp: '表示數量是「兩」個人，不用人字旁的「倆」。' },
+          { tag: '改錯抓捕', q: '「有一隻小狗坐在大們口。」錯字要改成？', opts: ['們 → 門', '隻 → 枝', '坐 → 座', '口 → 日'], ans: '們 → 門', exp: '「大門」的門沒有人字旁！' },
+          { tag: '改錯抓捕', q: '「今天下午友一堂體育課。」錯字要改成？', opts: ['友 → 有', '堂 → 棠', '課 → 棵', '下 → 上'], ans: '友 → 有', exp: '「朋友」用友；「有沒有」要用「有」。' },
+          { tag: '改錯抓捕', q: '「這兩件衣服有什麼不桐？」錯字要改成？', opts: ['桐 → 同', '件 → 仲', '兩 → 倆', '什 → 汁'], ans: '桐 → 同', exp: '「不同」的同沒有木字旁。' },
+          { tag: '改錯抓捕', q: '「請你今天再教室裡等我。」錯字要改成？', opts: ['再 → 在', '裡 → 裹', '教 → 較', '今 → 令'], ans: '再 → 在', exp: '表示地點（在教室裡）要用「在」；「再一次、再見」才用「再」。' },
+          { tag: '改錯抓捕', q: '「樹上有一枝小鳥。」錯字要改成？', opts: ['枝 → 隻', '樹 → 村', '鳥 → 烏', '一 → 二'], ans: '枝 → 隻', exp: '小鳥是動物，量詞要用「隻」！' },
+          { tag: '改錯抓捕', q: '「上棵了，我們快坐好。」錯字要改成？', opts: ['棵 → 課', '坐 → 座', '快 → 決', '們 → 門'], ans: '棵 → 課', exp: '「上課」要說話，所以是言部的「課」；「一棵樹」才用木部的棵。' },
+          { tag: '改錯抓捕', q: '「他在桌子下我到一枝筆。」錯字要改成？', opts: ['我 → 找', '下 → 上', '到 → 道', '筆 → 筒'], ans: '我 → 找', exp: '「找到」的找是手部，才和戈要分開喔！' },
+          { tag: '改錯抓捕', q: '「國主喜歡穿新衣。」錯字要改成？', opts: ['主 → 王', '國 → 園', '衣 → 依', '新 → 辛'], ans: '主 → 王', exp: '「國王」的王上面沒有一點！' },
+          { tag: '拼字進化', q: '「麻＋ㄠ」可以拼成哪一個字？', opts: ['麼', '魔', '磨', '摩'], ans: '麼', exp: '什麼的「麼」＝麻＋么（寫字幫手提醒：底下是豎折！），共 14 畫！' },
+          { tag: '拼字進化', q: '「言＋果」可以拼成哪一個字？', opts: ['課', '說', '棵', '顆'], ans: '課', exp: '言＋果 → 「課」（ㄎㄜˋ），上課、功課。' },
+          { tag: '拼字進化', q: '「隹＋又」可以拼成哪一個字？', opts: ['隻', '誰', '雙', '推'], ans: '隻', exp: '隹＋又 → 「隻」（ㄓ），一隻青蛙、船隻。' },
+          { tag: '拼字進化', q: '「糸＋工」和「扌＋立」分別拼成什麼字？', opts: ['紅、拉', '紅、找', '江、拉', '紅、打'], ans: '紅、拉', exp: '糸＋工 → 「紅」（紅花）；扌＋立 → 「拉」（拉車、拉手）。' },
+          { tag: '找相同部件', q: '「課、說」相同的部分是（言），那「紅、左」相同的部分是？', opts: ['工', '糸', '一', '人'], ans: '工', exp: '「紅」和「左」右邊都有相同的「工」喔！' }
+        ]
+      },
+      {
+        id: 5,
+        icon: '🏆',
+        title: '最終聯盟・第三次段考大魔王戰',
+        badge: '🏆 國語冠軍獎盃',
+        bgClass: 'bg-zone-5',
+        isBoss: true,
+        monIds: ['bossrex'],
+        questions: [
+          { tag: '短語配對', q: '「一朵又一朵的小花、一隻又一隻的蝴蝶、一杯又一杯的果汁」，那「葉子」要配什麼？', opts: ['一片又一片的', '一顆又一顆的', '一隻又一隻的', '一杯又一杯的'], ans: '一片又一片的', exp: '葉子用「一片又一片」，彈珠用「一顆又一顆」喔！' },
+          { tag: '短語配對', q: '「一顆又一顆的（　）」最適合填入哪一個？', opts: ['彈珠', '果汁', '蝴蝶', '葉子'], ans: '彈珠', exp: '彈珠是圓圓一顆一顆的，所以說「一顆又一顆的彈珠」。' },
+          { tag: '詞義辨析', q: '搭乘公車時，要先禮讓（　）的乘客先下車，我們再（　）。', opts: ['車上、上車', '上車、車上', '門裡、門外', '山上、上山'], ans: '車上、上車', exp: '先讓「車上」的人下車，排隊再「上車」才安全有禮貌！' },
+          { tag: '標點魔法', q: '「星期六□我們一起去游泳□」□中依序填入什麼？', opts: ['，　。', '。　。', '。　，', '，　，'], ans: '，　。', exp: '星期六後面要停頓一下用「，」，說完「我們一起去游泳」用「。」。' },
+          { tag: '詞語填空', q: '「這部電影的內容是（　）呢？」空格填什麼？', opts: ['什麼', '早上', '不同', '怎麼樣'], ans: '什麼', exp: '疑問句「內容是什麼呢？」要填入「什麼」。' },
+          { tag: '看圖填字', q: '妹妹想快點打（　）禮物盒，看看（　）面裝了什麼。', opts: ['開、裡', '開、外', '從、裡', '裡、開'], ans: '開、裡', exp: '「打開」禮物盒，看看「裡面」裝了什麼！' },
+          { tag: '綜合填字', q: '爸爸（　）房間走（　）客廳，（　）手都拿了東西。', opts: ['從、到、兩', '到、從、兩', '在、到、有', '從、在、兩'], ans: '從、到、兩', exp: '「從」房間走「到」客廳，「兩」手都拿了東西！' },
+          { tag: '比較句子', q: '猴子的耳朵比兔子（　）；兔子的耳朵比猴子（　）。', opts: ['短、長', '長、短', '大、小', '小、大'], ans: '短、長', exp: '兔子的耳朵長，猴子的耳朵比較短喔！' },
+          { tag: '照樣寫短語', q: '照樣寫「（長長）的（小路）」，哪個配對最像？', opts: ['藍藍的大海', '走在校園裡', '拍一拍球', '一隻大青蛙'], ans: '藍藍的大海', exp: '疊字形容詞＋的＋名詞：「長長的小路」、「藍藍的大海」、「高高的大樹」！' },
+          { tag: '照樣寫短語', q: '照樣寫「（走）在（小路上）」，哪個配對最像？', opts: ['坐在涼亭裡', '紅紅的小花', '大個子好開心', '一朵又一朵'], ans: '坐在涼亭裡', exp: '動作＋在＋地方：「走在小路上」、「坐在涼亭裡」、「站在大門外」！' },
+          { tag: '課文是非', isTF: true, q: '《大個子，小個子》一課中，兩個人喜歡探索校園。對嗎？', opts: ['對（○）', '錯（×）'], ans: '對（○）', exp: '對！他們一起上課一起玩，左看看右找找，看到大青蛙和小青蛙好開心。' },
+          { tag: '課文是非', isTF: true, q: '《小路》主角是在「傍晚」時走在小路上。對嗎？', opts: ['對（○）', '錯（×）'], ans: '錯（×）', exp: '錯喔！主角向小紅花說「你早」，所以是早上走在小路上。' },
+          { tag: '筆畫魔王', q: '「什麼」的「麼」總共有幾畫？', opts: ['14畫', '11畫', '12畫', '15畫'], ans: '14畫', exp: '「麼」＝麻（11畫）＋么（3畫），總共 14 畫，記得底部要寫「豎折」！' },
+          { tag: '改錯魔王', q: '「我們要多吃清菜。」＆「我們手位手，一起去上學。」錯字依序改成？', opts: ['青、拉', '清、拉', '青、立', '晴、拉'], ans: '青、拉', exp: '「青菜」的青沒有三點水；「手拉手」是手部的拉！' },
+          { tag: '拼字魔王', q: '「日＋免」和「夕＋卜」分別拼成什麼字？', opts: ['晚、外', '早、外', '晚、多', '兔、外'], ans: '晚、外', exp: '日＋免 → 「晚」（晚上）；夕＋卜 → 「外」（外面）！' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       5. 遊戲狀態與 localStorage 持久化
+       ===================================================================== */
+    const STORAGE_KEY = 'zh_pokemon_grade1_save_v1';
+
+    let state = {
+      trainerName: '小智',
+      starterId: null,
+      xp: 0,
+      stars: 0,
+      badges: [],       // zone ids
+      caught: [],       // pokedex ids
+      wrongList: [],    // [{q, ans, exp, tag}]
+      maxCombo: 0,
+      hints: 2,
+      berries: 2
+    };
+
+    let selectedStarterDraft = 'frog';
+
+    let battle = {
+      zoneId: null,
+      isRehab: false,
+      currentQuestions: [],
+      index: 0,
+      correctCount: 0,
+      combo: 0,
+      sessionMaxCombo: 0,
+      hearts: 5,
+      maxHearts: 5,
+      answered: false,
+      enemyHp: 13,
+      enemyMaxHp: 13,
+      currentMonId: 'bigfrog',
+      comboStreakForItem: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('無法讀取存檔', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('無法寫入存檔', e);
+      }
+    }
+
+    function getPartnerLevel(xp = state.xp) {
+      if (xp >= 220) return 3;
+      if (xp >= 90) return 2;
+      return 1;
+    }
+
+    function getXpProgress(xp = state.xp) {
+      if (xp >= 220) return { pct: 100, text: `${xp}/MAX` };
+      if (xp >= 90) return { pct: Math.min(100, ((xp - 90) / 130) * 100), text: `${xp}/220` };
+      return { pct: Math.min(100, (xp / 90) * 100), text: `${xp}/90` };
+    }
+
+    /* =====================================================================
+       6. 畫面切換與通用工具
+       ===================================================================== */
+    function showScreen(id) {
+      ['screen-start', 'screen-map', 'screen-battle', 'screen-result'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('home-quick-btn').classList.toggle('hidden', id === 'screen-start' || id === 'screen-map');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMessage(htmlText, buttons = [{ label: '好喔！', cls: 'bg-yellow-300', onClick: () => closeModal('modal-msg') }]) {
+      document.getElementById('msg-text').innerHTML = htmlText;
+      const box = document.getElementById('msg-buttons');
+      box.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = `rpg-btn ${b.cls} text-slate-900 px-5 py-2 text-base`;
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          SFX.click();
+          b.onClick();
+        };
+        box.appendChild(btn);
+      });
+      document.getElementById('modal-msg').classList.remove('hidden');
+    }
+
+    function openModal(id) {
+      SFX.click();
+      if (id === 'modal-pokedex') renderPokedex();
+      if (id === 'modal-center') renderPokemonCenter();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function fireConfetti(count = 40) {
+      const colors = ['#EF4444', '#FACC15', '#4ADE80', '#38BDF8', '#A855F7', '#F472B6'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (8 + Math.random() * 10) + 'px';
+        el.style.height = (8 + Math.random() * 12) + 'px';
+        el.style.background = colors[i % colors.length];
+        el.style.border = '2px solid #1E293B';
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        el.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    /* =====================================================================
+       7. 初始化背景裝飾 & 選擇夥伴畫面
+       ===================================================================== */
+    function initBgDecor() {
+      const wrap = document.getElementById('bg-decor');
+      for (let i = 0; i < 8; i++) {
+        const d = document.createElement('div');
+        d.className = 'absolute anim-float';
+        d.style.left = `${(i * 13 + 5) % 95}%`;
+        d.style.top = `${(i * 19 + 8) % 88}%`;
+        d.style.width = `${48 + (i % 3) * 20}px`;
+        d.style.height = d.style.width;
+        d.style.animationDelay = `${i * 0.5}s`;
+        d.innerHTML = getPokeballSVG('100%');
+        wrap.appendChild(d);
+      }
+    }
+
+    function renderStarterGrid() {
+      const grid = document.getElementById('starter-grid');
+      grid.innerHTML = '';
+      Object.values(STARTERS).forEach(st => {
+        const active = selectedStarterDraft === st.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `rpg-btn p-4 flex flex-col items-center text-center ${active ? 'bg-yellow-200 ring-4 ring-red-400' : 'bg-white'}`;
+        card.innerHTML = `
+          <div class="w-24 h-24 mb-2 anim-breath">${st.svg(1)}</div>
+          <div class="text-xl font-black text-slate-900">${st.stages[0].name}</div>
+          <span class="text-xs font-black ${st.color} px-2.5 py-0.5 rounded-full border-2 border-slate-900 my-1">${st.type}</span>
+          <div class="text-xs font-bold text-slate-600">${st.stages[0].desc}</div>
+        `;
+        card.onclick = () => {
+          SFX.click();
+          selectedStarterDraft = st.id;
+          renderStarterGrid();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function startAdventure() {
+      SFX.catchSuccess();
+      const input = document.getElementById('trainer-name-input').value.trim();
+      state.trainerName = input || '小智';
+      state.starterId = selectedStarterDraft;
+      saveState();
+      goHome();
+    }
+
+    /* =====================================================================
+       8. 冒險世界地圖 (Overworld Hub)
+       ===================================================================== */
+    function goHome() {
+      if (!state.starterId) {
+        renderStarterGrid();
+        showScreen('screen-start');
+        return;
+      }
+      renderHub();
+      showScreen('screen-map');
+    }
+
+    function renderHub() {
+      const starter = STARTERS[state.starterId] || STARTERS.frog;
+      const lv = getPartnerLevel();
+      const stageInfo = starter.stages[lv - 1];
+      const xpProg = getXpProgress();
+
+      document.getElementById('hub-partner-svg').innerHTML = starter.svg(lv);
+      document.getElementById('hub-trainer-name').textContent = state.trainerName;
+      document.getElementById('hub-partner-name').textContent = stageInfo.name;
+      document.getElementById('hub-partner-lv').textContent = `Lv.${lv}`;
+      document.getElementById('hub-xp-bar').style.width = `${xpProg.pct}%`;
+      document.getElementById('hub-xp-text').textContent = xpProg.text;
+      document.getElementById('hub-stars').textContent = state.stars;
+      document.getElementById('hub-badges-count').textContent = `${state.badges.length}/5`;
+      document.getElementById('hub-dex-count').textContent = `${state.caught.length}/${POKEDEX.length}`;
+
+      // 錯題數徽章
+      const wb = document.getElementById('hub-wrong-badge');
+      if (state.wrongList.length > 0) {
+        wb.textContent = state.wrongList.length;
+        wb.classList.remove('hidden');
+      } else {
+        wb.classList.add('hidden');
+      }
+
+      // 徽章槽
+      const slots = document.getElementById('hub-badge-slots');
+      slots.innerHTML = `<span class="text-xs font-black text-slate-600">徽章收藏：</span>`;
+      ZONES.forEach(z => {
+        const has = state.badges.includes(z.id);
+        const span = document.createElement('span');
+        span.className = `px-2.5 py-1 rounded-full text-xs font-black border-2 border-slate-900 ${has ? 'bg-yellow-300 text-slate-900' : 'bg-slate-200 text-slate-400 opacity-70'}`;
+        span.textContent = has ? z.badge : `🔒 第${z.id}枚`;
+        slots.appendChild(span);
+      });
+
+      // 冒險節點
+      const nodes = document.getElementById('map-nodes');
+      nodes.innerHTML = '';
+      ZONES.forEach(z => {
+        const cleared = state.badges.includes(z.id);
+        const card = document.createElement('button');
+        card.className = `rpg-btn text-left p-4 flex flex-col justify-between gap-2 ${z.isBoss ? 'bg-gradient-to-br from-red-400 to-amber-400 text-slate-900 sm:col-span-2 lg:col-span-2' : (cleared ? 'bg-emerald-200' : 'bg-white anim-node-pulse')}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-3xl sm:text-4xl">${z.icon}</span>
+            <span class="text-xs font-black px-2.5 py-1 rounded-full border-2 border-slate-900 ${cleared ? 'bg-yellow-300' : 'bg-sky-200'}">
+              ${cleared ? '✅ 已獲得徽章' : `${z.questions.length} 題`}
+            </span>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-black text-slate-900 leading-snug">${z.title}</div>
+            <div class="text-xs font-bold text-slate-700 mt-1">獎勵：${z.badge}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          SFX.click();
+          startZone(z.id);
+        };
+        nodes.appendChild(card);
+      });
+    }
+
+    function confirmResetProgress() {
+      showMessage('確定要重置所有冒險進度、徽章和圖鑑嗎？', [
+        { label: '取消', cls: 'bg-white', onClick: () => closeModal('modal-msg') },
+        {
+          label: '確定重置',
+          cls: 'bg-red-400',
+          onClick: () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state = {
+              trainerName: '小智',
+              starterId: null,
+              xp: 0,
+              stars: 0,
+              badges: [],
+              caught: [],
+              wrongList: [],
+              maxCombo: 0,
+              hints: 2,
+              berries: 2
+            };
+            closeModal('modal-msg');
+            renderStarterGrid();
+            showScreen('screen-start');
+          }
+        }
+      ]);
+    }
+
+    /* =====================================================================
+       9. 寶可夢對戰答題邏輯
+       ===================================================================== */
+    function startZone(zoneId) {
+      const zone = ZONES.find(z => z.id === zoneId);
+      if (!zone) return;
+      battle = {
+        zoneId,
+        isRehab: false,
+        currentQuestions: zone.questions.map(q => ({
+          ...q,
+          shuffledOpts: q.isTF ? [...q.opts] : shuffle(q.opts)
+        })),
+        index: 0,
+        correctCount: 0,
+        combo: 0,
+        sessionMaxCombo: 0,
+        hearts: 5,
+        maxHearts: 5,
+        answered: false,
+        enemyHp: zone.questions.length,
+        enemyMaxHp: zone.questions.length,
+        currentMonId: zone.monIds[0],
+        comboStreakForItem: 0
+      };
+      setupBattleScreen(zone.icon, zone.title, zone.bgClass);
+    }
+
+    function startRehabBattle() {
+      if (state.wrongList.length === 0) return;
+      closeModal('modal-center');
+      const qs = state.wrongList.map(q => ({
+        ...q,
+        shuffledOpts: q.isTF ? [...q.opts] : shuffle(q.opts)
+      }));
+      battle = {
+        zoneId: null,
+        isRehab: true,
+        currentQuestions: qs,
+        index: 0,
+        correctCount: 0,
+        combo: 0,
+        sessionMaxCombo: 0,
+        hearts: 5,
+        maxHearts: 5,
+        answered: false,
+        enemyHp: qs.length,
+        enemyMaxHp: qs.length,
+        currentMonId: 'ditto',
+        comboStreakForItem: 0
+      };
+      setupBattleScreen('🏥', '寶可夢中心・錯題復健戰', 'bg-zone-rehab');
+    }
+
+    function setupBattleScreen(icon, title, bgClass) {
+      const stage = document.getElementById('battle-stage');
+      stage.className = `rpg-card overflow-hidden mb-4 relative ${bgClass}`;
+      document.getElementById('battle-zone-icon').textContent = icon;
+      document.getElementById('battle-zone-title').textContent = title;
+      document.getElementById('pokeball-overlay').classList.add('hidden');
+      renderPlayerCard();
+      renderQuestion();
+      showScreen('screen-battle');
+    }
+
+    function renderPlayerCard() {
+      const starter = STARTERS[state.starterId] || STARTERS.frog;
+      const lv = getPartnerLevel();
+      document.getElementById('player-sprite').innerHTML = starter.svg(lv);
+      document.getElementById('player-name').textContent = starter.stages[lv - 1].name;
+      document.getElementById('player-lv').textContent = `Lv.${lv}`;
+      document.getElementById('player-hearts').textContent = '❤️'.repeat(battle.hearts) + '🤍'.repeat(Math.max(0, battle.maxHearts - battle.hearts));
+      document.getElementById('item-hint-count').textContent = state.hints;
+      document.getElementById('item-berry-count').textContent = state.berries;
+      document.getElementById('item-hint-btn').disabled = state.hints <= 0 || battle.answered;
+      document.getElementById('item-berry-btn').disabled = state.berries <= 0 || battle.hearts >= battle.maxHearts;
+
+      const cb = document.getElementById('battle-combo-badge');
+      if (battle.combo >= 2) {
+        cb.classList.remove('hidden');
+        document.getElementById('battle-combo-num').textContent = battle.combo;
+      } else {
+        cb.classList.add('hidden');
+      }
+    }
+
+    function renderQuestion() {
+      const q = battle.currentQuestions[battle.index];
+      const total = battle.currentQuestions.length;
+      battle.answered = false;
+
+      document.getElementById('battle-progress-text').textContent = `${battle.index + 1}/${total}`;
+      document.getElementById('q-tag').textContent = q.tag;
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('feedback-panel').classList.add('hidden');
+
+      // 敵方怪物與血條 (Boss 關卡第 8 題切換狂暴形態)
+      let enraged = false;
+      if (!battle.isRehab) {
+        const zone = ZONES.find(z => z.id === battle.zoneId);
+        if (zone.isBoss) {
+          battle.currentMonId = 'bossrex';
+          enraged = battle.index >= 7;
+        } else {
+          battle.currentMonId = zone.monIds[battle.index % zone.monIds.length];
+        }
+      }
+      const mon = POKEDEX.find(m => m.id === battle.currentMonId) || POKEDEX[0];
+      document.getElementById('enemy-name').textContent = enraged ? '狂暴紅焰暴龍王' : mon.name;
+      document.getElementById('enemy-type').textContent = mon.type;
+      document.getElementById('enemy-lv').textContent = `Lv.${battle.isRehab ? 5 : (battle.zoneId * 2 + (enraged ? 5 : 2))}`;
+      const sprite = document.getElementById('enemy-sprite');
+      sprite.innerHTML = getMonsterSVG(battle.currentMonId, enraged);
+      sprite.classList.toggle('anim-boss-aura', enraged);
+
+      const hpPct = Math.max(0, (battle.enemyHp / battle.enemyMaxHp) * 100);
+      const hpBar = document.getElementById('enemy-hp-bar');
+      hpBar.style.width = `${hpPct}%`;
+      hpBar.className = `h-full transition-all duration-300 ${hpPct > 50 ? 'bg-emerald-500' : hpPct > 25 ? 'bg-yellow-400' : 'bg-red-500'}`;
+      document.getElementById('enemy-hp-text').textContent = `HP ${battle.enemyHp}/${battle.enemyMaxHp}`;
+
+      // 渲染彩色絕招選項
+      const optColors = ['bg-sky-200', 'bg-emerald-200', 'bg-amber-200', 'bg-pink-200'];
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      q.shuffledOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = `rpg-btn ${optColors[i % 4]} text-slate-900 p-4 text-left text-lg sm:text-xl flex items-center gap-3`;
+        btn.dataset.opt = opt;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-full bg-white border-2 border-slate-900 flex items-center justify-center font-black text-base shrink-0">${i + 1}</span>
+          <span class="leading-snug">${opt}</span>
+        `;
+        btn.onclick = () => selectAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      renderPlayerCard();
+    }
+
+    function showBattleFX(text, color = '#FACC15') {
+      const layer = document.getElementById('battle-fx-layer');
+      const badge = document.createElement('div');
+      badge.className = 'text-3xl sm:text-5xl font-black anim-pop px-4 py-1';
+      badge.style.color = color;
+      badge.style.webkitTextStroke = '2px #1E293B';
+      badge.style.textShadow = '0 4px 0 #1E293B';
+      badge.textContent = text;
+      layer.appendChild(badge);
+      setTimeout(() => badge.remove(), 750);
+    }
+
+    function selectAnswer(chosen, clickedBtn) {
+      if (battle.answered) return;
+      battle.answered = true;
+      const q = battle.currentQuestions[battle.index];
+      const isCorrect = chosen === q.ans;
+
+      // 停用所有按鈕並標示正解
+      const btns = document.querySelectorAll('#options-grid button');
+      btns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.opt === q.ans) {
+          b.className = 'rpg-btn bg-emerald-400 text-slate-900 p-4 text-left text-lg sm:text-xl flex items-center gap-3 ring-4 ring-emerald-700';
+        } else if (b === clickedBtn && !isCorrect) {
+          b.className = 'rpg-btn bg-red-400 text-white p-4 text-left text-lg sm:text-xl flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('feedback-panel');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExp = document.getElementById('feedback-exp');
+
+      if (isCorrect) {
+        battle.correctCount++;
+        battle.combo++;
+        battle.comboStreakForItem++;
+        if (battle.combo > battle.sessionMaxCombo) battle.sessionMaxCombo = battle.combo;
+        if (battle.combo > state.maxCombo) state.maxCombo = battle.combo;
+        battle.enemyHp = Math.max(0, battle.enemyHp - 1);
+
+        // 攻擊與受擊動畫
+        const pSprite = document.getElementById('player-sprite');
+        const eSprite = document.getElementById('enemy-sprite');
+        pSprite.classList.remove('anim-lunge');
+        eSprite.classList.remove('anim-shake');
+        void pSprite.offsetWidth;
+        pSprite.classList.add('anim-lunge');
+        eSprite.classList.add('anim-shake');
+
+        if (battle.combo >= 3) {
+          SFX.combo();
+          showBattleFX(`暴擊連擊 x${battle.combo}!`, '#F97316');
+        } else {
+          SFX.correct();
+          showBattleFX('效果絕佳！', '#4ADE80');
+        }
+
+        // 每連對 3 題送提示眼鏡或果實
+        let bonusMsg = '';
+        if (battle.comboStreakForItem >= 3) {
+          battle.comboStreakForItem = 0;
+          if (Math.random() > 0.45) {
+            state.hints++;
+            bonusMsg = ' 🎁 獲得「提示眼鏡」x1！';
+          } else {
+            state.berries++;
+            bonusMsg = ' 🎁 獲得「傷藥果實」x1！';
+          }
+        }
+
+        // 若是復健戰答對，從錯題本移除
+        if (battle.isRehab) {
+          state.wrongList = state.wrongList.filter(w => w.q !== q.q);
+        }
+
+        fb.className = 'rpg-card p-4 sm:p-5 mb-4 anim-pop bg-emerald-50';
+        fbTitle.className = 'text-xl sm:text-2xl font-black mb-1 text-emerald-800';
+        fbTitle.textContent = `🎉 答對了！效果絕佳！${bonusMsg}`;
+        fbExp.textContent = q.exp;
+        saveState();
+      } else {
+        SFX.wrong();
+        battle.combo = 0;
+        battle.comboStreakForItem = 0;
+        if (battle.hearts > 1) battle.hearts--;
+        showBattleFX('哎呀！差一點！', '#EF4444');
+
+        // 記錄到錯題本（不重複）
+        if (!state.wrongList.some(w => w.q === q.q)) {
+          state.wrongList.push({ q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, tag: q.tag, isTF: !!q.isTF });
+        }
+
+        fb.className = 'rpg-card p-4 sm:p-5 mb-4 anim-pop bg-red-50';
+        fbTitle.className = 'text-xl sm:text-2xl font-black mb-1 text-red-700';
+        fbTitle.textContent = `💪 沒關係！正確答案是「${q.ans}」`;
+        fbExp.textContent = q.exp;
+        saveState();
+      }
+
+      // 更新敵方血條
+      const hpPct = Math.max(0, (battle.enemyHp / battle.enemyMaxHp) * 100);
+      document.getElementById('enemy-hp-bar').style.width = `${hpPct}%`;
+      document.getElementById('enemy-hp-text').textContent = `HP ${battle.enemyHp}/${battle.enemyMaxHp}`;
+      renderPlayerCard();
+
+      fb.classList.remove('hidden');
+      document.getElementById('next-q-btn').textContent = (battle.index + 1 >= battle.currentQuestions.length) ? '🎯 丟出精靈球收服！' : '繼續前進 ▶';
+    }
+
+    function useHintItem() {
+      if (state.hints <= 0 || battle.answered) return;
+      const q = battle.currentQuestions[battle.index];
+      const wrongBtns = Array.from(document.querySelectorAll('#options-grid button')).filter(b => b.dataset.opt !== q.ans && !b.disabled);
+      if (wrongBtns.length === 0) return;
+      SFX.click();
+      state.hints--;
+      const toHide = q.isTF ? 1 : Math.min(2, wrongBtns.length);
+      shuffle(wrongBtns).slice(0, toHide).forEach(b => {
+        b.disabled = true;
+        b.style.opacity = '0.25';
+      });
+      renderPlayerCard();
+      saveState();
+    }
+
+    function useBerryItem() {
+      if (state.berries <= 0 || battle.hearts >= battle.maxHearts) return;
+      SFX.correct();
+      state.berries--;
+      battle.hearts = Math.min(battle.maxHearts, battle.hearts + 1);
+      showBattleFX('回復 +1❤️', '#4ADE80');
+      renderPlayerCard();
+      saveState();
+    }
+
+    function nextQuestion() {
+      SFX.click();
+      if (battle.index + 1 < battle.currentQuestions.length) {
+        battle.index++;
+        renderQuestion();
+      } else {
+        playCatchSequence();
+      }
+    }
+
+    /* =====================================================================
+       10. 丟出精靈球 → 搖晃 3 次 → 收服成功！→ 通關結算
+       ===================================================================== */
+    function playCatchSequence() {
+      const overlay = document.getElementById('pokeball-overlay');
+      const eSprite = document.getElementById('enemy-sprite');
+      document.getElementById('feedback-panel').classList.add('hidden');
+      eSprite.style.opacity = '0.2';
+      overlay.innerHTML = getPokeballSVG('100%');
+      overlay.classList.remove('hidden');
+      overlay.className = 'absolute z-30 w-16 h-16 sm:w-20 sm:h-20 anim-ball-throw';
+
+      setTimeout(() => {
+        overlay.className = 'absolute z-30 w-16 h-16 sm:w-20 sm:h-20 anim-ball-wobble';
+        SFX.ballShake();
+        setTimeout(() => SFX.ballShake(), 650);
+        setTimeout(() => SFX.ballShake(), 1300);
+        setTimeout(() => {
+          SFX.catchSuccess();
+          fireConfetti(48);
+          finishZone();
+        }, 1950);
+      }, 820);
+    }
+
+    function finishZone() {
+      const total = battle.currentQuestions.length;
+      const score = Math.round((battle.correctCount / total) * 100);
+      const earnedXp = battle.correctCount * 10 + (score === 100 ? 25 : 0);
+      const prevLv = getPartnerLevel(state.xp);
+
+      state.xp += earnedXp;
+      state.stars += Math.max(1, Math.ceil(battle.correctCount / 3));
+
+      const newLv = getPartnerLevel(state.xp);
+
+      if (!battle.isRehab) {
+        const zone = ZONES.find(z => z.id === battle.zoneId);
+        if (!state.badges.includes(zone.id)) state.badges.push(zone.id);
+        zone.monIds.forEach(id => {
+          if (!state.caught.includes(id)) state.caught.push(id);
+        });
+        document.getElementById('result-badge-icon').textContent = zone.badge.split(' ')[0];
+        document.getElementById('result-title').textContent = `恭喜通關！獲得「${zone.badge}」`;
+        document.getElementById('result-subtitle').textContent = zone.isBoss ? '你打敗了段考暴龍王，成為小一國語冠軍啦！' : '喀嚓！你成功收服了本關的野生寶可夢！';
+        document.getElementById('res-next-zone-btn').classList.toggle('hidden', battle.zoneId >= ZONES.length);
+      } else {
+        document.getElementById('result-badge-icon').textContent = '💖';
+        document.getElementById('result-title').textContent = '錯題復健戰完成！';
+        document.getElementById('result-subtitle').textContent = '答對的錯題已經成功治療，越來越強囉！';
+        document.getElementById('res-next-zone-btn').classList.add('hidden');
+      }
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-correct').textContent = `${battle.correctCount}/${total}`;
+      document.getElementById('res-combo').textContent = `x${battle.sessionMaxCombo}`;
+      document.getElementById('res-xp').textContent = `+${earnedXp}`;
+
+      // 進化演出檢查
+      const evolveBanner = document.getElementById('res-evolve-banner');
+      if (newLv > prevLv) {
+        const starter = STARTERS[state.starterId];
+        evolveBanner.classList.remove('hidden');
+        document.getElementById('res-evolve-svg').innerHTML = starter.svg(newLv);
+        document.getElementById('res-evolve-text').textContent = `${starter.stages[prevLv - 1].name} 進化成 「${starter.stages[newLv - 1].name}」 啦！`;
+        SFX.evolve();
+      } else {
+        evolveBanner.classList.add('hidden');
+        SFX.winFanfare();
+      }
+
+      saveState();
+      showScreen('screen-result');
+    }
+
+    function retryCurrentZone() {
+      SFX.click();
+      if (battle.isRehab) {
+        startRehabBattle();
+      } else {
+        startZone(battle.zoneId);
+      }
+    }
+
+    function goNextZone() {
+      SFX.click();
+      if (battle.zoneId && battle.zoneId < ZONES.length) {
+        startZone(battle.zoneId + 1);
+      } else {
+        goHome();
+      }
+    }
+
+    /* =====================================================================
+       11. 圖鑑 & 寶可夢中心渲染
+       ===================================================================== */
+    function renderPokedex() {
+      const grid = document.getElementById('pokedex-grid');
+      const detail = document.getElementById('pokedex-detail');
+      detail.classList.add('hidden');
+      grid.innerHTML = '';
+
+      POKEDEX.forEach((m, idx) => {
+        const caught = state.caught.includes(m.id);
+        const btn = document.createElement('button');
+        btn.className = `rpg-card-sm p-2.5 flex flex-col items-center text-center transition hover:scale-105 ${caught ? 'bg-white' : 'bg-slate-200 opacity-75'}`;
+        btn.innerHTML = `
+          <div class="w-16 h-16 mb-1 ${caught ? '' : 'grayscale opacity-40'}">${getMonsterSVG(m.id)}</div>
+          <div class="text-xs font-black text-slate-500">No.${String(idx + 1).padStart(2, '0')}</div>
+          <div class="text-sm font-black text-slate-900">${caught ? m.name : '？？？'}</div>
+        `;
+        btn.onclick = () => {
+          SFX.click();
+          if (!caught) {
+            detail.classList.remove('hidden');
+            detail.innerHTML = `<div class="text-center font-black text-slate-600">🔒 還沒收服這隻寶可夢！去挑戰冒險地圖就能遇見牠喔！</div>`;
+            return;
+          }
+          detail.classList.remove('hidden');
+          detail.innerHTML = `
+            <div class="flex items-center gap-4 flex-wrap">
+              <div class="w-20 h-20 shrink-0">${getMonsterSVG(m.id)}</div>
+              <div class="flex-1 min-w-[180px]">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xl font-black text-slate-900">${m.name}</span>
+                  <span class="text-xs font-black bg-emerald-200 px-2 py-0.5 rounded-full border-2 border-slate-900">${m.type}</span>
+                </div>
+                <p class="text-base font-bold text-slate-800">💡 國語小知識：${m.tip}</p>
+              </div>
+            </div>
+          `;
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPokemonCenter() {
+      const box = document.getElementById('center-content');
+      if (state.wrongList.length === 0) {
+        box.innerHTML = `
+          <div class="text-center py-8">
+            <div class="text-6xl mb-3">💖</div>
+            <div class="text-2xl font-black text-emerald-700 mb-2">太棒了！目前沒有錯題！</div>
+            <p class="font-bold text-slate-600">你的寶可夢們都充滿活力，快去挑戰更多關卡吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <div class="font-black text-lg text-slate-900">共有 <span class="text-red-600">${state.wrongList.length}</span> 道錯題等著復健治療：</div>
+          <button onclick="startRehabBattle()" class="rpg-btn bg-emerald-400 text-slate-900 px-5 py-2.5 text-base">
+            ⚔️ 開始治療復健戰（只考錯題）
+          </button>
+        </div>
+        <div class="space-y-3">
+      `;
+      state.wrongList.forEach((w, i) => {
+        html += `
+          <div class="rpg-card-sm p-3.5 bg-white">
+            <div class="text-xs font-black text-purple-700 mb-1">${w.tag} ・ 第 ${i + 1} 題</div>
+            <div class="text-base font-black text-slate-900 mb-1">${w.q}</div>
+            <div class="text-sm font-black text-emerald-700 mb-1">✅ 正確答案：${w.ans}</div>
+            <div class="text-sm font-bold text-slate-600">💡 ${w.exp}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+
+    /* =====================================================================
+       12. 鍵盤快捷鍵支援 (1–4 選答案, Enter 繼續)
+       ===================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('screen-battle').classList.contains('hidden')) return;
+      if (!battle.answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const btns = document.querySelectorAll('#options-grid button');
+        if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+      } else if (battle.answered && e.key === 'Enter') {
+        nextQuestion();
+      }
+    });
+
+    /* =====================================================================
+       13. 啟動應用程式
+       ===================================================================== */
+    window.onload = function () {
+      initBgDecor();
+      loadState();
+      if (state.starterId) {
+        goHome();
+      } else {
+        renderStarterGrid();
+        showScreen('screen-start');
+      }
+    };
+  </script>
+</body>
+</html>
